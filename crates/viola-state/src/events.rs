@@ -153,6 +153,7 @@ fn read_within(instance_dir: &Path, after: u64, cap: u64) -> Result<LoggedLines,
         pos: after,
         cap,
         skipped: Skipped::default(),
+        torn_tail: false,
     };
     let file = match File::open(instance_dir.join(EVENTS)) {
         Ok(file) => file,
@@ -222,12 +223,24 @@ pub struct LoggedLines {
     pos: u64,
     cap: u64,
     skipped: Skipped,
+    torn_tail: bool,
 }
 
 impl LoggedLines {
     /// What the read has stepped over so far: whole once the lines are exhausted.
     pub fn skipped(&self) -> Skipped {
         self.skipped
+    }
+
+    /// The offset after the last whole line read so far: where a later read of the grown log
+    /// starts, an unterminated tail left to it.
+    pub fn position(&self) -> u64 {
+        self.pos
+    }
+
+    /// Whether the read ended on an unterminated last line, which [`Self::skipped`] counted torn.
+    pub fn torn_tail(&self) -> bool {
+        self.torn_tail
     }
 
     fn next_line(&mut self) -> Result<Option<LoggedLine>, StateError> {
@@ -243,12 +256,14 @@ impl LoggedLines {
                 // (over-long) or under it (the log ends inside it): torn either way, and only an
                 // over-long line whose `\n` follows has lines after it.
                 self.skipped.torn_lines += 1;
+                self.torn_tail = true;
                 if len != self.cap {
                     break;
                 }
                 let Some(rest) = skip_line(reader)? else {
                     break;
                 };
+                self.torn_tail = false;
                 self.pos += len + rest;
                 continue;
             }

@@ -46,9 +46,9 @@ pub(crate) fn console_answer_prompt(name: &str, kind: &str) -> Option<String> {
     }
 }
 
-/// The one line a pending question draws: it is answered in the session itself.
-pub(crate) fn console_question_line(name: &str) -> String {
-    format!("{name}  question - answer it in the session (f)")
+/// The line after a question's pause: the wheel is the human's until `r` hands it back.
+pub(crate) fn console_wheel_line(name: &str) -> String {
+    format!("{name}  wheel is yours - r returns it")
 }
 
 fn columns_of(c: char) -> usize {
@@ -168,10 +168,7 @@ mod tests {
             Some("answer b plan? y approve  n revise")
         );
         assert_eq!(console_answer_prompt("b", "question"), None);
-        assert_eq!(
-            console_question_line("b"),
-            "b  question - answer it in the session (f)"
-        );
+        assert_eq!(console_wheel_line("b"), "b  wheel is yours - r returns it");
     }
 
     fn drawn_width(line: &str) -> usize {

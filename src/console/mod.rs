@@ -1,9 +1,10 @@
 //! The terminal fleet console (`viola console`): it owns its terminal, draws the fleet of its home
 //! between its title row and its key line, stays whole at the floor size and says so below it,
-//! reads its own keys and quits cleanly. The board is read again once a second and the frame drawn
-//! again only when what it shows, or the size, changed. A selection names one wrapped row, and an
-//! action runs a CLI verb on it as a child of the console's own exe (`action`), one at a time, off
-//! the key loop; the console itself sends no channel frame and calls no compositor. Every state
+//! reads its own keys and quits cleanly. The board is read again once a second on a thread of its
+//! own, off the key loop, and the frame drawn again only when what it shows, or the size, changed.
+//! A selection names one wrapped or gone row, and an action runs a CLI verb on it as a child of the
+//! console's own exe (`action`), one at a time, off the key loop; on a gone row only revive acts.
+//! The console itself sends no channel frame and calls no compositor. Every state
 //! change is one codes-only line (`console-frame`, `console-key`, `console-action`); no key's
 //! bytes, name or child's output reach a line.
 
@@ -15,7 +16,7 @@ mod view;
 
 use std::io::{self, Read, Write};
 use std::mem::ManuallyDrop;
-use std::sync::mpsc::{Receiver, RecvTimeoutError, TryRecvError};
+use std::sync::mpsc::{self, Receiver, RecvTimeoutError, TryRecvError};
 use std::time::{Duration, Instant};
 
 use chrono::{DateTime, Utc};
@@ -23,10 +24,11 @@ use viola_core::MAX_FRAME;
 use viola_core::obs::ObsEvent;
 use viola_core::obs_event;
 use viola_pty::Size;
-use viola_state::board::{Board, ScanRefused};
+use viola_state::board::ScanRefused;
 
 use crate::human::{self, Pending};
 use action::{Action, Behavior, Outcome, Verb};
+use fleet::Fleet;
 use keys::{Decoder, Key};
 use view::{Selection, View, wrapped_names};
 
@@ -51,9 +53,12 @@ pub(crate) enum End {
     Refused,
 }
 
+/// One board read: the fleet, its refused scan, or the read's I/O error.
+pub(crate) type BoardRead = io::Result<Result<Fleet, ScanRefused>>;
+
 /// What the loop reads besides its keys: the terminal's size, the board (or its refused scan),
-/// the clock the rows' ages are read against, how often the board is read again, and how an
-/// action's child is started (its outcome on the channel returned).
+/// read on a thread of its own, the clock the rows' ages are read against, how often the board is
+/// read again, and how an action's children are started (their outcomes on the channel returned).
 pub(crate) struct Sources<S, B, C, A> {
     pub(crate) size: S,
     pub(crate) board: B,
@@ -189,16 +194,30 @@ enum Shown {
     Done(Vec<String>),
 }
 
-/// The loop's own state beside the board: the mode, the wrapped rows' names the last view drew,
-/// the selection, the action shown and the child running, if one is.
+/// An action whose children run: the name it acts on, their outcomes' channel, whether it is a
+/// pair (its lines shown once the channel ends), the lines its finished children gave, whether
+/// one finished, and whether its pause moved the wheel.
+struct Running {
+    name: String,
+    outcomes: Receiver<Outcome>,
+    pair: bool,
+    lines: Vec<String>,
+    finished: bool,
+    wheel: bool,
+}
+
+/// The loop's own state beside the board: the mode, the selectable rows' names the last view drew
+/// (the gone rows' among them), the selection, the action shown and the children running, if any.
 struct State {
     mode: Mode,
     names: Vec<String>,
+    /// The gone rows' names, as the last view drew them.
+    gone: Vec<String>,
     /// The wrapped rows' pending dialogs, by name, as the last view drew them.
     dialogs: Vec<(String, Pending)>,
     selection: Option<Selection>,
     shown: Shown,
-    running: Option<Receiver<Outcome>>,
+    running: Option<Running>,
 }
 
 impl State {
@@ -206,6 +225,7 @@ impl State {
         Self {
             mode: Mode::List,
             names: Vec::new(),
+            gone: Vec::new(),
             dialogs: Vec::new(),
             selection: None,
             shown: Shown::Nothing,
@@ -213,12 +233,17 @@ impl State {
         }
     }
 
-    /// The view the board gives at `size` as of `now`; the selection follows the board first.
-    fn view(&mut self, board: &Board, size: Size, now: DateTime<Utc>) -> View {
-        let lines = human::fleet_lines(board, now);
+    /// The view the fleet gives at `size` as of `now`; the selection follows the fleet first.
+    fn view(&mut self, fleet: &Fleet, size: Size, now: DateTime<Utc>) -> View {
+        let lines = human::fleet_lines(&fleet.board, &fleet.gone, now);
         let names = wrapped_names(&lines);
         self.selection = Selection::follow(self.selection.as_ref(), &names);
         self.names = names.into_iter().map(str::to_owned).collect();
+        self.gone = lines
+            .iter()
+            .filter(|line| line.gone)
+            .filter_map(|line| line.name.clone())
+            .collect();
         self.dialogs = lines
             .iter()
             .filter_map(|line| Some((line.name.clone()?, line.dialog.clone()?)))
@@ -388,8 +413,11 @@ impl State {
         let Some(name) = self.selection.as_ref().map(|s| s.name().to_owned()) else {
             return ("unbound", None);
         };
+        if verb != Verb::Up && self.gone.contains(&name) {
+            return ("unbound", None);
+        }
         if verb == Verb::Answer {
-            return self.answer_opened(name);
+            return self.answer_opened(name, act);
         }
         if self.running.is_some() {
             return ("busy", None);
@@ -408,10 +436,13 @@ impl State {
         ("action", None)
     }
 
-    /// `a` on the selected row: a permission or a plan opens its answer prompt, a question draws
-    /// its one line and starts nothing, no dialog (or a kind none of the three) is unbound. Only
-    /// the board's kind word and id are read, never a dialog's text.
-    fn answer_opened(&mut self, name: String) -> (&'static str, Option<End>) {
+    /// `a` on the selected row: a permission or a plan opens its answer prompt, a question starts
+    /// its pair (pause, then focus) with no confirm, no dialog (or a kind none of the three) is
+    /// unbound. Only the board's kind word and id are read, never a dialog's text.
+    fn answer_opened<A>(&mut self, name: String, act: &mut A) -> (&'static str, Option<End>)
+    where
+        A: FnMut(Action) -> Receiver<Outcome>,
+    {
         let Some(dialog) = self
             .dialogs
             .iter()
@@ -421,13 +452,11 @@ impl State {
             return ("unbound", None);
         };
         match dialog.kind.as_str() {
+            "question" | "permission" | "plan" if self.running.is_some() => ("busy", None),
             "question" => {
-                if self.running.is_none() {
-                    self.shown = Shown::Done(vec![human::console_question_line(&name)]);
-                }
+                self.start(Action::pause_then_focus(&name), act);
                 ("question", None)
             }
-            "permission" | "plan" if self.running.is_some() => ("busy", None),
             "permission" | "plan" => {
                 self.mode = Mode::Answer { name, dialog };
                 ("action", None)
@@ -476,42 +505,89 @@ impl State {
         A: FnMut(Action) -> Receiver<Outcome>,
     {
         self.shown = Shown::Running(action.verb, action.name.clone());
-        self.running = Some(act(action));
+        let (pair, name) = (action.then_focus, action.name.clone());
+        self.running = Some(Running {
+            name,
+            outcomes: act(action),
+            pair,
+            lines: Vec::new(),
+            finished: false,
+            wheel: false,
+        });
     }
 
-    /// A finished child: one `console-action` line and its lines shown.
+    /// Each finished child: one `console-action` line. A lone action's lines are shown as it
+    /// ends; a pair's once its channel ends, the wheel line after them when its pause exited 0.
     fn reap(&mut self) {
-        let Some(running) = &self.running else {
+        let Some(running) = &mut self.running else {
             return;
         };
-        match running.try_recv() {
-            Ok(outcome) => {
-                obs_event!(
-                    INFO,
-                    ObsEvent::ConsoleAction,
-                    verb = outcome.verb.word(),
-                    exit_code = outcome.exit_code,
-                );
-                self.shown = Shown::Done(outcome.lines);
-                self.running = None;
+        loop {
+            match running.outcomes.try_recv() {
+                Ok(outcome) => {
+                    obs_event!(
+                        INFO,
+                        ObsEvent::ConsoleAction,
+                        verb = outcome.verb.word(),
+                        exit_code = outcome.exit_code,
+                    );
+                    running.finished = true;
+                    running.wheel |= outcome.verb == Verb::Pause && outcome.exit_code == 0;
+                    running.lines.extend(outcome.lines);
+                    if !running.pair {
+                        break;
+                    }
+                }
+                Err(TryRecvError::Disconnected) => break,
+                Err(TryRecvError::Empty) => return,
             }
-            Err(TryRecvError::Disconnected) => {
-                self.shown = Shown::Nothing;
-                self.running = None;
-            }
-            Err(TryRecvError::Empty) => {}
         }
+        self.shown = if running.finished {
+            let mut lines = std::mem::take(&mut running.lines);
+            if running.pair && running.wheel {
+                lines.push(human::console_wheel_line(&running.name));
+            }
+            Shown::Done(lines)
+        } else {
+            Shown::Nothing
+        };
+        self.running = None;
     }
 }
 
+/// `read` on a thread of its own, once every `every`, each finished read handed over by the
+/// returned channel, which holds none waiting: a read is handed over only as the loop takes it.
+/// The thread ends at its first hand-over after the loop is gone, and nothing joins it.
+fn spawn_board<B>(mut read: B, every: Duration) -> Receiver<BoardRead>
+where
+    B: FnMut() -> BoardRead + Send + 'static,
+{
+    let (tx, rx) = mpsc::sync_channel(0);
+    std::thread::spawn(move || {
+        loop {
+            if tx.send(read()).is_err() {
+                return;
+            }
+            std::thread::sleep(every);
+        }
+    });
+    rx
+}
+
+/// The board thread's end, which only a panic in its read brings about.
+fn board_ended() -> io::Error {
+    io::Error::other("the board read ended")
+}
+
 /// The console's loop over `input` (keys), `out` (the terminal) and `mode` (its raw mode, held
-/// until the restore), its size, board and clock read through `sources`. The board is read at the
-/// start and then once every `read_every`, checked at each key and each 100 ms poll (sooner when a
-/// lone ESC's wait ends); after each the view is built and drawn only when it or the size differs
-/// from the one drawn. Returns once `q` (in the list), 0x03 (in every mode) or the end of input
-/// is read, or a board read's scan is refused, the terminal restored; a read error is returned and
-/// a panic in the read resumed, each after the restore too. A child still running at the end runs
-/// to its own end.
+/// until the restore), its size, board and clock read through `sources`. The board is read on its
+/// own thread at the start and then once every `read_every`; the first read is waited for, and
+/// after it the newest finished one is taken, never waited for, at each key and each 100 ms poll
+/// (sooner when a lone ESC's wait ends); after each the view is built and drawn only when it or
+/// the size differs from the one drawn. Returns once `q` (in the list), 0x03 (in every mode) or
+/// the end of input is read, or a board read's scan is refused, the terminal restored; a read
+/// error is returned and a panic in the key read resumed, each after the restore too. A child
+/// still running at the end runs to its own end, and so does a board read.
 pub(crate) fn run<R, W, M, S, B, C, A>(
     input: R,
     out: W,
@@ -522,15 +598,15 @@ where
     R: Read + Send + 'static,
     W: Write,
     S: FnMut() -> Option<Size>,
-    B: FnMut() -> io::Result<Result<Board, ScanRefused>>,
+    B: FnMut() -> BoardRead + Send + 'static,
     C: FnMut() -> DateTime<Utc>,
     A: FnMut(Action) -> Receiver<Outcome>,
 {
     let mut screen = Screen::enter(out, mode)?;
-    let Ok(mut board) = (sources.board)()? else {
+    let boards = spawn_board(sources.board, sources.read_every);
+    let Ok(mut board) = boards.recv().map_err(|_| board_ended())?? else {
         return Ok(End::Refused);
     };
-    let mut read_at = Instant::now();
     let (keys, reader) = keys::spawn(input);
     let mut decoder = Decoder::default();
     let mut state = State::new();
@@ -559,12 +635,15 @@ where
             return Ok(end);
         }
         state.reap();
-        if read_at.elapsed() >= sources.read_every {
-            board = match (sources.board)()? {
-                Ok(board) => board,
-                Err(_) => return Ok(End::Refused),
-            };
-            read_at = Instant::now();
+        match boards.try_recv() {
+            Ok(read) => {
+                board = match read? {
+                    Ok(board) => board,
+                    Err(_) => return Ok(End::Refused),
+                };
+            }
+            Err(TryRecvError::Empty) => {}
+            Err(TryRecvError::Disconnected) => return Err(board_ended()),
         }
         if let Some(now) = (sources.size)() {
             size = now;
@@ -582,13 +661,16 @@ mod tests {
     use super::*;
     use std::cell::Cell;
     use std::rc::Rc;
-    use std::sync::mpsc::{self, Sender};
-    use std::sync::{Arc, Mutex};
+    use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+    use std::sync::mpsc::Sender;
+    use std::sync::{Arc, Condvar, Mutex};
 
     use chrono::TimeZone as _;
     use serde_json::Value;
     use tracing_subscriber::layer::{Context, Layer, SubscriberExt as _};
-    use viola_state::board::{Item, JoinKeys, RowLiveness, SessionStatus, SkippedTotal};
+    use viola_state::board::{
+        Board, GoneInstance, Item, JoinKeys, RowLiveness, SessionStatus, SkippedTotal,
+    };
     use viola_state::snapshot::Wheel;
 
     const RESTORE: &[u8] = b"\x1b[?25h\x1b[?1049l";
@@ -597,8 +679,6 @@ mod tests {
     fn floor() -> Option<Size> {
         Some(Size::DEFAULT)
     }
-
-    type BoardRead = io::Result<Result<Board, ScanRefused>>;
 
     /// An action starter whose child never ends, and nothing is run.
     fn idle(_: Action) -> Receiver<Outcome> {
@@ -631,8 +711,8 @@ mod tests {
             .expect("valid date")
     }
 
-    fn fleet_of(names: &[&str]) -> Board {
-        Board {
+    fn fleet_of(names: &[&str]) -> Fleet {
+        let board = Board {
             items: names
                 .iter()
                 .map(|name| Item {
@@ -658,11 +738,15 @@ mod tests {
                 .collect(),
             links: Vec::new(),
             skipped: SkippedTotal::default(),
+        };
+        Fleet {
+            board,
+            gone: Vec::new(),
         }
     }
 
     /// The boards read in turn, the last one standing once they run out.
-    fn boards(mut reads: Vec<BoardRead>) -> impl FnMut() -> BoardRead {
+    fn boards(mut reads: Vec<BoardRead>) -> impl FnMut() -> BoardRead + Send + use<> {
         move || {
             if reads.len() > 1 {
                 reads.remove(0)
@@ -694,7 +778,7 @@ mod tests {
         }
     }
 
-    type Boards = Box<dyn FnMut() -> BoardRead>;
+    type Boards = Box<dyn FnMut() -> BoardRead + Send>;
     type Starter = Box<dyn FnMut(Action) -> Receiver<Outcome>>;
     type Fixed = Sources<fn() -> Option<Size>, Boards, fn() -> DateTime<Utc>, Starter>;
     type Held = Rc<std::cell::RefCell<Vec<(Action, Sender<Outcome>)>>>;
@@ -1089,15 +1173,15 @@ mod tests {
         assert!(holds(&out, "send builder: приветq".as_bytes()));
     }
 
-    fn with_dialog(name: &str, kind: &str, id: u64) -> Board {
-        let mut board = fleet_of(&[name]);
-        board.items[0].dialog_pending = true;
-        board.items[0].dialog_kind = Some(kind.to_owned());
-        board.items[0].dialog_id = Some(id);
-        board
+    fn with_dialog(name: &str, kind: &str, id: u64) -> Fleet {
+        let mut fleet = fleet_of(&[name]);
+        fleet.board.items[0].dialog_pending = true;
+        fleet.board.items[0].dialog_kind = Some(kind.to_owned());
+        fleet.board.items[0].dialog_id = Some(id);
+        fleet
     }
 
-    fn answering(board: Board, started: &Started) -> Fixed {
+    fn answering(board: Fleet, started: &Started) -> Fixed {
         Sources {
             act: Box::new(started.starter()),
             ..with_boards(vec![Ok(Ok(board))])
@@ -1142,25 +1226,166 @@ mod tests {
         }
     }
 
+    /// The verbs `spawn_with` ran, in order, each child exiting with its verb's code.
+    type Ran = Arc<Mutex<Vec<Verb>>>;
+
+    fn pair_sources(fleet: Fleet, codes: [(Verb, i32); 2], ran: &Ran) -> Fixed {
+        let ran = Arc::clone(ran);
+        Sources {
+            act: Box::new(move |action: Action| {
+                let ran = Arc::clone(&ran);
+                action::spawn_with(action, move |child: &Action| {
+                    ran.lock().expect("ran").push(child.verb);
+                    let exit_code = codes
+                        .iter()
+                        .find(|(verb, _)| *verb == child.verb)
+                        .map_or(-1, |(_, code)| *code);
+                    Outcome {
+                        verb: child.verb,
+                        name: child.name.clone(),
+                        exit_code,
+                        lines: vec![format!("{}-line {exit_code}", child.verb.word())],
+                    }
+                })
+            }),
+            ..with_boards(vec![Ok(Ok(fleet))])
+        }
+    }
+
+    fn action_lines(lines: &[Value]) -> Vec<(String, i64)> {
+        lines
+            .iter()
+            .filter(|l| l["event"] == "console-action")
+            .map(|l| {
+                (
+                    l["verb"].as_str().expect("verb").to_owned(),
+                    l["exit_code"].as_i64().expect("exit_code"),
+                )
+            })
+            .collect()
+    }
+
     #[test]
-    fn console_run_answer_on_a_question_draws_one_line_and_runs_nothing() {
+    fn console_run_answer_on_a_question_pauses_then_focuses() {
+        let ran = Ran::default();
+        let (out, keys) = watched(b"wheel is yours", vec![b"a"], b"q");
+        let mut out = out;
+        let (_, lines) = captured(|| {
+            run(
+                keys,
+                &mut out,
+                (),
+                pair_sources(
+                    with_dialog("builder", "question", 4),
+                    [(Verb::Pause, 0), (Verb::Focus, 0)],
+                    &ran,
+                ),
+            )
+        });
+        assert_eq!(*ran.lock().expect("ran"), [Verb::Pause, Verb::Focus]);
+        assert_eq!(key_words(&lines), ["question", "quit"]);
+        assert_eq!(
+            action_lines(&lines),
+            [("pause".to_owned(), 0), ("focus".to_owned(), 0)]
+        );
+        assert!(holds(
+            &out.bytes(),
+            b"\x1b[21;1Hpause-line 0\x1b[22;1Hfocus-line 0\x1b[23;1Hbuilder  wheel is yours - r returns it"
+        ));
+        assert!(!out.timed_out());
+    }
+
+    #[test]
+    fn console_run_refused_pause_runs_no_focus() {
+        let ran = Ran::default();
+        let (out, keys) = watched(b"pause-line 21", vec![b"a"], b"q");
+        let mut out = out;
+        let (_, lines) = captured(|| {
+            run(
+                keys,
+                &mut out,
+                (),
+                pair_sources(
+                    with_dialog("builder", "question", 4),
+                    [(Verb::Pause, 21), (Verb::Focus, 0)],
+                    &ran,
+                ),
+            )
+        });
+        assert_eq!(*ran.lock().expect("ran"), [Verb::Pause]);
+        assert_eq!(action_lines(&lines), [("pause".to_owned(), 21)]);
+        assert!(!holds(&out.bytes(), b"wheel is yours"));
+        assert!(!out.timed_out());
+    }
+
+    fn with_gone(mut fleet: Fleet, name: &str) -> Fleet {
+        fleet.gone.push(GoneInstance {
+            name: viola_core::ViolaName::try_new(name.to_owned()).expect("name"),
+            dir: std::path::PathBuf::from("/h/instances").join(name),
+            beat_before: true,
+            ended: true,
+            last_activity: Some(noon()),
+            cli_version: None,
+            parent: None,
+            cwd: None,
+        });
+        fleet
+    }
+
+    #[test]
+    fn console_run_on_a_gone_row_only_v_acts() {
         let started = Started::default();
         let mut out = Vec::new();
         let (_, lines) = captured(|| {
             run(
-                Chunks(vec![b"a", b"q"]),
+                Chunks(vec![
+                    b"j", b"l", b"p", b"r", b"f", b"s", b"m", b"a", b"o", b"v", b"y", b"q",
+                ]),
                 &mut out,
                 (),
-                answering(with_dialog("builder", "question", 4), &started),
+                answering(with_gone(fleet_of(&["builder"]), "ended"), &started),
             )
         });
-        assert!(started.actions().is_empty());
-        assert_eq!(key_words(&lines), ["question", "quit"]);
-        assert!(holds(
-            &out,
-            b"builder  question - answer it in the session (f)"
-        ));
-        assert!(!lines.iter().any(|l| l["event"] == "console-action"));
+        assert_eq!(started.actions(), [Action::on(Verb::Up, "ended")]);
+        assert_eq!(
+            key_words(&lines),
+            [
+                "down", "unbound", "unbound", "unbound", "unbound", "unbound", "unbound",
+                "unbound", "unbound", "action", "yes", "quit"
+            ]
+        );
+        assert!(holds(&out, b"> ended    gone"));
+    }
+
+    #[test]
+    fn console_run_key_lands_while_a_board_read_is_held() {
+        let (hold, held) = mpsc::channel::<()>();
+        let mut calls = 0u32;
+        let board = move || {
+            calls += 1;
+            if calls > 1 {
+                let _ = held.recv();
+            }
+            Ok(Ok(fleet_of(&["aaa", "bbb"])))
+        };
+        let (out, mut keys) = watched(b"\x1b[4;1H> bbb", vec![b"j"], b"q");
+        let release = hold.clone();
+        keys.on_timeout = Some(Box::new(move || {
+            let _ = release.send(());
+        }));
+        let mut out = out;
+        let sources = Sources {
+            size: floor,
+            board,
+            clock: noon,
+            read_every: Duration::ZERO,
+            act: idle,
+        };
+        let (end, lines) = captured(|| run(keys, &mut out, (), sources));
+        drop(hold);
+        assert_eq!(end.expect("run"), End::Quit);
+        assert_eq!(key_words(&lines), ["down", "quit"]);
+        assert!(!out.timed_out(), "the key waited behind the held read");
     }
 
     #[test]
@@ -1212,8 +1437,19 @@ mod tests {
     #[test]
     fn console_run_redraws_when_the_view_changes() {
         let mut out = Vec::new();
-        let sources = with_boards(vec![Ok(Ok(fleet_of(&[]))), Ok(Ok(fleet_of(&["builder"])))]);
-        run(Chunks(vec![b"x", b"q"]), &mut out, (), sources).expect("run");
+        let (board, calls) = counted(vec![Ok(Ok(fleet_of(&[]))), Ok(Ok(fleet_of(&["builder"])))]);
+        let board: Boards = Box::new(board);
+        let sources = Sources {
+            board,
+            ..with_boards(Vec::new())
+        };
+        run(
+            gated(&calls, vec![(b"x", 0), (b"q", 3)]),
+            &mut out,
+            (),
+            sources,
+        )
+        .expect("run");
         assert_eq!(frames(&out), 2);
         assert!(holds(&out, b"\x1b[3;1H  no wrapped sessions"));
         assert!(holds(&out, b"\x1b[3;1H> builder  live"));
@@ -1227,6 +1463,160 @@ mod tests {
         assert_eq!(frames(&out), 1);
     }
 
+    /// Every CSI sequence in `out` ending in `m` (an SGR): ESC `[`, parameter and intermediate
+    /// bytes, then its final byte.
+    fn sgr_sequences(out: &[u8]) -> usize {
+        let mut found = 0;
+        let mut at = 0;
+        while at + 1 < out.len() {
+            if out[at] == 0x1b && out[at + 1] == b'[' {
+                let mut end = at + 2;
+                while end < out.len() && (0x20..=0x3f).contains(&out[end]) {
+                    end += 1;
+                }
+                if out.get(end) == Some(&b'm') {
+                    found += 1;
+                }
+                at = end;
+            } else {
+                at += 1;
+            }
+        }
+        found
+    }
+
+    #[test]
+    fn console_run_frame_holds_no_sgr() {
+        let mut fleet = with_dialog("builder", "permission", 3);
+        let mut stale = fleet_of(&["tester"]).board.items.remove(0);
+        stale.liveness = RowLiveness::Stale;
+        fleet.board.items.push(stale);
+        let fleet = with_gone(fleet, "ended");
+        let started = Started::default();
+        let shown = Seen::default();
+        let keys = Steps {
+            seen: shown.clone(),
+            steps: vec![
+                (b"q quit", 1, b"a"),
+                (b"y allow  n deny", 1, b"\x1b"),
+                (b"q quit", 2, b"r"),
+                (b"release builder? y/n", 1, b"\x1b"),
+                (b"q quit", 3, b"s"),
+                (b"send builder: ", 1, b"\x1b"),
+                (b"q quit", 4, b"\x03"),
+            ],
+        };
+        let (end, lines) = captured(|| run(keys, shown.clone(), (), answering(fleet, &started)));
+        assert_eq!(end.expect("run"), End::Interrupt);
+        assert!(!shown.timed_out(), "every step's screen was drawn");
+        assert_eq!(
+            key_words(&lines),
+            [
+                "action",
+                "escape",
+                "action",
+                "escape",
+                "action",
+                "escape",
+                "interrupt"
+            ]
+        );
+        let out = shown.bytes();
+        assert!(holds(&out, b"ended    gone"), "the gone row was drawn");
+        assert!(holds(&out, b"stale"), "the stale row was drawn");
+        assert!(holds(&out, b"permission"), "the pending dialog was drawn");
+        assert_eq!(sgr_sequences(&out), 0, "no SGR in any frame");
+        assert!(started.actions().is_empty());
+    }
+
+    #[test]
+    fn console_run_running_line_stands_across_board_reads() {
+        let started = Started::default();
+        let mut out = Vec::new();
+        let (board, calls) = counted(vec![Ok(Ok(fleet_of(&["builder"])))]);
+        let board: Boards = Box::new(board);
+        let sources = Sources {
+            board,
+            ..acting(&["builder"], &started)
+        };
+        let (end, lines) = captured(|| {
+            run(
+                gated(&calls, vec![(b"p", 2), (b"x", 6)]),
+                &mut out,
+                (),
+                sources,
+            )
+        });
+        assert_eq!(end.expect("run"), End::Closed);
+        assert!(
+            *calls.0.lock().expect("calls") >= 6,
+            "boards were read past the start"
+        );
+        assert_eq!(started.actions(), [Action::on(Verb::Pause, "builder")]);
+        assert_eq!(key_words(&lines), ["action", "unbound"]);
+        assert_eq!(frames(&out), 2, "the running line drew once and stood");
+        let running = b"pause  builder  running";
+        assert_eq!(
+            out.windows(running.len()).filter(|w| w == running).count(),
+            1
+        );
+    }
+
+    /// A terminal that records what is written and wakes the reader waiting on it.
+    #[derive(Clone, Default)]
+    struct Seen(Arc<(Mutex<Vec<u8>>, Condvar)>, Arc<AtomicBool>);
+
+    impl Seen {
+        fn bytes(&self) -> Vec<u8> {
+            self.0.0.lock().expect("out").clone()
+        }
+
+        fn timed_out(&self) -> bool {
+            self.1.load(Ordering::SeqCst)
+        }
+    }
+
+    impl Write for Seen {
+        fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+            self.0.0.lock().expect("out").extend_from_slice(buf);
+            self.0.1.notify_all();
+            Ok(buf.len())
+        }
+
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+
+    /// Keys, one chunk per read: each given once its needle stands at least its count of times
+    /// in the terminal (within `GATE`, else recorded as timed out), then the end of input.
+    struct Steps {
+        seen: Seen,
+        steps: Vec<(&'static [u8], usize, &'static [u8])>,
+    }
+
+    impl Read for Steps {
+        fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+            if self.steps.is_empty() {
+                return Ok(0);
+            }
+            let (needle, count, chunk) = self.steps.remove(0);
+            let (out, changed) = &*self.seen.0;
+            let held = out.lock().expect("out");
+            let (held, waited) = changed
+                .wait_timeout_while(held, GATE, |out| {
+                    out.windows(needle.len()).filter(|w| *w == needle).count() < count
+                })
+                .expect("out");
+            drop(held);
+            if waited.timed_out() {
+                self.seen.1.store(true, Ordering::SeqCst);
+            }
+            buf[..chunk.len()].copy_from_slice(chunk);
+            Ok(chunk.len())
+        }
+    }
+
     #[test]
     fn console_run_on_a_refused_board_restores_then_ends() {
         for reads in [
@@ -1235,11 +1625,17 @@ mod tests {
         ] {
             let mut out = Vec::new();
             let dropped = Rc::new(Cell::new(false));
+            let (board, calls) = counted(reads);
+            let board: Boards = Box::new(board);
+            let sources = Sources {
+                board,
+                ..with_boards(Vec::new())
+            };
             let end = run(
-                Chunks(vec![b"x", b"q"]),
+                gated(&calls, vec![(b"x", 0), (b"q", 3)]),
                 &mut out,
                 Mode(Rc::clone(&dropped)),
-                with_boards(reads),
+                sources,
             )
             .expect("run");
             assert_eq!(end, End::Refused);
@@ -1263,8 +1659,14 @@ mod tests {
     #[test]
     fn console_run_logs_a_frame_only_when_its_fields_change() {
         let mut out = Vec::new();
-        let mut ticks = 0i64;
-        // Wide enough that the gutter cuts no row's LAST cell, whose tick is the redraw read here.
+        let mut older = fleet_of(&["builder"]);
+        older.board.items[0].last_activity = Some(noon() - chrono::Duration::seconds(1));
+        let (board, calls) = counted(vec![
+            Ok(Ok(fleet_of(&["builder"]))),
+            Ok(Ok(older)),
+            Ok(Ok(fleet_of(&["builder", "tester"]))),
+        ]);
+        // Wide enough that the gutter cuts no row's LAST cell, whose age is the redraw read here.
         let sources = Sources {
             size: || {
                 Some(Size {
@@ -1272,21 +1674,15 @@ mod tests {
                     rows: 24,
                 })
             },
-            board: boards(vec![
-                Ok(Ok(fleet_of(&["builder"]))),
-                Ok(Ok(fleet_of(&["builder"]))),
-                Ok(Ok(fleet_of(&["builder", "tester"]))),
-            ]),
-            clock: move || {
-                ticks += 1;
-                noon() + chrono::Duration::seconds(ticks)
-            },
+            board,
+            clock: noon,
             read_every: Duration::ZERO,
             act: idle,
         };
-        let (end, lines) = captured(|| run(Chunks(vec![b"x", b"y", b"q"]), &mut out, (), sources));
+        let keys = gated(&calls, vec![(b"x", 0), (b"y", 0), (b"q", 4)]);
+        let (end, lines) = captured(|| run(keys, &mut out, (), sources));
         assert_eq!(end.expect("run"), End::Quit);
-        assert_eq!(frames(&out), 3, "the LAST tick redrew");
+        assert_eq!(frames(&out), 3, "the LAST age redrew");
         let logged: Vec<(u64, u64)> = lines
             .iter()
             .filter(|line| line["event"] == "console-frame")
@@ -1303,11 +1699,12 @@ mod tests {
     #[test]
     fn console_run_reads_the_board_again_only_after_its_interval() {
         let mut out = Vec::new();
-        let mut reads = 0u32;
+        let reads = Arc::new(AtomicU32::new(0));
+        let counter = Arc::clone(&reads);
         let sources = Sources {
             size: floor,
-            board: || {
-                reads += 1;
+            board: move || {
+                counter.fetch_add(1, Ordering::SeqCst);
                 Ok(Ok(fleet_of(&[])))
             },
             clock: noon,
@@ -1315,7 +1712,147 @@ mod tests {
             act: idle,
         };
         run(Chunks(vec![b"x", b"y", b"q"]), &mut out, (), sources).expect("run");
-        assert_eq!(reads, 1);
+        assert_eq!(reads.load(Ordering::SeqCst), 1);
+    }
+
+    /// How long a test's key waits on what it is gated on before it is given anyway.
+    const GATE: Duration = Duration::from_secs(10);
+
+    type Calls = Arc<(Mutex<usize>, Condvar)>;
+
+    /// The boards read in turn, as `boards` reads them, each call counted: a call past the n-th
+    /// means the loop took the n-th read, since a read is handed over only as it is taken.
+    fn counted(reads: Vec<BoardRead>) -> (impl FnMut() -> BoardRead + Send + use<>, Calls) {
+        let calls = Calls::default();
+        let counter = Arc::clone(&calls);
+        let mut read = boards(reads);
+        let board = move || {
+            let (count, changed) = &*counter;
+            *count.lock().expect("calls") += 1;
+            changed.notify_all();
+            read()
+        };
+        (board, calls)
+    }
+
+    /// One chunk per read, each given once the board was called at least its count of times
+    /// (within `GATE`), then the end of input.
+    struct Gated {
+        chunks: Vec<(&'static [u8], usize)>,
+        calls: Calls,
+    }
+
+    fn gated(calls: &Calls, chunks: Vec<(&'static [u8], usize)>) -> Gated {
+        Gated {
+            chunks,
+            calls: Arc::clone(calls),
+        }
+    }
+
+    impl Read for Gated {
+        fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+            if self.chunks.is_empty() {
+                return Ok(0);
+            }
+            let (chunk, after) = self.chunks.remove(0);
+            let (count, changed) = &*self.calls;
+            let held = count.lock().expect("calls");
+            let _ = changed
+                .wait_timeout_while(held, GATE, |count| *count < after)
+                .expect("calls");
+            buf[..chunk.len()].copy_from_slice(chunk);
+            Ok(chunk.len())
+        }
+    }
+
+    /// A terminal that records what is written and signals once `needle` stands in it.
+    struct Watched {
+        out: Arc<Mutex<Vec<u8>>>,
+        needle: &'static [u8],
+        seen: Option<Sender<()>>,
+        timed_out: Arc<AtomicBool>,
+    }
+
+    impl Watched {
+        fn bytes(&self) -> Vec<u8> {
+            self.out.lock().expect("out").clone()
+        }
+
+        fn timed_out(&self) -> bool {
+            self.timed_out.load(Ordering::SeqCst)
+        }
+    }
+
+    impl Write for Watched {
+        fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+            let mut out = self.out.lock().expect("out");
+            out.extend_from_slice(buf);
+            if holds(&out, self.needle)
+                && let Some(seen) = self.seen.take()
+            {
+                let _ = seen.send(());
+            }
+            Ok(buf.len())
+        }
+
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+
+    /// Keys: `first`, one chunk per read, then `then` once the terminal shows its needle (or
+    /// `GATE` has passed, which is recorded and runs `on_timeout`), then the end of input.
+    struct AfterSeen {
+        first: Vec<&'static [u8]>,
+        then: Option<&'static [u8]>,
+        seen: Receiver<()>,
+        timed_out: Arc<AtomicBool>,
+        on_timeout: Option<Box<dyn FnOnce() + Send>>,
+    }
+
+    impl Read for AfterSeen {
+        fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+            let chunk = if self.first.is_empty() {
+                let Some(then) = self.then.take() else {
+                    return Ok(0);
+                };
+                if self.seen.recv_timeout(GATE).is_err() {
+                    self.timed_out.store(true, Ordering::SeqCst);
+                    if let Some(release) = self.on_timeout.take() {
+                        release();
+                    }
+                }
+                then
+            } else {
+                self.first.remove(0)
+            };
+            buf[..chunk.len()].copy_from_slice(chunk);
+            Ok(chunk.len())
+        }
+    }
+
+    fn watched(
+        needle: &'static [u8],
+        first: Vec<&'static [u8]>,
+        then: &'static [u8],
+    ) -> (Watched, AfterSeen) {
+        let (tx, rx) = mpsc::channel();
+        let timed_out = Arc::new(AtomicBool::new(false));
+        (
+            Watched {
+                out: Arc::default(),
+                needle,
+                seen: Some(tx),
+                timed_out: Arc::clone(&timed_out),
+            },
+            AfterSeen {
+                first,
+                then: Some(then),
+                seen: rx,
+                timed_out,
+                on_timeout: None,
+            },
+        )
     }
 
     /// One chunk per read, then the end of input.

@@ -62,13 +62,15 @@ impl Verb {
     }
 }
 
-/// One action: a verb on a selected name, any further arguments, and an optional stdin text.
+/// One action: a verb on a selected name, any further arguments, an optional stdin text, and
+/// whether `focus <name>` follows it once it exits 0.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Action {
     pub(crate) verb: Verb,
     pub(crate) name: String,
     pub(crate) args: Vec<String>,
     pub(crate) stdin: Option<String>,
+    pub(crate) then_focus: bool,
 }
 
 impl Action {
@@ -78,6 +80,16 @@ impl Action {
             name: name.to_owned(),
             args: Vec::new(),
             stdin: None,
+            then_focus: false,
+        }
+    }
+
+    /// A question's pair: `pause <name>`, then `focus <name>` only when the pause exits 0, so
+    /// the wheel is the human's before the session's window is raised.
+    pub(crate) fn pause_then_focus(name: &str) -> Self {
+        Self {
+            then_focus: true,
+            ..Self::on(Verb::Pause, name)
         }
     }
 
@@ -199,15 +211,32 @@ impl Runner {
         command
     }
 
-    /// Runs `action` on a thread of its own; its outcome comes on the channel returned.
+    /// Runs `action` on a thread of its own; each child's outcome comes on the channel returned.
     pub(crate) fn spawn(&self, action: Action) -> Receiver<Outcome> {
-        let (tx, rx) = mpsc::channel();
-        let command = self.command(&action);
-        thread::spawn(move || {
-            let _ = tx.send(run(command, action));
-        });
-        rx
+        let runner = self.clone();
+        spawn_with(action, move |action| {
+            run(runner.command(action), action.clone())
+        })
     }
+}
+
+/// `action`'s children run in order by `run_one` on a thread of its own, each outcome sent as it
+/// ends: the action, then, for a pair, `focus` on the same name only when the first exited 0. The
+/// channel ends when the last child has.
+pub(crate) fn spawn_with(
+    action: Action,
+    mut run_one: impl FnMut(&Action) -> Outcome + Send + 'static,
+) -> Receiver<Outcome> {
+    let (tx, rx) = mpsc::channel();
+    thread::spawn(move || {
+        let first = run_one(&action);
+        let focus = action.then_focus && first.exit_code == 0;
+        if tx.send(first).is_err() || !focus {
+            return;
+        }
+        let _ = tx.send(run_one(&Action::on(Verb::Focus, &action.name)));
+    });
+    rx
 }
 
 fn run(mut command: Command, action: Action) -> Outcome {

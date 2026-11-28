@@ -1,0 +1,98 @@
+[
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-28T23:37:31Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"3",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-28T23-22-13Z-implement",
+"--marker",
+"2026-11-28-fleet-a11y-verification"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 3 record(s) in the store · tx 5596 · 2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson",
+"ts 2026-11-28T23:37:16Z · clock 2026-11-28T23:37:30Z · the builders' bound 2026-11-28T23:21:21Z (line 4624)",
+"ids 2026-11-28T23:37:16Z-a … 2026-11-28T23:37:16Z-c (3)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-28T23:41:34Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"2",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-28T23-22-13Z-implement",
+"--marker",
+"2026-11-28-fleet-a11y-verification"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2 record(s) in the store · tx 5597 · 2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson",
+"ts 2026-11-28T23:41:24Z · clock 2026-11-28T23:41:34Z · the builders' bound 2026-11-28T23:37:16Z (line 4631)",
+"ids 2026-11-28T23:41:24Z-a … 2026-11-28T23:41:24Z-b (2)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-28T23:41:44Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-28T23-22-13Z-implement",
+"--marker",
+"2026-11-28-fleet-a11y-verification"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5598 · 2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson",
+"ts 2026-11-28T23:41:38Z · clock 2026-11-28T23:41:44Z · the builders' bound 2026-11-28T23:41:24Z (line 4633)",
+"ids 2026-11-28T23:41:38Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson"
+],
+"before": null,
+"after": null
+}
+]

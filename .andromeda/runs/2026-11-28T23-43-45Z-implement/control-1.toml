@@ -1,0 +1,60 @@
+[[control]]
+id = 'gutter'
+entry = 12
+guard = 'the selected row loses its gutter mark: gutter(&line.text, marked) made gutter(&line.text, false)'
+case = 'view_selected_row_past_the_columns_keeps_its_gutter'
+
+[[control.edit]]
+path = 'src/console/view.rs'
+old = '''            gutter(&line.text, marked)'''
+new = '''            gutter(&line.text, false)'''
+
+[[control]]
+id = 'sgr'
+entry = 12
+guard = 'forced on: write_console_frame writes an SGR bold ahead of its title'
+case = 'console_run_frame_holds_no_sgr'
+
+[[control.edit]]
+path = 'src/human/console.rs'
+old = '''    let mut frame = format!("\x1b[H\x1b[2J{CONSOLE_TITLE}");'''
+new = '''    let mut frame = format!("\x1b[H\x1b[2J\x1b[1m{CONSOLE_TITLE}");'''
+
+[[control]]
+id = 'still'
+entry = 12
+guard = 'the redraw test removed: the loop draws at every poll'
+case = 'console_run_running_line_stands_across_board_reads'
+
+[[control.edit]]
+path = 'src/console/mod.rs'
+old = '''        if (size, &view) != (drawn.0, &drawn.1) {'''
+new = '''        if true {'''
+
+[[control]]
+id = 'confirm-int'
+entry = 13
+guard = "the confirm's Key::Interrupt arm removed: Ctrl-C in a confirm reads unbound"
+case = 'console_ctrl_c_ends_a_prompt_left_open_below_the_floor'
+
+[[control.edit]]
+path = 'src/console/mod.rs'
+old = '''        match key {
+            Key::Interrupt => ("interrupt", Some(End::Interrupt)),
+            Key::Char('y') if self.running.is_some() => ("busy", None),'''
+new = '''        match key {
+            Key::Char('y') if self.running.is_some() => ("busy", None),'''
+
+[[control]]
+id = 'revive-byte'
+entry = 13
+guard = "forced on: revive's start arm writes one stdout line after its preflight"
+case = 'tui_revive_start_adds_no_viola_bytes'
+
+[[control.edit]]
+path = 'src/cmd/revive.rs'
+old = '''        Ok(launch) => start(home, &launch, &persistent, &exe),'''
+new = '''        Ok(launch) => {
+            let _ = std::io::Write::write_all(&mut std::io::stdout(), b"hint: forced\n");
+            start(home, &launch, &persistent, &exe)
+        }'''

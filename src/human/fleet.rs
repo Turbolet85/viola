@@ -2,7 +2,7 @@
 //! console-only `LAST` cell, plain ASCII with no SGR, every cell row-escaped.
 
 use chrono::{DateTime, Utc};
-use viola_state::board::Board;
+use viola_state::board::{Board, GoneInstance};
 
 use super::board::{
     CAPTIONS, EMPTY_BOARD, ForestRow, NOT_APPLICABLE, UNWRAPPED_SEPARATOR, board_line, cut,
@@ -13,8 +13,11 @@ use super::escape::escape_row;
 /// The console's seventh caption, after the board's six.
 pub(crate) const LAST_CAPTION: &str = "LAST";
 
-/// What a wrapped row with no logged time shows in `LAST`.
+/// What a wrapped or gone row with no logged time shows in `LAST`.
 const UNKNOWN: &str = "unknown";
+
+/// What a gone row shows in LIVE: the one word that tells it from a live row.
+pub(crate) const GONE: &str = "gone";
 
 /// One line of the fleet's text, whether it is an instance's row (the caption, the empty-board
 /// line and the separator are not), and a wrapped row's board item name, the one a selection
@@ -26,6 +29,8 @@ pub(crate) struct FleetLine {
     pub(crate) name: Option<String>,
     /// A wrapped row's pending dialog, its kind word and id, as the board read them; no text.
     pub(crate) dialog: Option<Pending>,
+    /// A gone instance's row, the console's alone: named, so selectable, with no dialog.
+    pub(crate) gone: bool,
 }
 
 /// A pending dialog as the console answers it: the snapshot's kind word and its id.
@@ -72,12 +77,35 @@ fn width(text: &str) -> usize {
     text.chars().count()
 }
 
+/// A gone instance's cells: its name, `gone`, `n/a` in STATUS, WHEEL and DIALOG, its recorded
+/// CLI version or `n/a`, and the age of its newest log line or `unknown`.
+fn gone_cells(gone: &GoneInstance, now: DateTime<Utc>) -> [String; 7] {
+    let last = gone
+        .last_activity
+        .map_or_else(|| UNKNOWN.to_owned(), |at| age_cell(at, now));
+    [
+        gone.name.as_ref(),
+        GONE,
+        NOT_APPLICABLE,
+        NOT_APPLICABLE,
+        NOT_APPLICABLE,
+        gone.cli_version.as_deref().unwrap_or(NOT_APPLICABLE),
+        &last,
+    ]
+    .map(escape_row)
+}
+
 /// The fleet's lines as of `now`: the caption row (the board's six captions then `LAST`), the
 /// wrapped rows in the board's forest order with the NAME indent, or the board's empty-board line
-/// when there is none, then, when the board holds any, the unwrapped separator and the unwrapped
-/// rows. NAME is padded as the board pads it and CLI to its widest cell, so `LAST` starts in one
-/// column; every cell is row-escaped.
-pub(crate) fn fleet_lines(board: &Board, now: DateTime<Utc>) -> Vec<FleetLine> {
+/// when there is none, then one row per `gone` instance, by name, its NAME unindented, then, when
+/// the board holds any, the unwrapped separator and the unwrapped rows. NAME is padded as the
+/// board pads it and CLI to its widest cell, so `LAST` starts in one column; every cell is
+/// row-escaped.
+pub(crate) fn fleet_lines(
+    board: &Board,
+    gone: &[GoneInstance],
+    now: DateTime<Utc>,
+) -> Vec<FleetLine> {
     let rows = forest_rows(&board.items);
     let cells: Vec<[String; 7]> = rows
         .iter()
@@ -86,13 +114,18 @@ pub(crate) fn fleet_lines(board: &Board, now: DateTime<Utc>) -> Vec<FleetLine> {
             [name, live, status, wheel, dialog, cli, &last_cell(row, now)].map(|c| escape_row(c))
         })
         .collect();
+    let mut gone: Vec<&GoneInstance> = gone.iter().collect();
+    gone.sort_by(|a, b| AsRef::<str>::as_ref(&a.name).cmp(b.name.as_ref()));
+    let gone_cells: Vec<[String; 7]> = gone.iter().map(|g| gone_cells(g, now)).collect();
     let column = rows
         .iter()
         .zip(&cells)
         .map(|(row, cells)| row.indent + width(&cells[0]))
+        .chain(gone_cells.iter().map(|cells| width(&cells[0])))
         .fold(width(CAPTIONS[0]), usize::max);
     let cli_column = cells
         .iter()
+        .chain(&gone_cells)
         .map(|cells| width(&cells[5]))
         .fold(width(CAPTIONS[5]), usize::max);
     let line = |indent: usize, cells: [&str; 7]| {
@@ -114,6 +147,7 @@ pub(crate) fn fleet_lines(board: &Board, now: DateTime<Utc>) -> Vec<FleetLine> {
         row: false,
         name: None,
         dialog: None,
+        gone: false,
     }];
     let wrapped = rows.iter().filter(|row| row.item.wrapped).count();
     let drawn = rows.iter().zip(&cells).map(|(row, cells)| FleetLine {
@@ -127,6 +161,7 @@ pub(crate) fn fleet_lines(board: &Board, now: DateTime<Utc>) -> Vec<FleetLine> {
             }),
             _ => None,
         },
+        gone: false,
     });
     let mut drawn = drawn.collect::<Vec<_>>().into_iter();
     lines.extend(drawn.by_ref().take(wrapped));
@@ -136,14 +171,23 @@ pub(crate) fn fleet_lines(board: &Board, now: DateTime<Utc>) -> Vec<FleetLine> {
             row: false,
             name: None,
             dialog: None,
+            gone: false,
         });
     }
+    lines.extend(gone.iter().zip(&gone_cells).map(|(g, cells)| FleetLine {
+        text: line(0, cells.each_ref().map(String::as_str)),
+        row: true,
+        name: Some(g.name.as_ref().to_owned()),
+        dialog: None,
+        gone: true,
+    }));
     if wrapped < rows.len() {
         lines.push(FleetLine {
             text: UNWRAPPED_SEPARATOR.to_owned(),
             row: false,
             name: None,
             dialog: None,
+            gone: false,
         });
         lines.extend(drawn);
     }
@@ -216,7 +260,7 @@ mod tests {
     }
 
     fn texts(board: &Board) -> Vec<String> {
-        fleet_lines(board, now())
+        fleet_lines(board, &[], now())
             .into_iter()
             .map(|line| line.text)
             .collect()
@@ -242,6 +286,7 @@ mod tests {
         grandchild.parent = Some("builder".to_owned());
         let lines = fleet_lines(
             &board(vec![grandchild, child, item("overseer"), unwrapped("s-1")]),
+            &[],
             now(),
         );
         let names: Vec<(&str, bool)> = lines
@@ -335,7 +380,7 @@ mod tests {
 
     #[test]
     fn fleet_empty_board_draws_the_empty_line() {
-        let lines = fleet_lines(&board(Vec::new()), now());
+        let lines = fleet_lines(&board(Vec::new()), &[], now());
         assert_eq!(
             lines,
             [
@@ -345,12 +390,14 @@ mod tests {
                     row: false,
                     name: None,
                     dialog: None,
+                    gone: false,
                 },
                 FleetLine {
                     text: "no wrapped sessions  start one: viola run <name> -- claude".to_owned(),
                     row: false,
                     name: None,
                     dialog: None,
+                    gone: false,
                 },
             ]
         );
@@ -358,9 +405,78 @@ mod tests {
 
     #[test]
     fn fleet_rows_name_only_wrapped_items() {
-        let lines = fleet_lines(&board(vec![item("builder"), unwrapped("s-1")]), now());
+        let lines = fleet_lines(&board(vec![item("builder"), unwrapped("s-1")]), &[], now());
         let names: Vec<Option<&str>> = lines.iter().map(|l| l.name.as_deref()).collect();
         assert_eq!(names, [None, Some("builder"), None, None]);
+    }
+
+    fn gone(name: &str, cli: Option<&str>, seconds_ago: Option<i64>) -> GoneInstance {
+        GoneInstance {
+            name: viola_core::ViolaName::try_new(name.to_owned()).expect("name"),
+            dir: std::path::PathBuf::from("/h/instances").join(name),
+            beat_before: true,
+            ended: false,
+            last_activity: seconds_ago.map(|s| now() - chrono::Duration::seconds(s)),
+            cli_version: cli.map(str::to_owned),
+            parent: None,
+            cwd: None,
+        }
+    }
+
+    #[test]
+    fn fleet_gone_rows_follow_the_wrapped_rows_with_gone_in_live() {
+        let gone = [
+            gone("zed", None, None),
+            gone("alpha", Some("2.1.330"), Some(300)),
+        ];
+        let lines = fleet_lines(
+            &board(vec![item("builder"), unwrapped("s-1")]),
+            &gone,
+            now(),
+        );
+        let drawn: Vec<(&str, bool, Option<&str>, bool)> = lines
+            .iter()
+            .map(|l| (l.text.as_str(), l.row, l.name.as_deref(), l.gone))
+            .collect();
+        assert_eq!(
+            drawn,
+            [
+                (
+                    "NAME     LIVE   STATUS   WHEEL                    DIALOG             CLI               LAST",
+                    false,
+                    None,
+                    false
+                ),
+                (
+                    "builder  live   unknown  driver                   none               2.1.332 verified  12s",
+                    true,
+                    Some("builder"),
+                    false
+                ),
+                (
+                    "alpha    gone   n/a      n/a                      n/a                2.1.330           5m",
+                    true,
+                    Some("alpha"),
+                    true
+                ),
+                (
+                    "zed      gone   n/a      n/a                      n/a                n/a               unknown",
+                    true,
+                    Some("zed"),
+                    true
+                ),
+                ("-- UNWRAPPED - READ-ONLY --", false, None, false),
+                (
+                    "s-1      live   unknown  n/a                      n/a                n/a               n/a",
+                    true,
+                    None,
+                    false
+                ),
+            ]
+        );
+        for line in &lines {
+            assert!(!line.text.contains('\u{1b}'), "no SGR: {:?}", line.text);
+        }
     }
 
     #[test]

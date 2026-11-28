@@ -312,8 +312,8 @@ fn console_with_a_widened_home_refuses_and_writes_no_line() {
     assert!(text.contains(HOME_HINT), "{text:?}");
 }
 
-/// The empty home's first frame draws no row; a booted wrapper brings a frame drawing one, and its
-/// stop one drawing none.
+/// The empty home's first frame draws no row; a booted wrapper brings a frame drawing one. Its
+/// stop leaves it a gone row, still drawn, so the frame drawing none comes once its folder is gone.
 #[rstest]
 fn console_draws_a_booted_wrapper_and_its_end(stamped_home: StampedHome) {
     let home = stamped_home.home.path().to_owned();
@@ -325,7 +325,9 @@ fn console_draws_a_booted_wrapper_and_its_end(stamped_home: StampedHome) {
     wait_lines(&mut pty, &home, "a frame drawing the wrapper", |l| {
         shown(l).last() == Some(&1)
     });
+    let dir = wrapper.instance_dir();
     let (_, kept) = wrapper.stop_keep();
+    fs::remove_dir_all(&dir).expect("the ended instance's folder");
     let seen = wait_lines(&mut pty, &home, "a frame drawing none again", |l| {
         shown(l).ends_with(&[1, 0])
     });
@@ -747,6 +749,58 @@ fn console_ctrl_c_ends_from_every_mode(stamped_home: StampedHome) {
     assert_eq!(wheel_records(&builder.instance_dir()).len(), 1);
 }
 
+/// A confirm opened at the floor and left open when the terminal shrinks below it: Ctrl-C still
+/// ends the console, exit 0, the line mode cooked again, and nothing runs.
+#[rstest]
+fn console_ctrl_c_ends_a_prompt_left_open_below_the_floor(stamped_home: StampedHome) {
+    let builder = support::events::boot(stamped_home, None, &[]);
+    let home = builder.home().to_owned();
+    let bin = fake::empty_bin(home.parent().expect("a parent"));
+    let mut pty = start_acting(&home, Size::DEFAULT, &bin);
+    let tty = console_tty(&pty);
+    wait_shown(&mut pty, &home, 1);
+    pty.write(b"r");
+    wait_keys(&mut pty, &home, 1);
+    pty.resize(Size { cols: 60, rows: 20 });
+    wait_lines(&mut pty, &home, "a frame below the floor", |l| {
+        frames(l).last().is_some_and(|f| f["fits"] == false)
+    });
+    pty.write(b"\x03");
+    assert_eq!(pty.wait_exit(EXIT_WITHIN), 0);
+    assert!(line_input_on(&tty), "cooked again after the interrupt");
+    let all = lines(&home);
+    assert_eq!(keys(&all), ["action", "interrupt"]);
+    assert!(actions(&all).is_empty());
+    assert_exited(&all, 0);
+    assert_schema(&all);
+    assert_eq!(
+        wheel_records(&builder.instance_dir()).len(),
+        1,
+        "no release ran"
+    );
+}
+
+/// Ctrl-C with a finished action's result shown ends the console: exit 0, cooked again.
+#[rstest]
+fn console_ctrl_c_ends_with_a_result_shown(stamped_home: StampedHome) {
+    let builder = support::events::boot(stamped_home, None, &[]);
+    let home = builder.home().to_owned();
+    let bin = fake::empty_bin(home.parent().expect("a parent"));
+    let mut pty = start_acting(&home, Size::DEFAULT, &bin);
+    let tty = console_tty(&pty);
+    wait_shown(&mut pty, &home, 1);
+    pty.write(b"l");
+    wait_actions(&mut pty, &home, 1);
+    pty.write(b"\x03");
+    assert_eq!(pty.wait_exit(EXIT_WITHIN), 0);
+    assert!(line_input_on(&tty), "cooked again after the interrupt");
+    let all = lines(&home);
+    assert_eq!(keys(&all), ["action", "interrupt"]);
+    assert_eq!(actions(&all).len(), 1);
+    assert_exited(&all, 0);
+    assert_schema(&all);
+}
+
 /// The world `viola up` re-opens an instance in: the fake agent planted as `claude`, as the
 /// stand-in `foot` and as `hyprctl` in its `terminal` mode in one bin dir, the console's whole
 /// `PATH`; every stand-in terminal and its tree ended at the case's end.
@@ -873,6 +927,44 @@ fn console_revive_asks_then_runs_up_on_yes(stamped_home: StampedHome) {
     drop(pty);
     drop(world);
     drop(builder);
+}
+
+/// An instance whose session ended (its wrapper stopped), the console started after: its gone row
+/// is selected and counted, a verb other than revive reads `unbound`, and `v` `y` runs
+/// `viola up`, whose stand-in terminal revives it. Its heartbeat is set before this host's boot,
+/// as a reboot leaves it, so `up`'s own rule takes the named instance.
+#[rstest]
+fn console_revive_reaches_an_ended_instance(stamped_home: StampedHome) {
+    let builder = support::events::boot(stamped_home, None, &[]);
+    let home = builder.home().to_owned();
+    let dir = builder.instance_dir();
+    let world = Reopen::new(home.parent().expect("a parent"));
+    let (_, kept) = builder.stop_keep();
+    fs::OpenOptions::new()
+        .append(true)
+        .open(dir.join("heartbeat"))
+        .expect("the heartbeat")
+        .set_modified(boot_time() - std::time::Duration::from_secs(60))
+        .expect("mtime");
+    let starts = |l: &[Value]| of_kind(l, "session-start").len();
+    let before = starts(&support::events::events(&dir));
+    let mut pty = start_acting(&home, Size::DEFAULT, &world.bin);
+    wait_shown(&mut pty, &home, 1);
+    pty.write(b"j");
+    wait_keys(&mut pty, &home, 1);
+    pty.write(b"p");
+    wait_keys(&mut pty, &home, 2);
+    pty.write(b"v");
+    wait_keys(&mut pty, &home, 3);
+    pty.write(b"y");
+    let seen = wait_actions(&mut pty, &home, 1);
+    assert_eq!(actions(&seen), [("up".to_owned(), 0)]);
+    wait_events(&dir, "the revived session-start", |l| starts(l) > before);
+    let all = quit(&mut pty, &home);
+    assert_eq!(keys(&all), ["down", "unbound", "action", "yes", "quit"]);
+    drop(pty);
+    drop(world);
+    drop(kept);
 }
 
 // The actions (Part 2): the editing line, send, switch, open and answer, under the same
@@ -1237,22 +1329,38 @@ fn console_answer_plan_by_n(stamped_home: StampedHome) {
     assert_eq!(keys(&all), ["action", "no", "quit"]);
 }
 
+/// `a` on a question pauses the session, then focuses it: the wheel the human's, no answer. A
+/// session booted outside a stand-in terminal has no window by ancestry, so its focus exits as a
+/// shell's `viola focus` does over the same fake compositor (`window-not-found`).
 #[rstest]
-fn console_answer_question_draws_one_line_and_runs_nothing(stamped_home: StampedHome) {
+fn console_answer_question_pauses_then_focuses(stamped_home: StampedHome) {
     let builder = support::events::boot(stamped_home, None, &[]);
     let home = builder.home().to_owned();
     let payload = "PreToolUse.question-permission-1.json";
-    let mut hook = raised(&builder, "pre-tool-use", payload, "question");
-    let bin = fake::empty_bin(home.parent().expect("a parent"));
+    let _hook = raised(&builder, "pre-tool-use", payload, "question");
+    let scratch = home.parent().expect("a parent").to_owned();
+    let set: Vec<PathBuf> = fs::read_dir(workspace_path("fixtures/hyprland/0.56.2"))
+        .expect("the recorded set")
+        .map(|f| f.expect("a fixture").path())
+        .collect();
+    let hyprctl = fake::hyprctl_bin(&scratch, Some("terminal"), &set);
+    let bin = hyprctl.parent().expect("the bin dir").to_owned();
+    let before = wheel_records(&builder.instance_dir());
     let mut pty = start_acting(&home, Size::DEFAULT, &bin);
     wait_shown(&mut pty, &home, 1);
     pty.write(b"a");
-    wait_keys(&mut pty, &home, 1);
+    let seen = wait_actions(&mut pty, &home, 2);
+    let at_shell = shell_code(&bin, &home, &["focus", "builder"]);
+    assert_eq!(
+        actions(&seen),
+        [("pause".to_owned(), 0), ("focus".to_owned(), at_shell)]
+    );
+    let wheel = wheel_records(&builder.instance_dir());
+    assert_eq!(wheel.len(), before.len() + 1, "{wheel:?}");
+    assert_eq!(wheel[before.len()]["holder"], "human");
     let all = quit(&mut pty, &home);
     assert_eq!(keys(&all), ["question", "quit"]);
-    assert!(actions(&all).is_empty());
-    assert_eq!(dialogs_answered(&home), 0);
-    assert!(hook.still_running(), "the question stands");
+    assert_eq!(dialogs_answered(&home), 0, "no answer child");
     let text = fs::read_to_string(role_file(&home)).expect("the role file");
     let input = &fixture(payload)["tool_input"]["questions"][0];
     let mut words = vec![input["question"].as_str().expect("a question").to_owned()];

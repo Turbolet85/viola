@@ -201,6 +201,7 @@ mod tests {
             row,
             name: row.then(|| text.to_owned()),
             dialog: None,
+            gone: false,
         }
     }
 
@@ -254,6 +255,21 @@ mod tests {
     }
 
     #[test]
+    fn view_selected_row_past_the_columns_keeps_its_gutter() {
+        let wide = "x".repeat(100);
+        let lines = [line("NAME", false), line(&wide, true), line("row-1", true)];
+        let view = view(&lines, Some(&wide));
+        let selected = &view.lines()[1];
+        assert!(selected.starts_with("> "), "{selected}");
+        assert!(selected.chars().count() <= 80, "{selected}");
+        assert!(selected.ends_with("..."), "{selected}");
+        assert_eq!(selected, &format!("> {}...", "x".repeat(75)));
+        for other in [&view.lines()[0], &view.lines()[2]] {
+            assert!(other.starts_with("  "), "{other}");
+        }
+    }
+
+    #[test]
     fn view_fitted_keys_take_no_second_cut() {
         let fitted = format!("send b: {}", "e\u{301}".repeat(60));
         let view = view(&fleet(1), None).with_fitted_keys(fitted.clone());
@@ -290,6 +306,7 @@ mod tests {
             row: true,
             name: None,
             dialog: None,
+            gone: false,
         });
         let names = wrapped_names(&lines);
         assert_eq!(names, ["row-0", "row-1"]);
@@ -301,6 +318,27 @@ mod tests {
         assert_eq!(clamped.name(), "row-1");
         let up = clamped.moved(&names, true).expect("moved");
         assert_eq!(up.moved(&names, true).expect("moved").name(), "row-0");
+    }
+
+    #[test]
+    fn selection_moves_over_gone_rows() {
+        let mut lines = fleet(1);
+        for name in ["ended-a", "ended-b"] {
+            lines.push(FleetLine {
+                gone: true,
+                ..line(name, true)
+            });
+        }
+        lines.push(line("-- UNWRAPPED - READ-ONLY --", false));
+        let names = wrapped_names(&lines);
+        assert_eq!(names, ["row-0", "ended-a", "ended-b"]);
+        let down = Selection::follow(None, &names)
+            .and_then(|s| s.moved(&names, false))
+            .expect("moved");
+        assert_eq!(down.name(), "ended-a");
+        let view = view(&lines, Some(down.name()));
+        assert_eq!(view.lines()[2], "> ended-a");
+        assert_eq!((view.shown(), view.hidden()), (3, 0));
     }
 
     #[test]

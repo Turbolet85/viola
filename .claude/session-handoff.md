@@ -46,3 +46,6 @@
   (`~/.viola/instances/adopt-probe` would read in an `instances/`-based `gone` count — the CARRY's P1 rules on it.)
 - **Last failed command:** none.
 - **Host:** PATH's claude is 2.1.332 (stamped, 29 rows).
+
+## Session End Status
+Completed normally at 2026-11-29 00:43:34

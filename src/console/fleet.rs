@@ -1,7 +1,8 @@
 //! The console's board source: the home scanned on each read, each instance read again only when
-//! its snapshot or its log moved (an unchanged one re-classified from its heartbeat alone), the
-//! newest list of live sessions the agents thread handed over joined in, and the scan's skip line
-//! written only when its counts change.
+//! its snapshot or its log moved (an unchanged one re-classified from its heartbeat alone, a log
+//! that alone grew in place read from where the last read ended), the newest list of live sessions
+//! the agents thread handed over joined in, the instances with no row listed by the board read
+//! model's one gone reader, and the scan's skip line written only when its counts change.
 
 use std::collections::BTreeMap;
 use std::io;
@@ -10,9 +11,11 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, SystemTime};
 
+use viola_core::ViolaName;
+
 use viola_state::board::{
-    self, Board, InstanceRead, Observation, ScanRefused, assemble, log_skips, read_one, relive,
-    scan_skips,
+    self, Board, GoneInstance, InstanceRead, Observation, ScanRefused, assemble, gone_instances,
+    log_skips, read_one, relive, scan_skips,
 };
 
 /// The two files whose change makes an instance be read again.
@@ -52,9 +55,40 @@ fn stamps(dir: &Path) -> [Stamp; 2] {
     WATCHED.map(|file| stamp(&dir.join(file)))
 }
 
+/// An instance as last read: its two files' stamps and the read, which holds the offset its log
+/// was read to.
 struct Kept {
     stamps: [Stamp; 2],
     read: InstanceRead,
+}
+
+impl Kept {
+    /// The read at `now` once the files moved to `now_stamps`: from the kept log offset when the
+    /// snapshot stands and the log alone grew in place, else whole.
+    fn read_again(
+        &self,
+        name: &ViolaName,
+        dir: &Path,
+        now: SystemTime,
+        now_stamps: [Stamp; 2],
+    ) -> InstanceRead {
+        match (self.stamps, now_stamps) {
+            (
+                [snapshot, Stamp::File(kept_len, _, kept_ino)],
+                [now_snapshot, Stamp::File(len, _, ino)],
+            ) if snapshot == now_snapshot && ino == kept_ino && len >= kept_len => {
+                self.read.read_on(dir, now, len, ino)
+            }
+            _ => read_one(name, dir, now),
+        }
+    }
+}
+
+/// What the console draws: the board, and the scanned instances it has no row for.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct Fleet {
+    pub(crate) board: Board,
+    pub(crate) gone: Vec<GoneInstance>,
 }
 
 /// The board source the console's loop reads.
@@ -64,6 +98,7 @@ pub(crate) struct FleetSource {
     logged: (u64, u64),
     agents: Receiver<Vec<Observation>>,
     observations: Vec<Observation>,
+    boot: SystemTime,
 }
 
 /// The agents read run on a thread of its own, at most once every `every`, each result handed
@@ -93,15 +128,16 @@ impl FleetSource {
             logged: (0, 0),
             agents,
             observations: Vec::new(),
+            boot: viola_state::liveness::boot_time().unwrap_or(SystemTime::UNIX_EPOCH),
         }
     }
 
-    /// The board at `now`: the home scanned (a refused scan is the refusal), each instance read
-    /// through `read_one` unless its two files stand as last read, in which case `relive` alone
-    /// classifies it again; the rows assembled as `board::read` assembles them, then joined with
-    /// the newest observations handed over. The scan's skip line is written when its pair of
-    /// counts differs from the pair last logged.
-    pub(crate) fn read(&mut self, now: SystemTime) -> io::Result<Result<Board, ScanRefused>> {
+    /// The fleet at `now`: the home scanned (a refused scan is the refusal), each instance read
+    /// again unless its two files stand as last read, in which case `relive` alone classifies it
+    /// again; the rows assembled as `board::read` assembles them, then joined with the newest
+    /// observations handed over, and the instances with no row beside them. The scan's skip line
+    /// is written when its pair of counts differs from the pair last logged.
+    pub(crate) fn read(&mut self, now: SystemTime) -> io::Result<Result<Fleet, ScanRefused>> {
         let scan = match board::scan(&self.home) {
             Ok(Ok(scan)) => scan,
             Ok(Err(refused)) => return Ok(Err(refused)),
@@ -117,8 +153,11 @@ impl FleetSource {
                     items.push(relive(&old.read, dir, now));
                     old
                 }
-                _ => {
-                    let read = read_one(name, dir, now);
+                kept => {
+                    let read = match kept {
+                        Some(old) => old.read_again(name, dir, now, now_stamps),
+                        None => read_one(name, dir, now),
+                    };
                     items.push(read.item().cloned());
                     Kept {
                         stamps: now_stamps,
@@ -139,12 +178,19 @@ impl FleetSource {
             self.observations = observations;
         }
         board::join(&mut board, self.observations.clone());
+        let gone = gone_instances(
+            scan.instances()
+                .iter()
+                .map(|(name, dir)| (&self.kept[AsRef::<str>::as_ref(name)].read, dir.as_path())),
+            now,
+            self.boot,
+        );
         let pair = scan_skips(&scan);
         if pair != self.logged {
             log_skips(&scan);
             self.logged = pair;
         }
-        Ok(Ok(board))
+        Ok(Ok(Fleet { board, gone }))
     }
 }
 
@@ -157,7 +203,7 @@ mod tests {
     use serde_json::{Value, json};
 
     use super::super::tests::captured;
-    use viola_core::{EventKind, ViolaName};
+    use viola_core::EventKind;
     use viola_state::board::SessionStatus;
     use viola_state::events::{EventLine, Source, append_event};
     use viola_state::fs::create_private_dir;
@@ -231,6 +277,53 @@ mod tests {
             .read(SystemTime::now())
             .expect("read")
             .expect("passed")
+            .board
+    }
+
+    fn log_len(dir: &Path) -> u64 {
+        std::fs::metadata(dir.join("events.ndjson"))
+            .expect("log")
+            .len()
+    }
+
+    #[test]
+    fn fleet_source_reads_a_grown_log_from_its_offset() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let home = home(&tmp);
+        let dir = booted(&home, "builder");
+        let (mut source, _tx) = source(&home);
+        board_of(&mut source);
+        let whole = log_len(&dir);
+        assert_eq!(source.kept["builder"].read.log_bytes_read(), whole);
+        logged(&dir);
+        let board = board_of(&mut source);
+        assert_eq!(
+            source.kept["builder"].read.log_bytes_read(),
+            log_len(&dir) - whole
+        );
+        assert_eq!(board.items.len(), 1);
+        std::fs::write(dir.join("snapshot.json"), b"{}").expect("snapshot moved");
+        logged(&dir);
+        board_of(&mut source);
+        assert_eq!(source.kept["builder"].read.log_bytes_read(), log_len(&dir));
+    }
+
+    #[test]
+    fn fleet_source_lists_an_instance_with_no_row_as_gone() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let home = home(&tmp);
+        booted(&home, "builder");
+        let gone = home.join("instances").join("ended");
+        create_private_dir(&gone).expect("instance");
+        logged(&gone);
+        let (mut source, _tx) = source(&home);
+        let fleet = source
+            .read(SystemTime::now())
+            .expect("read")
+            .expect("passed");
+        let names: Vec<&str> = fleet.gone.iter().map(|g| g.name.as_ref()).collect();
+        assert_eq!(names, ["ended"]);
+        assert_eq!(fleet.board.items.len(), 1);
     }
 
     #[test]

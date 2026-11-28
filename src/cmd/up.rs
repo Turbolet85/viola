@@ -17,15 +17,10 @@ use serde_json::{Value, json};
 use tracing::instrument;
 use viola_agent_claude::is_session_id;
 use viola_core::{UnreachableCause, ViolaName};
-use viola_state::board::{self, ScanRefused};
-use viola_state::heartbeat::beat_age;
-use viola_state::liveness::{
-    Liveness, STALE_AFTER, beat_before, boot_time, classify, same_process,
-};
+use viola_state::board::{self, InstanceRead, RowLiveness, ScanRefused, gone_instances, read_one};
+use viola_state::liveness::{Liveness, boot_time};
 use viola_state::pin::{PinError, pin_bytes, pin_key};
-use viola_state::replay::{
-    Recovered, ended_after_last_start, read_snapshot_or_replay, session_chain,
-};
+use viola_state::replay::session_chain;
 use viola_state::strict::check_home_tree;
 
 use super::client::{self, own_name};
@@ -233,7 +228,8 @@ fn upped(home: &Path, scan: &board::Scan, args: &UpArgs) -> anyhow::Result<ExitC
     act(home, args, &candidates, order, lines)
 }
 
-/// The board read: each scanned instance's pick, then the named instances the scan did not hold.
+/// The board read: each scanned instance's pick, its gone readings from the board read model's
+/// one gone reader, then the named instances the scan did not hold.
 fn select(
     scan: &board::Scan,
     args: &UpArgs,
@@ -242,15 +238,41 @@ fn select(
     let named = |name: &ViolaName| args.names.contains(name);
     let mut lines: Vec<(String, Outcome)> = Vec::new();
     let mut candidates: Vec<Candidate> = Vec::new();
-    for (name, dir) in scan.instances() {
-        if !args.names.is_empty() && !named(name) {
-            continue;
-        }
-        let recovered = read_snapshot_or_replay(dir).ok();
-        let reading = Reading {
-            liveness: liveness_of(dir, recovered.as_ref()),
-            beat_before: beat_before(dir, boot),
-            ended: ended_after_last_start(dir).unwrap_or(false),
+    let now = SystemTime::now();
+    let considered: Vec<&(ViolaName, PathBuf)> = scan
+        .instances()
+        .iter()
+        .filter(|(name, _)| args.names.is_empty() || named(name))
+        .collect();
+    let reads: Vec<InstanceRead> = considered
+        .iter()
+        .map(|(name, dir)| read_one(name, dir, now))
+        .collect();
+    let gone = gone_instances(
+        reads
+            .iter()
+            .zip(considered.iter().map(|(_, dir)| dir.as_path())),
+        now,
+        boot,
+    );
+    for ((name, dir), read) in considered.into_iter().zip(&reads) {
+        let gone = gone.iter().find(|gone| gone.name == *name);
+        let reading = match (gone, read.item().map(|item| item.liveness)) {
+            (Some(gone), _) => Reading {
+                liveness: Liveness::Gone,
+                beat_before: gone.beat_before,
+                ended: gone.ended,
+            },
+            (None, Some(RowLiveness::Stale)) => Reading {
+                liveness: Liveness::Stale,
+                beat_before: false,
+                ended: false,
+            },
+            (None, _) => Reading {
+                liveness: Liveness::Live,
+                beat_before: false,
+                ended: false,
+            },
         };
         match pick(&reading, named(name)) {
             Pick::Skip(outcome) => lines.push((name.as_ref().to_owned(), outcome)),
@@ -259,8 +281,8 @@ fn select(
             Pick::Candidate => candidates.push(Candidate {
                 name: name.clone(),
                 dir: dir.clone(),
-                parent: recorded_parent(recovered.as_ref()),
-                cwd: recorded_cwd(recovered.as_ref()),
+                parent: gone.and_then(|gone| gone.parent.clone()),
+                cwd: gone.and_then(|gone| recorded_cwd(gone.cwd.as_deref())),
                 id: newest_id(dir),
             }),
         }
@@ -398,39 +420,9 @@ fn finish(lines: &[(String, Outcome)], json: bool) -> ExitCode {
     }
 }
 
-/// The instance's liveness from its one snapshot read: a real snapshot by pid, start time and beat;
-/// a replayed one by its beat alone, `live` within `STALE_AFTER` and else gone; an absent one gone.
-fn liveness_of(dir: &Path, recovered: Option<&Recovered>) -> Liveness {
-    let age = || beat_age(dir, SystemTime::now());
-    match recovered {
-        Some(Recovered::Snapshot(snapshot)) => classify(age(), same_process(snapshot)),
-        Some(Recovered::Replayed { .. }) if age().is_some_and(|age| age <= STALE_AFTER) => {
-            Liveness::Live
-        }
-        _ => Liveness::Gone,
-    }
-}
-
-/// The parent the snapshot or the replay records, read only to order the re-opens.
-fn recorded_parent(recovered: Option<&Recovered>) -> Option<String> {
-    let lineage = match recovered? {
-        Recovered::Snapshot(snapshot) => snapshot.lineage.as_ref(),
-        Recovered::Replayed { state, .. } => state.lineage.as_ref(),
-        Recovered::Absent => None,
-    };
-    lineage?.parent.clone()
-}
-
 /// The directory a real snapshot records, while it is still a directory.
-fn recorded_cwd(recovered: Option<&Recovered>) -> Option<PathBuf> {
-    match recovered? {
-        Recovered::Snapshot(snapshot) => snapshot
-            .cwd
-            .as_deref()
-            .map(PathBuf::from)
-            .filter(|dir| dir.is_dir()),
-        Recovered::Absent | Recovered::Replayed { .. } => None,
-    }
+fn recorded_cwd(cwd: Option<&str>) -> Option<PathBuf> {
+    cwd.map(PathBuf::from).filter(|dir| dir.is_dir())
 }
 
 /// The newest logged session id of the session-id shape.

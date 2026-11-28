@@ -13,7 +13,9 @@ use std::time::{Duration, Instant};
 use rstest::rstest;
 use serde_json::{Value, json};
 use support::fake::{self, FAKE, of_kind};
-use support::home::{StampedHome, TestHome, USER_HOME_VAR, VIOLA, home, private_dir, stamped_home};
+use support::home::{
+    StampedHome, TestHome, USER_HOME_VAR, VIOLA, Wrapper, home, private_dir, stamped_home,
+};
 use support::outer_pty::{EXIT_WITHIN, OuterPty};
 use viola_pty::Size;
 
@@ -276,6 +278,26 @@ fn tui_child_output_passes_through_without_viola_bytes(#[from(home)] wrapped: Te
             "wrapped and unwrapped streams differ"
         );
     }
+}
+
+/// a11y-plan · decision/tui-terminal-belongs-to-child over a revive start: a stopped life revived
+/// in an outer terminal, the fake agent as `claude` first on its `PATH` and a test-owned user
+/// home; one prompt, then the child's end. The drained stream carries no viola-originated byte.
+#[rstest]
+fn tui_revive_start_adds_no_viola_bytes(stamped_home: StampedHome) {
+    let (stamped, dir, _) = support::start::stopped_life(stamped_home);
+    let typed_in = support::start::made_dir(&stamped.home, "typed-in");
+    let mut revived = Wrapper::revive(stamped, "builder", &typed_in, &dir, &[]);
+    let receipt = revived.receipt();
+    let prompts = of_kind(&fake::receipt(&receipt), "prompt").len();
+    revived.send(b"\x1b[200~hello\x1b[201~\r");
+    fake::wait_for(&receipt, "the revived child's prompt", |l| {
+        of_kind(l, "prompt").len() > prompts
+    });
+    let (stopped, stream) = revived.stop_drained();
+    assert_eq!(stopped.code(), Some(0));
+    assert!(!stream.is_empty(), "the child's bytes reached the terminal");
+    assert_no_viola_bytes(&stream);
 }
 
 /// a11y-plan §4 P4 tui case (1) over a start that writes the trust record (a verified CLI, a folder

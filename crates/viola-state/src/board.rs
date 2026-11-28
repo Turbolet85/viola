@@ -6,6 +6,7 @@
 //! live sessions, which also adds the sessions viola does not wrap as read-only rows.
 
 use std::io;
+use std::os::unix::fs::MetadataExt as _;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
@@ -13,12 +14,12 @@ use chrono::{DateTime, Utc};
 use serde::Serialize;
 use serde_json::Value;
 use viola_core::obs::ObsEvent;
-use viola_core::{ORIGIN_WORDS, ViolaName, is_code_word, is_model_word, obs_event};
+use viola_core::{EventKind, ORIGIN_WORDS, ViolaName, is_code_word, is_model_word, obs_event};
 
 use crate::StateError;
-use crate::events::{Skipped, read_from};
+use crate::events::{EVENTS, Skipped, read_from};
 use crate::heartbeat::beat_age;
-use crate::liveness::{Liveness, STALE_AFTER, classify, same_process};
+use crate::liveness::{Liveness, STALE_AFTER, beat_before, classify, same_process};
 use crate::replay::{Recovered, Replayed, read_snapshot_or_replay};
 use crate::snapshot::{InstanceSnapshot, Launch, Lineage, Wheel, Window};
 use crate::strict::{Refused, check_instance, check_path, check_read};
@@ -424,25 +425,66 @@ fn replayed_item(name: &ViolaName, state: &Replayed, last_activity: Option<DateT
     }
 }
 
-/// One whole pass over the log for its counts and the `ts` of its newest whole line that parses
-/// as RFC 3339; a log that cannot be read counts what it gave.
-fn log_pass(instance_dir: &Path) -> (Skipped, Option<DateTime<Utc>>) {
-    let Ok(mut lines) = read_from(instance_dir, 0) else {
-        return (Skipped::default(), None);
+/// What the passes over a log found since the one from offset 0: its skip counts, the `ts` of its
+/// newest whole line that parses as RFC 3339, whether a `session-end` stands after the newest
+/// `session-start`, the offset the last pass ended at (an unterminated tail left to the next pass,
+/// its torn count held meanwhile), the bytes the last pass read and the log's inode.
+#[derive(Debug, Clone, Copy, Default)]
+struct LogPass {
+    skipped: Skipped,
+    newest: Option<DateTime<Utc>>,
+    ended: bool,
+    end: u64,
+    torn_tail: bool,
+    read: u64,
+    ino: Option<u64>,
+}
+
+/// One pass over the log from `from`, its findings added to `kept`'s (the pass that ended at
+/// `from`; none for a pass from 0). A log that cannot be read counts what it gave, and a pass that
+/// fails part way reads no `session-end` as standing.
+fn log_pass(instance_dir: &Path, from: u64, kept: Option<&LogPass>) -> LogPass {
+    let mut pass = kept.copied().unwrap_or_default();
+    if pass.torn_tail {
+        // The tail the kept pass counted is read again, from its start, by this one.
+        pass.skipped.torn_lines = pass.skipped.torn_lines.saturating_sub(1);
+    }
+    pass.ino = std::fs::metadata(instance_dir.join(EVENTS))
+        .ok()
+        .map(|meta| meta.ino());
+    pass.end = from;
+    pass.read = 0;
+    pass.torn_tail = false;
+    let Ok(mut lines) = read_from(instance_dir, from) else {
+        return pass;
     };
-    let mut newest = None;
+    let mut failed = false;
     for line in lines.by_ref() {
         let Ok(line) = line else {
+            failed = true;
             break;
         };
         if let Some(at) = line.value["ts"]
             .as_str()
             .and_then(|ts| DateTime::parse_from_rfc3339(ts).ok())
         {
-            newest = Some(at.with_timezone(&Utc));
+            pass.newest = Some(at.with_timezone(&Utc));
+        }
+        match line.value["kind"].as_str() {
+            Some(kind) if kind == EventKind::SessionStart.as_str() => pass.ended = false,
+            Some(kind) if kind == EventKind::SessionEnd.as_str() => pass.ended = true,
+            _ => {}
         }
     }
-    (lines.skipped(), newest)
+    let skipped = lines.skipped();
+    pass.skipped.unknown_kinds += skipped.unknown_kinds;
+    pass.skipped.unknown_fields += skipped.unknown_fields;
+    pass.skipped.torn_lines += skipped.torn_lines;
+    pass.ended &= !failed;
+    pass.end = lines.position();
+    pass.read = pass.end.saturating_sub(from);
+    pass.torn_tail = lines.torn_tail();
+    pass
 }
 
 /// What one instance's read found on disk: its snapshot, its replayed state, or neither.
@@ -462,12 +504,44 @@ pub struct InstanceRead {
     item: Option<Item>,
     skipped: Skipped,
     last_activity: Option<DateTime<Utc>>,
+    log: LogPass,
 }
 
 impl InstanceRead {
     /// The row as of the read's instant: none for a gone, an absent or an old replayed instance.
     pub fn item(&self) -> Option<&Item> {
         self.item.as_ref()
+    }
+
+    /// The bytes of the log the read's last pass took.
+    pub fn log_bytes_read(&self) -> u64 {
+        self.log.read
+    }
+
+    /// The instance read again at `now` after its log alone moved, `len` and `ino` the log's
+    /// present length and inode: a log of the same inode at least as long as the kept read's end is
+    /// read from that end, its counts added to the kept ones; a shrunk or replaced log, or a
+    /// replayed snapshot (whose state the whole log gives), is read whole by [`read_one`].
+    pub fn read_on(&self, dir: &Path, now: SystemTime, len: u64, ino: u64) -> Self {
+        let grown = self.log.ino == Some(ino) && len >= self.log.end;
+        if !grown || matches!(self.found, Found::Replayed(_)) {
+            return read_one(&self.name, dir, now);
+        }
+        let log = log_pass(dir, self.log.end, Some(&self.log));
+        let last_activity = match self.found {
+            Found::Snapshot(_) => log.newest,
+            Found::Replayed(_) | Found::Absent => None,
+        };
+        let mut read = Self {
+            name: self.name.clone(),
+            found: self.found.clone(),
+            item: None,
+            skipped: log.skipped,
+            last_activity,
+            log,
+        };
+        read.item = relive(&read, dir, now);
+        read
     }
 
     /// The held links of the snapshot or the replay, as recorded.
@@ -508,19 +582,19 @@ pub fn relive(read: &InstanceRead, dir: &Path, now: SystemTime) -> Option<Item> 
 /// One scanned instance read at `now`: its snapshot, or its replay (with that replay's one
 /// `state-recovered` line), and one pass over its log; an absent snapshot gives no row.
 pub fn read_one(name: &ViolaName, dir: &Path, now: SystemTime) -> InstanceRead {
-    let (found, skipped, last_activity) = match read_snapshot_or_replay(dir) {
+    let (found, skipped, last_activity, log) = match read_snapshot_or_replay(dir) {
         Ok(Recovered::Snapshot(snapshot)) => {
-            let (skipped, last_activity) = log_pass(dir);
-            (Found::Snapshot(snapshot), skipped, last_activity)
+            let log = log_pass(dir, 0, None);
+            (Found::Snapshot(snapshot), log.skipped, log.newest, log)
         }
         Ok(Recovered::Replayed { state, .. }) => {
             let skipped = state.skipped;
-            let (_, last_activity) = log_pass(dir);
-            (Found::Replayed(state), skipped, last_activity)
+            let log = log_pass(dir, 0, None);
+            (Found::Replayed(state), skipped, log.newest, log)
         }
         Ok(Recovered::Absent) | Err(_) => {
-            let (skipped, _) = log_pass(dir);
-            (Found::Absent, skipped, None)
+            let log = log_pass(dir, 0, None);
+            (Found::Absent, log.skipped, None, log)
         }
     };
     let mut read = InstanceRead {
@@ -529,9 +603,64 @@ pub fn read_one(name: &ViolaName, dir: &Path, now: SystemTime) -> InstanceRead {
         item: None,
         skipped,
         last_activity,
+        log,
     };
     read.item = relive(&read, dir, now);
     read
+}
+
+/// A scanned instance with no row: its wrapper gone (a dead or reused pid), its snapshot absent,
+/// or a replayed snapshot's beat older than `STALE_AFTER`; what its read holds of it, and whether
+/// its heartbeat was last touched before the boot given.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GoneInstance {
+    pub name: ViolaName,
+    pub dir: PathBuf,
+    pub beat_before: bool,
+    /// The log holds a `session-end` after its newest `session-start`.
+    pub ended: bool,
+    pub last_activity: Option<DateTime<Utc>>,
+    /// The CLI version a real snapshot records.
+    pub cli_version: Option<String>,
+    /// The parent the snapshot or the replay records, unchecked.
+    pub parent: Option<String>,
+    /// The working directory a real snapshot records, unchecked.
+    pub cwd: Option<String>,
+}
+
+/// Every read whose instance gives no row at `now`, in the order given, each from what its read
+/// holds and its heartbeat's time against `boot`: the one reader of which scanned instances are
+/// gone, the console's gone rows and `viola up`'s selection alike.
+pub fn gone_instances<'a>(
+    reads: impl IntoIterator<Item = (&'a InstanceRead, &'a Path)>,
+    now: SystemTime,
+    boot: SystemTime,
+) -> Vec<GoneInstance> {
+    reads
+        .into_iter()
+        .filter(|(read, dir)| relive(read, dir, now).is_none())
+        .map(|(read, dir)| {
+            let (cli_version, lineage, cwd) = match &read.found {
+                Found::Snapshot(snapshot) => (
+                    snapshot.cli_version.clone(),
+                    snapshot.lineage.as_ref(),
+                    snapshot.cwd.clone(),
+                ),
+                Found::Replayed(state) => (None, state.lineage.as_ref(), None),
+                Found::Absent => (None, None, None),
+            };
+            GoneInstance {
+                name: read.name.clone(),
+                dir: dir.to_owned(),
+                beat_before: beat_before(dir, boot),
+                ended: read.log.ended,
+                last_activity: read.log.newest,
+                cli_version,
+                parent: lineage.and_then(|lineage| lineage.parent.clone()),
+                cwd,
+            }
+        })
+        .collect()
 }
 
 /// The board of the instances' reads, each with its row as of the caller's instant: the rows in
@@ -1637,5 +1766,131 @@ mod tests {
             r#"{"name":"0b7c9f4e-1d2a","wrapped":false,"liveness":"live","status":"busy","dialog_pending":false}"#
         );
         assert_eq!(item.join, JoinKeys::default());
+    }
+
+    fn log_len(dir: &Path) -> u64 {
+        fs::metadata(dir.join(EVENTS)).expect("log").len()
+    }
+
+    fn log_ino(dir: &Path) -> u64 {
+        fs::metadata(dir.join(EVENTS)).expect("log").ino()
+    }
+
+    fn wheel_line(at: DateTime<Utc>, cause: &str) -> EventLine {
+        EventLine::new(
+            &name("builder"),
+            EventKind::Wheel,
+            Source::Wrapper,
+            json!({"holder": "human", "cause": cause}),
+            at,
+        )
+    }
+
+    #[test]
+    fn log_pass_from_a_kept_offset_reads_only_the_grown_line() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let home = home(&tmp);
+        let dir = instance(&home, "builder");
+        write_snapshot(&dir, &own_snapshot()).expect("snapshot");
+        touch_heartbeat(&dir).expect("beat");
+        let wide = "x".repeat(1_000_000);
+        start_log(&dir);
+        while log_len(&dir) <= 30_000_000 {
+            append_event(&dir, &wheel_line(logged_at(), &wide)).expect("append");
+        }
+        let now = beat_time(&dir);
+        let first = read_one(&name("builder"), &dir, now);
+        assert_eq!(first.log_bytes_read(), log_len(&dir));
+        let before = log_len(&dir);
+        let grown_at = logged_at() + chrono::Duration::seconds(5);
+        append_event(&dir, &wheel_line(grown_at, "human-input")).expect("append");
+        let line = log_len(&dir) - before;
+        let second = first.read_on(&dir, now, log_len(&dir), log_ino(&dir));
+        assert_eq!(second.log_bytes_read(), line);
+        assert_eq!(second.last_activity, Some(grown_at));
+        assert_eq!(second.skipped, first.skipped);
+        assert_eq!(
+            second.item().map(|item| item.liveness),
+            Some(RowLiveness::Live)
+        );
+    }
+
+    #[test]
+    fn log_pass_of_a_replaced_log_reads_it_whole() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let home = home(&tmp);
+        let dir = booted(&home, "builder", &own_snapshot());
+        let now = beat_time(&dir);
+        let first = read_one(&name("builder"), &dir, now);
+        let other = instance(&home, "other");
+        let replaced_at = logged_at() + chrono::Duration::seconds(9);
+        for at in [logged_at(), replaced_at] {
+            append_event(&other, &wheel_line(at, "human-input")).expect("append");
+        }
+        fs::rename(other.join(EVENTS), dir.join(EVENTS)).expect("replaced");
+        let second = first.read_on(&dir, now, log_len(&dir), log_ino(&dir));
+        assert_eq!(second.log_bytes_read(), log_len(&dir));
+        assert_eq!(second.last_activity, Some(replaced_at));
+        let shrunk = second.read_on(&dir, now, 1, log_ino(&dir));
+        assert_eq!(shrunk.log_bytes_read(), log_len(&dir));
+    }
+
+    fn set_beat(dir: &Path, at: SystemTime) {
+        fs::File::options()
+            .write(true)
+            .open(dir.join("heartbeat"))
+            .and_then(|file| file.set_modified(at))
+            .expect("beat set");
+    }
+
+    #[test]
+    fn gone_instances_lists_each_scanned_instance_with_no_row() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let home = home(&tmp);
+        booted(&home, "alive", &own_snapshot());
+        let stale = booted(&home, "stale", &own_snapshot());
+        let now = SystemTime::now();
+        set_beat(&stale, now - Duration::from_secs(10));
+        let mut gone = own_snapshot();
+        gone.started_at = "2001-01-01T00:00:00.000Z".to_owned();
+        gone.cli_version = Some("2.1.332".to_owned());
+        let start = (
+            EventKind::SessionStart,
+            json!({"cause": "startup", "agent_session_id": "s-1"}),
+        );
+        let ended = booted(&home, "ended", &gone);
+        log(
+            &ended,
+            &[
+                start.clone(),
+                (EventKind::SessionEnd, json!({"cause": "exit"})),
+            ],
+        );
+        set_beat(&ended, SystemTime::UNIX_EPOCH + Duration::from_secs(1_000));
+        let open = booted(&home, "open", &gone);
+        log(&open, std::slice::from_ref(&start));
+        let scan = scanned(&home);
+        let reads: Vec<InstanceRead> = scan
+            .instances()
+            .iter()
+            .map(|(name, dir)| read_one(name, dir, now))
+            .collect();
+        let boot = now - Duration::from_secs(3_600);
+        let listed = gone_instances(
+            reads
+                .iter()
+                .zip(scan.instances().iter().map(|(_, dir)| dir.as_path())),
+            now,
+            boot,
+        );
+        let flags: Vec<(&str, bool, bool)> = listed
+            .iter()
+            .map(|gone| (gone.name.as_ref(), gone.beat_before, gone.ended))
+            .collect();
+        assert_eq!(flags, [("ended", true, true), ("open", false, false)]);
+        assert_eq!(listed[0].dir, ended);
+        assert_eq!(listed[0].cli_version.as_deref(), Some("2.1.332"));
+        assert_eq!(listed[0].last_activity, Some(logged_at()));
+        assert_eq!(listed[1].cwd.as_deref(), Some("/work/secret-cwd"));
     }
 }

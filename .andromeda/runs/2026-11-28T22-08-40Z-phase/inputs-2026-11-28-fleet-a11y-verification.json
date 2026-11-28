@@ -1,0 +1,358 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-28T22:09:55Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--source",
+"~/dev/projects/additional/viola-overseer/phase-a11y-directive.md",
+"--kind",
+"relay",
+"--why",
+"the overseer phase directive: the operator away, no live act, the measurements P3 owes, the forks his, the two R4b items folded",
+"--step",
+"phase:P1",
+"--run-dir",
+".andromeda/runs/2026-11-28T22-08-40Z-phase",
+"--marker",
+"2026-11-28-fleet-a11y-verification"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I1 · copy no-repo · ../additional/viola-overseer/phase-a11y-directive.md",
+"cite: inputs#I1"
+],
+"stderr": null,
+"wrote": [
+"inputs/.gitattributes",
+"inputs/I1-phase-a11y-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I1",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/phase-a11y-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "463850143c3105057b03dbaaad9309cda8d9c138862aacd419678430d3a50511",
+"copy": "I1-phase-a11y-directive.md.txt",
+"link": false,
+"read_at": "2026-11-28T22:09:54Z",
+"step": "phase:P1",
+"why": "the overseer phase directive: the operator away, no live act, the measurements P3 owes, the forks his, the two R4b items folded"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-28T23:01:26Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--run-dir",
+".andromeda/runs/2026-11-28T22-08-40Z-phase",
+"--marker",
+"2026-11-28-fleet-a11y-verification"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-a11y-directive.md",
+"I1 cited scope.md:5 · scope.md:31 · scope.md:35 · research.md:12 · plan.md:8 · plan.md:131 · plan.md:253 (in fence) · plan.md:356 · plan.md:366",
+"inputs: 1 entries — unchanged 1 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 0 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 1,
+"counts": {
+"unchanged": 1,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 0
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-28T23:07:36Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--run-dir",
+".andromeda/runs/2026-11-28T22-08-40Z-phase",
+"--marker",
+"2026-11-28-fleet-a11y-verification",
+"--step",
+"phase:P5",
+"--message-file",
+".andromeda/runs/2026-11-28T22-08-40Z-phase/relay-1.md",
+"--kind",
+"relay",
+"--origin",
+"delegate viola-overseer",
+"--why",
+"the review word on p5-card-1: fold D1 D2 D3, T1 arm 1 with one gone reader, F1-F6 held, revise and stop at a new card"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I2 · copy message · message: delegate viola-overseer",
+"cite: inputs#I2"
+],
+"stderr": null,
+"wrote": [
+"inputs/I2-relay-1.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I2",
+"kind": "relay",
+"repo": null,
+"path": "message: delegate viola-overseer",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "8517abee04407836801ffc095552829362932346750573177570701d7ede65bb",
+"copy": "I2-relay-1.md.txt",
+"link": false,
+"read_at": "2026-11-28T23:07:35Z",
+"step": "phase:P5",
+"why": "the review word on p5-card-1: fold D1 D2 D3, T1 arm 1 with one gone reader, F1-F6 held, revise and stop at a new card"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-28T23:07:36Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--run-dir",
+".andromeda/runs/2026-11-28T22-08-40Z-phase",
+"--marker",
+"2026-11-28-fleet-a11y-verification",
+"--step",
+"phase:P5",
+"--source",
+"~/dev/projects/additional/viola-overseer/relay-console-live-fixes.md",
+"--kind",
+"relay",
+"--why",
+"the operator own answers D1 (a on a question: pause then focus) and D2 (console-only gone rows), and the technical D3 (board read off the key loop, incremental log read)"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I3 · copy no-repo · ../additional/viola-overseer/relay-console-live-fixes.md",
+"cite: inputs#I3"
+],
+"stderr": null,
+"wrote": [
+"inputs/I3-relay-console-live-fixes.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I3",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/relay-console-live-fixes.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "94c3ba9380a2391d69acf7f3cc070e3383f8000050ad13b6fdb7a11722781e95",
+"copy": "I3-relay-console-live-fixes.md.txt",
+"link": false,
+"read_at": "2026-11-28T23:07:36Z",
+"step": "phase:P5",
+"why": "the operator own answers D1 (a on a question: pause then focus) and D2 (console-only gone rows), and the technical D3 (board read off the key loop, incremental log read)"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-28T23:07:37Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--run-dir",
+".andromeda/runs/2026-11-28T22-08-40Z-phase",
+"--marker",
+"2026-11-28-fleet-a11y-verification",
+"--step",
+"phase:P5",
+"--source",
+"~/dev/projects/additional/viola-overseer/relay-console-actions-live.md",
+"--kind",
+"relay",
+"--why",
+"the operator live reading of the console actions: red on answering a question and on reviving an ended session, green on the rest"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I4 · copy no-repo · ../additional/viola-overseer/relay-console-actions-live.md",
+"cite: inputs#I4"
+],
+"stderr": null,
+"wrote": [
+"inputs/I4-relay-console-actions-live.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I4",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/relay-console-actions-live.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "971c111a915b3a3c69ad93abecea55c61fc3c65f31f5c4aa7baa011ccc86c09a",
+"copy": "I4-relay-console-actions-live.md.txt",
+"link": false,
+"read_at": "2026-11-28T23:07:36Z",
+"step": "phase:P5",
+"why": "the operator live reading of the console actions: red on answering a question and on reviving an ended session, green on the rest"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-28T23:16:29Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--run-dir",
+".andromeda/runs/2026-11-28T22-08-40Z-phase",
+"--marker",
+"2026-11-28-fleet-a11y-verification"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-a11y-directive.md",
+"I1 cited scope.md:5 · scope.md:31 · scope.md:35 · research.md:12 · plan.md:8 · plan.md:213 · plan.md:328 (in fence) · plan.md:521 · plan.md:537",
+"I2 n/a — a message has no live source · copy message · message: delegate viola-overseer",
+"I2 cited scope.md:97 · scope.md:129 · scope.md:134 · research.md:195 · plan.md:9 · plan.md:47 · plan.md:521 · plan.md:528 · plan.md:560",
+"I3 unchanged · copy no-repo · ../additional/viola-overseer/relay-console-live-fixes.md",
+"I3 cited scope.md:101 · scope.md:102 · scope.md:103 · scope.md:122 · scope.md:130 · plan.md:10 · plan.md:44 · plan.md:216 · plan.md:465 · plan.md:472 · plan.md:482 · plan.md:521 · plan.md:527 · plan.md:528 · plan.md:552 · plan.md:555 · plan.md:558 · plan.md:567",
+"I4 unchanged · copy no-repo · ../additional/viola-overseer/relay-console-actions-live.md",
+"I4 cited scope.md:97 · scope.md:100 · scope.md:109 · plan.md:10 · plan.md:18 · plan.md:521",
+"inputs: 4 entries — unchanged 3 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 1 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 4,
+"counts": {
+"unchanged": 3,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 1
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-28T23:20:54Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--run-dir",
+".andromeda/runs/2026-11-28T22-08-40Z-phase",
+"--marker",
+"2026-11-28-fleet-a11y-verification",
+"--step",
+"phase:P5",
+"--message-file",
+".andromeda/runs/2026-11-28T22-08-40Z-phase/relay-2.md",
+"--kind",
+"relay",
+"--origin",
+"delegate viola-overseer",
+"--why",
+"the P5 word yes on .andromeda/runs/2026-11-28T22-08-40Z-phase/p5-card-2.md, delegate viola-overseer: Q1 option 1, Q2 the literal, the row read not re-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I5 · copy message · message: delegate viola-overseer",
+"cite: inputs#I5"
+],
+"stderr": null,
+"wrote": [
+"inputs/I5-relay-2.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I5",
+"kind": "relay",
+"repo": null,
+"path": "message: delegate viola-overseer",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "3587887760adf09d77bed1cd9f6444090550f2cbda8bf018b21e01bf1bfaa9e2",
+"copy": "I5-relay-2.md.txt",
+"link": false,
+"read_at": "2026-11-28T23:20:54Z",
+"step": "phase:P5",
+"why": "the P5 word yes on .andromeda/runs/2026-11-28T22-08-40Z-phase/p5-card-2.md, delegate viola-overseer: Q1 option 1, Q2 the literal, the row read not re-run"
+}
+}
+]

@@ -14,8 +14,10 @@
 #
 # after (R4b) reads a fleet after a reboot and the operator's own `viola up`. Without --granted it
 # refuses as its first act, before any root, PATH or home read. Granted, it starts, copies and types
-# nothing: it reads only the board of <home> (with no claude on PATH) and each listed instance's
-# own window lines under <home>/instances/<name>/events.ndjson. It needs PRESENT outside the tree
+# nothing: it reads only the board of <home> and one `viola up --dry-run --json` of it (each with no
+# claude on PATH; a dry run returns before any pin, terminal lookup or spawn) and each listed
+# instance's own window and session-start lines under <home>/instances/<name>/events.ndjson. It
+# needs PRESENT outside the tree
 # <home> an existing directory, hyprctl and jq on PATH, the desktop unlocked; and ABSENT the scratch
 # root, which holds only an empty no-claude dir and a scratch HOME for the board read.
 #
@@ -36,7 +38,7 @@
 #
 # Verdict lines:
 #   r4: <green|red> phase=windows order=<parents-first|child-first|unread> placed=<n>/2 lines=<matched|mismatched>
-#   r4: <green|red> phase=after live=<n> placed=<p>/<w> order=<parents-first|child-first|unread> gone=<g>
+#   r4: <green|red> phase=after live=<n> placed=<p>/<w> order=<parents-first|child-first|unread> gone=<g> resumed=<r>/<n>
 #   r4: red precondition=<word>
 #   r4: rehearsed — not a live reading        (after the verdict, under --rehearse)
 set -u
@@ -139,6 +141,10 @@ after_placed=0
 after_with=0
 after_order=unread
 after_gone=0
+after_resumed=0
+# This boot's time, read once: a resumed session's newest start is after it.
+btime=$(awk '/^btime / {print $2}' /proc/stat)
+case "$btime" in '' | *[!0-9]*) btime=0 ;; esac
 
 # The verdict on a failed precondition: nothing of the fleet was started.
 refuse() {
@@ -165,20 +171,41 @@ board_json() {
 # recorded a workspace; p: those of them whose newest window line reads placed on that same
 # workspace. order: over each live child whose recorded parent is live, parents-first when every
 # parent's newest window line is earlier than its child's, child-first when one is not, unread with
-# no such edge. gone: the board's items not live.
+# no such edge. gone: the board's items not live, plus the gone instances `viola up`'s own rule
+# still owes back, as one `up --dry-run --json` over <home> reads them through the board read
+# model's one gone reader (every outcome of an instance that rule takes: would-open, no-session,
+# cwd-missing, session-live). resumed: the live instances whose two newest session-start lines
+# both stand, carry one session id, and the newer of which is after this boot; counts only.
 read_after() {
-    local h=$1 board name reading was_set was_placed newest parent_name kid
+    local h=$1 board name reading was_set was_placed newest parent_name kid owed resumed
     local -A newest_of=()
     board=$(board_json) || board=
     after_live=0
     after_placed=0
     after_with=0
     after_order=unread
+    after_resumed=0
     after_gone=$(jq -r '[.ok.items[]? | select(.liveness != "live")] | length' <<<"$board" 2>/dev/null)
     case "$after_gone" in '' | *[!0-9]*) after_gone=0 ;; esac
+    owed=$(env "PATH=$no_claude" "HOME=$user" "$viola" --home "$h" up --dry-run --json 2>/dev/null |
+        jq -r '[.ok.instances[]? | select(.outcome == "would-open" or .outcome == "no-session"
+            or .outcome == "cwd-missing" or .outcome == "session-live")] | length' 2>/dev/null)
+    case "$owed" in '' | *[!0-9]*) owed=0 ;; esac
+    after_gone=$((after_gone + owed))
     while IFS= read -r name; do
         case "$name" in '' | */* | .*) continue ;; esac
         after_live=$((after_live + 1))
+        resumed=$(jq -n -r -R --argjson boot "$btime" '
+            [inputs | fromjson? | select(type == "object" and .kind == "session-start")] as $s
+            | ($s | length) as $n
+            | if $n < 2 then 0
+              else $s[$n - 1] as $new | $s[$n - 2] as $old
+              | ($new.data.agent_session_id) as $id
+              | (try (($new.ts // "")[0:19] + "Z" | fromdateiso8601) catch 0) as $at
+              | if ($id | type) == "string" and $id == $old.data.agent_session_id and $at > $boot
+                then 1 else 0 end
+              end' "$h/instances/$name/events.ndjson" 2>/dev/null) || resumed=0
+        [ "$resumed" = 1 ] && after_resumed=$((after_resumed + 1))
         reading=$(jq -n -r -R '
             [inputs | fromjson? | select(type == "object" and .kind == "window")] as $w
             | ($w | length) as $n
@@ -211,10 +238,11 @@ read_after() {
 after_verdict() {
     local word=red
     if [ "$after_live" -ge 1 ] && [ "$after_placed" -eq "$after_with" ] &&
-        [ "$after_order" = parents-first ]; then
+        [ "$after_order" = parents-first ] && [ "$after_gone" -eq 0 ] &&
+        [ "$after_resumed" -eq "$after_live" ]; then
         word=green
     fi
-    echo "r4: $word phase=after live=$after_live placed=$after_placed/$after_with order=$after_order gone=$after_gone"
+    echo "r4: $word phase=after live=$after_live placed=$after_placed/$after_with order=$after_order gone=$after_gone resumed=$after_resumed/$after_live"
     [ "$word" = green ]
 }
 
@@ -421,7 +449,6 @@ for name in "$parent" "$child" "$hand"; do
 done
 
 # The reboot's leavings: every wrapper ended with no clean exit, each beat set before this boot.
-btime=$(awk '/^btime / {print $2}' /proc/stat)
 for name in "$parent" "$child" "$hand"; do
     end_wrapper "$name" || finish
     touch -d "@$((btime - 60))" "$home/instances/$name/heartbeat" || finish

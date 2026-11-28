@@ -20,7 +20,7 @@ pub(crate) use auto_verify::{AutoLine, NoStamp, write_auto_line};
 pub(crate) use board::{home_state_pair, instance_state_pair, write_board};
 pub(crate) use console::{
     CONSOLE_KEYS, console_answer_prompt, console_confirm_prompt, console_editing_line,
-    console_editing_prompt, console_question_line, console_running_line, write_console_enter,
+    console_editing_prompt, console_running_line, console_wheel_line, write_console_enter,
     write_console_frame, write_console_restore, write_console_too_small,
 };
 pub(crate) use escape::{escape_message, escape_row};

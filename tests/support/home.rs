@@ -1193,6 +1193,25 @@ impl Wrapper {
         (Stopped(Some(code)), stamped)
     }
 
+    /// `stop`, with every byte the outer terminal received, drained once the wrapper has exited.
+    pub fn stop_drained(self) -> (Stopped, Vec<u8>) {
+        let instance_dir = self.instance_dir();
+        let Self {
+            stamped, mut pty, ..
+        } = self;
+        pty.write(b"\x03");
+        let code = pty.wait_exit(EXIT_WITHIN);
+        let stream = pty.finish();
+        let endpoint =
+            snapshot_data(&instance_dir).and_then(|d| d["endpoint"].as_str().map(str::to_owned));
+        drop(pty);
+        if let Some(endpoint) = endpoint {
+            wait_endpoint_gone(&endpoint, "stop", |_| {});
+        }
+        drop(stamped);
+        (Stopped(Some(code)), stream)
+    }
+
     /// What the outer terminal has shown so far.
     pub fn shown(&self) -> Vec<u8> {
         self.pty.shown()

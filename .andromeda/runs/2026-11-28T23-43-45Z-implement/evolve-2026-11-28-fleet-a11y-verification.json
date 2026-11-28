@@ -1,0 +1,130 @@
+[
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-28T23:49:21Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"2",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-28T23-43-45Z-implement",
+"--marker",
+"2026-11-28-fleet-a11y-verification"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2 record(s) in the store · tx 5601 · 2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson",
+"ts 2026-11-28T23:49:11Z · clock 2026-11-28T23:49:21Z · the builders' bound 2026-11-28T23:41:38Z (line 4634)",
+"ids 2026-11-28T23:49:11Z-a … 2026-11-28T23:49:11Z-b (2)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-28T23:54:08Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-28T23-43-45Z-implement",
+"--marker",
+"2026-11-28-fleet-a11y-verification"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5602 · 2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson",
+"ts 2026-11-28T23:54:01Z · clock 2026-11-28T23:54:08Z · the builders' bound 2026-11-28T23:49:11Z (line 4636)",
+"ids 2026-11-28T23:54:01Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-28T23:54:19Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-28T23-43-45Z-implement",
+"--marker",
+"2026-11-28-fleet-a11y-verification"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5603 · 2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson",
+"ts 2026-11-28T23:54:13Z · clock 2026-11-28T23:54:19Z · the builders' bound 2026-11-28T23:54:01Z (line 4637)",
+"ids 2026-11-28T23:54:13Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-28T23:56:36Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"2",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-28T23-43-45Z-implement",
+"--marker",
+"2026-11-28-fleet-a11y-verification"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2 record(s) in the store · tx 5605 · 2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson",
+"ts 2026-11-28T23:56:26Z · clock 2026-11-28T23:56:36Z · the builders' bound 2026-11-28T23:54:13Z (line 4638)",
+"ids 2026-11-28T23:56:26Z-a … 2026-11-28T23:56:26Z-b (2)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson"
+],
+"before": null,
+"after": null
+}
+]
