@@ -1,0 +1,98 @@
+[
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-11-28T21:38:48Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-11-28-the-fleet-on-the-founder-s-host",
+"--date",
+"2026-11-28",
+"--to",
+"gated",
+"--run-dir",
+".andromeda/runs/2026-11-28T21-02-07Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dry-run · would flip 2026-11-28-the-fleet-on-the-founder-s-host pending -> gated"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-11-28T21:44:04Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-11-28-the-fleet-on-the-founder-s-host",
+"--date",
+"2026-11-28",
+"--to",
+"gated",
+"--desc-file",
+".andromeda/runs/2026-11-28T21-02-07Z-wrap/master-desc.txt",
+"--run-dir",
+".andromeda/runs/2026-11-28T21-02-07Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dry-run · would flip 2026-11-28-the-fleet-on-the-founder-s-host pending -> gated"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-11-28T21:44:09Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-11-28-the-fleet-on-the-founder-s-host",
+"--date",
+"2026-11-28",
+"--to",
+"gated",
+"--desc-file",
+".andromeda/runs/2026-11-28T21-02-07Z-wrap/master-desc.txt",
+"--run-dir",
+".andromeda/runs/2026-11-28T21-02-07Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"flip 2026-11-28-the-fleet-on-the-founder-s-host pending -> gated - desc REWRITTEN from --desc-file · tx 5565"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T19-25-47-2026-11-28-the-fleet-on-the-founder-s-host.ndjson",
+"./.andromeda/master-route.md"
+],
+"before": null,
+"after": null
+}
+]

@@ -1,0 +1,61 @@
+[
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-28T21:41:53Z",
+"argv": [
+"flip",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-28-the-fleet-on-the-founder-s-host",
+"--run-dir",
+".andromeda/runs/2026-11-28T21-02-07Z-wrap",
+"--gated",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claimed by 2026-11-28-the-fleet-on-the-founder-s-host: 2 · to flip 0 · already verified 0 · below 0 · gated held 2",
+"gated v2-12 (planned) — held below verified — R4, viola up once on a real compositor over a planted fleet … (208 chars)",
+"gated v2-28 (planned) — held below verified — R4, viola up once on a real compositor over a planted fleet … (244 chars)",
+"nothing to write — 2 gated cap(s) held below verified, 0 already verified",
+"version: verified 29/37"
+],
+"stderr": null,
+"wrote": [],
+"before": [],
+"after": []
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-28T21:41:59Z",
+"argv": [
+"flip",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-28-the-fleet-on-the-founder-s-host",
+"--run-dir",
+".andromeda/runs/2026-11-28T21-02-07Z-wrap",
+"--gated"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claimed by 2026-11-28-the-fleet-on-the-founder-s-host: 2 · to flip 0 · already verified 0 · below 0 · gated held 2",
+"gated v2-12 (planned) — held below verified — R4, viola up once on a real compositor over a planted fleet … (208 chars)",
+"gated v2-28 (planned) — held below verified — R4, viola up once on a real compositor over a planted fleet … (244 chars)",
+"nothing to write — 2 gated cap(s) held below verified, 0 already verified",
+"version: verified 29/37"
+],
+"stderr": null,
+"wrote": [],
+"before": [],
+"after": []
+}
+]

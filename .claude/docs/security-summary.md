@@ -31,7 +31,7 @@ viola is a local-only, single-user tool: no accounts, no public listener, no dat
 ## Universal anti-patterns
 
 - NEVER add a listener, transport or channel method without a Security Decisions Log entry.
-- NEVER let a security refusal block the human — refusals go only to automation, hooks fail open.
+- NEVER let a security refusal block the human — refusals go only to automation, hooks fail open; the one exception: the fleet console shows a refused action's refusal to the human who typed it, as the verb's own lines, with no origin change.
 - NEVER let an exec-form command viola writes resolve `viola` through PATH — the absolute pinned path only, or, in `viola plugin install`'s `.mcp.json`, the absolute path of the exe that ran the install.
 - NEVER answer `hook.dialog` non-`null` without a `viola verify` stamp read through `run`'s strict stamps read; only `viola verify` writes the stamps (the one exception: the test-only live rig seeds a stamp kept from its own verify scratch home into its own CC or R3W scratch home only). A stamp is read over the relied set (`LedgerRow::relied()`, on every build), so a decision flows only when every relied row counts: it reads pass, or absent on the browser-tools-prompt row alone (a stamp missing any other relied row or holding a failing one → `cli_verified:false`, `answer` or `switch` exit 12; a stamp still holding the two retired status-line row ids reads on the relied rows alone); the founder's dated gap R2 is closed.
 - NEVER let a process other than the instance's wrapper write its `snapshot.json`.

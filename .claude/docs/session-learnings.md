@@ -8,6 +8,17 @@ _This file is entirely wrap-session's territory. `/setup-project` creates it if 
 
 ---
 
+## 2026-11-28 — A fail side on a heartbeat-liveness board must remove a restored instance, never count not-live items
+On a board where liveness is read from a heartbeat, a remove-one control written as «one wrapper fewer ended» measures
+nothing: the wrapper left running stays live, so the reading still counts it. And a board that omits gone instances
+cannot show an instance that was never restored by counting its not-live items: the instance is absent from the board,
+not stale on it. A fail side of such a reading leaves a restored instance out of the restore (its heartbeat not set
+before the boot) and reads the home's instance names against the board's live names (chunk
+2026-11-28-the-fleet-on-the-founder-s-host, the R4b rehearsal: both plan forms read green, only an unrestored parent
+read red).
+
+---
+
 ## 2026-11-28 — A whitespace-free comparison of moved Rust still differs by the commas rustfmt drops
 A pure-move check that compares a moved body with its old text after removing all whitespace still reads a
 difference when the move dedented the code: `cargo fmt` lets a wrapped list fit one line and drops its trailing

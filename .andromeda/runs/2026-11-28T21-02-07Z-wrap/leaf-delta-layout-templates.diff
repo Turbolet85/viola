@@ -1,0 +1,6 @@
+--- a/.andromeda/layout-templates.md
++++ b/.andromeda/layout-templates.md
+@@ -247,2 +247,3 @@
+ decision/console-frame-floor · Console frame floor 80x24 — The console's frame floor is 80x24: at or above it the whole frame is drawn from a cleared top-left, `viola console` on row 1 and the key line on the last row; below it one line, `viola console needs 80x24; this terminal is <cols>x<rows>`; an unread size counts as 0x0. · provisional
++decision/console-key-line-fits-floor · Console key line whole within 80 columns — The terminal fleet console's key line names every key binding within 80 columns, so the 80x24 frame floor shows it whole; a binding that would push it past 80 columns takes a shorter label, never a dropped key. · guard: console_keys_fit_the_80_column_floor
+ decision/console-own-surface · Terminal fleet console as its own surface — The terminal fleet console, `viola console`, is its own surface in the human's terminal, entered on the alternate screen with the cursor hidden and restored on every end, in plain ASCII with no colour. · except: The editing line of send, switch and open echoes its text as typed through row escaping, each scalar 1, 2 or 0 columns wide. · provisional
