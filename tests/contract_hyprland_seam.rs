@@ -3,15 +3,24 @@
 //! for byte and exits its `exit`, and `viola_hyprland::read` over it parses each reply into its type.
 //! The fake's other modes read the closed failures with codes-only lines, and no reply text reaches a
 //! line or an error. Every read runs under its own 5 s deadline; the fake is a test-scoped copy,
-//! never the host's `hyprctl`.
+//! never the host's `hyprctl`. A census holds every test-side reader of the inherited `PATH` to a
+//! closed list, each row naming the line that puts the stand-in compositor first on that `PATH`,
+//! so no test start reaches the host's compositor.
+//!
+//! andromeda:walks-tree — the census reads every `.rs` file under the test source roots.
 
 #[allow(dead_code)]
 mod support;
+
+#[allow(dead_code)]
+#[path = "support/source_scan.rs"]
+mod source_scan;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use serde_json::{Value, json};
+use source_scan::{Mask, masked};
 use support::fake::hyprctl_bin;
 use support::home::workspace_path;
 use tracing::{Event, Subscriber};
@@ -272,4 +281,201 @@ fn contract_hyprland_canary_reaches_no_line_and_no_error() {
     let (failed, _) = captured(|| read(Some(&malformed), &Request::Clients, &[]));
     let error = failed.reply.expect_err("malformed");
     assert!(!error.to_string().contains("viola fixture text"));
+}
+
+/// The inherited-`PATH` read a census row stands for, spelled in two halves so this file's own
+/// rows hold no site.
+const PATH_READ: &str = concat!("var_os(", "\"PATH\"", ")");
+
+/// One test-side reader of the inherited `PATH`: where it stands, and the line that plants the
+/// stand-in compositor first on the `PATH` it builds, or why it builds none a start takes.
+struct PathReader {
+    file: &'static str,
+    function: &'static str,
+    plant: Plant,
+}
+
+enum Plant {
+    /// The planting line, standing once in `file` (comments masked).
+    At {
+        file: &'static str,
+        line: &'static str,
+    },
+    /// The reader builds no `PATH` a test start takes.
+    Not(&'static str),
+}
+
+const PATH_READERS: &[PathReader] = &[
+    PathReader {
+        file: "tests/support/home.rs",
+        function: "path_with",
+        plant: Plant::At {
+            file: "tests/support/home.rs",
+            line: "fake::plant_compositor(&dir);",
+        },
+    },
+    PathReader {
+        file: "crates/viola-e2e/src/harness/boot.rs",
+        function: "session_path",
+        plant: Plant::At {
+            file: "crates/viola-e2e/src/harness/boot.rs",
+            line: "plant_compositor(&session_bin, &opts.bin_dir, &opts.ws.root)?;",
+        },
+    },
+    PathReader {
+        file: "crates/viola-e2e/src/rig/isolate.rs",
+        function: "child_env",
+        plant: Plant::At {
+            file: "crates/viola-e2e/src/rig/mod.rs",
+            line: "isolate::stand_in_first(env, dir.as_deref());",
+        },
+    },
+    PathReader {
+        file: "crates/viola-e2e/src/rig/mod.rs",
+        function: "start",
+        plant: Plant::Not(
+            "the contained arm's sandbox probe looks up bwrap on it and starts no viola",
+        ),
+    },
+    PathReader {
+        file: "crates/viola-e2e/tests/rig_rehearsal.rs",
+        function: "rig_rehearsal_sf_contained_reads_its_own_network_namespace",
+        plant: Plant::Not("the sandbox probe looks up bwrap on it and starts no viola"),
+    },
+];
+
+/// The test source roots: the root `tests/`, every crate's `tests/`, and `viola-e2e`'s `src/`
+/// (a test-only crate).
+fn test_sources() -> Vec<PathBuf> {
+    let root = workspace_path("");
+    let mut dirs = vec![root.join("tests"), root.join("crates/viola-e2e/src")];
+    for krate in std::fs::read_dir(root.join("crates"))
+        .expect("crates")
+        .flatten()
+    {
+        dirs.push(krate.path().join("tests"));
+    }
+    let mut files = Vec::new();
+    for dir in dirs {
+        rs_files(&dir, &mut files);
+    }
+    files.sort();
+    files
+}
+
+fn rs_files(dir: &Path, out: &mut Vec<PathBuf>) {
+    for entry in std::fs::read_dir(dir).into_iter().flatten().flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            rs_files(&path, out);
+        } else if path.extension().is_some_and(|e| e == "rs") {
+            out.push(path);
+        }
+    }
+}
+
+/// The name of the last `fn` opened before `at` in `text`.
+fn function_before(text: &str, at: usize) -> String {
+    let head = &text[..at];
+    let mut from = head.len();
+    while let Some(i) = head[..from].rfind("fn ") {
+        let boundary = i == 0 || !head.as_bytes()[i - 1].is_ascii_alphanumeric();
+        if boundary {
+            return head[i + 3..]
+                .chars()
+                .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+                .collect();
+        }
+        from = i;
+    }
+    String::new()
+}
+
+/// Every `(file, function)` of a `PATH` read in `sources`, comments masked.
+fn path_reads(sources: &[(String, String)]) -> Vec<(String, String)> {
+    let mut found = Vec::new();
+    for (file, text) in sources {
+        let text = String::from_utf8(masked(text, Mask::Comments)).expect("utf-8 source");
+        let mut from = 0;
+        while let Some(i) = text[from..].find(PATH_READ) {
+            found.push((file.clone(), function_before(&text, from + i)));
+            from += i + PATH_READ.len();
+        }
+    }
+    found
+}
+
+/// What the census refuses over `sources`: a read no row names, a row naming no read, and a row
+/// whose planting line does not stand once in its file.
+fn census_faults(sources: &[(String, String)], rows: &[PathReader]) -> Vec<String> {
+    let reads = path_reads(sources);
+    let mut faults = Vec::new();
+    for (file, function) in &reads {
+        if !rows
+            .iter()
+            .any(|r| r.file == file && r.function == function)
+        {
+            faults.push(format!("unnamed: {file} {function}"));
+        }
+    }
+    for row in rows {
+        if !reads
+            .iter()
+            .any(|(f, func)| f == row.file && func == row.function)
+        {
+            faults.push(format!("stale: {} {}", row.file, row.function));
+        }
+        if let Plant::Not(reason) = row.plant
+            && reason.trim().is_empty()
+        {
+            faults.push(format!("no reason: {} {}", row.file, row.function));
+        }
+        if let Plant::At { file, line } = row.plant {
+            let planted = sources
+                .iter()
+                .find(|(f, _)| f == file)
+                .map_or(0, |(_, text)| {
+                    let text = String::from_utf8(masked(text, Mask::Comments)).expect("utf-8");
+                    text.matches(line).count()
+                });
+            if planted != 1 {
+                faults.push(format!("unplanted: {} {}", row.file, row.function));
+            }
+        }
+    }
+    faults
+}
+
+#[test]
+fn inherited_path_builders_plant_a_stand_in_compositor() {
+    let root = workspace_path("");
+    let sources: Vec<(String, String)> = test_sources()
+        .iter()
+        .map(|path| {
+            let file = path
+                .strip_prefix(&root)
+                .expect("under the workspace")
+                .to_string_lossy()
+                .replace('\\', "/");
+            (file, std::fs::read_to_string(path).expect("a test source"))
+        })
+        .collect();
+    let read = path_reads(&sources);
+    assert_eq!(read.len(), 5, "{read:?}");
+    assert_eq!(census_faults(&sources, PATH_READERS), Vec::<String>::new());
+
+    let mut planted = sources.clone();
+    planted.push((
+        "tests/planted_unnamed.rs".to_owned(),
+        format!("fn planted() {{ let p = std::env::{PATH_READ}; }}\n"),
+    ));
+    assert_eq!(
+        census_faults(&planted, PATH_READERS),
+        ["unnamed: tests/planted_unnamed.rs planted"]
+    );
+    let commented = vec![(
+        "tests/planted_comment.rs".to_owned(),
+        format!("// std::env::{PATH_READ}\n"),
+    )];
+    assert_eq!(path_reads(&commented), Vec::<(String, String)>::new());
 }

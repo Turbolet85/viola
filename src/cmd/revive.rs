@@ -241,6 +241,7 @@ fn preflight(home: &Path, args: ReviveArgs) -> anyhow::Result<Result<Launch, Sta
         json,
         lineage: recorded_lineage(&recovered),
         window: window_ask(args.origin, &recovered),
+        window_read: crate::run::window::start_window,
         given,
     }))
 }

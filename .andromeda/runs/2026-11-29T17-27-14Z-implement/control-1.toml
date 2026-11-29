@@ -1,0 +1,66 @@
+[[control]]
+id = 'walk'
+entry = 4
+guard = "the ancestry walk: read_own_window matches the chain's first pid alone"
+case = 'window_read_finds_its_terminal_through_a_shell_between'
+
+[[control.edit]]
+path = 'src/run/window.rs'
+old = '        Ok(Reply::Clients(windows)) => chain.iter().find_map(|pid| {'
+new = '        Ok(Reply::Clients(windows)) => chain.first().into_iter().find_map(|pid| {'
+
+[[control]]
+id = 'one-read'
+entry = 4
+guard = "the single read: a Monitors read added before Clients (the behaviour forced on)"
+case = 'window_read_asks_clients_alone'
+
+[[control.edit]]
+path = 'src/run/window.rs'
+old = '    let seen = match read(&Request::Clients) {'
+new = '''    let _monitors = read(&Request::Monitors);
+    let seen = match read(&Request::Clients) {'''
+
+[[control]]
+id = 'keep'
+entry = 4
+guard = "the carry of a real recovered snapshot's window in start_record"
+case = 'first_snapshot_keeps_the_recorded_window_when_a_start_reads_nothing'
+
+[[control.edit]]
+path = 'src/cmd/run.rs'
+old = '        Some(Recovered::Snapshot(snapshot)) => snapshot.window.clone(),'
+new = '        Some(Recovered::Snapshot(_)) => None,'
+
+[[control]]
+id = 'no-line'
+entry = 4
+guard = "the None arm: a nothing-read start forced to record an unsupported window with its line (the behaviour forced on)"
+case = 'first_snapshot_writes_no_window_line_when_a_start_reads_nothing'
+
+[[control.edit]]
+path = 'src/cmd/run.rs'
+old = '        None => (kept_window(recovered), false),'
+new = '''        None => (
+            Some(Window {
+                address: None,
+                workspace: None,
+                placement: "unsupported".to_owned(),
+                origin: "cli".to_owned(),
+            }),
+            true,
+        ),'''
+
+[[control]]
+id = 'stand-in'
+entry = 6
+guard = "the stand-in's planting in claude_dir"
+case = 'inherited_path_builders_plant_a_stand_in_compositor'
+
+[[control.edit]]
+path = 'tests/support/home.rs'
+old = '''    fake::plant_compositor(&dir);
+    dir
+}'''
+new = '''    dir
+}'''

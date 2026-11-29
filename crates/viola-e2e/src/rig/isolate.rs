@@ -206,6 +206,44 @@ pub fn child_env(cli_dir: Option<&Path>, config: &Path, run: &str) -> Vec<(OsStr
     env
 }
 
+/// A rehearsal's stand-in compositor in `<root>/compositor/`: `fake` (the rehearsal's fake agent)
+/// as `hyprctl`, its `hyprctl-mode` reading `absent` (the recorded no-instance reply, whatever the
+/// request) and the recorded set beside it, every file in place before the dir is returned.
+pub fn plant_stand_in(root: &Path, fake: &Path) -> io::Result<PathBuf> {
+    let dir = root.join("compositor");
+    let set = dir.join("hyprctl-set");
+    create_private_dir(&dir)?;
+    create_private_dir(&set)?;
+    let recorded = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/hyprland/0.56.2");
+    for fixture in fs::read_dir(recorded)? {
+        let fixture = fixture?.path();
+        if let Some(name) = fixture.file_name() {
+            fs::copy(&fixture, set.join(name))?;
+        }
+    }
+    fs::write(dir.join("hyprctl-mode"), "absent")?;
+    fs::copy(fake, dir.join("hyprctl"))?;
+    Ok(dir)
+}
+
+/// A rehearsal's child environment: the stand-in compositor `dir` first on its `PATH`, so a
+/// rehearsed start's own window read reaches no real compositor; with no stand-in, no `PATH` at all.
+pub fn stand_in_first(env: &mut Vec<(OsString, OsString)>, dir: Option<&Path>) {
+    let Some(dir) = dir else {
+        env.retain(|(k, _)| k != "PATH");
+        return;
+    };
+    let mut path = dir.as_os_str().to_owned();
+    if let Some((_, host)) = env.iter().find(|(k, _)| k == "PATH")
+        && !host.is_empty()
+    {
+        path.push(":");
+        path.push(host);
+    }
+    env.retain(|(k, _)| k != "PATH");
+    env.push(("PATH".into(), path));
+}
+
 /// `VH`'s child environment: [`child_env`] with no `CLAUDE_CONFIG_DIR`, so the child reads the
 /// user's own Claude config under the user's own home.
 pub fn child_env_real(cli_dir: Option<&Path>, run: &str) -> Vec<(OsString, OsString)> {

@@ -64,14 +64,19 @@ impl OuterPty {
         size: Size,
         cwd: &Path,
     ) -> Self {
+        let mut env_set: Vec<(OsString, OsString)> = env
+            .iter()
+            .map(|(k, v)| (OsString::from(k), OsString::from(v)))
+            .collect();
+        // A child given no `PATH` takes the stand-in compositor first on the inherited one.
+        if !env.iter().any(|(k, _)| *k == "PATH") {
+            env_set.push(("PATH".into(), super::home::stand_in_path().into()));
+        }
         let spec = SpawnSpec {
             program: program.to_path_buf(),
             args: args.to_vec(),
             cwd: cwd.to_path_buf(),
-            env_set: env
-                .iter()
-                .map(|(k, v)| (OsString::from(k), OsString::from(v)))
-                .collect(),
+            env_set,
             env_remove: remove.iter().map(OsString::from).collect(),
             size,
         };

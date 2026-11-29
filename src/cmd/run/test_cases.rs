@@ -582,6 +582,44 @@ fn first_snapshot_opened(
     launch: Pair,
     window: Option<Window>,
 ) -> InstanceSnapshot {
+    let window_line = window.is_some();
+    first_snapshot_recorded(
+        instance_dir,
+        spawn_dir,
+        lineage,
+        launch,
+        window,
+        window_line,
+    )
+}
+
+/// The first snapshot of a start with no window step, its record chosen by `start_record` from
+/// what its read found and what it recovered.
+fn first_snapshot_read(
+    instance_dir: &Path,
+    spawn_dir: &Path,
+    read: Option<Window>,
+    recovered: Option<&Recovered>,
+) -> InstanceSnapshot {
+    let (window, window_line) = start_record(read, recovered);
+    first_snapshot_recorded(
+        instance_dir,
+        spawn_dir,
+        Lineage::default(),
+        run::launch::compiled(),
+        window,
+        window_line,
+    )
+}
+
+fn first_snapshot_recorded(
+    instance_dir: &Path,
+    spawn_dir: &Path,
+    lineage: Lineage,
+    launch: Pair,
+    window: Option<Window>,
+    window_line: bool,
+) -> InstanceSnapshot {
     let name = ViolaName::try_new("builder".to_owned()).expect("valid");
     let pinned = Pinned {
         key: "k".to_owned(),
@@ -609,6 +647,7 @@ fn first_snapshot_opened(
             lineage,
             launch,
             window,
+            window_line,
         },
     )
     .expect("the start state");
@@ -617,6 +656,83 @@ fn first_snapshot_opened(
         Some(returned.clone())
     );
     returned
+}
+
+fn unplaced_on(workspace: i32) -> Window {
+    Window {
+        address: Some("0x555aa16bde50".to_owned()),
+        workspace: Some(workspace),
+        placement: "unplaced".to_owned(),
+        origin: "cli".to_owned(),
+    }
+}
+
+/// A real snapshot an earlier start wrote, its window unplaced on `workspace`.
+fn recovered_on(dir: &Path, workspace: i32) -> Recovered {
+    let snapshot = first_snapshot_read(dir, dir, Some(unplaced_on(workspace)), None);
+    Recovered::Snapshot(Box::new(snapshot))
+}
+
+fn kinds_in(instance_dir: &Path) -> Vec<Value> {
+    events_in(instance_dir)
+        .iter()
+        .map(|e| e["kind"].clone())
+        .collect()
+}
+
+#[test]
+fn first_snapshot_records_the_window_a_start_read() {
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let instance_dir = tmp.path().join("instance");
+    let snapshot = first_snapshot_read(&instance_dir, tmp.path(), Some(unplaced_on(4)), None);
+    assert_eq!(snapshot.window, Some(unplaced_on(4)));
+    let events = events_in(&instance_dir);
+    assert_eq!(
+        kinds_in(&instance_dir),
+        ["wheel", "lineage", "launch", "window"]
+    );
+    assert_eq!(
+        events[3]["data"],
+        json!({"address": "0x555aa16bde50", "workspace": 4, "placement": "unplaced",
+            "origin": "cli"})
+    );
+}
+
+#[test]
+fn first_snapshot_keeps_the_recorded_window_when_a_start_reads_nothing() {
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let recovered = recovered_on(&tmp.path().join("earlier"), 7);
+    let instance_dir = tmp.path().join("instance");
+    let snapshot = first_snapshot_read(&instance_dir, tmp.path(), None, Some(&recovered));
+    assert_eq!(snapshot.window, Some(unplaced_on(7)));
+}
+
+#[test]
+fn first_snapshot_writes_no_window_line_when_a_start_reads_nothing() {
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let recovered = recovered_on(&tmp.path().join("earlier"), 7);
+    let instance_dir = tmp.path().join("instance");
+    first_snapshot_read(&instance_dir, tmp.path(), None, Some(&recovered));
+    assert_eq!(kinds_in(&instance_dir), ["wheel", "lineage", "launch"]);
+    let fresh = tmp.path().join("fresh");
+    first_snapshot_read(&fresh, tmp.path(), None, None);
+    assert_eq!(kinds_in(&fresh), ["wheel", "lineage", "launch"]);
+}
+
+#[test]
+fn first_snapshot_carries_no_window_from_a_replay() {
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let replayed = Recovered::Replayed {
+        cause: viola_state::replay::ReplayCause::Unreadable,
+        state: Box::new(viola_state::replay::Replayed {
+            window: Some(unplaced_on(7)),
+            ..Default::default()
+        }),
+    };
+    let instance_dir = tmp.path().join("instance");
+    let snapshot = first_snapshot_read(&instance_dir, tmp.path(), None, Some(&replayed));
+    assert_eq!(snapshot.window, None);
+    assert_eq!(kinds_in(&instance_dir), ["wheel", "lineage", "launch"]);
 }
 
 #[derive(clap::Parser)]
@@ -663,6 +779,8 @@ fn start_opens_the_scenario_one_spans_under_run_start() {
         lineage: Lineage::default(),
         given: (None, None),
         window: None,
+        // No compositor read from a unit test: the runner's PATH may hold the host's hyprctl.
+        window_read: |_, _, _| None,
     };
     let exe = std::fs::read(std::env::current_exe().expect("exe")).expect("exe bytes");
     let (started, spans) = capture_spans(|| start(&tmp.path().join("home"), &launch, &[], &exe));

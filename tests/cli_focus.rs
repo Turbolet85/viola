@@ -331,7 +331,10 @@ fn focus_of_an_opened_session_raises_its_recorded_window() {
 #[test]
 fn focus_of_a_hand_started_session_finds_its_window_by_ancestry() {
     let case = Case::new(Hyprctl::Mode("terminal"));
+    // A start whose own window read finds nothing records no window, so focus takes ancestry.
+    case.set_mode("absent");
     let _terminal = case.hand_started("hand");
+    case.set_mode("terminal");
     let snapshot = support::home::snapshot_data(&case.instance_dir("hand")).expect("snapshot");
     assert!(
         snapshot.get("window").is_none_or(Value::is_null),

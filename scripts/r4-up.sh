@@ -176,9 +176,9 @@ board_json() {
 }
 
 # R4b's reading of <home>, shared by both after arms; it reads and starts nothing else.
-# live: the board's live items. w: the live instances whose window line before their newest one
-# recorded a workspace; p: those of them whose newest window line reads placed on that same
-# workspace. order: over each live child whose recorded parent is live, parents-first when every
+# live: the board's live items. w: every live instance, a hand-started root among them; p: those
+# whose newest window line reads placed on the workspace an earlier window line recorded (an
+# instance with no earlier workspace reads unplaced and fails p). order: over each live child whose recorded parent is live, parents-first when every
 # parent's newest window line is earlier than its child's, child-first when one is not, unread with
 # no such edge. gone: the board's items not live, plus the gone instances `viola up`'s own rule
 # still owes back, as one `up --dry-run --json` over <home> reads them through the board read
@@ -186,7 +186,7 @@ board_json() {
 # cwd-missing, session-live). resumed: the live instances whose two newest session-start lines
 # both stand, carry one session id, and the newer of which is after this boot; counts only.
 read_after() {
-    local h=$1 board name reading was_set was_placed newest parent_name kid owed resumed
+    local h=$1 board name reading was_placed newest parent_name kid owed resumed
     local -A newest_of=()
     board=$(board_json) || board=
     after_live=0
@@ -204,6 +204,7 @@ read_after() {
     while IFS= read -r name; do
         case "$name" in '' | */* | .*) continue ;; esac
         after_live=$((after_live + 1))
+        after_with=$((after_with + 1))
         resumed=$(jq -n -r -R --argjson boot "$btime" '
             [inputs | fromjson? | select(type == "object" and .kind == "session-start")] as $s
             | ($s | length) as $n
@@ -218,13 +219,12 @@ read_after() {
         reading=$(jq -n -r -R '
             [inputs | fromjson? | select(type == "object" and .kind == "window")] as $w
             | ($w | length) as $n
-            | if $n == 0 then "0 0 -"
+            | if $n == 0 then "0 -"
               else $w[$n - 1] as $new
               | (if $n >= 2 then ($w[$n - 2].data.workspace // null) else null end) as $was
-              | "\(if $was != null then 1 else 0 end) \(if $was != null and $new.data.placement == "placed" and $new.data.workspace == $was then 1 else 0 end) \($new.ts // "-")"
-              end' "$h/instances/$name/events.ndjson" 2>/dev/null) || reading="0 0 -"
-        read -r was_set was_placed newest <<<"$reading"
-        [ "$was_set" = 1 ] && after_with=$((after_with + 1))
+              | "\(if $was != null and $new.data.placement == "placed" and $new.data.workspace == $was then 1 else 0 end) \($new.ts // "-")"
+              end' "$h/instances/$name/events.ndjson" 2>/dev/null) || reading="0 -"
+        read -r was_placed newest <<<"$reading"
         [ "$was_placed" = 1 ] && after_placed=$((after_placed + 1))
         newest_of[$name]=${newest:--}
     done < <(jq -r '.ok.items[]? | select(.liveness == "live") | .name' <<<"$board" 2>/dev/null)
@@ -451,7 +451,8 @@ if [ -n "$rehearse" ]; then
     done
     mkdir -p -m 0700 "$bin/hyprctl-set"
     cp -- "$repo"/fixtures/hyprland/0.56.2/*.json "$bin/hyprctl-set/" || refuse no-hyprctl
-    for ws in "$ws_parent" "$ws_child"; do
+    # 2 as well: the fake lists every window there, so a hand-started root records it at start.
+    for ws in "$ws_parent" "$ws_child" 2; do
         sed "s/workspace = 1,/workspace = $ws,/" \
             "$repo/fixtures/hyprland/0.56.2/MoveToWorkspace.recorded-1.json" \
             >"$bin/hyprctl-set/MoveToWorkspace.rehearse-$ws.json"

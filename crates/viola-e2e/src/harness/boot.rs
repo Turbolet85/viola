@@ -236,6 +236,7 @@ fn start(opts: &BootOptions) -> Result<Outcome, HarnessError> {
         exe(&opts.bin_dir, "viola-fake-agent"),
         exe(&session_bin, "claude"),
     )?;
+    plant_compositor(&session_bin, &opts.bin_dir, &opts.ws.root)?;
     // The stamp reads `claude agents --json` through this copy (verify's Run B), so the mode is
     // written only once the home is stamped: until then the absent file answers `recorded`.
     let _ = fs::remove_file(session_bin.join(AGENTS_MODE_FILE));
@@ -586,7 +587,31 @@ pub fn wait_ready(
     }
 }
 
-/// The per-child `PATH`: the session's `claude` copy first (never `set_var`).
+/// The stand-in compositor in the session bin, beside its `claude`: the fake agent as `hyprctl`,
+/// its `hyprctl-mode` reading `absent` (the recorded no-instance reply, whatever the request) and
+/// the recorded set beside it where the workspace holds one (a set absent, the stand-in answers
+/// nothing, so it reads nothing too), so a booted start's own window read reaches no real
+/// compositor and reads nothing. Every file stands before any child of the session starts.
+fn plant_compositor(session_bin: &Path, bin_dir: &Path, root: &Path) -> Result<(), HarnessError> {
+    let set = session_bin.join("hyprctl-set");
+    fs::create_dir_all(&set)?;
+    let recorded = root.join("fixtures").join("hyprland").join("0.56.2");
+    for fixture in fs::read_dir(recorded).into_iter().flatten() {
+        let fixture = fixture?.path();
+        if let Some(name) = fixture.file_name() {
+            fs::copy(&fixture, set.join(name))?;
+        }
+    }
+    fs::write(session_bin.join("hyprctl-mode"), "absent")?;
+    fs::copy(
+        exe(bin_dir, "viola-fake-agent"),
+        exe(session_bin, "hyprctl"),
+    )?;
+    Ok(())
+}
+
+/// The per-child `PATH`: the session's `claude` copy and its stand-in compositor first (never
+/// `set_var`).
 pub fn session_path(session_bin: &Path) -> OsString {
     let inherited = std::env::var_os("PATH").unwrap_or_default();
     let dirs = std::iter::once(session_bin.to_path_buf()).chain(std::env::split_paths(&inherited));

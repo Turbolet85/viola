@@ -202,6 +202,7 @@ fn preflight(home: &Path, args: AdoptArgs) -> anyhow::Result<Result<Launch, Star
         lineage,
         given: (args.model, args.effort),
         window: None,
+        window_read: crate::run::window::start_window,
     }))
 }
 

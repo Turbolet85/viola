@@ -387,6 +387,7 @@ fn diag_lines_from_real_runs_validate(
         assert_eq!(violations(&schema, label, lines), Vec::<String>::new());
     }
     // Each run's four, two and five lines plus its version-probe start and exit and its
-    // trust-record line.
-    assert_eq!(seen, 7 + 5 + 8);
+    // trust-record line, and each start's window read of its stand-in compositor, one
+    // `hyprctl-probe` start and exit (the missing program fails at its spawn, after the read).
+    assert_eq!(seen, 9 + 7 + 10);
 }

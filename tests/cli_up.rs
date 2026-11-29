@@ -72,6 +72,12 @@ impl Case {
             moved.replace("workspace = 1,", "workspace = 3,"),
         )
         .expect("the workspace-3 move");
+        // And at workspace 2, the one `terminal` mode lists the stand-in's window on.
+        fs::write(
+            set.join("MoveToWorkspace.synthetic-2.json"),
+            moved.replace("workspace = 1,", "workspace = 2,"),
+        )
+        .expect("the workspace-2 move");
         fs::write(bin.join("hyprctl-mode"), "terminal").expect("the hyprctl mode");
         fs::write(bin.join("agents-mode"), "malformed").expect("the agents mode");
         let fixtures = workspace_path("fixtures/claude");
@@ -142,7 +148,9 @@ impl Case {
         });
     }
 
-    /// `viola run <name> -- claude` in a stand-in terminal the case spawns itself: no window step.
+    /// `viola run <name> -- claude` in a stand-in terminal the case spawns itself: no window step,
+    /// its start's own read finding that terminal's window (the fake's `terminal` mode lists it on
+    /// workspace 2).
     fn hand_start(&self, name: &str) {
         let mut working = std::ffi::OsString::from("--working-directory=");
         working.push(&self.work);
@@ -163,10 +171,17 @@ impl Case {
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null());
+        let starts = |lines: &[Value]| {
+            lines
+                .iter()
+                .filter(|l| l["kind"] == "session-start")
+                .count()
+        };
+        let before = starts(&self.events(name));
         // The stand-in outlives this handle; the case's `Terminals` guard ends it.
         drop(foot.spawn().expect("the stand-in terminal"));
         wait_events(&self.instance_dir(name), "the session start", |lines| {
-            lines.iter().any(|l| l["kind"] == "session-start")
+            starts(lines) > before
         });
     }
 
@@ -473,24 +488,72 @@ fn up_moves_each_window_to_its_recorded_workspace() {
     case.assert_lines_schema_valid();
 }
 
-#[test]
-fn up_opens_a_hand_started_instance_unplaced() {
-    let case = Case::new();
-    let _terminals = Terminals(case.bin.clone());
-    case.hand_start("hand");
-    assert!(
-        snapshot_data(&case.instance_dir("hand")).expect("the snapshot")["window"].is_null(),
-        "a hand start records no window"
-    );
+fn window_lines(case: &Case, name: &str) -> usize {
+    case.events(name)
+        .iter()
+        .filter(|e| e["kind"] == "window")
+        .count()
+}
+
+/// The one move `up` asks of a window it returns to workspace 2.
+fn move_to_two() -> Vec<String> {
+    vec![
+        "dispatch".to_owned(),
+        format!("hl.dsp.window.move({{ workspace = 2, window = \"address:{ADDRESS}\" }})"),
+    ]
+}
+
+/// `viola up` after a reboot over `hand` alone: back on workspace 2, placed, by one move.
+fn assert_up_returns_hand_to_two(case: &Case) {
     case.rebooted(&["hand"]);
     let asked = case.moves().len();
     let ran = case.ran(&["up"]);
     assert_eq!(ran.code, Some(0), "stderr {}", ran.stderr);
-    assert_eq!(ran.stdout, "hand  live  unplaced\n");
-    assert_eq!(case.moves().len(), asked, "a hand-started window was moved");
+    assert_eq!(ran.stdout, "hand  live  placed\n");
+    let moved = [move_to_two()];
+    assert_eq!(case.moves()[asked..], moved);
     let window = &snapshot_data(&case.instance_dir("hand")).expect("the snapshot")["window"];
-    assert_eq!(window["placement"], "unplaced");
-    assert_eq!(window["origin"], "cli");
+    assert_eq!(
+        *window,
+        json!({"address": ADDRESS, "workspace": 2, "placement": "placed", "origin": "cli"})
+    );
+}
+
+#[test]
+fn up_returns_a_hand_started_instance_to_its_start_workspace() {
+    let case = Case::new();
+    let _terminals = Terminals(case.bin.clone());
+    case.hand_start("hand");
+    assert_eq!(
+        snapshot_data(&case.instance_dir("hand")).expect("the snapshot")["window"],
+        json!({"address": ADDRESS, "workspace": 2, "placement": "unplaced", "origin": "cli"})
+    );
+    assert_eq!(window_lines(&case, "hand"), 1);
+    assert_up_returns_hand_to_two(&case);
+    case.assert_lines_schema_valid();
+}
+
+/// A later start that reads no window (its `hyprctl` answering the recorded no-instance reply)
+/// keeps the workspace the earlier start recorded and writes no `window` line of its own.
+#[test]
+fn up_returns_a_root_to_the_workspace_an_unread_start_kept() {
+    let case = Case::new();
+    let _terminals = Terminals(case.bin.clone());
+    case.hand_start("hand");
+    case.kill("hand");
+    fs::write(case.bin.join("hyprctl-mode"), "absent").expect("the absent mode");
+    case.hand_start("hand");
+    assert_eq!(
+        snapshot_data(&case.instance_dir("hand")).expect("the snapshot")["window"],
+        json!({"address": ADDRESS, "workspace": 2, "placement": "unplaced", "origin": "cli"})
+    );
+    assert_eq!(
+        window_lines(&case, "hand"),
+        1,
+        "the unread start wrote a line"
+    );
+    fs::write(case.bin.join("hyprctl-mode"), "terminal").expect("the terminal mode");
+    assert_up_returns_hand_to_two(&case);
     case.assert_lines_schema_valid();
 }
 

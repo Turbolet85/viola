@@ -1129,6 +1129,16 @@ impl Session {
     }
 }
 
+/// A rehearsal's child takes the stand-in compositor first on its `PATH`, planted from its fake
+/// agent; a live start keeps the host's compositor, live by design and started by hand.
+fn rehearsed_env(plan: &Plan, scratch: &Scratch, env: &mut Vec<(OsString, OsString)>) {
+    if plan.live {
+        return;
+    }
+    let dir = isolate::plant_stand_in(&scratch.root, &plan.program).ok();
+    isolate::stand_in_first(env, dir.as_deref());
+}
+
 /// Runs the child and its arm; the child's session id when a wrapped arm learned one.
 fn run_child(
     plan: &Plan,
@@ -1138,11 +1148,12 @@ fn run_child(
     sandbox: Option<&Path>,
     summary: &mut Summary,
 ) -> Option<String> {
-    let env = if plan.arm == Arm::VH {
+    let mut env = if plan.arm == Arm::VH {
         isolate::child_env_real(plan.cli_dir.as_deref(), run)
     } else {
         isolate::child_env(plan.cli_dir.as_deref(), &scratch.config, run)
     };
+    rehearsed_env(plan, scratch, &mut env);
     if plan.arm == Arm::MT {
         arm_mt(plan, run, scratch, &env, summary);
         return None;
@@ -1364,7 +1375,8 @@ fn run_ts(
         "viola-build",
         fs::read(viola).map_or_else(|_| "unread".to_owned(), |b| content_key(&b)),
     );
-    let env = isolate::child_env(plan.cli_dir.as_deref(), &scratch.config, run);
+    let mut env = isolate::child_env(plan.cli_dir.as_deref(), &scratch.config, run);
+    rehearsed_env(plan, scratch, &mut env);
     let child_args = substituted(&plan.child_args, scratch);
     let mut args: Vec<OsString> = vec![
         "--home".into(),

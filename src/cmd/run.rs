@@ -271,7 +271,14 @@ pub(super) struct Launch {
     pub(super) given: (Option<String>, Option<String>),
     /// What `viola open` asked of this start's window; `None` runs no window step.
     pub(super) window: Option<WindowAsk>,
+    /// The start's own window read when no window step runs: `run::window::start_window` for
+    /// every product start.
+    pub(super) window_read: WindowRead,
 }
+
+/// A start's read-only read of its own window: the child's lookup directory, the R8 strip, the
+/// origin word.
+pub(super) type WindowRead = fn(&Path, &StripPlan, &str) -> Option<Window>;
 
 /// Who asked for the window, self-reported, and the workspace it goes to when one was chosen.
 pub(crate) struct WindowAsk {
@@ -305,6 +312,7 @@ pub(crate) fn run(home: &Path, args: RunArgs) -> anyhow::Result<ExitCode> {
             origin,
             place: args.place,
         }),
+        window_read: run::window::start_window,
     };
     match start(home, &launch, &persistent, &exe)? {
         Started::Launched(launched) => pump_child(*launched),
@@ -490,10 +498,18 @@ pub(super) fn start(
     };
     let cli_verified = gate.cli_verified;
     trust_record::trust_folder(cli_verified, &strip, &launch.spawn_dir);
-    let window = launch
-        .window
-        .as_ref()
-        .map(|ask| run::window::open_window(ask, &cwd, &strip));
+    let (window, window_line) = match launch.window.as_ref() {
+        Some(ask) => (Some(run::window::open_window(ask, &cwd, &strip)), true),
+        None => {
+            let origin = if super::client::own_name().is_some() {
+                "agent"
+            } else {
+                "cli"
+            };
+            let read = (launch.window_read)(&cwd, &strip, origin);
+            start_record(read, recovered.as_ref())
+        }
+    };
     let wheel = Arc::new(WheelSlot::default());
     let snapshots = Arc::new(Snapshots::new(instance_dir.clone()));
     let (hold, rejections) = run::dialog::read_hold(&home);
@@ -578,6 +594,7 @@ pub(super) fn start(
             lineage: launch.lineage.clone(),
             launch: pair.clone(),
             window,
+            window_line,
         },
     )?;
     let child = run::child_launch(
@@ -730,12 +747,33 @@ struct Recorded<'a> {
     lineage: Lineage,
     launch: Pair,
     window: Option<Window>,
+    /// Whether the start's own step or read gave `window`, so its `window` line is written; a
+    /// record carried from the recovered snapshot writes none.
+    window_line: bool,
+}
+
+/// The window record of a start with no window step, and whether its `window` line is written:
+/// what its own read found, with its line; else the record of a REAL recovered snapshot, kept with
+/// no line; a replayed or absent snapshot carries none.
+fn start_record(read: Option<Window>, recovered: Option<&Recovered>) -> (Option<Window>, bool) {
+    match read {
+        Some(window) => (Some(window), true),
+        None => (kept_window(recovered), false),
+    }
+}
+
+fn kept_window(recovered: Option<&Recovered>) -> Option<Window> {
+    match recovered {
+        Some(Recovered::Snapshot(snapshot)) => snapshot.window.clone(),
+        _ => None,
+    }
 }
 
 /// The first snapshot (with the endpoint, the version gate's reading, the restored link set, the
 /// child's spawn directory when it is valid UTF-8, the launch's lineage and its pair), the
 /// heartbeat and its thread, then the start's `wheel` event, its `lineage` event, its `launch`
-/// event and, for an opened start, its `window` event; the returned guard keeps the heartbeat
+/// event and, for a start whose step or read gave its window, its `window` event; the returned
+/// guard keeps the heartbeat
 /// running.
 fn start_state(
     name: &ViolaName,
@@ -784,7 +822,7 @@ fn start_state(
         workspace,
         placement,
         origin,
-    }) = recorded.window
+    }) = recorded.window.filter(|_| recorded.window_line)
     {
         let data = json!({"address": address, "workspace": workspace, "placement": placement,
             "origin": origin});

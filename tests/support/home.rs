@@ -1258,7 +1258,14 @@ pub fn claude_dir(scratch: &Path) -> PathBuf {
             fs::copy(fake::FAKE, &claude).expect("claude copy");
         }
     }
+    fake::plant_compositor(&dir);
     dir
+}
+
+/// This process's `PATH` with the shared stand-in compositor first: the `PATH` a test start takes
+/// when its caller names none, so no start reaches the host's `hyprctl`.
+pub fn stand_in_path() -> String {
+    path_with(&fake::compositor_dir())
 }
 
 /// This process's `PATH` with `dir` first, for one child (`Command::env`, never `set_var`).

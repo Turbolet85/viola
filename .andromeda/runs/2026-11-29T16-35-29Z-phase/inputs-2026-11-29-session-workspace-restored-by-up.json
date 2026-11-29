@@ -1,0 +1,206 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-29T16:36:32Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-29-session-workspace-restored-by-up",
+"--source",
+"~/dev/projects/additional/viola-overseer/phase-window-place-directive.md",
+"--kind",
+"relay",
+"--why",
+"the overseer phase directive for this take-up: measurements first at P3, the operator forks to founder-forks.md, stop at P3 end",
+"--step",
+"phase:P1",
+"--run-dir",
+".andromeda/runs/2026-11-29T16-35-29Z-phase",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I1 · copy no-repo · ../additional/viola-overseer/phase-window-place-directive.md",
+"cite: inputs#I1"
+],
+"stderr": null,
+"wrote": [
+"inputs/.gitattributes",
+"inputs/I1-phase-window-place-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I1",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/phase-window-place-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "17e6257c46648ddb6a8fbd6456f368c137b7df393edb67621cd76fb8436d6f73",
+"copy": "I1-phase-window-place-directive.md.txt",
+"link": false,
+"read_at": "2026-11-29T16:36:31Z",
+"step": "phase:P1",
+"why": "the overseer phase directive for this take-up: measurements first at P3, the operator forks to founder-forks.md, stop at P3 end"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-29T16:36:32Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-29-session-workspace-restored-by-up",
+"--source",
+"~/dev/projects/additional/viola-overseer/window-place-route-adaptation.md",
+"--kind",
+"relay",
+"--why",
+"the route adaptation relay that minted this entry: R4b red on placed alone, the operator answer to mend in 0.2.0",
+"--step",
+"phase:P1",
+"--run-dir",
+".andromeda/runs/2026-11-29T16-35-29Z-phase",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I2 · copy no-repo · ../additional/viola-overseer/window-place-route-adaptation.md",
+"cite: inputs#I2"
+],
+"stderr": null,
+"wrote": [
+"inputs/I2-window-place-route-adaptation.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I2",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/window-place-route-adaptation.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "9f91fe6471dc03d6b015eec1670a214f58a820cbde5ba768ab9ec37fdb908c4b",
+"copy": "I2-window-place-route-adaptation.md.txt",
+"link": false,
+"read_at": "2026-11-29T16:36:32Z",
+"step": "phase:P1",
+"why": "the route adaptation relay that minted this entry: R4b red on placed alone, the operator answer to mend in 0.2.0"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-29T17:15:35Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-29-session-workspace-restored-by-up",
+"--source",
+"~/dev/projects/additional/viola-overseer/relay-window-place-p3.md",
+"--kind",
+"relay",
+"--why",
+"the operator own answers to F1-F3 (start workspace; run reads read-only; as today) and the overseer technical answers T1-T5",
+"--step",
+"phase:P4",
+"--run-dir",
+".andromeda/runs/2026-11-29T16-35-29Z-phase",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I3 · copy no-repo · ../additional/viola-overseer/relay-window-place-p3.md",
+"cite: inputs#I3"
+],
+"stderr": null,
+"wrote": [
+"inputs/I3-relay-window-place-p3.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I3",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/relay-window-place-p3.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "23e8efd4cad7bb266ac768ae259d8bd50bb9c8af3b342017340f57d556107347",
+"copy": "I3-relay-window-place-p3.md.txt",
+"link": false,
+"read_at": "2026-11-29T17:15:35Z",
+"step": "phase:P4",
+"why": "the operator own answers to F1-F3 (start workspace; run reads read-only; as today) and the overseer technical answers T1-T5"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-29T17:24:52Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-11-29-session-workspace-restored-by-up",
+"--run-dir",
+".andromeda/runs/2026-11-29T16-35-29Z-phase",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-window-place-directive.md",
+"I1 cited scope.md:4 · scope.md:90 · research.md:12 · research.md:37 · plan.md:18 · plan.md:38 · plan.md:166 · plan.md:204 · plan.md:386 · plan.md:393 · plan.md:425 · plan.md:430",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/window-place-route-adaptation.md",
+"I2 cited scope.md:5 · research.md:13 · plan.md:393",
+"I3 unchanged · copy no-repo · ../additional/viola-overseer/relay-window-place-p3.md",
+"I3 cited research.md:182 · plan.md:9 · plan.md:20 · plan.md:31 · plan.md:167 · plan.md:176 · plan.md:369 · plan.md:393 · plan.md:413 · plan.md:440",
+"inputs: 3 entries — unchanged 3 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 0 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 3,
+"counts": {
+"unchanged": 3,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 0
+},
+"uncited": 0,
+"unparsed": 0
+}
+}
+]

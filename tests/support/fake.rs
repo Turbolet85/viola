@@ -84,6 +84,64 @@ pub fn hyprctl_bin(scratch: &Path, mode: Option<&str>, set: &[PathBuf]) -> PathB
     hyprctl
 }
 
+/// The recorded Hyprland reply set the stand-in compositor answers from.
+fn hyprland_set() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/hyprland/0.56.2")
+}
+
+/// The stand-in compositor planted in `dir`: the fake agent as `hyprctl`, its `hyprctl-mode`
+/// reading `absent` (the recorded no-instance reply, whatever the request) and the recorded set
+/// beside it, so a start's own window read reaches no real compositor and reads nothing. A `dir`
+/// already holding a `hyprctl` is left as found: a test that planted another mode keeps it.
+pub fn plant_compositor(dir: &Path) {
+    let hyprctl = dir.join("hyprctl");
+    if hyprctl.is_file() {
+        return;
+    }
+    let set = dir.join("hyprctl-set");
+    fs::create_dir_all(&set).expect("the stand-in set dir");
+    for fixture in fs::read_dir(hyprland_set()).expect("the recorded Hyprland set") {
+        let fixture = fixture.expect("a fixture").path();
+        let name = fixture.file_name().expect("a fixture file name");
+        fs::copy(&fixture, set.join(name)).expect("the stand-in fixture copy");
+    }
+    fs::write(dir.join("hyprctl-mode"), "absent").expect("the stand-in mode");
+    if fs::hard_link(FAKE, &hyprctl).is_err() {
+        fs::copy(FAKE, &hyprctl).expect("the stand-in hyprctl copy");
+    }
+}
+
+/// One shared directory holding the stand-in compositor alone, under this build's target tmp dir
+/// (the fake agent's own volume, so the `hyprctl` is a hard link): put first on every inherited
+/// `PATH` a test start takes, so no start reaches the host's `hyprctl`. Built whole in a private
+/// sibling and renamed into place, so no child ever sees it half-planted; keyed by the fake agent's
+/// size and modification time, so a rebuilt fake agent gets a fresh one.
+pub fn compositor_dir() -> PathBuf {
+    let meta = fs::metadata(FAKE).expect("the fake agent");
+    let stamp = meta
+        .modified()
+        .ok()
+        .and_then(|at| at.duration_since(std::time::UNIX_EPOCH).ok())
+        .map_or(0, |at| at.as_nanos());
+    let base = Path::new(env!("CARGO_TARGET_TMPDIR"));
+    let dir = base.join(format!("compositor-{}-{stamp}", meta.len()));
+    if !dir.join("hyprctl").is_file() {
+        let building = base.join(format!(
+            "compositor-building-{}-{:?}",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        let _ = fs::remove_dir_all(&building);
+        fs::create_dir_all(&building).expect("the stand-in build dir");
+        plant_compositor(&building);
+        if fs::rename(&building, &dir).is_err() {
+            let _ = fs::remove_dir_all(&building);
+        }
+    }
+    assert!(dir.join("hyprctl").is_file(), "the stand-in compositor");
+    dir
+}
+
 /// Releases one gated step: one more complete line in the control file.
 pub fn release(control: &Path) {
     if let Some(dir) = control.parent() {

@@ -1040,16 +1040,26 @@ fn revive_origin_moves_its_window_to_the_recorded_workspace(stamped_home: Stampe
     assert_eq!(third.stop().code(), Some(0));
 }
 
-/// Without `--origin` a revive runs no window step: no `window` line, nothing asked of Hyprland.
+/// Without `--origin` a revive runs no window step, only its start's read: the window of its
+/// terminal (this test process, in the wrapper's ancestry) recorded `unplaced` on the workspace it
+/// is listed on, and nothing dispatched to Hyprland. The origin word is the caller's own: `agent`
+/// under an inherited `VIOLA_NAME`, else `cli`.
 #[rstest]
-fn revive_without_origin_runs_no_window_step(stamped_home: StampedHome) {
+fn revive_without_origin_reads_its_window_and_moves_nothing(stamped_home: StampedHome) {
     let (stamped, dir, _) = stopped_life(stamped_home);
     let bin = plant_hyprctl(&stamped.home);
     let log = instance_dir(&stamped.home);
     let typed_in = made_dir(&stamped.home, "typed-in");
     let from = events(&log).len();
     let second = Wrapper::revive(stamped, "builder", &typed_in, &dir, &[]);
-    assert_eq!(revived_window(&log, from), None);
+    let window = revived_window(&log, from).expect("the start's window line");
+    assert_eq!(window["address"], WINDOW_ADDRESS);
+    assert_eq!(window["workspace"], 2);
+    assert_eq!(window["placement"], "unplaced");
+    assert!(
+        window["origin"] == "cli" || window["origin"] == "agent",
+        "{window}"
+    );
     assert!(!bin.join("hyprctl-asked").exists());
     assert_eq!(second.stop().code(), Some(0));
 }

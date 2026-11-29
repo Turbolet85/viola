@@ -38,6 +38,8 @@ pub fn tie(cmd: &mut Command) -> &mut Command {
 pub fn viola() -> Command {
     let mut cmd = Command::new(VIOLA);
     tie(&mut cmd);
+    // A caller's own `PATH` set after this one wins.
+    cmd.env("PATH", super::home::stand_in_path());
     cmd
 }
 
