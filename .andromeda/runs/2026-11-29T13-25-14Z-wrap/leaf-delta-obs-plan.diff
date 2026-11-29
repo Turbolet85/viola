@@ -1,6 +1,0 @@
---- a/.andromeda/obs-plan.md
-+++ b/.andromeda/obs-plan.md
-@@ -417,2 +417,3 @@
- decision/appender-heals-torn-line · The appender heals a torn line — An append that finds the events log's last byte is not LF writes one LF and its line in a single write; the reader neither heals nor logs.
-+decision/child-exited-line-untraced · Child-exited line has no trace of its own — The child-exited line the wrapper appends once after the claude child's own clean exit read on its process handle is log-only product audit data: it opens no span, writes no process-log line and prints nothing. · provisional
- decision/claude-env-strip · CLAUDE environment strip — The child loses every inherited CLAUDE* name, matched exactly, except the persistent set kept in the claude_env_keep config key.

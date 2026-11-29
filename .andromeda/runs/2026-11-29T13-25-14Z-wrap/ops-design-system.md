@@ -1,2 +1,0 @@
-@none
-reason: the chunk adds the log-only `child-exited` kind, changes the gone reader and the unnamed `up`'s selection, and adds a test-only fake-agent option and rehearsal words (fct-ypmu4lz2, fct-uurwi76p); no CLI output wording, token or human surface changes (fct-ql2deurh: tokens n/a; contract/cli-verbs/up read and kept, fct-qu5wa36s), so `up` still acts on the whole fleet or the named instances and the server-verify-failed log code stands as written; no design-system row is made false or incomplete.

@@ -1,7 +1,0 @@
-[[pattern]]
-id = 'main-gone'
-regex = 'session-end after|ended on purpose|no session-end|log.s end|older than the host boot'
-
-[[pattern]]
-id = 'main-kinds'
-regex = 'child-exited|wrapper appends \(`wheel`'

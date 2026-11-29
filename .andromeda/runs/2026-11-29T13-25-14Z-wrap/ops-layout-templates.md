@@ -1,2 +1,0 @@
-@none
-reason: The chunk changes which gone instances an unnamed viola up selects (a wrapper-written child-exited line in place of session-end, fct-ypmu4lz2) and adds a log-only event kind, but it adds or changes no CLI output wording, no refusal or hint, no verb, flag or surface (fct-ypmu4lz2, fct-uurwi76p, fct-wq5whigg); contract/cli-verbs/up was read and kept as it reads (fct-qu5wa36s), and decision/board-vs-strip still holds, as the unnamed up still re-opens the fleet and the named up the instances it names.
