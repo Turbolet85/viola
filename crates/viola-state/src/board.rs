@@ -426,14 +426,14 @@ fn replayed_item(name: &ViolaName, state: &Replayed, last_activity: Option<DateT
 }
 
 /// What the passes over a log found since the one from offset 0: its skip counts, the `ts` of its
-/// newest whole line that parses as RFC 3339, whether a `session-end` stands after the newest
-/// `session-start`, the offset the last pass ended at (an unterminated tail left to the next pass,
+/// newest whole line that parses as RFC 3339, whether the wrapper's `child-exited` record stands
+/// after the newest `session-start`, the offset the last pass ended at (an unterminated tail left to the next pass,
 /// its torn count held meanwhile), the bytes the last pass read and the log's inode.
 #[derive(Debug, Clone, Copy, Default)]
 struct LogPass {
     skipped: Skipped,
     newest: Option<DateTime<Utc>>,
-    ended: bool,
+    exited: bool,
     end: u64,
     torn_tail: bool,
     read: u64,
@@ -442,7 +442,7 @@ struct LogPass {
 
 /// One pass over the log from `from`, its findings added to `kept`'s (the pass that ended at
 /// `from`; none for a pass from 0). A log that cannot be read counts what it gave, and a pass that
-/// fails part way reads no `session-end` as standing.
+/// fails part way reads no `child-exited` as standing.
 fn log_pass(instance_dir: &Path, from: u64, kept: Option<&LogPass>) -> LogPass {
     let mut pass = kept.copied().unwrap_or_default();
     if pass.torn_tail {
@@ -471,8 +471,8 @@ fn log_pass(instance_dir: &Path, from: u64, kept: Option<&LogPass>) -> LogPass {
             pass.newest = Some(at.with_timezone(&Utc));
         }
         match line.value["kind"].as_str() {
-            Some(kind) if kind == EventKind::SessionStart.as_str() => pass.ended = false,
-            Some(kind) if kind == EventKind::SessionEnd.as_str() => pass.ended = true,
+            Some(kind) if kind == EventKind::SessionStart.as_str() => pass.exited = false,
+            Some(kind) if kind == EventKind::ChildExited.as_str() => pass.exited = true,
             _ => {}
         }
     }
@@ -480,7 +480,7 @@ fn log_pass(instance_dir: &Path, from: u64, kept: Option<&LogPass>) -> LogPass {
     pass.skipped.unknown_kinds += skipped.unknown_kinds;
     pass.skipped.unknown_fields += skipped.unknown_fields;
     pass.skipped.torn_lines += skipped.torn_lines;
-    pass.ended &= !failed;
+    pass.exited &= !failed;
     pass.end = lines.position();
     pass.read = pass.end.saturating_sub(from);
     pass.torn_tail = lines.torn_tail();
@@ -617,8 +617,8 @@ pub struct GoneInstance {
     pub name: ViolaName,
     pub dir: PathBuf,
     pub beat_before: bool,
-    /// The log holds a `session-end` after its newest `session-start`.
-    pub ended: bool,
+    /// The wrapper recorded its child's own clean exit after the newest `session-start`.
+    pub exited: bool,
     pub last_activity: Option<DateTime<Utc>>,
     /// The CLI version a real snapshot records.
     pub cli_version: Option<String>,
@@ -653,7 +653,7 @@ pub fn gone_instances<'a>(
                 name: read.name.clone(),
                 dir: dir.to_owned(),
                 beat_before: beat_before(dir, boot),
-                ended: read.log.ended,
+                exited: read.log.exited,
                 last_activity: read.log.newest,
                 cli_version,
                 parent: lineage.and_then(|lineage| lineage.parent.clone()),
@@ -1786,6 +1786,39 @@ mod tests {
         )
     }
 
+    /// Only the wrapper's `child-exited` record after the newest `session-start` reads as exited; a
+    /// `session-end` alone (a host shutdown's shape) never does.
+    #[rstest::rstest]
+    #[case::a_session_end_alone(&["session-start", "session-end"], false)]
+    #[case::an_exit_after_the_start(&["session-start", "child-exited"], true)]
+    #[case::a_later_start(&["session-start", "child-exited", "session-start"], false)]
+    #[case::no_start_and_an_exit(&["child-exited"], true)]
+    #[case::the_exit_shape(&["session-start", "session-end", "child-exited"], true)]
+    #[case::the_shutdown_shape(&["session-start", "prompt-submitted", "session-end"], false)]
+    #[case::no_line(&[], false)]
+    fn log_pass_reads_a_child_exit_after_the_newest_start(
+        #[case] kinds: &[&str],
+        #[case] exited: bool,
+    ) {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let home = home(&tmp);
+        let dir = instance(&home, "builder");
+        let data = |kind: EventKind| match kind {
+            EventKind::SessionStart => json!({"cause": "startup", "agent_session_id": "s-1"}),
+            EventKind::PromptSubmitted => json!({"text": "hi", "origin": "human"}),
+            _ => json!({}),
+        };
+        let lines: Vec<(EventKind, Value)> = kinds
+            .iter()
+            .map(|word| {
+                let kind = EventKind::from_name(word).expect("a kind");
+                (kind, data(kind))
+            })
+            .collect();
+        log(&dir, &lines);
+        assert_eq!(log_pass(&dir, 0, None).exited, exited, "{kinds:?}");
+    }
+
     #[test]
     fn log_pass_from_a_kept_offset_reads_only_the_grown_line() {
         let tmp = tempfile::tempdir().expect("tempdir");
@@ -1858,15 +1891,16 @@ mod tests {
             EventKind::SessionStart,
             json!({"cause": "startup", "agent_session_id": "s-1"}),
         );
-        let ended = booted(&home, "ended", &gone);
+        let exited = booted(&home, "exited", &gone);
         log(
-            &ended,
+            &exited,
             &[
                 start.clone(),
-                (EventKind::SessionEnd, json!({"cause": "exit"})),
+                (EventKind::SessionEnd, json!({})),
+                (EventKind::ChildExited, json!({})),
             ],
         );
-        set_beat(&ended, SystemTime::UNIX_EPOCH + Duration::from_secs(1_000));
+        set_beat(&exited, SystemTime::UNIX_EPOCH + Duration::from_secs(1_000));
         let open = booted(&home, "open", &gone);
         log(&open, std::slice::from_ref(&start));
         let scan = scanned(&home);
@@ -1885,10 +1919,10 @@ mod tests {
         );
         let flags: Vec<(&str, bool, bool)> = listed
             .iter()
-            .map(|gone| (gone.name.as_ref(), gone.beat_before, gone.ended))
+            .map(|gone| (gone.name.as_ref(), gone.beat_before, gone.exited))
             .collect();
-        assert_eq!(flags, [("ended", true, true), ("open", false, false)]);
-        assert_eq!(listed[0].dir, ended);
+        assert_eq!(flags, [("exited", true, true), ("open", false, false)]);
+        assert_eq!(listed[0].dir, exited);
         assert_eq!(listed[0].cli_version.as_deref(), Some("2.1.332"));
         assert_eq!(listed[0].last_activity, Some(logged_at()));
         assert_eq!(listed[1].cwd.as_deref(), Some("/work/secret-cwd"));

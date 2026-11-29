@@ -114,6 +114,16 @@ fn opts_parse_reads_the_stop_reading_flag() {
 }
 
 #[test]
+fn opts_parse_session_end_on_term_bounds_an_ended_input_at_twelve_seconds() {
+    let o = Opts::parse(&args(&["--session-end-on-term"]));
+    assert!(o.session_end_on_term);
+    assert_eq!(o.term_wait(), Some(Duration::from_secs(12)));
+    let bare = Opts::parse(&args(&["--exit-no-eof", "--screens"]));
+    assert!(!bare.session_end_on_term, "off by default");
+    assert_eq!(bare.term_wait(), None);
+}
+
+#[test]
 fn opts_parse_resume_absent() {
     let o = Opts::parse(&args(&["--resume-absent", "--resume", "s-1"]));
     assert!(o.resume_absent);

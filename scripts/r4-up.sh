@@ -22,8 +22,12 @@
 # root, which holds only an empty no-claude dir and a scratch HOME for the board read.
 #
 # after --rehearse plants the R4a rehearsal's fleet over the stand-ins (workspaces 7 and 8), ends
-# it as a reboot would, runs the ONE `viola up` itself, then makes the same reading of the scratch
-# home before it closes every window it opened.
+# it as a host shutdown does, runs the ONE `viola up` itself, then makes the same reading of the
+# scratch home before it closes every window it opened. A shutdown's measured order ends each
+# instance (both phases): its wrapper TERMed and gone first, writing no line; then its stand-in
+# agent (run with --session-end-on-term, so the hangup left by its wrapper does not end it) TERMed,
+# firing its recorded SessionEnd, which the hook appends directly, its channel gone; then its beat
+# set before this boot.
 #
 # plant refuses as its first act: a planted real pair needs a credential, which is never copied.
 #
@@ -302,9 +306,14 @@ end_pid() {
 # Ends the window of <name>: its wrapper by the pid its snapshot records, else its terminal found
 # by its app-id.
 close_instance() {
-    local pid
+    local pid agent_pid
     if pid=$(wrapper_of "$1"); then
+        # The stand-in outlives its wrapper's hangup under --session-end-on-term: ended after it.
+        agent_pid=$(agent_of "$1")
         end_pid "$pid"
+        if [ -n "$agent_pid" ]; then
+            end_pid "$agent_pid"
+        fi
         return 0
     fi
     for pid in $(terminals_of "$1"); do
@@ -383,6 +392,38 @@ end_wrapper() {
     end_pid "$pid"
 }
 
+# The stand-in agent's pid <name>'s snapshot records, while that pid still runs the stand-in.
+agent_of() {
+    local pid exe
+    pid=$(jq -r '.data.child_pid // empty' "$home/instances/$1/snapshot.json" 2>/dev/null)
+    [ -n "$pid" ] || return 1
+    exe=$(readlink "/proc/$pid/exe" 2>/dev/null) || return 1
+    exe=${exe% (deleted)}
+    [ "$exe" = "$stand_in" ] || return 1
+    echo "$pid"
+}
+
+# Whether <name>'s log ends in a session-end, within the bound.
+session_ended() {
+    local waited=0
+    until jq -e -s 'last | .kind == "session-end"' "$home/instances/$1/events.ndjson" \
+        >/dev/null 2>&1; do
+        [ "$waited" -lt $((session_bound * 10)) ] || return 1
+        sleep 0.1
+        waited=$((waited + 1))
+    done
+}
+
+# Ends <name> in a host shutdown's measured order: the wrapper gone first, then the stand-in's
+# SessionEnd on TERM by the hook's direct append, awaited.
+end_as_shutdown() {
+    local agent_pid
+    agent_pid=$(agent_of "$1") || refuse no-session-end
+    end_wrapper "$1" || finish
+    end_pid "$agent_pid"
+    session_ended "$1" || refuse no-session-end
+}
+
 # The workspace <name>'s window stands on: the compositor's, by app-id; under --rehearse the
 # instance's own window record.
 workspace_of() {
@@ -426,7 +467,9 @@ for tool in jq sha256sum; do
 done
 [ -x "$agent" ] || refuse stand-in-agent
 cp -- "$agent" "$bin/claude" && chmod 0700 "$bin/claude" || refuse stand-in-agent
-printf '%s\n' --fixtures "$repo/fixtures/claude" --screens --trusted-root "$work" >"$bin/fake-args"
+stand_in=$(realpath -- "$bin/claude")
+printf '%s\n' --fixtures "$repo/fixtures/claude" --screens --trusted-root "$work" \
+    --session-end-on-term >"$bin/fake-args"
 # Every stand-in session holds the one recorded session id: a malformed agents answer (the stand-in's
 # own mode) keeps a revive from reading another revived instance as that session open elsewhere.
 echo malformed >"$bin/agents-mode"
@@ -453,9 +496,9 @@ for name in "$parent" "$child" "$hand"; do
         send "$name" >/dev/null 2>&1
 done
 
-# The reboot's leavings: every wrapper ended with no clean exit, each beat set before this boot.
+# The reboot's leavings: every instance ended as a shutdown ends it, each beat set before this boot.
 for name in "$parent" "$child" "$hand"; do
-    end_wrapper "$name" || finish
+    end_as_shutdown "$name"
     touch -d "@$((btime - 60))" "$home/instances/$name/heartbeat" || finish
 done
 

@@ -749,6 +749,164 @@ fn run_child_ends_when_its_wrapper_is_terminated(
         watch.deadline_check(deadline, "the child outlived its wrapper");
         std::thread::yield_now();
     }
+    assert!(
+        exit_records(&wrapper.instance_dir()).is_empty(),
+        "a terminated wrapper recorded its child's exit"
+    );
+    drop(wrapper);
+}
+
+/// The `child-exited` lines of an instance's log.
+fn exit_records(instance_dir: &Path) -> Vec<Value> {
+    support::events::events(instance_dir)
+        .into_iter()
+        .filter(|line| line["kind"] == "child-exited")
+        .collect()
+}
+
+/// The pids a booted wrapper's snapshot records: the wrapper's own, then its child's.
+fn recorded_pids(instance_dir: &Path) -> (u32, u32) {
+    let data = support::home::snapshot_data(instance_dir).expect("snapshot");
+    let pid_of = |key: &str| {
+        data[key]
+            .as_u64()
+            .and_then(|p| u32::try_from(p).ok())
+            .expect("pid")
+    };
+    (pid_of("pid"), pid_of("child_pid"))
+}
+
+/// Waits until `pid` no longer runs with the start time it had.
+fn wait_gone(pid: u32, started: u64, what: &str) {
+    let watch = Watch::start(what);
+    let deadline = Instant::now() + WITHIN;
+    while support::home::process_start(pid) == Some(started) {
+        watch.note("running");
+        watch.deadline_check(deadline, &format!("{what} never ended"));
+        std::thread::yield_now();
+    }
+}
+
+/// A child that ends by itself, cleanly (the fake agent at Ctrl-C), while its wrapper lives: the
+/// log's last line is the wrapper's one `child-exited` record, with empty data.
+#[rstest]
+fn run_records_its_childs_own_clean_exit(
+    #[from(support::home::booted_wrapper)] wrapper: support::home::Wrapper,
+) {
+    let instance_dir = wrapper.instance_dir();
+    let (stopped, _home) = wrapper.stop_keep();
+    assert_eq!(stopped.code(), Some(0));
+    let lines = support::events::events(&instance_dir);
+    let last = lines.last().expect("a line");
+    assert_eq!(last["kind"], "child-exited");
+    assert_eq!(last["source"], "wrapper");
+    assert_eq!(last["instance"], "builder");
+    assert_eq!(last["data"], json!({}));
+    assert_eq!(exit_records(&instance_dir).len(), 1);
+}
+
+/// A child that exits non-zero writes no record; one that exits 0 by itself does.
+#[rstest]
+#[case::false_exits_one("/usr/bin/false", 1, 0)]
+#[case::true_exits_zero("/usr/bin/true", 0, 1)]
+fn run_records_no_exit_for_a_child_ended_nonzero(
+    #[from(home)] tmp: TestHome,
+    #[case] program: &str,
+    #[case] status: u64,
+    #[case] records: usize,
+) {
+    let home = tmp.path().to_path_buf();
+    assert_eq!(run_viola(&home, "builder", program, &[]), Some(0));
+    let (_, lines) = role_lines(&home, "builder");
+    let child_exit = lines
+        .iter()
+        .find(|l| l["event"] == "process-exit" && l["subject"] == "claude-child")
+        .expect("the child's exit line");
+    assert_eq!(child_exit["child_exit_status"], status);
+    let instance_dir = home.join("instances").join("builder");
+    assert!(
+        support::events::events(&instance_dir)
+            .iter()
+            .any(|l| l["kind"] == "launch"),
+        "the start records"
+    );
+    assert_eq!(exit_records(&instance_dir).len(), records, "{program}");
+}
+
+/// A child killed by a signal while its wrapper lives reads exit 1 and writes no record.
+#[rstest]
+fn run_records_no_exit_for_a_child_killed_by_a_signal(
+    #[from(support::home::booted_wrapper)] wrapper: support::home::Wrapper,
+) {
+    let instance_dir = wrapper.instance_dir();
+    let (_, child_pid) = recorded_pids(&instance_dir);
+    let killed = Command::new("kill")
+        .args(["-TERM", &child_pid.to_string()])
+        .status()
+        .expect("kill");
+    assert!(killed.success(), "kill -TERM the child");
+    let watch = Watch::start("wrapper exit");
+    let deadline = Instant::now() + WITHIN;
+    loop {
+        let lines = support::start::role_lines(wrapper.home());
+        if lines
+            .iter()
+            .any(|l| l["event"] == "process-exit" && l["subject"] == "self")
+        {
+            let child_exit = lines
+                .iter()
+                .find(|l| l["event"] == "process-exit" && l["subject"] == "claude-child")
+                .expect("the child's exit line");
+            assert_eq!(child_exit["child_exit_status"], 1);
+            break;
+        }
+        watch.note("no self exit yet");
+        watch.deadline_check(deadline, "the wrapper never ended with its child");
+        std::thread::yield_now();
+    }
+    assert!(exit_records(&instance_dir).is_empty());
+    drop(wrapper);
+}
+
+/// Under `--session-end-on-term` the stand-in outlives its killed wrapper, and on SIGTERM writes its
+/// recorded SessionEnd by the hook's direct append, the channel unreachable: a shutdown's order.
+#[rstest]
+fn fake_agent_fires_its_session_end_on_term_after_its_wrapper_ends(stamped_home: StampedHome) {
+    let wrapper = support::events::boot(stamped_home, None, &["--session-end-on-term"]);
+    let instance_dir = wrapper.instance_dir();
+    let (wrapper_pid, child_pid) = recorded_pids(&instance_dir);
+    let wrapper_started = support::home::process_start(wrapper_pid).expect("the wrapper runs");
+    let child_started = support::home::process_start(child_pid).expect("the child runs");
+    support::start::kill_wrapper(wrapper_pid);
+    wait_gone(wrapper_pid, wrapper_started, "the wrapper");
+    assert_eq!(
+        support::home::process_start(child_pid),
+        Some(child_started),
+        "the stand-in ended with its wrapper"
+    );
+    let termed = Command::new("kill")
+        .args(["-TERM", &child_pid.to_string()])
+        .status()
+        .expect("kill");
+    assert!(termed.success(), "kill -TERM the stand-in");
+    wait_gone(child_pid, child_started, "the stand-in");
+    let lines = support::events::events(&instance_dir);
+    let last = lines.last().expect("a line");
+    assert_eq!(last["kind"], "session-end");
+    assert_eq!(last["source"], "hook");
+    assert!(exit_records(&instance_dir).is_empty());
+    let hook_log = support::ndjson::read_lines(
+        &wrapper
+            .home()
+            .join("diagnostics")
+            .join("hook-builder.ndjson"),
+    );
+    assert!(
+        hook_log
+            .iter()
+            .any(|l| l["event"] == "hook-decision" && l["detail"] == "channel-unreachable"),
+        "the direct append"
+    );
     drop(wrapper);
 }
 

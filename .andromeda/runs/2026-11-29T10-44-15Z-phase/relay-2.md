@@ -1,0 +1,1 @@
+yes - apply card 1 as it stands; its four decisions stand as the plan states them (no ledger row, the kind child-exited, the shared ending loop, the old reader retired). Nothing in this answer changes a plan line.

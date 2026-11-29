@@ -1,6 +1,7 @@
 //! `viola up [<name>…] [--dry-run] [--json]`: the fleet re-opened after a reboot. Every instance of
 //! the home whose wrapper is gone, whose heartbeat is older than this boot and whose log holds no
-//! `session-end` after its newest `session-start` is resumed in place by the pinned `viola revive`,
+//! `child-exited` record (its child's own clean exit, which the wrapper writes while it lives) after
+//! its newest `session-start` is resumed in place by the pinned `viola revive`,
 //! each in a `foot` terminal of its own, parents before the instances under them; a named instance
 //! is taken when gone, whatever its heartbeat and its log's end read. A live or stale instance is
 //! skipped. One line per instance
@@ -94,8 +95,8 @@ struct Reading {
     liveness: Liveness,
     /// The heartbeat was last touched before this boot.
     beat_before: bool,
-    /// The log holds a `session-end` after its newest `session-start`.
-    ended: bool,
+    /// The wrapper recorded its child's own clean exit after the newest `session-start`.
+    exited: bool,
 }
 
 /// What the selection makes of one instance.
@@ -109,15 +110,16 @@ enum Pick {
 
 /// The selection rule: a live or stale instance is skipped before anything else is read; a gone
 /// one that was named is taken whatever its heartbeat and its log's end read; an unnamed gone one
-/// is taken when its heartbeat is older than this boot and its log does not end in a
-/// `session-end` after its newest `session-start`.
+/// is taken when its heartbeat is older than this boot and its log holds no `child-exited` after its
+/// newest `session-start`: a `session-end` alone (a host shutdown's shape, or a log that cannot
+/// tell) is taken.
 fn pick(reading: &Reading, named: bool) -> Pick {
     match reading.liveness {
         Liveness::Live => return Pick::Skip(Outcome::AlreadyLive),
         Liveness::Stale => return Pick::Skip(Outcome::StaleHeartbeat),
         Liveness::Gone => {}
     }
-    if named || (reading.beat_before && !reading.ended) {
+    if named || (reading.beat_before && !reading.exited) {
         Pick::Candidate
     } else {
         Pick::Out
@@ -256,17 +258,17 @@ fn select(
             (Some(gone), _) => Reading {
                 liveness: Liveness::Gone,
                 beat_before: gone.beat_before,
-                ended: gone.ended,
+                exited: gone.exited,
             },
             (None, Some(RowLiveness::Stale)) => Reading {
                 liveness: Liveness::Stale,
                 beat_before: false,
-                ended: false,
+                exited: false,
             },
             (None, _) => Reading {
                 liveness: Liveness::Live,
                 beat_before: false,
-                ended: false,
+                exited: false,
             },
         };
         match pick(&reading, named(name)) {
@@ -469,27 +471,27 @@ mod tests {
     use super::*;
     use rstest::rstest;
 
-    fn reading(liveness: Liveness, beat_before: bool, ended: bool) -> Reading {
+    fn reading(liveness: Liveness, beat_before: bool, exited: bool) -> Reading {
         Reading {
             liveness,
             beat_before,
-            ended,
+            exited,
         }
     }
 
     #[rstest]
     #[case::live_with_an_old_beat(Liveness::Live, true, false, Outcome::AlreadyLive)]
     #[case::live(Liveness::Live, false, false, Outcome::AlreadyLive)]
-    #[case::live_and_ended(Liveness::Live, true, true, Outcome::AlreadyLive)]
+    #[case::live_and_exited(Liveness::Live, true, true, Outcome::AlreadyLive)]
     #[case::stale_with_an_old_beat(Liveness::Stale, true, false, Outcome::StaleHeartbeat)]
     #[case::stale(Liveness::Stale, false, true, Outcome::StaleHeartbeat)]
     fn up_plan_skips_a_live_or_stale_instance(
         #[case] liveness: Liveness,
         #[case] beat_before: bool,
-        #[case] ended: bool,
+        #[case] exited: bool,
         #[case] outcome: Outcome,
     ) {
-        let read = reading(liveness, beat_before, ended);
+        let read = reading(liveness, beat_before, exited);
         assert_eq!(pick(&read, false), Pick::Skip(outcome.clone()));
         assert_eq!(pick(&read, true), Pick::Skip(outcome));
     }
@@ -508,36 +510,73 @@ mod tests {
     }
 
     #[rstest]
-    #[case::ended(true, Pick::Out)]
-    #[case::not_ended(false, Pick::Candidate)]
-    fn up_plan_leaves_out_an_instance_ended_after_its_last_start(
-        #[case] ended: bool,
+    #[case::exited(true, Pick::Out)]
+    #[case::not_exited(false, Pick::Candidate)]
+    fn up_plan_leaves_out_an_instance_whose_child_exited_by_itself(
+        #[case] exited: bool,
         #[case] want: Pick,
     ) {
-        assert_eq!(pick(&reading(Liveness::Gone, true, ended), false), want);
+        assert_eq!(pick(&reading(Liveness::Gone, true, exited), false), want);
+    }
+
+    /// The board reads a `session-end` with no `child-exited` after it as not exited: a host
+    /// shutdown's end is taken by the unnamed form.
+    #[test]
+    fn up_plan_takes_an_instance_ended_by_a_session_end_alone() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let dir = tmp.path().join("builder");
+        std::fs::create_dir(&dir).expect("dir");
+        let name = ViolaName::try_new("builder".to_owned()).expect("name");
+        for (kind, data) in [
+            (
+                viola_core::EventKind::SessionStart,
+                serde_json::json!({"cause": "startup", "agent_session_id": "s-1"}),
+            ),
+            (viola_core::EventKind::SessionEnd, serde_json::json!({})),
+        ] {
+            let line = viola_state::events::EventLine::new(
+                &name,
+                kind,
+                viola_state::events::Source::Hook,
+                data,
+                chrono::Utc::now(),
+            );
+            viola_state::events::append_event(&dir, &line).expect("append");
+        }
+        let now = SystemTime::now();
+        let read = read_one(&name, &dir, now);
+        let gone = gone_instances([(&read, dir.as_path())], now, now);
+        assert_eq!(gone.len(), 1, "no snapshot: gone");
+        let reading = Reading {
+            liveness: Liveness::Gone,
+            beat_before: true,
+            exited: gone[0].exited,
+        };
+        assert!(!reading.exited);
+        assert_eq!(pick(&reading, false), Pick::Candidate);
     }
 
     #[rstest]
-    #[case::before_the_boot_not_ended(true, false)]
-    #[case::before_the_boot_ended(true, true)]
-    #[case::this_boot_not_ended(false, false)]
-    #[case::this_boot_ended(false, true)]
+    #[case::before_the_boot_not_exited(true, false)]
+    #[case::before_the_boot_exited(true, true)]
+    #[case::this_boot_not_exited(false, false)]
+    #[case::this_boot_exited(false, true)]
     fn up_plan_takes_a_named_gone_instance_whatever_its_heartbeat(
         #[case] beat_before: bool,
-        #[case] ended: bool,
+        #[case] exited: bool,
     ) {
         assert_eq!(
-            pick(&reading(Liveness::Gone, beat_before, ended), true),
+            pick(&reading(Liveness::Gone, beat_before, exited), true),
             Pick::Candidate
         );
     }
 
     #[rstest]
-    #[case::ended_this_boot(true)]
+    #[case::exited_this_boot(true)]
     #[case::killed_this_boot(false)]
-    fn up_plan_leaves_out_an_unnamed_instance_ended_this_boot(#[case] ended: bool) {
+    fn up_plan_leaves_out_an_unnamed_instance_ended_this_boot(#[case] exited: bool) {
         assert_eq!(
-            pick(&reading(Liveness::Gone, false, ended), false),
+            pick(&reading(Liveness::Gone, false, exited), false),
             Pick::Out
         );
     }

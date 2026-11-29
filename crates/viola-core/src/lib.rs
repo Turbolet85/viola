@@ -74,11 +74,12 @@ pub enum EventKind {
     Lineage,
     Launch,
     Window,
+    ChildExited,
 }
 
 impl EventKind {
     /// Every kind, in declaration order.
-    pub const ALL: [Self; 18] = [
+    pub const ALL: [Self; 19] = [
         Self::SessionStart,
         Self::PromptSubmitted,
         Self::TurnEnded,
@@ -97,6 +98,7 @@ impl EventKind {
         Self::Lineage,
         Self::Launch,
         Self::Window,
+        Self::ChildExited,
     ];
 
     /// The kinds that end a `wait` (architecture §Standard Contracts); every other kind is
@@ -141,6 +143,7 @@ impl EventKind {
             Self::Lineage => &["parent", "role"],
             Self::Launch => &["model", "effort"],
             Self::Window => &["address", "workspace", "placement", "origin"],
+            Self::ChildExited => &[],
         }
     }
 
@@ -164,6 +167,7 @@ impl EventKind {
             Self::Lineage => "lineage",
             Self::Launch => "launch",
             Self::Window => "window",
+            Self::ChildExited => "child-exited",
         }
     }
 }
@@ -605,6 +609,7 @@ mod tests {
         assert!(!EventKind::WAIT_WAKE.contains(&EventKind::Lineage));
         assert!(!EventKind::WAIT_WAKE.contains(&EventKind::Launch));
         assert!(!EventKind::WAIT_WAKE.contains(&EventKind::Window));
+        assert!(!EventKind::WAIT_WAKE.contains(&EventKind::ChildExited));
     }
 
     #[test]
@@ -632,7 +637,7 @@ mod tests {
     }
 
     /// Architecture's per-kind `data` list, written out as the oracle, in declaration order.
-    const KIND_TABLE: [(EventKind, &str, &[&str]); 18] = [
+    const KIND_TABLE: [(EventKind, &str, &[&str]); 19] = [
         (
             EventKind::SessionStart,
             "session-start",
@@ -688,6 +693,7 @@ mod tests {
             "window",
             &["address", "workspace", "placement", "origin"],
         ),
+        (EventKind::ChildExited, "child-exited", &[]),
     ];
 
     #[test]
@@ -713,7 +719,7 @@ mod tests {
     }
 
     #[test]
-    fn kind_table_all_is_the_eighteen_kinds_in_declaration_order() {
+    fn kind_table_all_is_the_nineteen_kinds_in_declaration_order() {
         let all: Vec<&str> = EventKind::ALL.iter().map(|k| k.as_str()).collect();
         assert_eq!(
             all,
@@ -736,6 +742,7 @@ mod tests {
                 "lineage",
                 "launch",
                 "window",
+                "child-exited",
             ]
         );
     }

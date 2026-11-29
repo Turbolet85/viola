@@ -28,10 +28,12 @@ use support::home::{
 };
 use support::hygiene::load_schema;
 use support::ndjson::read_lines;
+use support::outer_pty::{EXIT_WITHIN, OuterPty};
 use support::start::{FIXTURE_SESSION, kill_wrapper, listed};
 use support::terminal::end_trees;
 use support::verify::{seed_user_home, trust_config_of, user_home_of};
 use support::watch::{WITHIN, Watch};
+use viola_pty::Size;
 
 const HOME_STATE: &str =
     "the viola home must be readable only by you; viola does not change its permissions";
@@ -166,6 +168,45 @@ impl Case {
         wait_events(&self.instance_dir(name), "the session start", |lines| {
             lines.iter().any(|l| l["kind"] == "session-start")
         });
+    }
+
+    /// `viola run <name> -- claude` under an outer terminal the case drives, its session logged, then
+    /// Ctrl-C: the child ends by itself, cleanly, while its wrapper lives (an `/exit`'s shape), so
+    /// the log's last line is the wrapper's `child-exited` record.
+    fn exited(&self, name: &str) {
+        let args: Vec<std::ffi::OsString> = vec![
+            "--home".into(),
+            self.home().into(),
+            "run".into(),
+            name.into(),
+            "--".into(),
+            "claude".into(),
+        ];
+        let user_home = user_home_of(self.home());
+        let mut pty = OuterPty::spawn_without(
+            Path::new(VIOLA),
+            &args,
+            &[
+                ("PATH", self.bin.to_str().expect("utf-8 path")),
+                (USER_HOME_VAR, user_home.to_str().expect("utf-8 path")),
+                (
+                    SOCKET_ROOT_VAR,
+                    self.root.path().to_str().expect("utf-8 path"),
+                ),
+            ],
+            &["VIOLA_NAME", "VIOLA_DIR", "VIOLA_BIN"],
+            Size::DEFAULT,
+            &self.work,
+        );
+        wait_events(&self.instance_dir(name), "the session start", |lines| {
+            lines.iter().any(|l| l["kind"] == "session-start")
+        });
+        pty.write(b"\x03");
+        assert_eq!(pty.wait_exit(EXIT_WITHIN), 0, "{name}'s wrapper");
+        let lines = self.events(name);
+        let last = lines.last().expect("a line");
+        assert_eq!(last["kind"], "child-exited", "{name}");
+        assert_eq!(last["source"], "wrapper", "{name}");
     }
 
     /// `viola run <name> -- whoami` typed outside any terminal: a program that ends at once, so the
@@ -487,44 +528,38 @@ fn up_skips_a_live_and_a_stale_instance() {
     case.assert_lines_schema_valid();
 }
 
+/// The unnamed form takes an instance ended as a host shutdown ends one (its wrapper gone first,
+/// then its `session-end` by the hook's direct append, no record after it) and leaves out one whose
+/// child exited by itself while its wrapper lived, and one gone this boot; the named form takes both.
 #[test]
-fn up_unnamed_leaves_out_ended_or_this_boot_and_named_takes_them() {
+fn up_unnamed_takes_a_shutdown_end_leaves_out_an_exit_or_this_boot() {
     let case = Case::new();
     let _terminals = Terminals(case.bin.clone());
-    case.open("e-ended", &["--workspace", "1"]);
-    case.open("n-ended-now", &["--workspace", "1"]);
+    case.open("s-shutdown", &["--workspace", "1"]);
     case.open("t-this-boot", &["--workspace", "1"]);
-    case.kill("e-ended");
-    case.session_end("e-ended");
-    case.age_before_boot("e-ended");
-    case.kill("n-ended-now");
-    case.session_end("n-ended-now");
+    case.exited("x-exited");
+    case.kill("s-shutdown");
+    case.session_end("s-shutdown");
+    case.age_before_boot("s-shutdown");
+    case.age_before_boot("x-exited");
     case.kill("t-this-boot");
     let before = case.spawns().len();
     let ran = case.ran(&["up"]);
     assert_eq!(ran.code, Some(0), "stderr {}", ran.stderr);
-    assert_eq!(ran.stdout, "");
-    assert_eq!(
-        case.spawns().len(),
-        before,
-        "a left-out instance was spawned"
-    );
-    let ran = case.ran(&["up", "e-ended", "n-ended-now", "t-this-boot"]);
+    assert_eq!(ran.stdout, "s-shutdown  live  placed\n");
+    let spawned = since(case.spawns(), before);
+    assert_eq!(spawned.len(), 1, "only the shutdown end was spawned");
+    assert!(case.argv_of(&spawned[0]).contains(&"s-shutdown".to_owned()));
+    let before = case.spawns().len();
+    let ran = case.ran(&["up", "x-exited", "t-this-boot"]);
     assert_eq!(ran.code, Some(0), "stderr {}", ran.stderr);
     assert_eq!(
         ran.stdout,
-        concat!(
-            "e-ended  live  placed\n",
-            "n-ended-now  live  placed\n",
-            "t-this-boot  live  placed\n",
-        )
+        concat!("t-this-boot  live  placed\n", "x-exited  live  unplaced\n")
     );
     let spawned = since(case.spawns(), before);
-    assert_eq!(spawned.len(), 3);
-    for (spawn, name) in spawned
-        .iter()
-        .zip(["e-ended", "n-ended-now", "t-this-boot"])
-    {
+    assert_eq!(spawned.len(), 2);
+    for (spawn, name) in spawned.iter().zip(["t-this-boot", "x-exited"]) {
         assert!(
             case.argv_of(spawn).contains(&name.to_owned()),
             "the spawn for {name}"

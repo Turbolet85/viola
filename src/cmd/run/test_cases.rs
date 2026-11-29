@@ -385,6 +385,30 @@ fn methods_refuse_an_event_that_fails_the_checks(#[case] params: Value) {
     assert!(!tmp.path().join("events.ndjson").exists());
 }
 
+/// The wrapper's own exit record is no hook kind: a hook cannot forge an `/exit`.
+#[test]
+fn hook_event_refuses_a_child_exited_kind() {
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let params = json!({"v": 1, "event": {"kind": "child-exited", "data": {}}});
+    let methods = methods(tmp.path());
+    assert!(methods.hook_event_line(&params).is_none());
+    assert_eq!(methods.dispatch("hook.event", &params), Ok(Value::Null));
+    assert!(!tmp.path().join("events.ndjson").exists());
+}
+
+#[rstest::rstest]
+#[case::clean_own_exit(PumpEnd::Exited(Exit { code: Some(0), source: ExitSource::HandleWait }), true)]
+#[case::nonzero(PumpEnd::Exited(Exit { code: Some(1), source: ExitSource::HandleWait }), false)]
+#[case::unread_code(PumpEnd::Exited(Exit { code: None, source: ExitSource::HandleWait }), false)]
+#[case::the_wrapper_s_kill(PumpEnd::Exited(Exit { code: Some(0), source: ExitSource::KillFallback }), false)]
+#[case::worker_panicked(PumpEnd::WorkerPanicked(Exit { code: Some(0), source: ExitSource::HandleWait }), false)]
+fn child_exited_by_itself_only_for_a_clean_exit_on_its_own_handle(
+    #[case] end: PumpEnd,
+    #[case] exited: bool,
+) {
+    assert_eq!(child_exited_by_itself(&end), exited);
+}
+
 /// A `turn-ended` is appended only with its `cause` absent or a closed `TurnEndCause` word.
 #[rstest::rstest]
 #[case::rate_limited(Some(json!("rate-limited")), true)]

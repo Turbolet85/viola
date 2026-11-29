@@ -724,24 +724,26 @@ fn hook_session_end_appends_directly_only_while_the_log_is_free() {
     let (stopped, stamped) = Wrapper::boot(stamped(), "builder", None, &[]).stop_keep();
     assert_eq!(stopped.code(), Some(0));
     let dir = stamped.home.path().join("instances").join("builder");
-    // The three start records, and the wheel the stop's Ctrl-C took, recorded before the exit.
+    // The three start records, the wheel the stop's Ctrl-C took, recorded before the exit, and the
+    // wrapper's record of its child's own clean exit.
     let lines = events(&dir);
-    assert_eq!(lines.len(), 4);
+    assert_eq!(lines.len(), 5);
     assert_eq!(lines[1]["kind"], "lineage");
     assert_eq!(lines[2]["kind"], "launch");
     assert_eq!(
         lines[3]["data"],
         json!({"holder": "human", "cause": "human-input"})
     );
+    assert_eq!(lines[4]["kind"], "child-exited");
 
     let out = session_end(&dir);
     assert_eq!(out.status.code(), Some(0));
     assert!(out.stdout.is_empty() && out.stderr.is_empty());
     let lines = events(&dir);
-    assert_eq!(lines.len(), 5);
-    assert_eq!(lines[4]["kind"], "session-end");
-    assert_eq!(lines[4]["source"], "hook");
-    assert_eq!(lines[4]["data"], json!({}));
+    assert_eq!(lines.len(), 6);
+    assert_eq!(lines[5]["kind"], "session-end");
+    assert_eq!(lines[5]["source"], "hook");
+    assert_eq!(lines[5]["data"], json!({}));
 
     let lock = fs::OpenOptions::new()
         .write(true)
@@ -752,7 +754,7 @@ fn hook_session_end_appends_directly_only_while_the_log_is_free() {
     assert_eq!(out.status.code(), Some(0));
     assert!(out.stdout.is_empty() && out.stderr.is_empty());
     drop(lock);
-    assert_eq!(events(&dir).len(), 5, "a line landed past a held lock");
+    assert_eq!(events(&dir).len(), 6, "a line landed past a held lock");
     let role = support::ndjson::read_lines(
         &stamped
             .home

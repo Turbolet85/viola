@@ -53,7 +53,7 @@ fn offset(n: usize) -> u64 {
 }
 
 /// Architecture's per-kind `data` list, one literal body per kind holding every key of its row.
-fn every_kind() -> [(EventKind, &'static str, Value); 17] {
+fn every_kind() -> [(EventKind, &'static str, Value); 18] {
     [
         (
             EventKind::SessionStart,
@@ -134,6 +134,7 @@ fn every_kind() -> [(EventKind, &'static str, Value); 17] {
             "launch",
             json!({"model": "haiku", "effort": "low"}),
         ),
+        (EventKind::ChildExited, "child-exited", json!({})),
     ]
 }
 
@@ -145,7 +146,7 @@ fn state_events_every_kind_round_trips_the_six_key_line() {
     }
     let bytes = log(tmp.path());
     let (lines, skipped) = read(tmp.path(), 0);
-    assert_eq!(lines.len(), 17);
+    assert_eq!(lines.len(), 18);
     for (line, (_, name, data)) in lines.iter().zip(every_kind()) {
         let keys: Vec<&str> = line
             .value

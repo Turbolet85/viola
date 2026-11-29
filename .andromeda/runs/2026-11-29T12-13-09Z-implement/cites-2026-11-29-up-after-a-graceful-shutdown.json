@@ -1,0 +1,58 @@
+[
+{
+"tool": "cites",
+"v": "1.17",
+"sha8": "39afbf07",
+"ts": "2026-11-29T12:33:19Z",
+"argv": [
+"added",
+"--out",
+".andromeda/runs/2026-11-29T12-13-09Z-implement/new-text.md",
+"--run-dir",
+".andromeda/runs/2026-11-29T12-13-09Z-implement",
+"--marker",
+"2026-11-29-up-after-a-graceful-shutdown"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"base: 17d703d2 — no pre-CI commit",
+"crates/viola-core/src/lib.rs — added 10 line(s) in 10 range(s)",
+"crates/viola-state/src/board.rs — added 51 line(s) in 14 range(s)",
+"crates/viola-state/src/replay.rs — nothing added (lines removed only)",
+"crates/viola-state/tests/state_events.rs — added 3 line(s) in 3 range(s)",
+"scripts/r4-up.sh — added 49 line(s) in 8 range(s)",
+"src/bin/viola-fake-agent.rs — added 62 line(s) in 8 range(s)",
+"src/bin/viola-fake-agent/test_cases_opts.rs — added 10 line(s) in 1 range(s)",
+"src/cmd/run.rs — added 33 line(s) in 6 range(s)",
+"src/cmd/run/test_cases.rs — added 24 line(s) in 1 range(s)",
+"src/cmd/up.rs — added 67 line(s) in 20 range(s)",
+"src/console/mod.rs — added 1 line(s) in 1 range(s)",
+"src/human/fleet.rs — added 1 line(s) in 1 range(s)",
+"tests/cli_up.rs — added 60 line(s) in 10 range(s)",
+"tests/contract_bounded_readers.rs — nothing added (lines removed only)",
+"tests/hook_events.rs — added 9 line(s) in 5 range(s)",
+"tests/run_cli.rs — added 158 line(s) in 1 range(s)",
+"new text: 16 file(s) · 0 new · 89 added range(s) · 538 line(s) · 42 block(s) → .andromeda/runs/2026-11-29T12-13-09Z-implement/new-text.md (79 lines) · written"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-11-29T12-13-09Z-implement/new-text.md"
+],
+"before": null,
+"after": null,
+"extra": {
+"base": "17d703d22c9c6012767428fa4b9f291de9a76e5b",
+"counts": {
+"files": 16,
+"new": 0,
+"ranges": 89,
+"lines": 538,
+"blocks": 42
+},
+"out": ".andromeda/runs/2026-11-29T12-13-09Z-implement/new-text.md",
+"state": "written",
+"lines": 79
+}
+}
+]

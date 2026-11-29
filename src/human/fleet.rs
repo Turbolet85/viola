@@ -415,7 +415,7 @@ mod tests {
             name: viola_core::ViolaName::try_new(name.to_owned()).expect("name"),
             dir: std::path::PathBuf::from("/h/instances").join(name),
             beat_before: true,
-            ended: false,
+            exited: false,
             last_activity: seconds_ago.map(|s| now() - chrono::Duration::seconds(s)),
             cli_version: cli.map(str::to_owned),
             parent: None,

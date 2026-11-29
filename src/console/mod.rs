@@ -1340,7 +1340,7 @@ mod tests {
             name: viola_core::ViolaName::try_new(name.to_owned()).expect("name"),
             dir: std::path::PathBuf::from("/h/instances").join(name),
             beat_before: true,
-            ended: true,
+            exited: true,
             last_activity: Some(noon()),
             cli_version: None,
             parent: None,

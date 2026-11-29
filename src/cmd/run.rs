@@ -15,7 +15,10 @@ use viola_agent_claude::screen::PASTE_BOUND;
 use viola_channel::{Call, ChannelError, Dispatch, ProtocolError, Server, Serving};
 use viola_core::obs::ObsProcess;
 use viola_core::{EventKind, SystemClock, TurnEndCause, ViolaName, WheelCause};
-use viola_pty::{HostTerminal, PasteHandle, PortablePty, PumpEnd, RespawnHandle, Size, SpawnSpec};
+use viola_pty::{
+    Exit, ExitSource, HostTerminal, PasteHandle, PortablePty, PumpEnd, RespawnHandle, Size,
+    SpawnSpec,
+};
 use viola_state::events::{EventLine, Source, append_event};
 use viola_state::fs::{FILE_MODE, create_private_dir, replace_private_shared};
 use viola_state::heartbeat::{Heartbeat, beat_age, touch_heartbeat};
@@ -400,6 +403,8 @@ pub(super) fn open_wrapper_log(home: &Path, name: &ViolaName) -> anyhow::Result<
 /// Everything the pump needs, and the guards that must outlive it: the heartbeat thread and the
 /// served endpoint.
 pub(super) struct Launched {
+    name: ViolaName,
+    instance_dir: PathBuf,
     pty: PortablePty,
     terminal: Option<HostTerminal>,
     size: Size,
@@ -594,6 +599,8 @@ pub(super) fn start(
     );
     let (pty, terminal, size) = spawned?;
     Ok(Started::Launched(Box::new(Launched {
+        name: name.clone(),
+        instance_dir,
         pty,
         terminal,
         size,
@@ -836,6 +843,8 @@ pub(super) fn pump_child(launched: Launched) -> anyhow::Result<ExitCode> {
 /// after the host terminal is restored.
 pub(super) fn pump_end(launched: Launched) -> anyhow::Result<PumpEnd> {
     let Launched {
+        name,
+        instance_dir,
         mut pty,
         terminal,
         size,
@@ -882,7 +891,30 @@ pub(super) fn pump_end(launched: Launched) -> anyhow::Result<PumpEnd> {
     let end = end?;
     let (PumpEnd::Exited(exit) | PumpEnd::WorkerPanicked(exit)) = &end;
     run::log_child_exit(*exit);
+    if child_exited_by_itself(&end) {
+        let line = EventLine::new(
+            &name,
+            EventKind::ChildExited,
+            Source::Wrapper,
+            json!({}),
+            Utc::now(),
+        );
+        append_event(&instance_dir, &line)?;
+    }
     Ok(end)
+}
+
+/// The child ended by itself, cleanly, while the wrapper lived: reaped on its own handle with
+/// status 0. A worker panic, the wrapper's own kill and a signal death (portable-pty reads every
+/// signal as code 1) are not.
+fn child_exited_by_itself(end: &PumpEnd) -> bool {
+    matches!(
+        end,
+        PumpEnd::Exited(Exit {
+            code: Some(0),
+            source: ExitSource::HandleWait,
+        })
+    )
 }
 
 fn refuse_live(name: &ViolaName) {

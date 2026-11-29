@@ -1,0 +1,50 @@
+[
+{
+"tool": "ci",
+"v": "1.3",
+"sha8": "e7f9c485",
+"ts": "2026-11-29T10:44:33Z",
+"argv": [
+"conclusion",
+"--sha",
+"17d703d22c9c6012767428fa4b9f291de9a76e5b",
+"--sha",
+"0899ca0de3547e7cbc557890e19a3f451ccabee0",
+"--run-dir",
+".andromeda/runs/2026-11-29T10-44-15Z-phase"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"repo Turbolet85/viola (the push remote `origin`)",
+"17d703d22c9c verdict: green · checks 7/7 · wall 737 s · runs ci#46252431928 completed/success",
+"0899ca0de354 verdict: green · checks 7/7 · wall 728 s · runs ci#46221650908 completed/success"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"repo": "Turbolet85/viola",
+"host": "github.com",
+"repo_source": "the push remote `origin`",
+"names": [],
+"shas": [
+{
+"sha": "17d703d22c9c6012767428fa4b9f291de9a76e5b",
+"word": "green",
+"polls": [
+"green"
+]
+},
+{
+"sha": "0899ca0de3547e7cbc557890e19a3f451ccabee0",
+"word": "green",
+"polls": [
+"green"
+]
+}
+]
+}
+}
+]

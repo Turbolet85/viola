@@ -51,6 +51,9 @@ const HARNESS_TURN: &str = "<task-notification>synthetic harness turn</task-noti
 const HOLD_STDOUT: &str = "--hold-stdout-internal";
 const HOLD_FOR: Duration = Duration::from_secs(10);
 const CONTROL_POLL: Duration = Duration::from_millis(10);
+/// Under `--session-end-on-term`, how long an ended input waits for SIGTERM before the agent exits
+/// as it does without the option: the tests' shared wait bound, `WITHIN`.
+const TERM_WAIT: Duration = Duration::from_secs(12);
 /// `--stop-receipt-hold-ms` is capped: a test-only hold that forces a window open, never a delay.
 const STOP_RECEIPT_HOLD_CAP_MS: u64 = 1000;
 /// `--paste-hint-ms` is capped: a test-only hold that forces the window after a long paste open.
@@ -165,6 +168,10 @@ struct Opts {
     /// non-empty `session_crons`, a keyless `UserPromptSubmit` of the recorded prompt (and under
     /// `--turn-stop` its Stop): a synthetic stand-in for the CLI's own scheduled wake.
     wake_after: Option<Duration>,
+    /// `--session-end-on-term` (argv only): SIGHUP ignored from the first step, and SIGTERM fires the
+    /// recorded `SessionEnd.default`, waits for its hook and exits 0; an ended input waits up to
+    /// `TERM_WAIT` for it. A host shutdown's order: the wrapper gone first, then the CLI's own end.
+    session_end_on_term: bool,
 }
 
 impl Opts {
@@ -220,6 +227,7 @@ impl Opts {
                 "--model" => o.model = value(),
                 "--effort" => o.effort = value(),
                 "--transcript" => o.transcript = true,
+                "--session-end-on-term" => o.session_end_on_term = true,
                 "--stop-crons" => {
                     o.stop_crons = value()
                         .and_then(|v| v.parse::<usize>().ok())
@@ -243,6 +251,12 @@ impl Opts {
     /// Whether the inbox receiver runs: `--framing` with Run B's accept settings, and nothing else.
     fn receives_cross_session(&self) -> bool {
         self.framing && self.settings.as_deref() == Some(CROSS_SESSION_SETTINGS)
+    }
+
+    /// How long an ended input waits for SIGTERM: `TERM_WAIT` under `--session-end-on-term`, else
+    /// none.
+    fn term_wait(&self) -> Option<Duration> {
+        self.session_end_on_term.then_some(TERM_WAIT)
     }
 
     fn cli_version(&self) -> &str {
@@ -1485,8 +1499,49 @@ fn read_stdin(agent: &Agent, mut trust: Option<Trust>, standing: bool) -> ExitCo
         }
     }
     ignore_hangup();
+    if let Some(bound) = agent.opts.term_wait() {
+        // The SIGTERM thread ends the process itself; this wait only bounds an agent never sent one.
+        let (_kept, never) = mpsc::channel::<()>();
+        let _ = never.recv_timeout(bound);
+    }
     agent.close_hooks();
     ExitCode::SUCCESS
+}
+
+/// SIGTERM held blocked in every thread from here on, so only [`end_on_term`]'s `sigwait` takes it,
+/// and SIGHUP ignored: the hangup a dying wrapper leaves does not end the agent.
+fn hold_term() {
+    ignore_hangup();
+    // SAFETY: an empty set built in place, one signal added, and the calling thread's own mask
+    // changed before any other thread is spawned; no handler is installed.
+    unsafe {
+        let mut set: libc::sigset_t = std::mem::zeroed();
+        libc::sigemptyset(&raw mut set);
+        libc::sigaddset(&raw mut set, libc::SIGTERM);
+        libc::pthread_sigmask(libc::SIG_BLOCK, &raw const set, std::ptr::null_mut());
+    }
+}
+
+/// Waits for SIGTERM, then fires the recorded SessionEnd, waits for its hook, closes the hooks,
+/// drops the registry row and exits 0.
+fn end_on_term(agent: &Agent) {
+    // SAFETY: as in `hold_term`; `sigwait` writes only the signal number it took.
+    let taken = unsafe {
+        let mut set: libc::sigset_t = std::mem::zeroed();
+        libc::sigemptyset(&raw mut set);
+        libc::sigaddset(&raw mut set, libc::SIGTERM);
+        let mut signal: libc::c_int = 0;
+        libc::sigwait(&raw const set, &raw mut signal) == 0
+    };
+    if !taken {
+        return;
+    }
+    agent.fire("SessionEnd", "default", &[]);
+    agent.close_hooks();
+    if let Some(registry) = agent.registry.get() {
+        registry.remove();
+    }
+    std::process::exit(0);
 }
 
 /// The `fake-args` file beside the executable, through the frame cap; `None` when absent.
@@ -1543,6 +1598,9 @@ fn main() -> ExitCode {
         print_turn(&agent, &prompt);
         return ExitCode::SUCCESS;
     }
+    if opts.session_end_on_term {
+        hold_term();
+    }
     let Some(steps) = script_steps(&opts) else {
         eprintln!("fake agent: unreadable script");
         return ExitCode::from(2);
@@ -1556,6 +1614,10 @@ fn main() -> ExitCode {
             .create(dir.join(TRANSCRIPTS));
     }
     let agent = Arc::new(Agent::new(opts));
+    if agent.opts.session_end_on_term {
+        let ending = Arc::clone(&agent);
+        std::thread::spawn(move || end_on_term(&ending));
+    }
     // Raw like the real CLI: on a cooked terminal keys wait for Enter and `\x03` never arrives.
     // The `start` receipt below is written only once the mode is set.
     let _terminal = viola_pty::HostTerminal::enter();
