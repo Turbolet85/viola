@@ -877,8 +877,21 @@ fn fake_agent_fires_its_session_end_on_term_after_its_wrapper_ends(stamped_home:
     let (wrapper_pid, child_pid) = recorded_pids(&instance_dir);
     let wrapper_started = support::home::process_start(wrapper_pid).expect("the wrapper runs");
     let child_started = support::home::process_start(child_pid).expect("the child runs");
+    let endpoint = support::home::snapshot_data(&instance_dir).expect("snapshot")["endpoint"]
+        .as_str()
+        .expect("the endpoint")
+        .to_owned();
     support::start::kill_wrapper(wrapper_pid);
     wait_gone(wrapper_pid, wrapper_started, "the wrapper");
+    // A killed leader reads as a zombie while its other threads still hold the listener: the
+    // wrapper is wholly gone only once its endpoint answers no one (as `Wrapper::kill` waits).
+    let watch = Watch::start("endpoint");
+    let deadline = Instant::now() + WITHIN;
+    while !support::home::holder_gone(&endpoint) {
+        watch.note("the endpoint still accepts");
+        watch.deadline_check(deadline, "the killed wrapper's endpoint still accepts");
+        std::thread::yield_now();
+    }
     assert_eq!(
         support::home::process_start(child_pid),
         Some(child_started),
