@@ -1,0 +1,162 @@
+[
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-29T01:24:38Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-29T01-23-25Z-phase",
+"--marker",
+"2026-11-29-console-floor-keys-and-a-named-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5647 · 2026-11-29T01-24-13-2026-11-29-console-floor-keys-and-a-named-up.ndjson",
+"ts 2026-11-29T01:24:32Z · clock 2026-11-29T01:24:38Z · the builders' bound 2026-11-29T01:22:45Z (line 4648)",
+"ids 2026-11-29T01:24:32Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T01-24-13-2026-11-29-console-floor-keys-and-a-named-up.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-29T01:57:46Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-29T01-23-25Z-phase",
+"--marker",
+"2026-11-29-console-floor-keys-and-a-named-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5648 · 2026-11-29T01-24-13-2026-11-29-console-floor-keys-and-a-named-up.ndjson",
+"ts 2026-11-29T01:57:34Z · clock 2026-11-29T01:57:46Z · the builders' bound 2026-11-29T01:24:32Z (line 4655)",
+"ids 2026-11-29T01:57:34Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T01-24-13-2026-11-29-console-floor-keys-and-a-named-up.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-29T02:27:15Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"2",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-29T01-23-25Z-phase",
+"--marker",
+"2026-11-29-console-floor-keys-and-a-named-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2 record(s) in the store · tx 5651 · 2026-11-29T01-24-13-2026-11-29-console-floor-keys-and-a-named-up.ndjson",
+"ts 2026-11-29T02:27:04Z · clock 2026-11-29T02:27:15Z · the builders' bound 2026-11-29T01:57:34Z (line 4656)",
+"ids 2026-11-29T02:27:04Z-a … 2026-11-29T02:27:04Z-b (2)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T01-24-13-2026-11-29-console-floor-keys-and-a-named-up.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-29T02:30:41Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-29T01-23-25Z-phase",
+"--marker",
+"2026-11-29-console-floor-keys-and-a-named-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5653 · 2026-11-29T01-24-13-2026-11-29-console-floor-keys-and-a-named-up.ndjson",
+"ts 2026-11-29T02:30:34Z · clock 2026-11-29T02:30:41Z · the builders' bound 2026-11-29T02:27:04Z (line 4658)",
+"ids 2026-11-29T02:30:34Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T01-24-13-2026-11-29-console-floor-keys-and-a-named-up.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-29T02:37:15Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-29T01-23-25Z-phase",
+"--marker",
+"2026-11-29-console-floor-keys-and-a-named-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5657 · 2026-11-29T01-24-13-2026-11-29-console-floor-keys-and-a-named-up.ndjson",
+"ts 2026-11-29T02:37:08Z · clock 2026-11-29T02:37:15Z · the builders' bound 2026-11-29T02:30:34Z (line 4659)",
+"ids 2026-11-29T02:37:08Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T01-24-13-2026-11-29-console-floor-keys-and-a-named-up.ndjson"
+],
+"before": null,
+"after": null
+}
+]

@@ -2,7 +2,8 @@
 //! the home whose wrapper is gone, whose heartbeat is older than this boot and whose log holds no
 //! `session-end` after its newest `session-start` is resumed in place by the pinned `viola revive`,
 //! each in a `foot` terminal of its own, parents before the instances under them; a named instance
-//! is taken whatever its log's end reads. A live or stale instance is skipped. One line per instance
+//! is taken when gone, whatever its heartbeat and its log's end read. A live or stale instance is
+//! skipped. One line per instance
 //! names its outcome in a closed word. `up` writes no snapshot, event line or stamp of its own: each
 //! re-opened instance's records are its revive's.
 
@@ -30,7 +31,7 @@ use crate::{human, run};
 
 #[derive(clap::Args)]
 pub(crate) struct UpArgs {
-    /// Instances to re-open whatever their log's end reads; else every one the reboot left
+    /// Gone instances to re-open whatever their heartbeat and log's end read; else every one the reboot left
     #[arg(value_name = "NAME", value_parser = super::send::parse_name)]
     names: Vec<ViolaName>,
     /// Print what would be opened, in order, and open nothing
@@ -102,30 +103,24 @@ struct Reading {
 enum Pick {
     Skip(Outcome),
     Candidate,
-    /// Named, and not taken: a line of its own.
-    NotTaken,
     /// Not named, and not taken: no line.
     Out,
 }
 
 /// The selection rule: a live or stale instance is skipped before anything else is read; a gone
-/// one is taken when its heartbeat is older than this boot and, unless it was named, its log does
-/// not end in a `session-end` after its newest `session-start`.
+/// one that was named is taken whatever its heartbeat and its log's end read; an unnamed gone one
+/// is taken when its heartbeat is older than this boot and its log does not end in a
+/// `session-end` after its newest `session-start`.
 fn pick(reading: &Reading, named: bool) -> Pick {
     match reading.liveness {
         Liveness::Live => return Pick::Skip(Outcome::AlreadyLive),
         Liveness::Stale => return Pick::Skip(Outcome::StaleHeartbeat),
         Liveness::Gone => {}
     }
-    let taken = if named {
-        reading.beat_before
+    if named || (reading.beat_before && !reading.ended) {
+        Pick::Candidate
     } else {
-        reading.beat_before && !reading.ended
-    };
-    match (taken, named) {
-        (true, _) => Pick::Candidate,
-        (false, true) => Pick::NotTaken,
-        (false, false) => Pick::Out,
+        Pick::Out
     }
 }
 
@@ -276,7 +271,6 @@ fn select(
         };
         match pick(&reading, named(name)) {
             Pick::Skip(outcome) => lines.push((name.as_ref().to_owned(), outcome)),
-            Pick::NotTaken => lines.push((name.as_ref().to_owned(), Outcome::NotTaken)),
             Pick::Out => {}
             Pick::Candidate => candidates.push(Candidate {
                 name: name.clone(),
@@ -501,32 +495,51 @@ mod tests {
     }
 
     #[rstest]
-    #[case::unnamed_before_the_boot(false, true, Pick::Candidate)]
-    #[case::unnamed_this_boot(false, false, Pick::Out)]
-    #[case::named_before_the_boot(true, true, Pick::Candidate)]
-    #[case::named_this_boot(true, false, Pick::NotTaken)]
+    #[case::before_the_boot(true, Pick::Candidate)]
+    #[case::this_boot(false, Pick::Out)]
     fn up_plan_takes_only_a_beat_older_than_the_boot(
-        #[case] named: bool,
         #[case] beat_before: bool,
         #[case] want: Pick,
     ) {
         assert_eq!(
-            pick(&reading(Liveness::Gone, beat_before, false), named),
+            pick(&reading(Liveness::Gone, beat_before, false), false),
             want
         );
     }
 
     #[rstest]
-    #[case::unnamed_ended(false, true, Pick::Out)]
-    #[case::unnamed_not_ended(false, false, Pick::Candidate)]
-    #[case::named_ended(true, true, Pick::Candidate)]
-    #[case::named_not_ended(true, false, Pick::Candidate)]
+    #[case::ended(true, Pick::Out)]
+    #[case::not_ended(false, Pick::Candidate)]
     fn up_plan_leaves_out_an_instance_ended_after_its_last_start(
-        #[case] named: bool,
         #[case] ended: bool,
         #[case] want: Pick,
     ) {
-        assert_eq!(pick(&reading(Liveness::Gone, true, ended), named), want);
+        assert_eq!(pick(&reading(Liveness::Gone, true, ended), false), want);
+    }
+
+    #[rstest]
+    #[case::before_the_boot_not_ended(true, false)]
+    #[case::before_the_boot_ended(true, true)]
+    #[case::this_boot_not_ended(false, false)]
+    #[case::this_boot_ended(false, true)]
+    fn up_plan_takes_a_named_gone_instance_whatever_its_heartbeat(
+        #[case] beat_before: bool,
+        #[case] ended: bool,
+    ) {
+        assert_eq!(
+            pick(&reading(Liveness::Gone, beat_before, ended), true),
+            Pick::Candidate
+        );
+    }
+
+    #[rstest]
+    #[case::ended_this_boot(true)]
+    #[case::killed_this_boot(false)]
+    fn up_plan_leaves_out_an_unnamed_instance_ended_this_boot(#[case] ended: bool) {
+        assert_eq!(
+            pick(&reading(Liveness::Gone, false, ended), false),
+            Pick::Out
+        );
     }
 
     fn ordered(rows: &[(&'static str, Option<&'static str>)]) -> Vec<&'static str> {

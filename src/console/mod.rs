@@ -279,12 +279,29 @@ impl State {
 
     /// One read's keys in turn. In the list, confirm and answer modes each key writes its own
     /// line; on the editing line the read's keys fold by class into at most three lines, then
-    /// one for the enter, escape or interrupt that ends the read (the rest of it dropped).
-    fn press_read<A>(&mut self, keys: Vec<Key>, act: &mut A) -> Option<End>
+    /// one for the enter, escape or interrupt that ends the read (the rest of it dropped). When
+    /// the frame does not `fits`, only `q` in the list and the interrupt act; every other key is
+    /// `unbound` and the mode stands as it was.
+    fn press_read<A>(&mut self, keys: Vec<Key>, fits: bool, act: &mut A) -> Option<End>
     where
         A: FnMut(Action) -> Receiver<Outcome>,
     {
         let mut fold = Fold::default();
+        if !fits {
+            for key in keys {
+                if key == Key::Interrupt || (key == Key::Char('q') && self.mode == Mode::List) {
+                    fold.write();
+                    return self.press(key, act);
+                }
+                if matches!(self.mode, Mode::Editing { .. }) {
+                    fold.unbound += 1;
+                } else {
+                    obs_event!(INFO, ObsEvent::ConsoleKey, key = "unbound");
+                }
+            }
+            fold.write();
+            return None;
+        }
         for key in keys {
             let Mode::Editing { text, .. } = &mut self.mode else {
                 if let Some(end) = self.press(key, act) {
@@ -631,7 +648,10 @@ where
             }
         }
         pressed.extend(decoder.flush(Instant::now()));
-        if let Some(end) = state.press_read(pressed, &mut sources.act) {
+        if let Some(now) = (sources.size)() {
+            size = now;
+        }
+        if let Some(end) = state.press_read(pressed, frame::fits(size), &mut sources.act) {
             return Ok(end);
         }
         state.reap();
@@ -644,9 +664,6 @@ where
             }
             Err(TryRecvError::Empty) => {}
             Err(TryRecvError::Disconnected) => return Err(board_ended()),
-        }
-        if let Some(now) = (sources.size)() {
-            size = now;
         }
         let view = state.view(&board, size, (sources.clock)());
         if (size, &view) != (drawn.0, &drawn.1) {
@@ -1105,11 +1122,11 @@ mod tests {
         state.selection = Selection::follow(None, &["builder"]);
         let (_, lines) = captured(|| {
             assert_eq!(
-                state.press_read(vec![Key::Char('o'), Key::Char('c')], &mut act),
+                state.press_read(vec![Key::Char('o'), Key::Char('c')], true, &mut act),
                 None
             );
             assert!(matches!(state.mode, super::Mode::Editing { .. }));
-            assert_eq!(state.press_read(vec![Key::Escape], &mut act), None);
+            assert_eq!(state.press_read(vec![Key::Escape], true, &mut act), None);
             assert_eq!(state.mode, super::Mode::List);
         });
         assert!(started.actions().is_empty());
@@ -1150,7 +1167,7 @@ mod tests {
             name: "builder".to_owned(),
             text: full.clone(),
         };
-        let (_, lines) = captured(|| state.press_read(vec![Key::Char('y')], &mut act));
+        let (_, lines) = captured(|| state.press_read(vec![Key::Char('y')], true, &mut act));
         let super::Mode::Editing { text, .. } = &state.mode else {
             panic!("still editing");
         };
@@ -2022,5 +2039,159 @@ mod tests {
             .filter(|w| *w == b"q quit")
             .count();
         assert_eq!(frames, 1);
+    }
+
+    /// A state over two wrapped rows, the first selected.
+    fn below_the_floor_state() -> State {
+        let mut state = State::new();
+        state.names = vec!["aaa".to_owned(), "bbb".to_owned()];
+        state.selection = Selection::follow(None, &["aaa", "bbb"]);
+        state
+    }
+
+    fn below_the_floor() -> Option<Size> {
+        Some(Size { cols: 60, rows: 20 })
+    }
+
+    fn selected(state: &State) -> Option<&str> {
+        state.selection.as_ref().map(Selection::name)
+    }
+
+    #[test]
+    fn console_state_below_the_floor_drops_the_list_keys_but_q() {
+        let started = Started::default();
+        let mut act = started.starter();
+        let mut state = below_the_floor_state();
+        state.shown = Shown::Done(vec!["out".to_owned()]);
+        let keys = vec![
+            Key::Char('j'),
+            Key::Char('k'),
+            Key::Char('v'),
+            Key::Char('l'),
+            Key::Escape,
+            Key::Enter,
+        ];
+        let (_, lines) = captured(|| {
+            assert_eq!(state.press_read(keys, false, &mut act), None);
+            assert_eq!(state.mode, super::Mode::List);
+            assert_eq!(selected(&state), Some("aaa"));
+            assert_eq!(state.shown, Shown::Done(vec!["out".to_owned()]));
+            assert_eq!(
+                state.press_read(vec![Key::Char('q')], false, &mut act),
+                Some(End::Quit)
+            );
+        });
+        assert!(started.actions().is_empty());
+        assert_eq!(
+            key_words(&lines),
+            [
+                "unbound", "unbound", "unbound", "unbound", "unbound", "unbound", "quit"
+            ]
+        );
+    }
+
+    #[test]
+    fn console_state_below_the_floor_keeps_a_confirm() {
+        let started = Started::default();
+        let mut act = started.starter();
+        let mut state = below_the_floor_state();
+        let confirm = super::Mode::Confirm(Action::on(Verb::Release, "aaa"));
+        state.mode = confirm.clone();
+        let keys = vec![Key::Char('y'), Key::Char('n'), Key::Escape, Key::Char('q')];
+        let (end, lines) = captured(|| state.press_read(keys, false, &mut act));
+        assert_eq!(end, None);
+        assert_eq!(state.mode, confirm);
+        assert!(started.actions().is_empty());
+        assert_eq!(
+            key_words(&lines),
+            ["unbound", "unbound", "unbound", "unbound"]
+        );
+    }
+
+    #[test]
+    fn console_state_below_the_floor_keeps_the_answer_prompt() {
+        let started = Started::default();
+        let mut act = started.starter();
+        let mut state = below_the_floor_state();
+        let answer = super::Mode::Answer {
+            name: "aaa".to_owned(),
+            dialog: Pending {
+                kind: "permission".to_owned(),
+                id: 7,
+            },
+        };
+        state.mode = answer.clone();
+        let keys = vec![Key::Char('y'), Key::Char('n'), Key::Escape, Key::Char('q')];
+        let (end, lines) = captured(|| state.press_read(keys, false, &mut act));
+        assert_eq!(end, None);
+        assert_eq!(state.mode, answer);
+        assert!(started.actions().is_empty());
+        assert_eq!(
+            key_words(&lines),
+            ["unbound", "unbound", "unbound", "unbound"]
+        );
+    }
+
+    #[test]
+    fn console_state_below_the_floor_keeps_the_editing_line_and_its_text() {
+        let started = Started::default();
+        let mut act = started.starter();
+        let mut state = below_the_floor_state();
+        let editing = super::Mode::Editing {
+            verb: Verb::Send,
+            name: "aaa".to_owned(),
+            text: "ab".to_owned(),
+        };
+        state.mode = editing.clone();
+        let keys = vec![
+            Key::Char('c'),
+            Key::Char('q'),
+            Key::Backspace,
+            Key::Enter,
+            Key::Escape,
+        ];
+        let (end, lines) = captured(|| state.press_read(keys, false, &mut act));
+        assert_eq!(end, None);
+        assert_eq!(state.mode, editing);
+        assert!(started.actions().is_empty());
+        assert_eq!(key_counts(&lines), [word("unbound", Some(5))]);
+    }
+
+    #[rstest::rstest]
+    #[case::list(crate::console::Mode::List)]
+    #[case::confirm(crate::console::Mode::Confirm(Action::on(Verb::Up, "aaa")))]
+    #[case::answer(crate::console::Mode::Answer {
+        name: "aaa".to_owned(),
+        dialog: Pending { kind: "plan".to_owned(), id: 3 },
+    })]
+    #[case::editing(crate::console::Mode::Editing {
+        verb: Verb::Open,
+        name: "aaa".to_owned(),
+        text: "x".to_owned(),
+    })]
+    fn console_state_below_the_floor_ends_on_interrupt_from_every_mode(
+        #[case] mode: crate::console::Mode,
+    ) {
+        let started = Started::default();
+        let mut act = started.starter();
+        let mut state = below_the_floor_state();
+        state.mode = mode;
+        let (end, lines) =
+            captured(|| state.press_read(vec![Key::Interrupt, Key::Char('j')], false, &mut act));
+        assert_eq!(end, Some(End::Interrupt));
+        assert!(started.actions().is_empty());
+        assert_eq!(key_words(&lines), ["interrupt"]);
+    }
+
+    #[test]
+    fn console_run_below_the_floor_drops_a_key_and_quits_on_q() {
+        let started = Started::default();
+        let mut out = Vec::new();
+        let mut sources = acting(&["builder"], &started);
+        sources.size = below_the_floor;
+        let (end, lines) = captured(|| run(Chunks(vec![b"v", b"q"]), &mut out, (), sources));
+        assert_eq!(end.expect("run"), End::Quit);
+        assert!(started.actions().is_empty());
+        assert_eq!(key_words(&lines), ["unbound", "quit"]);
     }
 }

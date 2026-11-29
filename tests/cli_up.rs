@@ -488,14 +488,17 @@ fn up_skips_a_live_and_a_stale_instance() {
 }
 
 #[test]
-fn up_leaves_out_an_instance_ended_on_purpose_or_this_boot() {
+fn up_unnamed_leaves_out_ended_or_this_boot_and_named_takes_them() {
     let case = Case::new();
     let _terminals = Terminals(case.bin.clone());
     case.open("e-ended", &["--workspace", "1"]);
-    case.open("t-this-boot", &[]);
+    case.open("n-ended-now", &["--workspace", "1"]);
+    case.open("t-this-boot", &["--workspace", "1"]);
     case.kill("e-ended");
     case.session_end("e-ended");
     case.age_before_boot("e-ended");
+    case.kill("n-ended-now");
+    case.session_end("n-ended-now");
     case.kill("t-this-boot");
     let before = case.spawns().len();
     let ran = case.ran(&["up"]);
@@ -506,15 +509,27 @@ fn up_leaves_out_an_instance_ended_on_purpose_or_this_boot() {
         before,
         "a left-out instance was spawned"
     );
-    let ran = case.ran(&["up", "e-ended", "t-this-boot"]);
-    assert_eq!(ran.code, Some(1), "stderr {}", ran.stderr);
+    let ran = case.ran(&["up", "e-ended", "n-ended-now", "t-this-boot"]);
+    assert_eq!(ran.code, Some(0), "stderr {}", ran.stderr);
     assert_eq!(
         ran.stdout,
-        "t-this-boot  not-taken\ne-ended  live  placed\n"
+        concat!(
+            "e-ended  live  placed\n",
+            "n-ended-now  live  placed\n",
+            "t-this-boot  live  placed\n",
+        )
     );
     let spawned = since(case.spawns(), before);
-    assert_eq!(spawned.len(), 1);
-    assert!(case.argv_of(&spawned[0]).contains(&"e-ended".to_owned()));
+    assert_eq!(spawned.len(), 3);
+    for (spawn, name) in spawned
+        .iter()
+        .zip(["e-ended", "n-ended-now", "t-this-boot"])
+    {
+        assert!(
+            case.argv_of(spawn).contains(&name.to_owned()),
+            "the spawn for {name}"
+        );
+    }
     case.assert_lines_schema_valid();
 }
 

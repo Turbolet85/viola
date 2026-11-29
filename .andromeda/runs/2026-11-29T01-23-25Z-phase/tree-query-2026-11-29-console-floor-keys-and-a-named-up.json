@@ -1,0 +1,158 @@
+[
+{
+"sql": "SELECT caller, file, line FROM calls WHERE callee_name = 'pick' AND callee_kind = 'fn' AND (callee_file LIKE '%src/cmd/up.rs' OR callee_file LIKE '%src/console/mod.rs') ORDER BY file, line",
+"rows": 5,
+"result": [
+{
+"caller": "rust-analyzer cargo viola 0.1.0 cmd/up/select().",
+"file": "src/cmd/up.rs",
+"line": 276
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 cmd/up/tests/up_plan_skips_a_live_or_stale_instance().",
+"file": "src/cmd/up.rs",
+"line": 498
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 cmd/up/tests/up_plan_skips_a_live_or_stale_instance().",
+"file": "src/cmd/up.rs",
+"line": 499
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 cmd/up/tests/up_plan_takes_only_a_beat_older_than_the_boot().",
+"file": "src/cmd/up.rs",
+"line": 513
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 cmd/up/tests/up_plan_leaves_out_an_instance_ended_after_its_last_start().",
+"file": "src/cmd/up.rs",
+"line": 528
+}
+],
+"db_state": "fresh",
+"plane": "rust"
+},
+{
+"sql": "SELECT caller, file, line FROM calls WHERE callee_name = 'press_read' AND callee_kind = 'fn' AND (callee_file LIKE '%src/cmd/up.rs' OR callee_file LIKE '%src/console/mod.rs') ORDER BY file, line",
+"rows": 4,
+"result": [
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/run().",
+"file": "src/console/mod.rs",
+"line": 633
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/tests/editing_escape_cancels_and_runs_nothing().",
+"file": "src/console/mod.rs",
+"line": 1107
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/tests/editing_escape_cancels_and_runs_nothing().",
+"file": "src/console/mod.rs",
+"line": 1111
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/tests/editing_text_past_the_bound_appends_nothing().",
+"file": "src/console/mod.rs",
+"line": 1152
+}
+],
+"db_state": "fresh",
+"plane": "rust"
+},
+{
+"sql": "SELECT caller, file, line FROM calls WHERE callee_name = 'press' AND callee_kind = 'fn' AND (callee_file LIKE '%src/cmd/up.rs' OR callee_file LIKE '%src/console/mod.rs') ORDER BY file, line",
+"rows": 7,
+"result": [
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/impl#[State]press_read().",
+"file": "src/console/mod.rs",
+"line": 289
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/impl#[State]press_read().",
+"file": "src/console/mod.rs",
+"line": 304
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/tests/console_state_escape_leaves_the_confirm_and_clears_a_result().",
+"file": "src/console/mod.rs",
+"line": 895
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/tests/console_state_escape_leaves_the_confirm_and_clears_a_result().",
+"file": "src/console/mod.rs",
+"line": 897
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/tests/console_state_escape_leaves_the_confirm_and_clears_a_result().",
+"file": "src/console/mod.rs",
+"line": 900
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/tests/console_state_escape_leaves_the_answer_prompt().",
+"file": "src/console/mod.rs",
+"line": 1421
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/tests/console_state_escape_leaves_the_answer_prompt().",
+"file": "src/console/mod.rs",
+"line": 1423
+}
+],
+"db_state": "fresh",
+"plane": "rust"
+},
+{
+"sql": "SELECT caller, file, line FROM calls WHERE callee_name = 'list_key' AND callee_kind = 'fn' AND (callee_file LIKE '%src/cmd/up.rs' OR callee_file LIKE '%src/console/mod.rs') ORDER BY file, line",
+"rows": 1,
+"result": [
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/impl#[State]press().",
+"file": "src/console/mod.rs",
+"line": 320
+}
+],
+"db_state": "fresh",
+"plane": "rust"
+},
+{
+"sql": "SELECT caller, file, line FROM calls WHERE callee_name = 'confirm_key' AND callee_kind = 'fn' AND (callee_file LIKE '%src/cmd/up.rs' OR callee_file LIKE '%src/console/mod.rs') ORDER BY file, line",
+"rows": 1,
+"result": [
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/impl#[State]press().",
+"file": "src/console/mod.rs",
+"line": 321
+}
+],
+"db_state": "fresh",
+"plane": "rust"
+},
+{
+"sql": "SELECT caller, file, line FROM calls WHERE callee_name = 'answer_key' AND callee_kind = 'fn' AND (callee_file LIKE '%src/cmd/up.rs' OR callee_file LIKE '%src/console/mod.rs') ORDER BY file, line",
+"rows": 1,
+"result": [
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/impl#[State]press().",
+"file": "src/console/mod.rs",
+"line": 323
+}
+],
+"db_state": "fresh",
+"plane": "rust"
+},
+{
+"sql": "SELECT caller, file, line FROM calls WHERE callee_name = 'editing_end' AND callee_kind = 'fn' AND (callee_file LIKE '%src/cmd/up.rs' OR callee_file LIKE '%src/console/mod.rs') ORDER BY file, line",
+"rows": 1,
+"result": [
+{
+"caller": "rust-analyzer cargo viola 0.1.0 console/impl#[State]press().",
+"file": "src/console/mod.rs",
+"line": 322
+}
+],
+"db_state": "fresh",
+"plane": "rust"
+}
+]

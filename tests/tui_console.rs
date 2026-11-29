@@ -539,10 +539,10 @@ fn console_selection_keeps_its_name_when_the_fleet_changes(stamped_home: Stamped
     assert_eq!(wheel_records(&abel.instance_dir()).len(), 1);
 }
 
-/// Below the floor the frame is one line, but each `console-frame` still counts the rows the body
-/// would draw: three wrapped rows in a body of three rows scroll with the selection.
+/// Below the floor the frame is one line, and `j` and `k` move nothing: three wrapped rows in a
+/// body of three rows keep their first frame, each key `unbound`, and `q` still quits.
 #[rstest]
-fn console_scroll_follows_the_selection(stamped_home: StampedHome) {
+fn console_below_the_floor_drops_the_selection_keys(stamped_home: StampedHome) {
     let builder = support::events::boot(stamped_home, None, &[]);
     let _twin = boot_named(builder.beside(), "twin");
     let _third = boot_named(builder.beside(), "zed");
@@ -554,19 +554,13 @@ fn console_scroll_follows_the_selection(stamped_home: StampedHome) {
         frames(l).last().map(|f| frame(f)) == Some((Some(1), Some(2)))
     });
     pty.write(b"j");
-    wait_lines(&mut pty, &home, "the window moved down", |l| {
-        frames(l).last().map(|f| frame(f)) == Some((Some(2), Some(1)))
-    });
+    wait_keys(&mut pty, &home, 1);
     pty.write(b"k");
-    let seen = wait_lines(&mut pty, &home, "the window moved back", |l| {
-        frames(l).len() >= 3
-    });
-    let counts: Vec<(Option<u64>, Option<u64>)> = frames(&seen).into_iter().map(frame).collect();
-    assert_eq!(
-        counts,
-        [(Some(1), Some(2)), (Some(2), Some(1)), (Some(1), Some(2))]
-    );
-    quit(&mut pty, &home);
+    wait_keys(&mut pty, &home, 2);
+    let all = quit(&mut pty, &home);
+    let counts: Vec<(Option<u64>, Option<u64>)> = frames(&all).into_iter().map(frame).collect();
+    assert_eq!(counts, [(Some(1), Some(2))]);
+    assert_eq!(keys(&all), ["unbound", "unbound", "quit"]);
 }
 
 /// The console's pause writes the record and the exit a shell's `viola pause` writes on a twin.
@@ -780,6 +774,40 @@ fn console_ctrl_c_ends_a_prompt_left_open_below_the_floor(stamped_home: StampedH
     );
 }
 
+/// A confirm opened at the floor is kept while the terminal is below it: `y` and Escape there are
+/// `unbound` and start nothing; once the frame fits again `y` runs the kept confirm.
+#[rstest]
+fn console_prompt_kept_below_the_floor_is_drawn_again_once_it_fits(stamped_home: StampedHome) {
+    let builder = support::events::boot(stamped_home, None, &[]);
+    let home = builder.home().to_owned();
+    let bin = fake::empty_bin(home.parent().expect("a parent"));
+    let mut pty = start_acting(&home, Size::DEFAULT, &bin);
+    let tty = console_tty(&pty);
+    wait_shown(&mut pty, &home, 1);
+    pty.write(b"r");
+    wait_keys(&mut pty, &home, 1);
+    pty.resize(Size { cols: 60, rows: 20 });
+    wait_lines(&mut pty, &home, "a frame below the floor", |l| {
+        frames(l).last().is_some_and(|f| f["fits"] == false)
+    });
+    pty.write(b"y");
+    wait_keys(&mut pty, &home, 2);
+    pty.write(b"\x1b");
+    let seen = wait_keys(&mut pty, &home, 3);
+    assert!(actions(&seen).is_empty(), "nothing ran below the floor");
+    pty.resize(Size::DEFAULT);
+    wait_lines(&mut pty, &home, "a frame that fits again", |l| {
+        frames(l).last().is_some_and(|f| f["fits"] == true)
+    });
+    pty.write(b"y");
+    let seen = wait_actions(&mut pty, &home, 1);
+    let verbs: Vec<String> = actions(&seen).into_iter().map(|(verb, _)| verb).collect();
+    assert_eq!(verbs, ["release"]);
+    let all = quit(&mut pty, &home);
+    assert!(line_input_on(&tty), "cooked again after the quit");
+    assert_eq!(keys(&all), ["action", "unbound", "unbound", "yes", "quit"]);
+}
+
 /// Ctrl-C with a finished action's result shown ends the console: exit 0, cooked again.
 #[rstest]
 fn console_ctrl_c_ends_with_a_result_shown(stamped_home: StampedHome) {
@@ -931,8 +959,8 @@ fn console_revive_asks_then_runs_up_on_yes(stamped_home: StampedHome) {
 
 /// An instance whose session ended (its wrapper stopped), the console started after: its gone row
 /// is selected and counted, a verb other than revive reads `unbound`, and `v` `y` runs
-/// `viola up`, whose stand-in terminal revives it. Its heartbeat is set before this host's boot,
-/// as a reboot leaves it, so `up`'s own rule takes the named instance.
+/// `viola up`, whose stand-in terminal revives it. Its heartbeat stands this boot, as the stop left
+/// it: a named `up` takes a gone instance whatever its heartbeat.
 #[rstest]
 fn console_revive_reaches_an_ended_instance(stamped_home: StampedHome) {
     let builder = support::events::boot(stamped_home, None, &[]);
@@ -940,12 +968,6 @@ fn console_revive_reaches_an_ended_instance(stamped_home: StampedHome) {
     let dir = builder.instance_dir();
     let world = Reopen::new(home.parent().expect("a parent"));
     let (_, kept) = builder.stop_keep();
-    fs::OpenOptions::new()
-        .append(true)
-        .open(dir.join("heartbeat"))
-        .expect("the heartbeat")
-        .set_modified(boot_time() - std::time::Duration::from_secs(60))
-        .expect("mtime");
     let starts = |l: &[Value]| of_kind(l, "session-start").len();
     let before = starts(&support::events::events(&dir));
     let mut pty = start_acting(&home, Size::DEFAULT, &world.bin);
