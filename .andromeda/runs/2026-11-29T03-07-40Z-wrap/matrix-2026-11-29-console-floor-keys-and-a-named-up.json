@@ -1,0 +1,76 @@
+[
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-29T03:39:29Z",
+"argv": [
+"flip",
+"--dir",
+".andromeda/viola-0.2.0",
+"--chunk",
+"2026-11-29-console-floor-keys-and-a-named-up",
+"--run-dir",
+".andromeda/runs/2026-11-29T03-07-40Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 2,
+"stdout": [],
+"stderr": "--dir .andromeda/viola-0.2.0: not a directory — nothing written (the version dir sits at the project root, beside .andromeda/, never inside it)",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-29T03:39:33Z",
+"argv": [
+"flip",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-29-console-floor-keys-and-a-named-up",
+"--run-dir",
+".andromeda/runs/2026-11-29T03-07-40Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claimed 0 — gate no-op (no entry carries chunk 2026-11-29-console-floor-keys-and-a-named-up)",
+"pool: unclaimed 2 [v2-30 v2-31]"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-29T03:39:38Z",
+"argv": [
+"flip",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-29-console-floor-keys-and-a-named-up",
+"--run-dir",
+".andromeda/runs/2026-11-29T03-07-40Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claimed 0 — gate no-op (no entry carries chunk 2026-11-29-console-floor-keys-and-a-named-up)",
+"pool: unclaimed 2 [v2-30 v2-31]"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+}
+]

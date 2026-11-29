@@ -1,0 +1,69 @@
+[
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-11-29T03:41:36Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-11-29-console-floor-keys-and-a-named-up",
+"--date",
+"2026-11-29",
+"--run-dir",
+".andromeda/runs/2026-11-29T03-07-40Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin cry-zs3w6bkl strip CARRY: 1401ch \"CARRY: (from «Fleet a11y verification», \"",
+"pin cry-32qk5vp2 strip WATCH: 324ch 2/3 since 2026-11-28-console-actions \"WATCH: the pre-push coverage merge refus\"",
+"pin next markerless chk-2ukbxmh5 holds CARRY:×16",
+"2026-11-29-console-floor-keys-and-a-named-up · strip 2 block(s) · spent in the spine",
+"dry-run · would flip 2026-11-29-console-floor-keys-and-a-named-up pending -> complete"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-11-29T03:41:42Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-11-29-console-floor-keys-and-a-named-up",
+"--date",
+"2026-11-29",
+"--run-dir",
+".andromeda/runs/2026-11-29T03-07-40Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin cry-zs3w6bkl strip CARRY: 1401ch \"CARRY: (from «Fleet a11y verification», \"",
+"pin cry-32qk5vp2 strip WATCH: 324ch 2/3 since 2026-11-28-console-actions \"WATCH: the pre-push coverage merge refus\"",
+"pin next markerless chk-2ukbxmh5 holds CARRY:×16",
+"flip 2026-11-29-console-floor-keys-and-a-named-up pending -> complete · tx 5692",
+"compacted 1 complete line(s) — their freight spent in the spine, no archive (U61)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T01-24-13-2026-11-29-console-floor-keys-and-a-named-up.ndjson",
+"./.andromeda/master-route.md",
+"./viola-0.2.0/working-route.md"
+],
+"before": null,
+"after": null
+}
+]

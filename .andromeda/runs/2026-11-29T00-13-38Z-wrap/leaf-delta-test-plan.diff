@@ -1,6 +1,0 @@
---- a/.andromeda/test-plan.md
-+++ b/.andromeda/test-plan.md
-@@ -293,2 +293,3 @@
- decision/property-trigger-layer · Property-test trigger layer — The property-test trigger is met by proptest and the fuzz job.
-+decision/pty-key-after-screen-stands · PTY keys given only once the previous screen stands — A PTY test's key reader gives each key only once the previous mode's screen stands, under a bounded deadline and never a sleep. · why: A lone ESC read together with the next key decodes as one Alt sequence.
- decision/relayed-fixtures-kept-superseded · Relayed fixtures kept as superseded — Fixtures relayed from the prototype are superseded by live recordings but stay committed with their provenance under a Superseded section.

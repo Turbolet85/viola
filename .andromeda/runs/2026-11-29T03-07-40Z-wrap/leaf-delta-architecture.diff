@@ -1,0 +1,12 @@
+--- a/.andromeda/architecture.md
++++ b/.andromeda/architecture.md
+@@ -231,3 +231,3 @@
+ decision/up-parents-first · up re-opens parents before children — viola up re-opens its candidates one at a time, parents before children; a candidate whose parent names no other candidate is a root, and a parent cycle is taken once.
+-decision/up-selection-rule · up re-opens only instances gone before the boot — viola up skips a live or stale instance and takes a gone one only when its heartbeat is older than the host boot time and, unless it was named, its events log has no session-end after its last session-start; an unnamed instance ended on purpose stays down.
++decision/up-selection-rule · up re-opens a named gone instance, unnamed ones past boot — viola up skips a live or stale instance and takes a named gone one whatever its heartbeat and log's end read, an unnamed one only when its heartbeat is older than the host boot time and its events log has no session-end after its last session-start; an unnamed instance ended on purpose stays down.
+ decision/verify-box-wait-for-literal · Verify waits for an input-box literal after added turns — After each added paste turn of viola verify, the rows the paste guard reads come only from a quiet screen holding the input box (a footer literal or the box's own rows) or a modal literal, a poisoned screen, or the probe deadline; any other quiet screen keeps waiting. · why: Measured: after a long paste the CLI footer holds no input-box literal for about 8 s.
+@@ -408,3 +408,3 @@
+ contract/cli-verbs/unlink · CLI verbs · unlink — `viola unlink <driver> <driven>`.
+-contract/cli-verbs/up · CLI verbs · up — `viola up [<NAME>...] [--dry-run] [--json]` re-opens, after a reboot, each instance gone before the boot through viola revive in a new terminal; names given narrow the fleet and a name not scanned reads not-taken; CLI-only, no MCP tool and no channel method.
++contract/cli-verbs/up · CLI verbs · up — `viola up [<NAME>...] [--dry-run] [--json]` re-opens, after a reboot, each instance gone before the boot through viola revive in a new terminal; names given narrow the fleet, each taken whenever gone, and a name not scanned reads not-taken; CLI-only, no MCP tool and no channel method.
+ contract/cli-verbs/wait · CLI verbs · wait — `viola wait <target> [--after <cursor>] [--timeout-ms <n>]`.

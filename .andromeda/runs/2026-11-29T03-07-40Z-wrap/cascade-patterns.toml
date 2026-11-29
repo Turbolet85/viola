@@ -1,0 +1,21 @@
+# Main's own cascade patterns: the old wording and the retired mechanism of each amended claim.
+[[pattern]]
+id = 'm-notold'
+regex = '''heartbeat is not older than the boot|named instance whose heartbeat'''
+
+[[pattern]]
+id = 'm-onlyboot'
+regex = '''only instances gone before the boot|unless it was named|named .{0,40}not-taken|not-taken.{0,60}heartbeat'''
+ignore_case = true
+
+[[pattern]]
+id = 'm-leaves'
+regex = '''n or Escape leaves|Escape leaves (?:the|it)|Escape cancels'''
+
+[[pattern]]
+id = 'm-endread'
+regex = '''Enter, Escape and Interrupt end'''
+
+[[pattern]]
+id = 'm-floor'
+regex = '''frame floor|below the floor|80x24'''
