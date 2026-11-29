@@ -1,0 +1,55 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-29T10:23:40Z",
+"argv": [
+"snap",
+"--no-chunk",
+"--source",
+"~/dev/projects/additional/viola-overseer/shutdown-up-route-adaptation.md",
+"--kind",
+"relay",
+"--why",
+"the overseer relay of 2026-11-29: a new head entry «up after a graceful shutdown» ahead of «Version done-check», the gated host record block re-worded where a door allows, no master touched; the operator answers quoted",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T10-23-35Z-wrap",
+"--marker",
+"no-marker"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I1 · copy no-repo · ../additional/viola-overseer/shutdown-up-route-adaptation.md",
+"cite: inputs#I1"
+],
+"stderr": null,
+"wrote": [
+"inputs/.gitattributes",
+"inputs/I1-shutdown-up-route-adaptation.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I1",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/shutdown-up-route-adaptation.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "5ab1a60329ad003a3f0af26bf4965fc41a3b42807d8af3800c64fcb65f5e5dff",
+"copy": "I1-shutdown-up-route-adaptation.md.txt",
+"link": false,
+"read_at": "2026-11-29T10:23:40Z",
+"step": "wrap",
+"why": "the overseer relay of 2026-11-29: a new head entry «up after a graceful shutdown» ahead of «Version done-check», the gated host record block re-worded where a door allows, no master touched; the operator answers quoted"
+}
+}
+]

@@ -1,7 +1,0 @@
---- a/.andromeda/security-plan.md
-+++ b/.andromeda/security-plan.md
-@@ -233,3 +233,3 @@
- decision/config-tolerant-parse · Tolerant config parse — config.json is parsed tolerantly, unknown keys counted, its v checked and its read capped at MAX_FRAME; a bad value falls back to its default and is reported as parse-rejected.
--decision/console-editing-line-bounded · Console editing line bounded — The console's editing line holds at most MAX_FRAME bytes, a char past the bound counted unbound and appended to nothing; Enter, Escape and Interrupt end the read and the rest of that read is dropped. · provisional
-+decision/console-editing-line-bounded · Console editing line bounded — The console's editing line holds at most MAX_FRAME bytes, a char past the bound counted unbound and appended to nothing; Enter, Escape and Interrupt end the read and the rest of that read is dropped; below the 80x24 frame floor Enter, Escape and a char are counted unbound, the text kept. · provisional
- decision/console-key-reader-bounded · Console key reader bounded and closed — viola console reads the human's keys from its own terminal in raw mode in reads of at most 64 bytes, each read decoded into keys of closed classes, an escape sequence bounded in its wait and its length; no key byte reaches any log line. · guard: console_logs_an_unbound_key_by_class_alone · provisional

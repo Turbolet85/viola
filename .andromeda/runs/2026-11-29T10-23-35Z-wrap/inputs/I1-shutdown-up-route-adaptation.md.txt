@@ -1,0 +1,53 @@
+# Route adaptation relay — a NEW head entry «up after a graceful shutdown» (2026-11-29, from the Viola overseer)
+
+A 0-pending `/andromeda-wrap-session` at HEAD `0899ca0d` (ci#46221650908 green 7 of 7; 146 records · 143 complete ·
+0 pending · 3 gated; coverage `verified 29/37`). This relay is the only file of its folder you read or snap. The
+masters are NOT touched by this wrap. Raise NO question dialog for the operator; a fork comes to the overseer as a
+dialog. Every time you write comes from `date -u`. Start no `claude`, run no live arm of any `scripts/r*.sh`.
+
+## 1. Context — the operator's live reading of 2026-11-29, RED, and his own answers
+
+- **What he did** (step 4 of his sitting, his word of 2026-11-28T23:02Z): with the product re-pinned to the release
+  build of `0899ca0d`, a parent (`viola-builder`) and its child (`child-a`, `lineage parent viola-builder`, a window
+  on workspace 4) live under it, he REBOOTED his host (boot 2026-11-29T10:12:02Z), ran `up.sh` for the other
+  sessions, then typed ONE unnamed `viola up`. **It opened nothing.**
+- **Measured by the overseer, from the two instances' own `events.ndjson`:** at the shutdown the CLI ended
+  gracefully and its SessionEnd hook wrote a `session-end` line for each (10:11:35.876Z and 10:11:36.092Z; the
+  child's hook log reads `channel-unreachable` on that line); each heartbeat's last write is 10:11:35Z, before the
+  boot. The unnamed rule (architecture · decision/up-selection-rule: a heartbeat before the boot AND no
+  `session-end` after the newest `session-start`) therefore leaves BOTH out as «ended on purpose»: on a real
+  reboot it leaves the whole fleet out. `scripts/r4-up.sh after --rehearse` «ends it as a reboot would» by a kill
+  that writes no `session-end`, so the rehearsal, three P5 cards and two wraps read green on a case the host never
+  produces.
+- **R4b was NOT fired** (a known red; the one granted run and its one dry run are unspent).
+- **His own answers** (the overseer's dialog in the overseer's session, 2026-11-29T10:16Z): **«Поднять по именам и
+  чинить (Recommended)»** — the two sessions were re-opened by `viola up viola-builder child-a` at 10:16:56Z
+  (`viola-builder live unplaced`, `child-a live placed`, parent first; the named rule of his F8), and the rule is
+  mended by a new FIRST entry; **«Чинить в 0.2.0, перечитать при следующей перезагрузке (Recommended)»** — v2-12 and
+  v2-28 stay in 0.2.0, GATED, re-read by R4b at his next reboot after the mend is built and the product re-pinned.
+
+## 2. The adaptation — ONE item, for disposition by the letter
+
+- **A new entry placed FIRST, ahead of «Version done-check»: «up after a graceful shutdown».** What it must
+  deliver: after a real reboot of the host the operator's ONE unnamed `viola up` re-opens every instance that was
+  live when the host went down, parents first, and still leaves out an instance its human ended on purpose (an
+  `/exit`, a closed window) before the shutdown. How the product tells the two apart is the entry's own research
+  (the CLI's SessionEnd payload names a reason; today the `session-end` event keeps none) and what counts as «on
+  purpose» is the OPERATOR's fork at its P3. It also makes the R4b rehearsal end its fleet the way a shutdown does
+  (a `session-end` written, the reason a shutdown gives), so the rehearsal can fail on this case. It claims no
+  capability: v2-12 and v2-28 stay claimed GATED by `2026-11-28-the-fleet-on-the-founder-s-host`.
+- **The gated record `2026-11-28-the-fleet-on-the-founder-s-host`:** its block now reads — the live reading of
+  2026-11-29 RED on the unnamed `up` (this relay), cleared only by R4b green after the new entry is built, the
+  product re-pinned on his word and his NEXT reboot. Write that into its `BLOCKED-ON` by the door the letter gives
+  a 0-pending wrap; if it gives none, say so and leave the record as it stands.
+- The other two gated records (`2026-11-28-fleet-console-view`, `2026-11-28-console-actions`) are NOT this wrap's:
+  his live re-reading of 2026-11-29 read both green and their gated runs follow.
+
+## 3. Pinning
+«up after a graceful shutdown» is the head. «Version done-check» follows it. Nothing else moves. NAME the new
+entry with what it carries; do not start it.
+
+## 4. The last card
+In one block, verbatim where a tool printed it: what the route tools printed for the new entry (its id), the
+position line after, `rec.py marks`' last line, every non-zero exit, refusal, `UNPARSED` / `INDETERMINATE` /
+`NOT DERIVED` line, every place a letter was wrong or silent. Push; read CI on the wrap's own commit yourself.
