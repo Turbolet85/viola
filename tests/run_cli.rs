@@ -901,11 +901,22 @@ fn fake_agent_fires_its_session_end_on_term_after_its_wrapper_ends(stamped_home:
             .join("diagnostics")
             .join("hook-builder.ndjson"),
     );
+    // The hook log is codes-only: its event and detail words name what the hook decided.
+    let decided: Vec<(String, String)> = hook_log
+        .iter()
+        .map(|l| {
+            (
+                l["event"].as_str().unwrap_or("-").to_owned(),
+                l["detail"].as_str().unwrap_or("-").to_owned(),
+            )
+        })
+        .collect();
     assert!(
         hook_log
             .iter()
             .any(|l| l["event"] == "hook-decision" && l["detail"] == "channel-unreachable"),
-        "the direct append"
+        "the direct append: hook log {} line(s) {decided:?}",
+        hook_log.len()
     );
     drop(wrapper);
 }
