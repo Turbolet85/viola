@@ -1,0 +1,73 @@
+[
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-11-29T14:05:17Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-11-29-up-after-a-graceful-shutdown",
+"--date",
+"2026-11-29",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin cry-ufu6mvsu strip CARRY: 884ch \"CARRY: (the operator's own answers «Подн\"",
+"pin cry-pmsug3u3 strip CARRY: 394ch \"CARRY: (the same relay §2) how the produ\"",
+"pin cry-hlyc7u6y strip CARRY: 435ch \"CARRY: (the same relay §1 and §2) `scrip\"",
+"pin cry-bm7jsphx strip CARRY: 494ch \"CARRY: (the same relay §2, the operator'\"",
+"pin next markerless chk-2ukbxmh5 holds CARRY:×16",
+"2026-11-29-up-after-a-graceful-shutdown · strip 4 block(s) · spent in the spine",
+"dry-run · would flip 2026-11-29-up-after-a-graceful-shutdown pending -> complete"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-11-29T14:05:22Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-11-29-up-after-a-graceful-shutdown",
+"--date",
+"2026-11-29",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin cry-ufu6mvsu strip CARRY: 884ch \"CARRY: (the operator's own answers «Подн\"",
+"pin cry-pmsug3u3 strip CARRY: 394ch \"CARRY: (the same relay §2) how the produ\"",
+"pin cry-hlyc7u6y strip CARRY: 435ch \"CARRY: (the same relay §1 and §2) `scrip\"",
+"pin cry-bm7jsphx strip CARRY: 494ch \"CARRY: (the same relay §2, the operator'\"",
+"pin next markerless chk-2ukbxmh5 holds CARRY:×16",
+"flip 2026-11-29-up-after-a-graceful-shutdown pending -> complete · tx 5763",
+"compacted 1 complete line(s) — their freight spent in the spine, no archive (U61)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T10-45-09-2026-11-29-up-after-a-graceful-shutdown.ndjson",
+"./.andromeda/master-route.md",
+"./viola-0.2.0/working-route.md"
+],
+"before": null,
+"after": null
+}
+]

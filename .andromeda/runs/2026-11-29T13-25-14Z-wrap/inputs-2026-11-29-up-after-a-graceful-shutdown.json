@@ -1,0 +1,101 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-29T13:26:28Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-29-up-after-a-graceful-shutdown",
+"--source",
+"~/dev/projects/additional/viola-overseer/wrap-shutdown-up-directive.md",
+"--kind",
+"sibling",
+"--why",
+"the wrap directive: its five items, whose word each row rests on, the departures to close, leftovers, route-resolve, the last card",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I6 · copy no-repo · ../additional/viola-overseer/wrap-shutdown-up-directive.md",
+"cite: inputs#I6"
+],
+"stderr": null,
+"wrote": [
+"inputs/I6-wrap-shutdown-up-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I6",
+"kind": "sibling",
+"repo": null,
+"path": "../additional/viola-overseer/wrap-shutdown-up-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "a0ebb7de65c2a52ca625aa4d7f6b03042e9d68d8ae1fe51a9b5f5f73e001f2bf",
+"copy": "I6-wrap-shutdown-up-directive.md.txt",
+"link": false,
+"read_at": "2026-11-29T13:26:28Z",
+"step": "wrap",
+"why": "the wrap directive: its five items, whose word each row rests on, the departures to close, leftovers, route-resolve, the last card"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-29T13:26:32Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-11-29-up-after-a-graceful-shutdown",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-shutdown-up-directive.md",
+"I1 cited scope.md:9 · scope.md:37 · scope.md:38 · scope.md:40 · scope.md:42 · scope.md:76 · scope.md:108 · scope.md:111 · scope.md:113 · scope.md:116 · research.md:7 · research.md:43 · plan.md:9 · plan.md:165 · report.md:63",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/shutdown-up-route-adaptation.md",
+"I2 cited scope.md:9 · scope.md:118 · research.md:7 · plan.md:9 · plan.md:16 · report.md:63",
+"I3 unchanged · copy no-repo · ../additional/viola-overseer/relay-shutdown-up-p3.md",
+"I3 cited scope.md:13 · scope.md:19 · scope.md:22 · scope.md:51 · scope.md:57 · scope.md:61 · scope.md:64 · scope.md:65 · scope.md:119 · research.md:7 · research.md:14 · research.md:19 · research.md:43 · research.md:85 · research.md:89 · plan.md:9 · plan.md:16 · plan.md:18 · plan.md:24 · plan.md:42 · plan.md:365 · plan.md:387 · plan.md:406 · plan.md:428 · plan.md:437 · plan.md:441 · plan.md:443 · plan.md:446 · report.md:63",
+"I4 n/a — a message has no live source · copy message · message: the operator, in this session",
+"I4 cited report.md:64",
+"I5 n/a — a message has no live source · copy message · message: viola-overseer (delegate), through the question dialog",
+"I5 cited report.md:66 · report.md:97 · report.md:121 · report.md:148",
+"I6 unchanged · copy no-repo · ../additional/viola-overseer/wrap-shutdown-up-directive.md",
+"I6 UNCITED",
+"inputs: 6 entries — unchanged 4 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 2 · uncited 1 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 6,
+"counts": {
+"unchanged": 4,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 2
+},
+"uncited": 1,
+"unparsed": 0
+}
+}
+]

@@ -1,0 +1,1257 @@
+[
+{
+"tool": "fanout",
+"v": "52",
+"sha8": "d39e359d",
+"ts": "2026-11-29T13:28:59Z",
+"argv": [
+"render",
+"--batch",
+"task",
+"--side",
+"wrap",
+"--skill-dir",
+"~/.claude/skills/andromeda-wrap-session",
+"--report",
+"doc:2026-11-29-up-after-a-graceful-shutdown/report",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap",
+"--marker",
+"2026-11-29-up-after-a-graceful-shutdown"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"VERDICT: rendered 7 (rowtask 7) · batch task · script ./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/task.workflow.js"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-task.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-task.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/design-task.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/layouts-task.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-task.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-task.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/a11y-task.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/task.workflow.js",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/task.manifest.json"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "fanout",
+"v": "52",
+"sha8": "d39e359d",
+"ts": "2026-11-29T13:30:42Z",
+"argv": [
+"check",
+"--manifest",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/task.manifest.json",
+"--before",
+"tree 9a1e3bc956bd00f0e4c80fb1d2a41e4ef98304eb index 8fbb868e925a94c54a22ed6737da80e7526c2a20 head 734f53d365d2841d6901ff664a80e69605c7e689",
+"--after",
+"tree 0a7d1dff6315f1cc2d087c7bcd6a2d770af6ed0a index 8fbb868e925a94c54a22ed6737da80e7526c2a20 head 734f53d365d2841d6901ff664a80e69605c7e689",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap",
+"--marker",
+"2026-11-29-up-after-a-graceful-shutdown"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"batch task · 7 agents · 7 with every named path · trails: .andromeda/runs/2026-11-29T13-25-14Z-wrap/rec-read-2026-11-29-up-after-a-graceful-shutdown.ndjson",
+"[PATH_CHECK] PASS · index and head unchanged",
+"rowtask: 7 agents · 7 pass",
+"VERDICT: 7 of 7 pass · failed: none"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"sub": "check",
+"batch": "task",
+"agents": {
+"arch-task": {
+"failed": {},
+"yes": null
+},
+"security-task": {
+"failed": {},
+"yes": null
+},
+"design-task": {
+"failed": {},
+"yes": null
+},
+"layouts-task": {
+"failed": {},
+"yes": null
+},
+"tests-task": {
+"failed": {},
+"yes": null
+},
+"obs-task": {
+"failed": {},
+"yes": null
+},
+"a11y-task": {
+"failed": {},
+"yes": null
+}
+},
+"stray": [],
+"closing_tags": [],
+"trails": [
+".andromeda/runs/2026-11-29T13-25-14Z-wrap/rec-read-2026-11-29-up-after-a-graceful-shutdown.ndjson"
+],
+"harness": [],
+"notes": []
+}
+},
+{
+"tool": "fanout",
+"v": "52",
+"sha8": "d39e359d",
+"ts": "2026-11-29T13:31:06Z",
+"argv": [
+"render",
+"--batch",
+"pick",
+"--side",
+"wrap",
+"--skill-dir",
+"~/.claude/skills/andromeda-wrap-session",
+"--report",
+"doc:2026-11-29-up-after-a-graceful-shutdown/report",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap",
+"--marker",
+"2026-11-29-up-after-a-graceful-shutdown"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"VERDICT: rendered 106 (pick 106) · batch pick · script ./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/pick.workflow.js"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p1.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p1.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p2.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p3.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p3.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p4.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p4.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p5.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p5.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p6.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p6.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p7.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p7.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p8.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p8.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p9.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p9.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p10.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p10.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p11.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/arch-pick-p11.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p1.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p1.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p2.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p3.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p3.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p4.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p4.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p5.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p5.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p6.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p6.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p7.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-pick-p7.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/design-pick-p1.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/design-pick-p1.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/design-pick-p2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/design-pick-p2.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/design-pick-p3.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/design-pick-p3.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/design-pick-p4.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/design-pick-p4.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/layouts-pick-p1.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/layouts-pick-p1.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/layouts-pick-p2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/layouts-pick-p2.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/layouts-pick-p3.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/layouts-pick-p3.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p1.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p1.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p2.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p3.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p3.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p4.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p4.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p5.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p5.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p6.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p6.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p7.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p7.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p8.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p8.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p9.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p9.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p10.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p10.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p11.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p11.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p12.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p12.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p13.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p13.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p14.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/tests-pick-p14.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p1.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p1.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p2.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p3.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p3.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p4.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p4.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p5.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p5.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p6.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p6.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p7.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p7.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p8.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p8.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p9.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p9.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p10.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p10.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p11.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-pick-p11.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/a11y-pick-p1.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/a11y-pick-p1.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/a11y-pick-p2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/a11y-pick-p2.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/a11y-pick-p3.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/a11y-pick-p3.d2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/pick.workflow.js",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/pick.manifest.json"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "fanout",
+"v": "52",
+"sha8": "d39e359d",
+"ts": "2026-11-29T13:46:14Z",
+"argv": [
+"check",
+"--manifest",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/pick.manifest.json",
+"--before",
+"tree fefeea5c5ad50ee9d45edcb757598d85a121373f index 8fbb868e925a94c54a22ed6737da80e7526c2a20 head 734f53d365d2841d6901ff664a80e69605c7e689",
+"--after",
+"tree 41790c8c526026791ca45d9fc540a61760f2e23c index 8fbb868e925a94c54a22ed6737da80e7526c2a20 head 734f53d365d2841d6901ff664a80e69605c7e689",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap",
+"--marker",
+"2026-11-29-up-after-a-graceful-shutdown"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"batch pick · 106 agents · 106 with every named path · trails: none",
+"[PATH_CHECK] PASS · index and head unchanged",
+"pick: 106 agents · 106 pass · yes 228 of 5064 (draw 1 183 · draw 2 170 · one draw only 103)",
+"security-pick-p3 · [RETYPED] line 17: decision/console-key-reader-bounded-and-closed is no row of the pack — read as decision/console-key-reader-bounded, the pack's row 17",
+"VERDICT: 106 of 106 pass · failed: none"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"sub": "check",
+"batch": "pick",
+"agents": {
+"arch-pick-p1": {
+"failed": {},
+"yes": 2,
+"sha": "ebaab6adb8c3a58c8a34208326be9c531d67b464c2d00560da504d1f05886653"
+},
+"arch-pick-p1.d2": {
+"failed": {},
+"yes": 0,
+"sha": "d17acd743d531b83607d81b202d7ee4937a8ab2e672c35db9370daf86887c760"
+},
+"arch-pick-p2": {
+"failed": {},
+"yes": 3,
+"sha": "96c842413f1df871d883be4832a332d2d954f74427d5864d5f316b944c0225a2"
+},
+"arch-pick-p2.d2": {
+"failed": {},
+"yes": 4,
+"sha": "c993214a4b6f62df5cb4491757cea8a62f37f9e2e2e357743c28099ca7dc3873"
+},
+"arch-pick-p3": {
+"failed": {},
+"yes": 2,
+"sha": "ab566a4556e7f90cda8578c5cd5d2aaa0e94e33bcb34bafa89174c5a160fd09e"
+},
+"arch-pick-p3.d2": {
+"failed": {},
+"yes": 7,
+"sha": "e1933ab810124dae85611d756e24129773e62ee221af783feb7a4b686a53f1de"
+},
+"arch-pick-p4": {
+"failed": {},
+"yes": 2,
+"sha": "ff3a353768d6d8df79306c563633192a74bcab7b7a05b140e6e3e3d86cfc2569"
+},
+"arch-pick-p4.d2": {
+"failed": {},
+"yes": 1,
+"sha": "684165b18022aa340e37ea6fd1804abebae8e078b124e59c049683c797529a1e"
+},
+"arch-pick-p5": {
+"failed": {},
+"yes": 18,
+"sha": "27c34b166cb8f253b01eb42cab5c921cd94aead6be502db48b73f4b3b54e20e3"
+},
+"arch-pick-p5.d2": {
+"failed": {},
+"yes": 18,
+"sha": "0dc6c04632b02d086daa99839e30c5d8773a542dd6b87afc7e1b0217b8a7d0a3"
+},
+"arch-pick-p6": {
+"failed": {},
+"yes": 6,
+"sha": "b788531f0cffdf61071189032711bf5aea715a4c6d37cd147dbe7109cb6a487c"
+},
+"arch-pick-p6.d2": {
+"failed": {},
+"yes": 3,
+"sha": "36c6e0b62a698010a9f7320d886c8dbe114c57b682369a7c7133cdea1b9f72af"
+},
+"arch-pick-p7": {
+"failed": {},
+"yes": 7,
+"sha": "a5e6b15fca4bd44dc4aa25a6e78bbce0fb22405bc541154b779d669750c3ed2b"
+},
+"arch-pick-p7.d2": {
+"failed": {},
+"yes": 3,
+"sha": "43ee606b828d82b819f1a4618ab46091f09d5e90a7de93c19b04990e1eb92811"
+},
+"arch-pick-p8": {
+"failed": {},
+"yes": 1,
+"sha": "74e1e1be97586d3f9f00db2403111322ef08ffcbf75d959c246214a8d2209473"
+},
+"arch-pick-p8.d2": {
+"failed": {},
+"yes": 4,
+"sha": "ea3bc2474599aa01f3a22e47e62915b844856b14b6cac5b151c92ea9f4396127"
+},
+"arch-pick-p9": {
+"failed": {},
+"yes": 0,
+"sha": "a873021b00ecf28a61ee1c14af3b9298b8de157d007a33998969488e54c8dc39"
+},
+"arch-pick-p9.d2": {
+"failed": {},
+"yes": 2,
+"sha": "ae6efa420ac77e5da975166d8f3e553124258c49588dee7ce430c2cac00544a4"
+},
+"arch-pick-p10": {
+"failed": {},
+"yes": 1,
+"sha": "274e49c40b5102f7d2e663da134284caf2c78ba05aa430dc8bbafffe320f93ec"
+},
+"arch-pick-p10.d2": {
+"failed": {},
+"yes": 1,
+"sha": "8e37d0ff34b59d80bfa04943c57285b8743959a2516e2380b7187365d1e3bdc1"
+},
+"arch-pick-p11": {
+"failed": {},
+"yes": 2,
+"sha": "bb17eee5f8b9be13bde3c8afbf8ed5f28c92a98d4f85dc494617a953d3c9ad06"
+},
+"arch-pick-p11.d2": {
+"failed": {},
+"yes": 2,
+"sha": "c80f94984f8d974ae9b51cb4222de55a855d24f812b2d630f10356673dec1e36"
+},
+"security-pick-p1": {
+"failed": {},
+"yes": 1,
+"sha": "68e4159bc94cb30d39344ab13ac93489730d16f9d2ecd0bdd4734ae6eeed4ca6"
+},
+"security-pick-p1.d2": {
+"failed": {},
+"yes": 2,
+"sha": "ba590aa54e683374aaab10306ec9b97e3c970e0f7534a21bc9a3cc73f23c4059"
+},
+"security-pick-p2": {
+"failed": {},
+"yes": 3,
+"sha": "0b4d9134c6f28589cfab597849b164d47e0169931a88eb2bb5b7fea774a58d5e"
+},
+"security-pick-p2.d2": {
+"failed": {},
+"yes": 4,
+"sha": "ea36cde647892b535ec91c2929d1397b2bc1116a52eeaa737576c84c3f1adb5d"
+},
+"security-pick-p3": {
+"failed": {},
+"yes": 9,
+"sha": "9b17b7fb89909f60a5c35bc4a33f838c1652866d9b80f22e9b14beef0104faf2"
+},
+"security-pick-p3.d2": {
+"failed": {},
+"yes": 6,
+"sha": "cd53fd23a3629a7fe36b8042a465da02daf3c0e646d6218057ce9343a3d3fc16"
+},
+"security-pick-p4": {
+"failed": {},
+"yes": 6,
+"sha": "0756270962b2560a8f26da2ba983b38009e5d349cca67cb7ae53e39fa40d1b18"
+},
+"security-pick-p4.d2": {
+"failed": {},
+"yes": 8,
+"sha": "a6398a4df9fec0a08553d6f8a282cbe61540f2094beca5f20e25930ef9ee0abd"
+},
+"security-pick-p5": {
+"failed": {},
+"yes": 3,
+"sha": "272ee607172ff7a4d40ae49a106523dd13eb8938b52f4f37ef12037298a0be7a"
+},
+"security-pick-p5.d2": {
+"failed": {},
+"yes": 3,
+"sha": "d4004edbe651ea72ec973cc8ab7e993bb8e67a382c7186eeb9396d2f78970890"
+},
+"security-pick-p6": {
+"failed": {},
+"yes": 3,
+"sha": "723190b64f4ed4457b0c5d61cbe0658a78e736f98ebf3ead5b9a66724ac6a7cc"
+},
+"security-pick-p6.d2": {
+"failed": {},
+"yes": 4,
+"sha": "d6e767f8f2d2b1cbc30bffee6bdd20096912924a7d93ed90133d194f78ff2852"
+},
+"security-pick-p7": {
+"failed": {},
+"yes": 6,
+"sha": "07a836c3e1ae78f0b02d7d62a305458874e8ec681c39ce9dee07afcbe32ba41b"
+},
+"security-pick-p7.d2": {
+"failed": {},
+"yes": 5,
+"sha": "f3b03469361cba8a3392cc321863e7273cb4fa8f286145a9ff34bf61e90bf103"
+},
+"design-pick-p1": {
+"failed": {},
+"yes": 1,
+"sha": "cac836618e5d412c16ba3132eeba3762bba9633aea127a0d0cf57b41e26b63c7"
+},
+"design-pick-p1.d2": {
+"failed": {},
+"yes": 1,
+"sha": "2a0415a646cccec60120a070abf9efaa7a4cd76eecce04b197a82c978f243bca"
+},
+"design-pick-p2": {
+"failed": {},
+"yes": 0,
+"sha": "fb767721179f6a21c320944d70bbb8e07ed78d0e15a21fd3abfaa17b4a50f38e"
+},
+"design-pick-p2.d2": {
+"failed": {},
+"yes": 0,
+"sha": "83dfa8a82368d53f43a32277dce673328194b1d4584872a7872e790a3549e51e"
+},
+"design-pick-p3": {
+"failed": {},
+"yes": 1,
+"sha": "5accdd7de2e784aaa713005dfafcf64951a2c234181925888ed6f530260c717c"
+},
+"design-pick-p3.d2": {
+"failed": {},
+"yes": 1,
+"sha": "73eb6c3609518409bd80cf233b5b6aff70f3620e476a748a9d2125a9fa7c9973"
+},
+"design-pick-p4": {
+"failed": {},
+"yes": 0,
+"sha": "30a840510517680a9fd79060c9d8af212182c08b254c9b94e69fad64497e2207"
+},
+"design-pick-p4.d2": {
+"failed": {},
+"yes": 0,
+"sha": "b15cf4035f73abc657ac2c61b21a9eb0fb5c4e6297b2c9e7f2683b723c829e45"
+},
+"layouts-pick-p1": {
+"failed": {},
+"yes": 2,
+"sha": "7c61ef2335ab3d45967bd4ef59ffe81f73ad03bedf5f5c9a0d31be5762f201ae"
+},
+"layouts-pick-p1.d2": {
+"failed": {},
+"yes": 2,
+"sha": "51376785b1ee3d0ac174e9addbe2cde08bdfb778d0411b0c286734af530bd79f"
+},
+"layouts-pick-p2": {
+"failed": {},
+"yes": 0,
+"sha": "fe4feae4895955397e651761941bf7e86f55debcd5d2aea8cb9005aafadf7492"
+},
+"layouts-pick-p2.d2": {
+"failed": {},
+"yes": 0,
+"sha": "2c330d2c1ff08654865329c84d9bff5a7dac7f3efb5fa035e6747761288ff1b6"
+},
+"layouts-pick-p3": {
+"failed": {},
+"yes": 0,
+"sha": "36bbfd0adaa813b6c471cc0cdb72b2223548803ec2c3edb5896d6d992ab9aeb7"
+},
+"layouts-pick-p3.d2": {
+"failed": {},
+"yes": 0,
+"sha": "5287d3c2112ccfdaff6e5ad1bece71a459a493deb53ccb1796b33fb0f6f3e51a"
+},
+"tests-pick-p1": {
+"failed": {},
+"yes": 8,
+"sha": "8bbca5feb25e62469df719cc4b03249a7d87dd7ee662dbf91979166891dc3222"
+},
+"tests-pick-p1.d2": {
+"failed": {},
+"yes": 3,
+"sha": "3f524a34d6cf01137f36b6645c836cc6764a99787b51b7ce40bf64971d5d4f5b"
+},
+"tests-pick-p2": {
+"failed": {},
+"yes": 4,
+"sha": "d50caaacdd1c998f968a32ef8e79bc720c3958307e300877faa672859fac97fd"
+},
+"tests-pick-p2.d2": {
+"failed": {},
+"yes": 0,
+"sha": "14b109a461316449083555897aa17c08d53ad36d8b6f5ba826e1d8b9ac85c65b"
+},
+"tests-pick-p3": {
+"failed": {},
+"yes": 1,
+"sha": "5000e4ed10a0aaee4cb66cda4e9d20c18ff00794441ce465bbad9dfc6e176b46"
+},
+"tests-pick-p3.d2": {
+"failed": {},
+"yes": 3,
+"sha": "28e4bc2db43c8b2fd92a2d98703b9f4285b74e9aef99767dcde793312c8ce7f3"
+},
+"tests-pick-p4": {
+"failed": {},
+"yes": 1,
+"sha": "0d4935a6daffceda9579e33eaedc546bc69e692dd2251c611c684e5be4f7f01b"
+},
+"tests-pick-p4.d2": {
+"failed": {},
+"yes": 2,
+"sha": "5e9edb9aa8425bd5a254e2fdab065ce08675898fa91e09bb3852d9023f2e5504"
+},
+"tests-pick-p5": {
+"failed": {},
+"yes": 6,
+"sha": "4d8ee123d3fac99f042306006f30fa6f604d512bf711a807b113eb7183f84328"
+},
+"tests-pick-p5.d2": {
+"failed": {},
+"yes": 10,
+"sha": "e2e63923da5a27484412922c2ec2a7ee50f78f8506a6f4a6844da4e0e0a3c910"
+},
+"tests-pick-p6": {
+"failed": {},
+"yes": 6,
+"sha": "8728ceac3b7c71de1e219af6e7e2aa29d18ffcc8f2b33d266c8165fc41393ded"
+},
+"tests-pick-p6.d2": {
+"failed": {},
+"yes": 3,
+"sha": "7992e21e5a8cd3f51de426cfba3943289c4fc0129536caeaffbaa7f1dad70312"
+},
+"tests-pick-p7": {
+"failed": {},
+"yes": 3,
+"sha": "285395fbebea0c255df07d161f5dca05f182c74cfb4b00839f7e7eb6a5ee5a91"
+},
+"tests-pick-p7.d2": {
+"failed": {},
+"yes": 3,
+"sha": "8817daf4c84e394e73e91690bc444f878ba4b8da96a3f234359c40b6ab80b3e0"
+},
+"tests-pick-p8": {
+"failed": {},
+"yes": 3,
+"sha": "8f72ac4c5e40b2c9733059db7a3d161d27e9f753df742a0b3f9c3216d534e0ef"
+},
+"tests-pick-p8.d2": {
+"failed": {},
+"yes": 4,
+"sha": "3b46393837472ba52fddfdb3db8553112ca80b5433719a78c25d7b7427b982e5"
+},
+"tests-pick-p9": {
+"failed": {},
+"yes": 5,
+"sha": "a65dfcb34d8b5ae1ab18b345facdfa7001bfd4289b5f0342297fea7e075b0bac"
+},
+"tests-pick-p9.d2": {
+"failed": {},
+"yes": 5,
+"sha": "ce2cf8d87a8a270b3451956a7d879fb6ce54b0fb68b22364da880184572f1e64"
+},
+"tests-pick-p10": {
+"failed": {},
+"yes": 1,
+"sha": "6acfa18be84488e4c599c2e7c94d1e122c1e0a7bbb5eacc89e322f9ee85716c4"
+},
+"tests-pick-p10.d2": {
+"failed": {},
+"yes": 1,
+"sha": "3239ea14d238a45722524341b84e16acf2d319c8e96959f6d7e40f300d63d3fd"
+},
+"tests-pick-p11": {
+"failed": {},
+"yes": 2,
+"sha": "264387d73ac3d7178aed13110e040bab334d22a3d3780fbb20f1d1159d8a7196"
+},
+"tests-pick-p11.d2": {
+"failed": {},
+"yes": 4,
+"sha": "d927bd6ba84d4d355121945f62f24248e8cbbdea18683e658accdeb04c7b4f27"
+},
+"tests-pick-p12": {
+"failed": {},
+"yes": 2,
+"sha": "7cbbd062176d647093e50988474cc7ee8c03867286f90ed918932a94d2938d06"
+},
+"tests-pick-p12.d2": {
+"failed": {},
+"yes": 1,
+"sha": "7e8271c669b1482639f40b6cab0738c7d0bd5b88da135cf0ee2670728e2dd9ff"
+},
+"tests-pick-p13": {
+"failed": {},
+"yes": 2,
+"sha": "4f2d2db89a00cffba176e8c7d3e077d7a992cec1e5aaf2b472ab80e53102168c"
+},
+"tests-pick-p13.d2": {
+"failed": {},
+"yes": 2,
+"sha": "424feaf7bcf38f51ba3488a289c3109bd09c28ee37df45cf85c7c64bca471907"
+},
+"tests-pick-p14": {
+"failed": {},
+"yes": 2,
+"sha": "0e8934674e989300598d53cf65dfcacec50e2bf71a7772c626c433555cfa9d18"
+},
+"tests-pick-p14.d2": {
+"failed": {},
+"yes": 5,
+"sha": "13d8cd2a31f974fcc382a51c57b942fc4a7b4f60d89d509acb80ce58872d9db0"
+},
+"obs-pick-p1": {
+"failed": {},
+"yes": 0,
+"sha": "0fdb18b0799e0b81eda0527971c83f0310a9319ed3356c94cb7aa74d98e1e2ab"
+},
+"obs-pick-p1.d2": {
+"failed": {},
+"yes": 0,
+"sha": "6be803b4c3e50b8c3fb71fafd9de3e1ec86bd7716821a397371e5b9ebfa3c5f0"
+},
+"obs-pick-p2": {
+"failed": {},
+"yes": 2,
+"sha": "07cd402e9040aefdb48a98257c240ca6b5c362008db81293845eba9d0e362845"
+},
+"obs-pick-p2.d2": {
+"failed": {},
+"yes": 4,
+"sha": "fd5a40f432ae7b89fd92e511dbab1edca70c58586aa1d8ea53343af48936cdd7"
+},
+"obs-pick-p3": {
+"failed": {},
+"yes": 3,
+"sha": "5a8fd0540df61c8605d9feb61248c253de46fc8ffc841390b6579c0802cf994b"
+},
+"obs-pick-p3.d2": {
+"failed": {},
+"yes": 3,
+"sha": "8dd0c0a18b94fd4ad0d7a7291d39cf32c54c4cb27f8c08aba7e53a889be390d7"
+},
+"obs-pick-p4": {
+"failed": {},
+"yes": 6,
+"sha": "d49d6df96a4831f3aecc35f32eb3949c3a3c127ea239f9122e706af3074d4da0"
+},
+"obs-pick-p4.d2": {
+"failed": {},
+"yes": 3,
+"sha": "987180f44896ca673dca276f9a2311160f8e0e9095a8fb34eeef62d8ed4b9587"
+},
+"obs-pick-p5": {
+"failed": {},
+"yes": 9,
+"sha": "9dd9dc197cce8b9a547e59ede26d723a7c348c374f76d798950385193a2efafa"
+},
+"obs-pick-p5.d2": {
+"failed": {},
+"yes": 12,
+"sha": "96aa8b6f8f1a7aa5ff5190ed8380fd073a646a659481cff5064f9aed389ec5ad"
+},
+"obs-pick-p6": {
+"failed": {},
+"yes": 1,
+"sha": "0bcef47657207e2b5d357ad5aea553a640dc6f9021a45f3b19fe44010e208367"
+},
+"obs-pick-p6.d2": {
+"failed": {},
+"yes": 5,
+"sha": "43bd079fd06a276754832ac3750de84b4df084fc184939259c57b3bfd0b37e4c"
+},
+"obs-pick-p7": {
+"failed": {},
+"yes": 2,
+"sha": "47939086d8525cb519079be2ca13adc90ee784625d33339f0d1044f313e093d9"
+},
+"obs-pick-p7.d2": {
+"failed": {},
+"yes": 2,
+"sha": "02b1fde83e4ada8e38bf9e5ed2543f026956a505bf964422d3a3386c3c09c23e"
+},
+"obs-pick-p8": {
+"failed": {},
+"yes": 3,
+"sha": "e7bfd57ac5ff49cd356b1e8bd52b4a8f3bb0ecd659bda4c6ea28d02032d9a396"
+},
+"obs-pick-p8.d2": {
+"failed": {},
+"yes": 3,
+"sha": "2754a1fa8537a98666a57fec2699db7855a0b03073189e817b7265aa3bc3a3e9"
+},
+"obs-pick-p9": {
+"failed": {},
+"yes": 1,
+"sha": "d66d3878dc2c117158c8183688978274dbba9e4a1dcf0931dd4b1d7a9e87ca6c"
+},
+"obs-pick-p9.d2": {
+"failed": {},
+"yes": 1,
+"sha": "69508b89c4eadf56ae724e8eca22069b9b4f778915a8a46a29a17490b55f00a6"
+},
+"obs-pick-p10": {
+"failed": {},
+"yes": 1,
+"sha": "5192f26c6c8fab70c361fc943195dc391179e4690341833c205bfdd716cd59d7"
+},
+"obs-pick-p10.d2": {
+"failed": {},
+"yes": 1,
+"sha": "5536391a8e41e8d9de5993acd0379a2d542d9de575b9349de1ca702b01e3ad1b"
+},
+"obs-pick-p11": {
+"failed": {},
+"yes": 1,
+"sha": "689f7b04c0f7dde58bcb595083606f27c254c32e1d846e7f361dbaa6fda1fe96"
+},
+"obs-pick-p11.d2": {
+"failed": {},
+"yes": 1,
+"sha": "eb7d47886fcf49b28655efa7e0beed0259bd80361c2d2578c8f6d02604d83bf4"
+},
+"a11y-pick-p1": {
+"failed": {},
+"yes": 12,
+"sha": "9fcba2e35f91852d58c5090b49e97d972e423063ccba8bc23add5e992656d16c"
+},
+"a11y-pick-p1.d2": {
+"failed": {},
+"yes": 4,
+"sha": "6cc48b48eb46534f6c5efb4d0a5755fbc2b8caabb16c1e94612f985fd335c750"
+},
+"a11y-pick-p2": {
+"failed": {},
+"yes": 7,
+"sha": "db494030203dde53dbda411b63ed7a6d00cf19a5306b19a00f7939c5050a90fb"
+},
+"a11y-pick-p2.d2": {
+"failed": {},
+"yes": 1,
+"sha": "d53bf940f6cd594e3bb74edb0d5e394d0d6c52443b9a406cd71ea0b36e6baee2"
+},
+"a11y-pick-p3": {
+"failed": {},
+"yes": 10,
+"sha": "a7d7ba020d7ccec1b0422e17e8a468f8417fe86c917f1d8d24e4180286fb7e25"
+},
+"a11y-pick-p3.d2": {
+"failed": {},
+"yes": 3,
+"sha": "22db8829a9031f959432a36944ea0cc5bc514880f87151d4692a29806db06daf"
+}
+},
+"pick": {
+"draws": 2,
+"yes_d1": 183,
+"yes_d2": 170,
+"union": 228,
+"one_draw": 103
+},
+"stray": [],
+"closing_tags": [],
+"trails": [],
+"harness": [],
+"notes": [
+"security-pick-p3 · [RETYPED] line 17: decision/console-key-reader-bounded-and-closed is no row of the pack — read as decision/console-key-reader-bounded, the pack's row 17"
+]
+}
+},
+{
+"tool": "fanout",
+"v": "52",
+"sha8": "d39e359d",
+"ts": "2026-11-29T13:46:23Z",
+"argv": [
+"render",
+"--batch",
+"propose",
+"--side",
+"wrap",
+"--skill-dir",
+"~/.claude/skills/andromeda-wrap-session",
+"--report",
+"doc:2026-11-29-up-after-a-graceful-shutdown/report",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap",
+"--marker",
+"2026-11-29-up-after-a-graceful-shutdown"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"VERDICT: rendered 7 (propose 7) · batch propose · script ./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/propose.workflow.js"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/ops-architecture.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/ops-security-plan.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/ops-design-system.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/ops-layout-templates.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/ops-test-plan.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/ops-obs-plan.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/ops-a11y-plan.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/propose.workflow.js",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/propose.manifest.json"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "fanout",
+"v": "52",
+"sha8": "d39e359d",
+"ts": "2026-11-29T13:48:40Z",
+"argv": [
+"check",
+"--manifest",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/propose.manifest.json",
+"--before",
+"tree 4bdddfdc571ede3b88db1c02c75f58004eb2d7a0 index 8fbb868e925a94c54a22ed6737da80e7526c2a20 head 734f53d365d2841d6901ff664a80e69605c7e689",
+"--after",
+"tree ecff224e3d3af1f9257109f96bc96961443769c1 index 8fbb868e925a94c54a22ed6737da80e7526c2a20 head 734f53d365d2841d6901ff664a80e69605c7e689",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap",
+"--marker",
+"2026-11-29-up-after-a-graceful-shutdown"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"batch propose · 7 agents · 7 with every named path · trails: .andromeda/runs/2026-11-29T13-25-14Z-wrap/rec-read-2026-11-29-up-after-a-graceful-shutdown.ndjson",
+"[PATH_CHECK] PASS · index and head unchanged",
+"propose: 7 agents · 7 pass",
+"VERDICT: 7 of 7 pass · failed: none"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"sub": "check",
+"batch": "propose",
+"agents": {
+"ops-architecture": {
+"failed": {},
+"yes": null
+},
+"ops-security-plan": {
+"failed": {},
+"yes": null
+},
+"ops-design-system": {
+"failed": {},
+"yes": null
+},
+"ops-layout-templates": {
+"failed": {},
+"yes": null
+},
+"ops-test-plan": {
+"failed": {},
+"yes": null
+},
+"ops-obs-plan": {
+"failed": {},
+"yes": null
+},
+"ops-a11y-plan": {
+"failed": {},
+"yes": null
+}
+},
+"stray": [],
+"closing_tags": [],
+"trails": [
+".andromeda/runs/2026-11-29T13-25-14Z-wrap/rec-read-2026-11-29-up-after-a-graceful-shutdown.ndjson"
+],
+"harness": [],
+"notes": []
+}
+},
+{
+"tool": "fanout",
+"v": "52",
+"sha8": "d39e359d",
+"ts": "2026-11-29T13:50:20Z",
+"argv": [
+"render",
+"--batch",
+"fit",
+"--side",
+"wrap",
+"--skill-dir",
+"~/.claude/skills/andromeda-wrap-session",
+"--report",
+"doc:2026-11-29-up-after-a-graceful-shutdown/report",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap",
+"--marker",
+"2026-11-29-up-after-a-graceful-shutdown"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"VERDICT: rendered 6 (fit 6) · batch fit · script ./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/fit.workflow.js"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/architecture-fit.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/architecture-fit.w2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/security-plan-fit.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/test-plan-fit.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/test-plan-fit.w2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/obs-plan-fit.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/fit.workflow.js",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/fit.manifest.json"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "fanout",
+"v": "52",
+"sha8": "d39e359d",
+"ts": "2026-11-29T13:50:51Z",
+"argv": [
+"check",
+"--manifest",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/fit.manifest.json",
+"--before",
+"tree f80e410171c06772f21dc5ebc29dd7b2d7496a40 index 8fbb868e925a94c54a22ed6737da80e7526c2a20 head 734f53d365d2841d6901ff664a80e69605c7e689",
+"--after",
+"tree 3b32d97494352b14fa58f8ba78c15c3fa13ebea1 index 8fbb868e925a94c54a22ed6737da80e7526c2a20 head 734f53d365d2841d6901ff664a80e69605c7e689",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap",
+"--marker",
+"2026-11-29-up-after-a-graceful-shutdown"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"batch fit · 6 agents · 6 with every named path · trails: none",
+"[PATH_CHECK] PASS · index and head unchanged",
+"fit: 6 agents · 6 pass",
+"VERDICT: 6 of 6 pass · failed: none"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"sub": "check",
+"batch": "fit",
+"agents": {
+"architecture-fit": {
+"failed": {},
+"yes": null
+},
+"architecture-fit.w2": {
+"failed": {},
+"yes": null
+},
+"security-plan-fit": {
+"failed": {},
+"yes": null
+},
+"test-plan-fit": {
+"failed": {},
+"yes": null
+},
+"test-plan-fit.w2": {
+"failed": {},
+"yes": null
+},
+"obs-plan-fit": {
+"failed": {},
+"yes": null
+}
+},
+"stray": [],
+"closing_tags": [],
+"trails": [],
+"harness": [],
+"notes": []
+}
+},
+{
+"tool": "fanout",
+"v": "52",
+"sha8": "d39e359d",
+"ts": "2026-11-29T13:54:29Z",
+"argv": [
+"render",
+"--batch",
+"leaf",
+"--side",
+"wrap",
+"--skill-dir",
+"~/.claude/skills/andromeda-wrap-session",
+"--report",
+"doc:2026-11-29-up-after-a-graceful-shutdown/report",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap",
+"--marker",
+"2026-11-29-up-after-a-graceful-shutdown"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"VERDICT: rendered 14 (leaf 14) · batch leaf · script ./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf.workflow.js"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-architecture-1.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-architecture-2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-architecture-3.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-architecture-4.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-architecture+security-plan.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-architecture+security-plan+test-plan+obs-plan.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-architecture+test-plan+obs-plan.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-security-plan-1.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-security-plan-2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-security-plan+obs-plan.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-test-plan-1.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-test-plan-2.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-test-plan+obs-plan.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf-obs-plan.md",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf.workflow.js",
+"./.andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf.manifest.json"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "fanout",
+"v": "52",
+"sha8": "d39e359d",
+"ts": "2026-11-29T13:55:35Z",
+"argv": [
+"check",
+"--manifest",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap/prompts/leaf.manifest.json",
+"--before",
+"tree 8cc36251dadaa1803a25b3648b367a416bae5e47 index 8fbb868e925a94c54a22ed6737da80e7526c2a20 head 734f53d365d2841d6901ff664a80e69605c7e689",
+"--after",
+"tree 5e37025c31829cd4fe858712ce400d7ce48dc483 index 8fbb868e925a94c54a22ed6737da80e7526c2a20 head 734f53d365d2841d6901ff664a80e69605c7e689",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap",
+"--marker",
+"2026-11-29-up-after-a-graceful-shutdown"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"batch leaf · 14 agents · 14 with every named path · trails: none",
+"[PATH_CHECK] PASS · index and head unchanged",
+"leaf: 14 agents · 14 pass",
+"VERDICT: 14 of 14 pass · failed: none"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"sub": "check",
+"batch": "leaf",
+"agents": {
+"leaf-architecture-1": {
+"failed": {},
+"yes": null
+},
+"leaf-architecture-2": {
+"failed": {},
+"yes": null
+},
+"leaf-architecture-3": {
+"failed": {},
+"yes": null
+},
+"leaf-architecture-4": {
+"failed": {},
+"yes": null
+},
+"leaf-architecture+security-plan": {
+"failed": {},
+"yes": null
+},
+"leaf-architecture+security-plan+test-plan+obs-plan": {
+"failed": {},
+"yes": null
+},
+"leaf-architecture+test-plan+obs-plan": {
+"failed": {},
+"yes": null
+},
+"leaf-security-plan-1": {
+"failed": {},
+"yes": null
+},
+"leaf-security-plan-2": {
+"failed": {},
+"yes": null
+},
+"leaf-security-plan+obs-plan": {
+"failed": {},
+"yes": null
+},
+"leaf-test-plan-1": {
+"failed": {},
+"yes": null
+},
+"leaf-test-plan-2": {
+"failed": {},
+"yes": null
+},
+"leaf-test-plan+obs-plan": {
+"failed": {},
+"yes": null
+},
+"leaf-obs-plan": {
+"failed": {},
+"yes": null
+}
+},
+"stray": [],
+"closing_tags": [],
+"trails": [],
+"harness": [],
+"notes": []
+}
+},
+{
+"tool": "fanout",
+"v": "52",
+"sha8": "d39e359d",
+"ts": "2026-11-29T13:56:11Z",
+"argv": [
+"census",
+"--run-dir",
+".andromeda/runs/2026-11-29T13-25-14Z-wrap",
+"--marker",
+"2026-11-29-up-after-a-graceful-shutdown"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"task · 7 agents · first try 7 (rowtask 7/7) · wall 103 s",
+"pick · 106 agents · first try 106 (pick 106/106) · wall 908 s",
+"propose · 7 agents · first try 7 (propose 7/7) · wall 137 s",
+"fit · 6 agents · first try 6 (fit 6/6) · wall 31 s",
+"leaf · 14 agents · first try 14 (leaf 14/14) · wall 66 s",
+"tally: 7 master(s) · entities 5064 · classify-yes 228 · one-draw-yes 103 · standing 0 · draws-dead 0 · batches-on-one 0 · draws 2",
+"fit: 16 operation(s) judged · fit-rejected 1",
+"cascade-sample.txt: absent",
+"SIGNALS: [\"agents-rowtask:7\", \"first-rowtask:7\", \"wall-task:103\", \"agents-pick:106\", \"first-pick:106\", \"wall-pick:908\", \"agents-propose:7\", \"first-propose:7\", \"wall-propose:137\", \"agents-fit:6\", \"first-fit:6\", \"wall-fit:31\", \"agents-leaf:14\", \"first-leaf:14\", \"wall-leaf:66\", \"unchecked:0\", \"entities:5064\", \"classify-yes:228\", \"one-draw-yes:103\", \"standing:0\", \"draws-dead:0\", \"batches-on-one:0\", \"draws:2\", \"fit-rejected:1\"]",
+"VERDICT: 24 signals · 5 batch(es) · trail .andromeda/runs/2026-11-29T13-25-14Z-wrap/fanout-2026-11-29-up-after-a-graceful-shutdown.json"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"sub": "census",
+"signals": [
+"agents-rowtask:7",
+"first-rowtask:7",
+"wall-task:103",
+"agents-pick:106",
+"first-pick:106",
+"wall-pick:908",
+"agents-propose:7",
+"first-propose:7",
+"wall-propose:137",
+"agents-fit:6",
+"first-fit:6",
+"wall-fit:31",
+"agents-leaf:14",
+"first-leaf:14",
+"wall-leaf:66",
+"unchecked:0",
+"entities:5064",
+"classify-yes:228",
+"one-draw-yes:103",
+"standing:0",
+"draws-dead:0",
+"batches-on-one:0",
+"draws:2",
+"fit-rejected:1"
+]
+}
+}
+]

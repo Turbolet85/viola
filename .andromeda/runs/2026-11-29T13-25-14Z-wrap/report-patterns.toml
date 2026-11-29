@@ -1,0 +1,19 @@
+[[pattern]]
+id = 'kinds'
+regex = '18 (normalised )?(event )?kinds|EventKind::ALL|KIND_TABLE|ChildExited|child-exited'
+
+[[pattern]]
+id = 'gone'
+regex = 'ended_after_last_start|GoneInstance|gone_instances|ended on purpose|up-selection'
+
+[[pattern]]
+id = 'faketerm'
+regex = 'session-end-on-term|no-session-end|end_as_shutdown|TERM_WAIT'
+
+[[pattern]]
+id = 'census'
+regex = 'contract_bounded_readers|every_kind'
+
+[[pattern]]
+id = 'wake'
+regex = 'WAIT_WAKE|non-waking'
