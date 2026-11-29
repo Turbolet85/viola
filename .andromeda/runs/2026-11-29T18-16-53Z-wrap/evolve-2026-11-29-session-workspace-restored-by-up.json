@@ -1,0 +1,130 @@
+[
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-29T18:19:41Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5807 · 2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"ts 2026-11-29T18:19:34Z · clock 2026-11-29T18:19:41Z · the builders' bound 2026-11-29T17:53:27Z (line 4723)",
+"ids 2026-11-29T18:19:34Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-29T18:52:46Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"4",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 4 record(s) in the store · tx 5829 · 2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"ts 2026-11-29T18:52:26Z · clock 2026-11-29T18:52:46Z · the builders' bound 2026-11-29T18:19:34Z (line 4724)",
+"ids 2026-11-29T18:52:26Z-a … 2026-11-29T18:52:26Z-d (4)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-29T18:55:07Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5830 · 2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"ts 2026-11-29T18:55:07Z · clock 2026-11-29T18:55:07Z · the builders' bound 2026-11-29T18:52:26Z (line 4728)",
+"ids 2026-11-29T18:55:07Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-29T18:55:55Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5831 · 2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"ts 2026-11-29T18:55:55Z · clock 2026-11-29T18:55:55Z · the builders' bound 2026-11-29T18:55:07Z (line 4729)",
+"ids 2026-11-29T18:55:55Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson"
+],
+"before": null,
+"after": null
+}
+]

@@ -1,0 +1,1289 @@
+[
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:19:24Z",
+"argv": [
+"put",
+"--root",
+".",
+"--doc",
+"report",
+"--owner",
+"chk:2026-11-29-session-workspace-restored-by-up",
+"--section-file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/after-implement.md",
+"--heading",
+"## After implement",
+"--before",
+"## New text, by line",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-11-29-session-workspace-restored-by-up/report rev 2 · 10 new · 0 revised · 0 retired · 58 kept · tx 5805"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:19:28Z",
+"argv": [
+"put",
+"--root",
+".",
+"--doc",
+"report",
+"--owner",
+"chk:2026-11-29-session-workspace-restored-by-up",
+"--section-file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/new-text.md",
+"--heading",
+"## New text, by line",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-11-29-session-workspace-restored-by-up/report rev 3 · 51 new · 0 revised · 0 retired · 68 kept · tx 5806"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:19:52Z",
+"argv": [
+"cites-land",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/cites-land-2026-11-29-session-workspace-restored-by-up.ndjson",
+"--base",
+"f73b8230557853e3c5732481f75ba7e9a756a0ad",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dry-run · would land 0 fact(s) · 0 edge(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:19:57Z",
+"argv": [
+"cites-land",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/cites-land-2026-11-29-session-workspace-restored-by-up.ndjson",
+"--base",
+"f73b8230557853e3c5732481f75ba7e9a756a0ad",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 0 fact(s) · 0 edge(s) · tx 5808"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:22:15Z",
+"argv": [
+"rows-packs",
+"--root",
+".",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--side",
+"wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"architecture: rows 1054 · packs 11 · pack 100 · 305348 B",
+"security-plan: rows 678 · packs 7 · pack 100 · 213124 B",
+"design-system: rows 382 · packs 4 · pack 100 · 97286 B",
+"layout-templates: rows 248 · packs 3 · pack 100 · 63184 B",
+"test-plan: rows 1395 · packs 14 · pack 100 · 386705 B",
+"obs-plan: rows 1066 · packs 11 · pack 100 · 298938 B",
+"a11y-plan: rows 248 · packs 3 · pack 100 · 73861 B",
+"rows-packs: 7 master(s) · 5071 row(s) · 53 pack(s) · 2 draw(s) a pack · pin 5808"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/rows-packs.json"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:40:06Z",
+"argv": [
+"rows-union",
+"--root",
+".",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--side",
+"wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"architecture: rows 1054 · packs 11 · picked 31 (15 by every draw) · standing 0 · 237355 B · Established Decisions: by boundary, the rest under `also here:`",
+"security-plan: rows 678 · packs 7 · picked 16 (8 by every draw) · standing 0 · 131926 B",
+"design-system: rows 382 · packs 4 · picked 7 (6 by every draw) · standing 0 · 66036 B",
+"layout-templates: rows 248 · packs 3 · picked 5 (5 by every draw) · standing 0 · 53295 B",
+"test-plan: rows 1395 · packs 14 · picked 90 (51 by every draw) · standing 0 · 306178 B",
+"obs-plan: rows 1066 · packs 11 · picked 43 (35 by every draw) · standing 0 · 182787 B",
+"a11y-plan: rows 248 · packs 3 · picked 9 (3 by every draw) · standing 0 · 47010 B",
+"rows-union: 7 master(s) · picked 201 of 5071 · rule any"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/arch-rows.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/arch-standing.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/arch-pick-counts.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/security-rows.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/security-standing.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/security-pick-counts.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/design-rows.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/design-standing.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/design-pick-counts.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/layouts-rows.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/layouts-standing.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/layouts-pick-counts.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/tests-rows.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/tests-standing.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/tests-pick-counts.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/obs-rows.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/obs-standing.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/obs-pick-counts.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/a11y-rows.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/a11y-standing.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/a11y-pick-counts.md",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:11Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"architecture",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-architecture.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/start-reads-own-window · rejected",
+"decision/test-children-find-stand-in-compositor · rejected",
+"fit: fits 3 · not_master 0 · stands 0",
+"## 2026-11-29-session-workspace-restored-by-up — Standard Contracts: 2 row(s)\n**Section:** Standard Contracts\n**Change:** ~ contract/wrapper-event-appends/window · promise: was «The wrapper appends one `window` line with `source: wrapper` after the `launch` line, only when started under --origin, and again after a switch's `launch` line when the snapshot holds a window; it is log-only and never wakes `wait`.»; now «The wrapper appends one `window` line with `source: wrapper` after the `launch` line, only when started under --origin or when a start's read found its window, and again after a switch's `launch` line when the snapshot holds a window; it is log-only and never wakes `wait`.»\n~ contract/instance-snapshot/window · promise: was «`window` is `{address?, workspace?, placement, origin}`, the wrapper's window record, omitted when absent; a replay rebuilds it from the log, the last `window` line after the last `launch` line winning and a later `launch` line clearing it.»; now «`window` is `{address?, workspace?, placement, origin}`, the wrapper's window record, omitted when absent; a replay rebuilds it from the log, the last `window` line after the last `launch` line winning and a later `launch` line clearing it; a start reading no window keeps a real snapshot's record.»\n**Why:** contract/wrapper-event-appends/window: A start with no window step now appends one window line after launch when its read found a window, so the row's «only when started under --origin» is false. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers F1–F3, relayed verbatim by viola-overseer, inputs#I3\ncontract/instance-snapshot/window: A start whose read finds nothing now keeps a real recovered snapshot's window record and a replayed or absent snapshot gives none, which the row does not say. — on delegate viola-overseer, 2026-11-29 (T2, inputs#I3), PROVISIONAL\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"## 2026-11-29-session-workspace-restored-by-up — Occupied Resources: 1 row(s)\n**Section:** Occupied Resources\n**Change:** ~ contract/viola-cli-arguments/revive-origin · promise: was «viola revive --origin <cli|agent> is a hidden flag, conflicting with --list and with no --place: under it the revive places its window on the workspace a real snapshot recorded, else none; without it there is no window step.»; now «viola revive --origin <cli|agent> is a hidden flag, conflicting with --list and with no --place: under it the revive places its window on the workspace a real snapshot recorded, else none; without it there is no window step and the revive records, unplaced, the window its start reads.»\n**Why:** contract/viola-cli-arguments/revive-origin: A revive without --origin now reaches the start's one window read and records the window it finds, so «no window step» alone no longer tells what a flag-less revive does. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers F1–F3, relayed verbatim by viola-overseer, inputs#I3\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"patterns: none: 3 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 3 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:23Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"architecture",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-architecture.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/start-reads-own-window · rejected",
+"decision/test-children-find-stand-in-compositor · rejected",
+"fit: fits 3 · not_master 0 · stands 0",
+"## 2026-11-29-session-workspace-restored-by-up — Standard Contracts: 2 row(s)\n**Section:** Standard Contracts\n**Change:** ~ contract/wrapper-event-appends/window · promise: was «The wrapper appends one `window` line with `source: wrapper` after the `launch` line, only when started under --origin, and again after a switch's `launch` line when the snapshot holds a window; it is log-only and never wakes `wait`.»; now «The wrapper appends one `window` line with `source: wrapper` after the `launch` line, only when started under --origin or when a start's read found its window, and again after a switch's `launch` line when the snapshot holds a window; it is log-only and never wakes `wait`.»\n~ contract/instance-snapshot/window · promise: was «`window` is `{address?, workspace?, placement, origin}`, the wrapper's window record, omitted when absent; a replay rebuilds it from the log, the last `window` line after the last `launch` line winning and a later `launch` line clearing it.»; now «`window` is `{address?, workspace?, placement, origin}`, the wrapper's window record, omitted when absent; a replay rebuilds it from the log, the last `window` line after the last `launch` line winning and a later `launch` line clearing it; a start reading no window keeps a real snapshot's record.»\n**Why:** contract/wrapper-event-appends/window: A start with no window step now appends one window line after launch when its read found a window, so the row's «only when started under --origin» is false. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\ncontract/instance-snapshot/window: A start whose read finds nothing now keeps a real recovered snapshot's window record and a replayed or absent snapshot gives none, which the row does not say. — on delegate viola-overseer, 2026-11-29 (T2, inputs#I3), PROVISIONAL\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"## 2026-11-29-session-workspace-restored-by-up — Occupied Resources: 1 row(s)\n**Section:** Occupied Resources\n**Change:** ~ contract/viola-cli-arguments/revive-origin · promise: was «viola revive --origin <cli|agent> is a hidden flag, conflicting with --list and with no --place: under it the revive places its window on the workspace a real snapshot recorded, else none; without it there is no window step.»; now «viola revive --origin <cli|agent> is a hidden flag, conflicting with --list and with no --place: under it the revive places its window on the workspace a real snapshot recorded, else none; without it there is no window step and the revive records, unplaced, the window its start reads.»\n**Why:** contract/viola-cli-arguments/revive-origin: A revive without --origin now reaches the start's one window read and records the window it finds, so «no window step» alone no longer tells what a flag-less revive does. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"patterns: none: 3 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 3 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:24Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"security-plan",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-security-plan.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/tests-never-reach-host-compositor · rejected",
+"fit: fits 2 · not_master 0 · stands 0",
+"## 2026-11-29-session-workspace-restored-by-up — Data Protection: 1 row(s)\n**Section:** Data Protection\n**Change:** + decision/start-ancestor-walk-in-memory — Start's ancestor walk held in memory\n**Why:** decision/start-ancestor-walk-in-memory: The chunk adds a third ancestor walk, the start's, beside open's and focus's, and the plan names it as a new row of its own beside them (fct-tz5uhpbr). — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"## 2026-11-29-session-workspace-restored-by-up — Authentication & Authorization: 1 row(s)\n**Section:** Authentication & Authorization\n**Change:** + decision/start-reads-own-window-only — A start with no window step only reads its own window\n**Why:** decision/start-reads-own-window-only: A plain run, a hand revive and adopt now read their own window at start, and the window-step row is already near its rule bound, so the read-only start read stands as its own row beside it. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"patterns: none — the call sets and retires no row",
+"dry-run · would land 2 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:24Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"design-system",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-design-system.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"contract/viola-up-output/start-workspace · rejected",
+"fit: fits 3 · not_master 0 · stands 0",
+"## 2026-11-29-session-workspace-restored-by-up — Surface: cli: 3 row(s)\n**Section:** Surface: cli\n**Change:** ~ contract/placement-word/unplaced · promise: was «One of the eight closed placement words `viola open` prints and the window record carries: no workspace was asked.»; now «One of the eight closed placement words `viola open` prints and the window record carries: no workspace was asked, or the start read its window and moved none.»\n~ contract/origin-word/agent · promise: was «One of the two closed origin words: an open made from inside a wrapped session.»; now «One of the two closed origin words: an open, or a start's own window read, made from inside a wrapped session.»\n~ contract/origin-word/cli · promise: was «One of the two closed origin words: an open made from a human shell.»; now «One of the two closed origin words: an open, or a start's own window read, made from a human shell.»\n**Why:** contract/placement-word/unplaced: A start with no window step now records the window its one read found with the placement `unplaced`, so the word no longer means only that no workspace was asked. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\ncontract/origin-word/agent: A start's window read now carries the origin word `agent` under a parsed own `VIOLA_NAME`, so the word is no longer an open's alone. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\ncontract/origin-word/cli: A start's window read with no own `VIOLA_NAME` now carries the origin word `cli`, so the word is no longer an open's alone. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"patterns: none: 3 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 3 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:24Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"layout-templates",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-layout-templates.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"contract/start-window-read/own-window · rejected",
+"fit: fits 3 · not_master 0 · stands 0",
+"## 2026-11-29-session-workspace-restored-by-up — Surface: cli: 2 row(s) (1 of 2)\n**Section:** Surface: cli\n**Change:** ~ contract/cli-verbs/adopt · promise: was «Resumes a plain claude session by its session id under viola with the given name and parent, in the current folder, with no window, logging as process run.»; now «Resumes a plain claude session by its session id under viola with the given name and parent, in the current folder, opening no window and moving none, its own terminal's window read once at start and recorded unplaced, logging as process run.»\n~ contract/viola-revive/no-window · promise: was «viola revive places no window unless given its hidden `--origin <cli|agent>`, under which the revived window moves to the workspace a real snapshot recorded, or reads unplaced when none was recorded.»; now «viola revive places no window unless given its hidden `--origin <cli|agent>`, under which the revived window moves to the workspace a real snapshot recorded, or reads unplaced when none was recorded; without `--origin` it records the window its start read found, unplaced, and moves none.»\n**Why:** contract/cli-verbs/adopt: viola adopt now reads its own terminal window once at start and records it unplaced, so «with no window» no longer states what the start records. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\ncontract/viola-revive/no-window: a hand viola revive now reads and records its own window, which the row, saying only that it places none, leaves out. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"## 2026-11-29-session-workspace-restored-by-up — Surface: cli: 1 row(s) (2 of 2)\n**Section:** Surface: cli\n**Change:** ~ contract/cli-verbs/up · promise: was «Re-opens the fleet after a reboot: each candidate instance is revived in its own terminal at its recorded working directory, parents before children, and instances already live are skipped; it is CLI-only, with no MCP tool and no channel method.»; now «Re-opens the fleet after a reboot: each candidate instance is revived in its own terminal at its recorded working directory and workspace, parents before children, and instances already live are skipped; it is CLI-only, with no MCP tool and no channel method.»\n**Why:** contract/cli-verbs/up: viola up now returns every instance to its recorded workspace, a hand-started root included, which the row does not state. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"patterns: none: 3 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 3 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:24Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-test-plan.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/harness-scoped-path · rejected",
+"decision/no-test-start-reaches-host-compositor · rejected",
+"decision/inherited-path-reads-census · rejected",
+"decision/rig-rehearsal-stand-in-compositor · rejected",
+"fit: fits 5 · not_master 0 · stands 0",
+"## 2026-11-29-session-workspace-restored-by-up — 1. Test Scope Summary: 1 row(s)\n**Section:** 1. Test Scope Summary\n**Change:** ~ contract/run-start-events/order · promise: was «The events log reads wheel with cause start, then lineage with source wrapper, then launch with source wrapper, then, for a start under --origin, one window line with source wrapper, then the agent's session-start with source hook.»; now «The events log reads wheel with cause start, then lineage with source wrapper, then launch with source wrapper, then, for a start under --origin or one that read its window, one window line with source wrapper, then the agent's session-start with source hook.»\n**Why:** contract/run-start-events/order: A start with no window step now appends one window line after launch when its read found a window, so the order holds a window line for a start that read its window too. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"## 2026-11-29-session-workspace-restored-by-up — 5. Integration Test Strategy: 1 row(s)\n**Section:** 5. Integration Test Strategy\n**Change:** ~ decision/test-viola-drops-session-vars · except: was «»; now «A test of a start's origin word reads the runner's inherited VIOLA_NAME where its spawn keeps the environment: agent under a wrapped session, cli in CI.»\n**Why:** decision/test-viola-drops-session-vars: A start now takes its origin word from a parsed own VIOLA_NAME, and a test spawn that keeps the environment reads the runner's, so the drop rule has this named exception. — on delegate viola-overseer, 2026-11-29 (T4, inputs#I3), PROVISIONAL\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"## 2026-11-29-session-workspace-restored-by-up — 5. Integration Test Strategy: 1 row(s)\n**Section:** 5. Integration Test Strategy\n**Change:** ~ decision/fresh-home-per-test · except: was «The chaos feed panic test alone boots outside the scans.»; now «The chaos feed panic test alone boots outside the scans; the stand-in compositor is one directory shared by every root test under the Cargo target tmp dir.»\n**Why:** decision/fresh-home-per-test: The root test support now puts one shared stand-in compositor directory under CARGO_TARGET_TMPDIR first on every child PATH, so not everything a test uses is its own. — on delegate viola-overseer, inputs#I1 item 5, PROVISIONAL\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"## 2026-11-29-session-workspace-restored-by-up — 8. Mocking & Stubbing Discipline: 1 row(s)\n**Section:** 8. Mocking & Stubbing Discipline\n**Change:** + decision/unit-start-read-seam-in-code — Unit-tier start kept off host tools by a seam in code\n**Why:** decision/unit-start-read-seam-in-code: The chunk keeps the in-process span unit case off the host's hyprctl through a function set on the launch, a choice later unit starts must follow.\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"## 2026-11-29-session-workspace-restored-by-up — 7. Test Data & Fixtures: 1 row(s)\n**Section:** 7. Test Data & Fixtures\n**Change:** + decision/stand-in-move-fixture-per-workspace — One move fixture per workspace a case can ask\n**Why:** decision/stand-in-move-fixture-per-workspace: The R4b rehearsal read placed=2/3 until a workspace-2 move fixture was planted, so a reply set must hold a fixture for each workspace a case moves to.\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"patterns: none: 3 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 5 operation(s) · 5 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:25Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"obs-plan",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-obs-plan.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/start-window-read-confined · rejected",
+"decision/test-spawns-stand-in-compositor · rejected",
+"fit: fits 3 · not_master 0 · stands 0",
+"## 2026-11-29-session-workspace-restored-by-up — 1. Obs Scope Summary: 1 row(s)\n**Section:** 1. Obs Scope Summary\n**Change:** ~ contract/run-start-events/window-line · promise: was «A start made under --origin writes one window line {address, workspace, placement, origin} with source wrapper after its launch line.»; now «A start made under --origin, or a start with no window step whose read found its window, writes one window line {address, workspace, placement, origin} with source wrapper after its launch line; a start whose read found nothing writes none.»\n**Why:** contract/run-start-events/window-line: A start with no window step now writes the window line when its own read finds its window, so the row's «under --origin» alone is incomplete. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"## 2026-11-29-session-workspace-restored-by-up — 4. Span / Trace Coverage: 2 row(s)\n**Section:** 4. Span / Trace Coverage\n**Change:** ~ decision/window-line-untraced · rule: was «The window line a start under --origin writes after its launch line, and a switch writes again after its own launch line, is log-only product audit data: it wakes no wait, opens no span and is never copied into a process-log line.»; now «The window line a start under --origin, or a start that read its window, writes after its launch line, and a switch writes again after its own launch line, is log-only product audit data: it wakes no wait, opens no span and is never copied into a process-log line.»\n+ contract/run-start-spans/start-read-window — viola run start spans · run.window on a start with no window step\n**Why:** decision/window-line-untraced: The window line is now written by a start that read its own window as well as under --origin, and the untraced rule must cover that writer. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\ncontract/run-start-spans/start-read-window: The start's own compositor read now opens run.window outside --origin, and the standing span chain cannot take that writer within its bound, so it stands as a row of its own. — resolved (Q1), PROVISIONAL: delegate viola-overseer, 2026-11-29: «all 14 lie inside his own answers F1, F2, F3 of this day's dialog»; the ratification his own answers in his dialog read back at 2026-11-29T17:15:22Z — F1 «Стол, где окно было при старте», F2 «Да, только чтение», F3 «Как сейчас» — relayed verbatim by viola-overseer, inputs#I3\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"patterns: none: 2 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 3 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:25Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"a11y-plan",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-a11y-plan.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/hyprctl-read-deadline · rejected",
+"fit: fits 0 · not_master 0 · stands 0",
+"patterns: none — the call sets and retires no row",
+"dry-run · would land 0 operation(s) · 0 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:25Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-main-test-plan.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/no-test-start-reaches-host-compositor · rejected",
+"fit: fits 2 · not_master 0 · stands 0",
+"## 2026-11-29-session-workspace-restored-by-up — 5. Integration Test Strategy: 1 row(s)\n**Section:** 5. Integration Test Strategy\n**Change:** + decision/inherited-path-reads-census — Census of inherited-PATH reads\n**Why:** decision/inherited-path-reads-census: The chunk added a closed census of every PATH read so no new builder can reach the host's compositor unseen; it rests on the overseer's directive (inputs#I1 item 5), a delegate's word, so it stands provisional. — on delegate viola-overseer, inputs#I1 item 5, PROVISIONAL\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"## 2026-11-29-session-workspace-restored-by-up — 6. E2E Test Strategy: 1 row(s)\n**Section:** 6. E2E Test Strategy\n**Change:** + decision/rig-rehearsal-stand-in-compositor — Live rig rehearsals take a stand-in compositor\n**Why:** decision/rig-rehearsal-stand-in-compositor: The rig's rehearsed environment now plants a stand-in compositor first on PATH while its live arm keeps the host's; it rests on the overseer's directive (inputs#I1 item 5), a delegate's word, so it stands provisional. — on delegate viola-overseer, inputs#I1 item 5, PROVISIONAL\n**Ref:** .andromeda/runs/2026-11-29T18-16-53Z-wrap/",
+"patterns: none — the call sets and retires no row",
+"dry-run · would land 2 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:33Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"architecture",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-architecture.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/start-reads-own-window · rejected",
+"decision/test-children-find-stand-in-compositor · rejected",
+"fit: fits 3 · not_master 0 · stands 0",
+"landed tx 5809 · 3 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:33Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"security-plan",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-security-plan.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/tests-never-reach-host-compositor · rejected",
+"fit: fits 2 · not_master 0 · stands 0",
+"landed tx 5810 · 2 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:33Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"design-system",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-design-system.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"contract/viola-up-output/start-workspace · rejected",
+"fit: fits 3 · not_master 0 · stands 0",
+"landed tx 5811 · 3 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:34Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"layout-templates",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-layout-templates.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"contract/start-window-read/own-window · rejected",
+"fit: fits 3 · not_master 0 · stands 0",
+"landed tx 5812 · 3 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:34Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-test-plan.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/harness-scoped-path · rejected",
+"decision/no-test-start-reaches-host-compositor · rejected",
+"decision/inherited-path-reads-census · rejected",
+"decision/rig-rehearsal-stand-in-compositor · rejected",
+"fit: fits 5 · not_master 0 · stands 0",
+"landed tx 5813 · 5 operation(s) · 5 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:35Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"obs-plan",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-obs-plan.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/start-window-read-confined · rejected",
+"decision/test-spawns-stand-in-compositor · rejected",
+"fit: fits 3 · not_master 0 · stands 0",
+"landed tx 5814 · 3 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:47:35Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/ops-main-test-plan.md",
+"--results",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/no-test-start-reaches-host-compositor · rejected",
+"fit: fits 2 · not_master 0 · stands 0",
+"landed tx 5815 · 2 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:51Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/conventions.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__docs__conventions.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/conventions.md rev 34 · 0 new · 1 revised · 0 retired · tx 5816"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/docs/conventions.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:51Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/services/viola-core.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__docs__services__viola-core.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/services/viola-core.md rev 15 · 0 new · 1 revised · 0 retired · tx 5817"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/docs/services/viola-core.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:52Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/services/viola.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__docs__services__viola.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/services/viola.md rev 38 · 0 new · 2 revised · 0 retired · tx 5818"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/docs/services/viola.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:52Z",
+"argv": [
+"harness",
+"land",
+".claude/rules/events.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__rules__events.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/events.md rev 26 · 0 new · 1 revised · 0 retired · tx 5819"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/rules/events.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:53Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/commands.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__docs__commands.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/commands.md rev 44 · 0 new · 1 revised · 0 retired · tx 5820"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/docs/commands.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:53Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/design-summary.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__docs__design-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/design-summary.md rev 34 · 0 new · 1 revised · 0 retired · tx 5821"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/docs/design-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:54Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/obs-summary.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__docs__obs-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/obs-summary.md rev 33 · 0 new · 2 revised · 0 retired · tx 5822"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/docs/obs-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:54Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/security-summary.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__docs__security-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/security-summary.md rev 59 · 0 new · 2 revised · 0 retired · tx 5823"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/docs/security-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:55Z",
+"argv": [
+"harness",
+"land",
+".claude/rules/security.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__rules__security.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/security.md rev 61 · 0 new · 1 revised · 0 retired · tx 5824"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/rules/security.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:56Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/tests-summary.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__docs__tests-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/tests-summary.md rev 54 · 0 new · 2 revised · 0 retired · tx 5825"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/docs/tests-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:56Z",
+"argv": [
+"harness",
+"land",
+".claude/rules/testing.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__rules__testing.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/testing.md rev 72 · 0 new · 4 revised · 0 retired · tx 5826"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/rules/testing.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:57Z",
+"argv": [
+"harness",
+"land",
+".claude/rules/verification-harness.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__rules__verification-harness.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/verification-harness.md rev 54 · 0 new · 2 revised · 0 retired · tx 5827"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/rules/verification-harness.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:51:57Z",
+"argv": [
+"harness",
+"land",
+".claude/rules/observability.md",
+"--file",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap/staged-leaf-.claude__rules__observability.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/observability.md rev 40 · 0 new · 1 revised · 0 retired · tx 5828"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson",
+"./.claude/rules/observability.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:56:02Z",
+"argv": [
+"put",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap/run-node.txt",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap",
+"--marker",
+"2026-11-29-session-workspace-restored-by-up"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) · 0 edge(s) · tx 5832 · run-unm2ardo … run-unm2ardo"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-29T16-36-25-2026-11-29-session-workspace-restored-by-up.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-29T18:59:16Z",
+"argv": [
+"land",
+"--root",
+".",
+"--chunk",
+"2026-11-29-session-workspace-restored-by-up",
+"--run-dir",
+".andromeda/runs/2026-11-29T18-16-53Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"unchanged · 9 file(s) of 2026-11-29-session-workspace-restored-by-up"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+}
+]

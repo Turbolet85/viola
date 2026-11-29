@@ -1,0 +1,14 @@
+--- a/.andromeda/design-system.md
++++ b/.andromeda/design-system.md
+@@ -164,4 +164,4 @@
+ contract/mcp-verb/stdout · The mcp verb · stdout — `mcp` writes only MCP frames on stdout.
+-contract/origin-word/agent · origin word · agent — One of the two closed origin words: an open made from inside a wrapped session.
+-contract/origin-word/cli · origin word · cli — One of the two closed origin words: an open made from a human shell.
++contract/origin-word/agent · origin word · agent — One of the two closed origin words: an open, or a start's own window read, made from inside a wrapped session.
++contract/origin-word/cli · origin word · cli — One of the two closed origin words: an open, or a start's own window read, made from a human shell.
+ contract/placement-word/malformed · placement word · malformed — One of the eight closed placement words `viola open` prints and the window record carries.
+@@ -170,3 +170,3 @@
+ contract/placement-word/refused · placement word · refused — One of the eight closed placement words `viola open` prints and the window record carries: the move was refused.
+-contract/placement-word/unplaced · placement word · unplaced — One of the eight closed placement words `viola open` prints and the window record carries: no workspace was asked.
++contract/placement-word/unplaced · placement word · unplaced — One of the eight closed placement words `viola open` prints and the window record carries: no workspace was asked, or the start read its window and moved none.
+ contract/placement-word/unreachable · placement word · unreachable — One of the eight closed placement words `viola open` prints and the window record carries.

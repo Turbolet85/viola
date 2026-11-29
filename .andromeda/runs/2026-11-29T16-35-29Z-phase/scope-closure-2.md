@@ -1,6 +1,0 @@
-old: ## Surfaces and contracts it touches [inferred — P3 closes each]
-new: ## Surfaces and contracts it touches [verified at P3 — research M1-M5 name each site and row]
-old:   morning's mend was for, red on placed alone. [inferred]
-new:   morning's mend was for, red on placed alone. [verified: the verdict line stands verbatim at line 3 of that evidence file]
-old: ## Directive facts (cite as the directive's, inputs#I1, measured by the overseer 2026-11-29) [inferred]
-new: ## Directive facts (cite as the directive's, inputs#I1, measured by the overseer 2026-11-29) [verified as the directive's: the code explains them, research M1; the events logs are not read here]
