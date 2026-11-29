@@ -1,0 +1,154 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-29T00:14:12Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--source",
+"../additional/viola-overseer/wrap-a11y-directive.md",
+"--kind",
+"sibling",
+"--why",
+"the overseer wrap directive: five items, whose word each row rests on, the new entry placed first",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T00-13-38Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I6 · copy no-repo · ../additional/viola-overseer/wrap-a11y-directive.md",
+"cite: inputs#I6"
+],
+"stderr": null,
+"wrote": [
+"inputs/I6-wrap-a11y-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I6",
+"kind": "sibling",
+"repo": null,
+"path": "../additional/viola-overseer/wrap-a11y-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "80f4acea2d6efca909e3a0497e6b4633bd438f72e0a7901c3d9d1ebb1ea612d8",
+"copy": "I6-wrap-a11y-directive.md.txt",
+"link": false,
+"read_at": "2026-11-29T00:14:11Z",
+"step": "wrap",
+"why": "the overseer wrap directive: five items, whose word each row rests on, the new entry placed first"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-29T00:14:12Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--source",
+"../additional/viola-overseer/relay-a11y-forks.md",
+"--kind",
+"relay",
+"--why",
+"the operator own answers to F1-F8, relayed verbatim by viola-overseer",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-11-29T00-13-38Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I7 · copy no-repo · ../additional/viola-overseer/relay-a11y-forks.md",
+"cite: inputs#I7"
+],
+"stderr": null,
+"wrote": [
+"inputs/I7-relay-a11y-forks.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I7",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/relay-a11y-forks.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "c253eefc012edba947ccc41678fc2751b58e8fcfaf6d0c0958b32fa12b8535d1",
+"copy": "I7-relay-a11y-forks.md.txt",
+"link": false,
+"read_at": "2026-11-29T00:14:12Z",
+"step": "wrap",
+"why": "the operator own answers to F1-F8, relayed verbatim by viola-overseer"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-29T00:14:16Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--run-dir",
+".andromeda/runs/2026-11-29T00-13-38Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-a11y-directive.md",
+"I1 cited scope.md:5 · scope.md:31 · scope.md:35 · research.md:12 · plan.md:8 · plan.md:213 · plan.md:328 (in fence) · plan.md:521 · plan.md:537 · report.md:46",
+"I2 n/a — a message has no live source · copy message · message: delegate viola-overseer",
+"I2 cited scope.md:97 · scope.md:129 · scope.md:134 · research.md:195 · plan.md:9 · plan.md:47 · plan.md:521 · plan.md:528 · plan.md:560 · report.md:47 · report.md:59 · report.md:69 · report.md:91",
+"I3 unchanged · copy no-repo · ../additional/viola-overseer/relay-console-live-fixes.md",
+"I3 cited scope.md:101 · scope.md:102 · scope.md:103 · scope.md:122 · scope.md:130 · plan.md:10 · plan.md:44 · plan.md:216 · plan.md:465 · plan.md:472 · plan.md:482 · plan.md:521 · plan.md:527 · plan.md:528 · plan.md:552 · plan.md:555 · plan.md:558 · plan.md:568 · report.md:48 · report.md:81 · report.md:85 · report.md:89",
+"I4 unchanged · copy no-repo · ../additional/viola-overseer/relay-console-actions-live.md",
+"I4 cited scope.md:97 · scope.md:100 · scope.md:109 · plan.md:10 · plan.md:18 · plan.md:521 · report.md:50",
+"I5 n/a — a message has no live source · copy message · message: delegate viola-overseer",
+"I5 cited report.md:52",
+"I6 unchanged · copy no-repo · ../additional/viola-overseer/wrap-a11y-directive.md",
+"I6 UNCITED",
+"I7 unchanged · copy no-repo · ../additional/viola-overseer/relay-a11y-forks.md",
+"I7 UNCITED",
+"inputs: 7 entries — unchanged 5 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 2 · uncited 2 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 7,
+"counts": {
+"unchanged": 5,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 2
+},
+"uncited": 2,
+"unparsed": 0
+}
+}
+]

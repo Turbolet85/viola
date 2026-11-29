@@ -61,7 +61,7 @@ The masters live in the store, no file: fire `python -X utf8 ~/.claude/skills/an
 | Test harness (5 commands, log format) | `doc:test-plan` §3 (keyed: `rec.py contracts test-plan`, one address per key) |
 | Critical-path scenarios · quality gates | `doc:test-plan` §6 / §10 |
 | Obs pipeline · event catalog · CI gates | `doc:obs-plan` §3 (keyed: `rec.py contracts obs-plan`) / §6 / §9 |
-| A11y harness · cli / tui landmarks and path scenarios (no web or graphical frontend; the fleet console's a11y scope is owed by «Fleet a11y verification») | `doc:a11y-plan` §3 (keyed: `rec.py contracts a11y-plan`) / §4 |
+| A11y harness · cli / tui landmarks and path scenarios (no web or graphical frontend; the fleet console's keyboard, visual and cognitive rows stand in §5 / §6 / §8) | `doc:a11y-plan` §3 (keyed: `rec.py contracts a11y-plan`) / §4 |
 | Build route | `.andromeda/master-route.md` (cursor = last `complete` marker); the active `viola-X.Y.Z/` (highest version dir) holds the working route and coverage renders; a chunk's plan and report are `doc:<marker>/plan` · `doc:<marker>/report`, read by `rec.py render` |
 | Session state | `.claude/session-handoff.md`; the lean state is the `state` view (`rec.py query --root . "select * from state"`) |
 | Drift detectors · amendment playbook | the `detector` and `rule` rows: `rec.py find --root . --kind detector` / `--kind rule` |

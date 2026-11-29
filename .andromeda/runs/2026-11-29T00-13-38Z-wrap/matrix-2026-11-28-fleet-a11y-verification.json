@@ -1,0 +1,53 @@
+[
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-29T01:01:33Z",
+"argv": [
+"flip",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--run-dir",
+".andromeda/runs/2026-11-29T00-13-38Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claimed 0 — gate no-op (no entry carries chunk 2026-11-28-fleet-a11y-verification)",
+"pool: unclaimed 2 [v2-30 v2-31]"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-29T01:01:38Z",
+"argv": [
+"flip",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--run-dir",
+".andromeda/runs/2026-11-29T00-13-38Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claimed 0 — gate no-op (no entry carries chunk 2026-11-28-fleet-a11y-verification)",
+"pool: unclaimed 2 [v2-30 v2-31]"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+}
+]

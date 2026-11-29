@@ -1,2 +1,0 @@
-@none
-reason: The report leaves every architecture row true: the chunk changes only the console key line's value (a code fact its test pins, no master stating it, fct-v3q4mawm) and the test-only R4 rig script, with no new crate, dependency, env var, schema or resource (fct-wy6ebwh3, fct-wc5rea6r, fct-wbyi723a, fct-xe3ohhoh); the four picked rows (unicode-width-column-widths, test-isolated-viola-home, test-evidence-survives-kill, hyprland-seam-crate) are not contradicted by any report fact, and the task brings no fact.

@@ -1,0 +1,14 @@
+@pack_count n=1 doc=security-plan pack=1 draw=1 rows=100 yes=3 no=97 standing=0 file=security-pick-p1.md of=8ce7cb08256c28a1 rule=any
+@pack_count n=2 doc=security-plan pack=1 draw=2 rows=100 yes=1 no=99 standing=0 file=security-pick-p1.d2.md of=e0a9c56579a63df8 rule=any
+@pack_count n=3 doc=security-plan pack=2 draw=1 rows=100 yes=2 no=98 standing=0 file=security-pick-p2.md of=5f9a277c19dc516d rule=any
+@pack_count n=4 doc=security-plan pack=2 draw=2 rows=100 yes=3 no=97 standing=0 file=security-pick-p2.d2.md of=c5845d8ff12adc2b rule=any
+@pack_count n=5 doc=security-plan pack=3 draw=1 rows=100 yes=7 no=93 standing=0 file=security-pick-p3.md of=4502e9b0b1c8d541 rule=any
+@pack_count n=6 doc=security-plan pack=3 draw=2 rows=100 yes=6 no=94 standing=0 file=security-pick-p3.d2.md of=288d71dfc1d962a5 rule=any
+@pack_count n=7 doc=security-plan pack=4 draw=1 rows=100 yes=2 no=98 standing=0 file=security-pick-p4.md of=3c992c12687a1ff0 rule=any
+@pack_count n=8 doc=security-plan pack=4 draw=2 rows=100 yes=3 no=97 standing=0 file=security-pick-p4.d2.md of=781cafbaf9f5fad6 rule=any
+@pack_count n=9 doc=security-plan pack=5 draw=1 rows=99 yes=0 no=99 standing=0 file=security-pick-p5.md of=819d4ce9661fc0d1 rule=any
+@pack_count n=10 doc=security-plan pack=5 draw=2 rows=99 yes=0 no=99 standing=0 file=security-pick-p5.d2.md of=6f8ff9319bacdca2 rule=any
+@pack_count n=11 doc=security-plan pack=6 draw=1 rows=95 yes=2 no=93 standing=0 file=security-pick-p6.md of=faa8e73759216ef2 rule=any
+@pack_count n=12 doc=security-plan pack=6 draw=2 rows=95 yes=0 no=95 standing=0 file=security-pick-p6.d2.md of=fec79cc619d29dc5 rule=any
+@pack_count n=13 doc=security-plan pack=7 draw=1 rows=83 yes=7 no=76 standing=0 file=security-pick-p7.md of=8739ab5e2b20b0ef rule=any
+@pack_count n=14 doc=security-plan pack=7 draw=2 rows=83 yes=3 no=80 standing=0 file=security-pick-p7.d2.md of=7b36bcbd0f6461bb rule=any

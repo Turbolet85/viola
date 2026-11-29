@@ -1,0 +1,259 @@
+[
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-11-29T00:15:22Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-11-29T00-13-38Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-11-29T00-13-38Z-wrap",
+"--marker",
+"2026-11-28-fleet-a11y-verification"
+],
+"cwd": ".",
+"exit": 3,
+"stdout": [
+"baseline 55ec6eda (pre-pass — HEAD)",
+"r4b-resumed · control UNFIRED over the seven masters (bodies and sets) at 55ec6eda",
+"r4b-gone · control UNFIRED over the seven masters (bodies and sets) at 55ec6eda"
+],
+"stderr": "control: r4b-resumed, r4b-gone never fired over the seven masters' pre-pass text, bodies and sets (55ec6eda) — no master holds them: re-fire with --pattern q-wheel-line --pattern gone-rows --pattern board-thread --pattern one-gone-reader --pattern guard-cells --pattern f1-q-key --pattern f3-hangup --pattern f5-no-key-trap --pattern f6-label-prefix --pattern d6-busy-question; this refusal, the trail's record, is the basis of each named pattern's master zero",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-11-29T00:15:35Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-11-29T00-13-38Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-11-29T00-13-38Z-wrap",
+"--marker",
+"2026-11-28-fleet-a11y-verification",
+"--pattern",
+"q-wheel-line",
+"--pattern",
+"gone-rows",
+"--pattern",
+"board-thread",
+"--pattern",
+"one-gone-reader",
+"--pattern",
+"guard-cells",
+"--pattern",
+"f1-q-key",
+"--pattern",
+"f3-hangup",
+"--pattern",
+"f5-no-key-trap",
+"--pattern",
+"f6-label-prefix",
+"--pattern",
+"d6-busy-question"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"baseline 55ec6eda (pre-pass — HEAD)",
+"architecture · 1 rows over 1 files · new 0 · standing 1 · 1 pattern",
+"design-system · 9 rows over 1 files · new 0 · standing 9 · 6 patterns",
+"layout-templates · 6 rows over 1 files · new 0 · standing 6 · 5 patterns",
+"test-plan · 4 rows over 1 files · new 0 · standing 4 · 1 pattern",
+"obs-plan · 1 rows over 1 files · new 0 · standing 1 · 1 pattern",
+"a11y-plan · 6 rows over 1 files · new 0 · standing 6 · 5 patterns",
+"by line · 0 lines · 0 offsets",
+"total (10 patterns) · 39 rows over 15 files",
+"per class · new 0/0 · standing 27/6 · leaf 12/9 · curation 0/0 · base 0/0",
+"rows 1/1 · .andromeda/runs/2026-11-29T00-13-38Z-wrap/sweep-pre-pass-1.1.txt · 62 lines · 6766 B"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-11-29T00-13-38Z-wrap/sweep-pre-pass-1.1.txt"
+],
+"before": null,
+"after": null,
+"extra": {
+"baseline": "55ec6edace1cc91d77665f65f97cb64ee220c217",
+"how": "pre-pass — HEAD",
+"counts": {
+"q-wheel-line": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"gone-rows": {
+"new": 0,
+"standing": 2,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"board-thread": {
+"new": 0,
+"standing": 3,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"one-gone-reader": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"guard-cells": {
+"new": 0,
+"standing": 4,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"f1-q-key": {
+"new": 0,
+"standing": 3,
+"leaf": 3,
+"curation": 0,
+"base": 0
+},
+"f3-hangup": {
+"new": 0,
+"standing": 6,
+"leaf": 3,
+"curation": 0,
+"base": 0
+},
+"f5-no-key-trap": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"f6-label-prefix": {
+"new": 0,
+"standing": 3,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"d6-busy-question": {
+"new": 0,
+"standing": 3,
+"leaf": 6,
+"curation": 0,
+"base": 0
+}
+},
+"bare": [],
+"masters": {
+"architecture": {
+"rows": 1,
+"files": 1,
+"new": 0,
+"standing": 1,
+"patterns": 1
+},
+"design-system": {
+"rows": 9,
+"files": 1,
+"new": 0,
+"standing": 9,
+"patterns": 6
+},
+"layout-templates": {
+"rows": 6,
+"files": 1,
+"new": 0,
+"standing": 6,
+"patterns": 5
+},
+"test-plan": {
+"rows": 4,
+"files": 1,
+"new": 0,
+"standing": 4,
+"patterns": 1
+},
+"obs-plan": {
+"rows": 1,
+"files": 1,
+"new": 0,
+"standing": 1,
+"patterns": 1
+},
+"a11y-plan": {
+"rows": 6,
+"files": 1,
+"new": 0,
+"standing": 6,
+"patterns": 5
+}
+},
+"per_master": {
+"q-wheel-line": {
+"design-system": 1
+},
+"gone-rows": {
+"design-system": 1,
+"layout-templates": 1
+},
+"board-thread": {
+"layout-templates": 2,
+"obs-plan": 1
+},
+"one-gone-reader": {
+"architecture": 1
+},
+"guard-cells": {
+"design-system": 1,
+"layout-templates": 1,
+"a11y-plan": 2
+},
+"f1-q-key": {
+"design-system": 2,
+"a11y-plan": 1
+},
+"f3-hangup": {
+"layout-templates": 1,
+"test-plan": 4,
+"a11y-plan": 1
+},
+"f5-no-key-trap": {
+"a11y-plan": 1
+},
+"f6-label-prefix": {
+"design-system": 1,
+"layout-templates": 1,
+"a11y-plan": 1
+},
+"d6-busy-question": {
+"design-system": 3
+}
+},
+"forms": {
+"one-gone-reader": [
+{
+"form": "1 gone reader",
+"from": "one"
+}
+]
+},
+"parts": [
+"sweep-pre-pass-1.1.txt"
+]
+}
+}
+]

@@ -1,0 +1,11 @@
+--- a/.andromeda/architecture.md
++++ b/.andromeda/architecture.md
+@@ -1142,3 +1142,3 @@
+ decision/anyhow-at-bin-edge-only · anyhow at the binary edge only — anyhow error handling is confined to the edge of the viola binary.
+-decision/board-read-model-shape · Board read model is sync and Claude-free — The board read model is sync and std only, carries no Claude shape, and none of its types holds endpoint, pinned_bin, cwd, pid or started_at.
++decision/board-read-model-shape · Board read model is sync and Claude-free — The board read model is sync and std only, carries no Claude shape, and none of its types holds endpoint, pinned_bin, cwd, pid or started_at. · except: The gone instance the one gone reader returns carries the recorded cwd, so viola up keeps one snapshot read per instance.
+ decision/cargo-deny-bans · cargo-deny supply-chain policy — cargo-deny checks advisories, licences and sources, and bans C dependencies, telemetry and listed features. · guard: deny-probes negative probe per ban with a clean control
+@@ -1150,2 +1150,3 @@
+ decision/no-tracing-level-macros · Tracing level macros banned — The tracing info, warn, error, debug and trace macros are disallowed in the code. · guard: clippy disallowed-macros, checked by the lint probes
++decision/one-gone-reader · One gone reader in the board read model — viola up's selection and the fleet console read gone instances through one gone reader of the board read model, and neither keeps a gone classification of its own. · provisional
+ decision/pty-seam-portable-pty · portable-pty is the PTY seam — The PTY seam is built over portable-pty, with host raw mode through libc termios.

@@ -1,8 +1,0 @@
-@pack_count n=1 doc=design-system pack=1 draw=1 rows=96 yes=0 no=96 standing=0 file=design-pick-p1.md of=07314f7f21089e35 rule=any
-@pack_count n=2 doc=design-system pack=1 draw=2 rows=96 yes=0 no=96 standing=0 file=design-pick-p1.d2.md of=b10ad17aa68f3583 rule=any
-@pack_count n=3 doc=design-system pack=2 draw=1 rows=97 yes=0 no=97 standing=0 file=design-pick-p2.md of=fb767721179f6a21 rule=any
-@pack_count n=4 doc=design-system pack=2 draw=2 rows=97 yes=0 no=97 standing=0 file=design-pick-p2.d2.md of=83dfa8a82368d53f rule=any
-@pack_count n=5 doc=design-system pack=3 draw=1 rows=91 yes=0 no=91 standing=0 file=design-pick-p3.md of=b342044bdd4f6507 rule=any
-@pack_count n=6 doc=design-system pack=3 draw=2 rows=91 yes=3 no=88 standing=0 file=design-pick-p3.d2.md of=358a68d559977dd1 rule=any
-@pack_count n=7 doc=design-system pack=4 draw=1 rows=97 yes=2 no=95 standing=0 file=design-pick-p4.md of=c5cd19bc1768f30f rule=any
-@pack_count n=8 doc=design-system pack=4 draw=2 rows=97 yes=3 no=94 standing=0 file=design-pick-p4.d2.md of=560aeb01f75e6868 rule=any

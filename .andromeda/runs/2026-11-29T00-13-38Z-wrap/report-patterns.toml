@@ -1,0 +1,61 @@
+# Phase 1 site sweep — one pattern per moved fact of the report (implement's and the close's)
+
+[[pattern]]
+id = 'r4b-resumed'
+regex = 'resumed=|resumed\s*<r>|R4b-1|session-start lines'
+ignore_case = true
+
+[[pattern]]
+id = 'r4b-gone'
+regex = 'gone=|R4b-2|up --dry-run --json|dry-run --json'
+ignore_case = true
+
+[[pattern]]
+id = 'q-wheel-line'
+regex = 'question - answer it|console_question_line|console_wheel_line|wheel is yours|pause then focus|pause, then .?focus|fleet-console-keys/question'
+ignore_case = true
+
+[[pattern]]
+id = 'gone-rows'
+regex = 'gone row|gone_instances|GoneInstance|console-fleet-body-lines|fleet-console-view/selection|stopped wrapper leaves no row'
+ignore_case = true
+
+[[pattern]]
+id = 'board-thread'
+regex = 'console-redraw-on-change|console-agents-read-off-loop|spawn_board|read_on|board read on (its|a) (own )?thread|kept offset'
+ignore_case = true
+
+[[pattern]]
+id = 'one-gone-reader'
+regex = 'one gone reader|liveness_of|recorded_parent|up-selection-rule'
+ignore_case = true
+
+[[pattern]]
+id = 'guard-cells'
+regex = 'console-selection-by-gutter-mark|console-own-surface|console-one-action-at-a-time|tui-terminal-belongs-to-child'
+ignore_case = true
+
+[[pattern]]
+id = 'f1-q-key'
+regex = 'fleet-console-keys/q\b|`q`[^|\n]{0,80}every mode|from every mode'
+ignore_case = true
+
+[[pattern]]
+id = 'f3-hangup'
+regex = 'SIGHUP|hangup|hang-up|cli-verbs/console'
+ignore_case = true
+
+[[pattern]]
+id = 'f5-no-key-trap'
+regex = 'console-no-key-trap'
+ignore_case = true
+
+[[pattern]]
+id = 'f6-label-prefix'
+regex = 'key-label prefix|label prefix|console-key-line|no-spinners'
+ignore_case = true
+
+[[pattern]]
+id = 'd6-busy-question'
+regex = 'console-busy|reads .?busy|`busy`'
+ignore_case = true

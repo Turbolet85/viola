@@ -41,6 +41,11 @@
 #   r4: <green|red> phase=after live=<n> placed=<p>/<w> order=<parents-first|child-first|unread> gone=<g> resumed=<r>/<n>
 #   r4: red precondition=<word>
 #   r4: rehearsed — not a live reading        (after the verdict, under --rehearse)
+#
+# gone=<g> counts the board's items not live plus every gone instance `viola up`'s rule takes, by
+# every one of the four words its dry run gives such an instance — would-open, no-session,
+# cwd-missing, session-live — never would-open alone (a taken instance whose cwd is gone reads
+# cwd-missing).
 set -u
 
 case "${3:-}" in

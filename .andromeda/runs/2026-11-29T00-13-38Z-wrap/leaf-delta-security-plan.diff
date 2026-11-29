@@ -1,0 +1,7 @@
+--- a/.andromeda/security-plan.md
++++ b/.andromeda/security-plan.md
+@@ -381,3 +381,3 @@
+ decision/console-agents-child-outlives-quit · Console agents child may outlive a quit — A claude agents child of viola console may outlive a quit of the console by up to its 5 s bound. · why: Accepted as built. · provisional
+-decision/console-answer-reads-kind-and-id · Console answer prompt reads the dialog kind and id only — The console's answer prompt reads only the board's pending dialog kind and id, never dialog, question or option text; a pending question draws one fixed line and starts no child.
++decision/console-answer-reads-kind-and-id · Console answer prompt reads the dialog kind and id only — The console's answer prompt reads only the board's pending dialog kind and id, never dialog, question or option text; on a pending question the answer key runs viola pause, then viola focus on its exit 0, and the console draws a wheel line naming the session.
+ decision/console-diagnostics-closed-words · Console diagnostics lines hold closed words and counts — The console-action diagnostics line holds the verb word and exit code only, and a console-key line a closed key word and a key count only; no name, argument, typed text or child output reaches any line. · provisional

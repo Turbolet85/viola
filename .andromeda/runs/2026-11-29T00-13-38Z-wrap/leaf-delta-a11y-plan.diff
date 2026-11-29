@@ -1,0 +1,22 @@
+--- a/.andromeda/a11y-plan.md
++++ b/.andromeda/a11y-plan.md
+@@ -132,7 +132,7 @@
+ decision/console-editing-line-exception · Console editing line as the one interactive input — The fleet console's one editing line, for send, switch and open, takes one line, echoed as typed; Enter hands it to the verb and Escape cancels and runs nothing. · why: the named exception to the rule of no interactive CLI input
+-decision/console-no-key-trap · Fleet console has no key trap — The fleet console has no key trap: n or Escape leaves a confirm, Escape leaves the editing line and the answer prompt running nothing, and Ctrl-C ends the console from every mode with the terminal restored. · guard: console_ctrl_c_ends_from_every_mode · provisional
+-decision/tui-terminal-belongs-to-child · Tui terminal belongs to the child — On the tui, the terminal belongs to the wrapped child process, not to viola.
++decision/console-no-key-trap · Fleet console has no key trap — The fleet console has no key trap: n or Escape leaves a confirm, Escape leaves the editing line and the answer prompt running nothing, and Ctrl-C ends the console from every mode with the terminal restored. · guard: console_ctrl_c_ends_from_every_mode
++decision/tui-terminal-belongs-to-child · Tui terminal belongs to the child — On the tui, the terminal belongs to the wrapped child process, not to viola. · guard: tui_revive_start_adds_no_viola_bytes
+ ## a11y-plan · 6-visual-design-verification · twin visual-design-verification
+ N/A — viola has no web or graphical frontend, so no page token pair or layout to verify.
+-decision/console-selection-by-gutter-mark · Console selection carried by a gutter mark — The fleet console's selection is carried by a gutter mark on the selected row alone, never by colour. · provisional
++decision/console-selection-by-gutter-mark · Console selection carried by a gutter mark — The fleet console's selection is carried by a gutter mark on the selected row alone, never by colour. · guard: view_selected_row_past_the_columns_keeps_its_gutter · provisional
+ decision/dialog-amber-sgr · Amber only on the DIALOG word — Amber SGR is applied only to the `DIALOG` word.
+@@ -143,3 +143,3 @@
+ decision/colour-decision-inputs · Colour decision inputs — The colour decision reads NO_COLOR (present, empty included), TERM (exactly dumb; 256color), COLORTERM and whether stdout is a terminal, and picks a truecolor, 256 or 16 depth.
+-decision/state-carried-by-printed-word · State carried by its printed word — Each board state is carried by its printed word (stale, DIALOG <kind>, expired, unverified-cli, idle, busy, n/a), never by colour alone.
++decision/state-carried-by-printed-word · State carried by its printed word — Each board state is carried by its printed word (stale, DIALOG <kind>, expired, unverified-cli, idle, busy, gone, n/a), never by colour alone.
+ decision/unwrapped-name-truncation · Unwrapped NAME truncation — On a terminal too narrow, an unwrapped NAME is cut to the column less 3 characters plus ..., never inside an escape; a wrapped NAME is never cut, and piped output and --json keep every name whole. · guard: cross_list_rows_truncate_an_unwrapped_name_only_on_a_terminal_too_narrow_for_it
+@@ -152,2 +152,3 @@
+ ## a11y-plan · 8-cognitive-accessibility · twin cognitive-accessibility
++decision/console-key-labels-prefix-their-words · Console key labels are prefixes of their words — Each fleet console key-line label is a prefix of the word its prompt and running line use, so a key is named the same way wherever the console shows it (SC 3.2.4).
+ decision/fixed-cli-strings-pinned · Fixed CLI strings pinned by literal — Every fixed CLI string, hints and result lines included, is pinned by literal. · why: so any copy change fails CI until the pinned string is updated on purpose

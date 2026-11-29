@@ -1,0 +1,69 @@
+[
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-11-29T01:03:44Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--date",
+"2026-11-29",
+"--run-dir",
+".andromeda/runs/2026-11-29T00-13-38Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin cry-4agpbyhw strip CARRY: 1482ch \"CARRY: (from «The fleet on the founder's\"",
+"pin cry-2lbkqplr strip WATCH: 324ch 1/3 since 2026-11-28-console-actions \"WATCH: the pre-push coverage merge refus\"",
+"pin next markerless chk-hcostilv holds CARRY:×1 · WATCH:×1",
+"2026-11-28-fleet-a11y-verification · strip 2 block(s) · spent in the spine",
+"dry-run · would flip 2026-11-28-fleet-a11y-verification pending -> complete"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-11-29T01:03:50Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-11-28-fleet-a11y-verification",
+"--date",
+"2026-11-29",
+"--run-dir",
+".andromeda/runs/2026-11-29T00-13-38Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin cry-4agpbyhw strip CARRY: 1482ch \"CARRY: (from «The fleet on the founder's\"",
+"pin cry-2lbkqplr strip WATCH: 324ch 1/3 since 2026-11-28-console-actions \"WATCH: the pre-push coverage merge refus\"",
+"pin next markerless chk-hcostilv holds CARRY:×1 · WATCH:×1",
+"flip 2026-11-28-fleet-a11y-verification pending -> complete · tx 5639",
+"compacted 1 complete line(s) — their freight spent in the spine, no archive (U61)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T22-09-49-2026-11-28-fleet-a11y-verification.ndjson",
+"./.andromeda/master-route.md",
+"./viola-0.2.0/working-route.md"
+],
+"before": null,
+"after": null
+}
+]
