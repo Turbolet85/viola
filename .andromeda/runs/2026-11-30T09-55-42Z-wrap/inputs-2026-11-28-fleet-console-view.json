@@ -1,0 +1,109 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-30T09:56:10Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-28-fleet-console-view",
+"--source",
+"~/dev/projects/additional/viola-overseer/gated-wrap-console-view-directive.md",
+"--kind",
+"relay",
+"--why",
+"the overseer directive for this gated wrap: v2-14 flips on the operator live re-reading of 2026-11-29; his gone-row remark owed to a later entry; no dialog, forks to the overseer",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T09-55-42Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I10 · copy no-repo · ../additional/viola-overseer/gated-wrap-console-view-directive.md",
+"cite: inputs#I10"
+],
+"stderr": null,
+"wrote": [
+"inputs/I10-gated-wrap-console-view-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I10",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/gated-wrap-console-view-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "080916491ef1561c175e9beed7d4393b99e12e146331f810b947a354fb26bba4",
+"copy": "I10-gated-wrap-console-view-directive.md.txt",
+"link": false,
+"read_at": "2026-11-30T09:56:09Z",
+"step": "wrap",
+"why": "the overseer directive for this gated wrap: v2-14 flips on the operator live re-reading of 2026-11-29; his gone-row remark owed to a later entry; no dialog, forks to the overseer"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-30T09:56:13Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-11-28-fleet-console-view",
+"--run-dir",
+".andromeda/runs/2026-11-30T09-55-42Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-console-view-directive.md",
+"I1 cited scope.md:52 · scope.md:123 · scope.md:126 · research.md:6 · research.md:8 · research.md:63 · research.md:67 · research.md:85 · plan.md:11 · plan.md:172 · plan.md:271 (in fence) · plan.md:412 · report.md:62",
+"I2 n/a — a message has no live source · copy message · message: viola-overseer, its session message of 2026-11-28",
+"I2 cited scope.md:123 · scope.md:126 · research.md:9 · plan.md:412 · report.md:63",
+"I3 unchanged · copy no-repo · ../additional/viola-overseer/relay-console-view-forks.md",
+"I3 cited scope.md:9 · scope.md:19 · scope.md:26 · scope.md:32 · scope.md:41 · scope.md:44 · scope.md:45 · scope.md:53 · scope.md:67 · scope.md:72 · scope.md:82 · scope.md:106 · scope.md:110 · scope.md:123 · scope.md:127 · research.md:9 · plan.md:10 · plan.md:21 · plan.md:172 · plan.md:393 · plan.md:412 · plan.md:434 · plan.md:454 · report.md:64 · report.md:81 · report.md:282 · report.md:325",
+"I4 unchanged · copy no-repo · ../additional/viola-overseer/relay-console-view-p5.md",
+"I4 cited plan.md:11 · plan.md:77 · plan.md:98 · plan.md:378 · plan.md:437 · plan.md:442 · plan.md:445 · plan.md:473 · report.md:65 · report.md:69 · report-gated.md:26",
+"I5 unchanged · copy no-repo · ../additional/viola-overseer/relay-console-view-p5.md",
+"I5 cited report.md:66 · report.md:325 · report-gated.md:24",
+"I6 n/a — a message has no live source · copy message · message: the invoking message of this /andromeda-implement run (the session driver, the operator away)",
+"I6 cited report.md:73 · report.md:197 · report.md:238",
+"I7 unchanged · copy no-repo · ../additional/viola-overseer/wrap-console-view-directive.md",
+"I7 cited report.md:289 · report.md:300 · report.md:324",
+"I8 n/a — a message has no live source · copy message · message: the overseer, the /andromeda-implement invocation in this session",
+"I8 cited report-gated.md:22 · report-gated.md:71 · report-gated.md:78",
+"I9 unchanged · copy no-repo · ../additional/viola-overseer/relay-console-reading-1129.md",
+"I9 cited report-gated.md:20 · report-gated.md:45",
+"I10 unchanged · copy no-repo · ../additional/viola-overseer/gated-wrap-console-view-directive.md",
+"I10 UNCITED",
+"inputs: 10 entries — unchanged 7 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 3 · uncited 1 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 10,
+"counts": {
+"unchanged": 7,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 3
+},
+"uncited": 1,
+"unparsed": 0
+}
+}
+]

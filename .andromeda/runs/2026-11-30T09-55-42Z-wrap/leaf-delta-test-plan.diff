@@ -1,0 +1,6 @@
+--- a/.andromeda/test-plan.md
++++ b/.andromeda/test-plan.md
+@@ -660,2 +660,3 @@
+ decision/console-restore-read-on-own-terminal · Console restore read on its own terminal — The console's terminal restore is asserted by reading line mode on the console's own terminal, opened without a controlling tty, raw while the frame stands and cooked after the quit; equality with the mode before the start is not asserted. · why: The PTY seam exposes no master fd, and a read before the start races the console's own raw-mode entry. · guard: console_restores_the_terminal_on_quit
++decision/console-view-proven-live · Real console view proven only by the live reading v2-14 — The fleet console's real view, its tiling, the fleet in the board's words, kept current, the floor and a clean quit on a real terminal, is proven only by the gated live reading v2-14 on the product release build; a reading on a build whose view code changed after it is replaced by a re-reading. · provisional
+ decision/contract-tables-are-literal · Contract tables are literal — Contract tests hold literal tables, never the product's own list.

@@ -1,13 +1,10 @@
 # Coverage — viola-0.2.0
 
-verified 30/37 · deferred 2 · planned 4 · implemented 1 · unclaimed 3
+verified 31/37 · deferred 2 · planned 4 · implemented 0 · unclaimed 3
 
 ## deferred (2)
 - v2-21 · A key answering the CLI's session-feedback survey keeps the wheel
 - v2-22 · Product-owned session settings
-
-## implemented, gated (1)
-- v2-14 · The fleet console · 2026-11-28-fleet-console-view
 
 ## planned, gated (1)
 - v2-15 · Every verb from the console · 2026-11-28-console-actions
@@ -19,7 +16,7 @@ verified 30/37 · deferred 2 · planned 4 · implemented 1 · unclaimed 3
 ## planned, unclaimed, gated (1)
 - v2-28 · The fleet run by viola
 
-## verified (30)
+## verified (31)
 - v2-01 · Epoch 8 cleanup · 2026-11-13-epoch-8-cleanup
 - v2-02 · The dialog-hold ceiling read live · 2026-11-15-live-round-on-the-trimmed-product
 - v2-03 · `viola run` wraps the unmodified CLI on Linux, proved · 2026-11-15-live-round-on-the-trimmed-product
@@ -33,6 +30,7 @@ verified 30/37 · deferred 2 · planned 4 · implemented 1 · unclaimed 3
 - v2-11 · Focus a session's window · 2026-11-24-viola-focus
 - v2-12 · Restore the fleet after a reboot · 2026-11-28-the-fleet-on-the-founder-s-host
 - v2-13 · Adopt a plain session into the fleet · 2026-11-24-viola-adopt
+- v2-14 · The fleet console · 2026-11-28-fleet-console-view
 - v2-16 · A turn ended by an API error ends the turn · 2026-11-15-api-error-turn-end
 - v2-17 · `wait`'s documented wake condition · 2026-11-16-wait-wake-condition
 - v2-18 · The driver's send recognised whatever whitespace the CLI trims · 2026-11-16-send-confirmation

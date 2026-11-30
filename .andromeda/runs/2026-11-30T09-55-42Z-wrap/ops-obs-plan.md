@@ -1,0 +1,2 @@
+@none
+reason: The gated report wrote no code and carries no new symbol, dependency, log line or telemetry surface (fct-x6o3uekn, fct-wkd7kfwn, fct-w2c3u3zh, fct-qn2c4mm3, fct-kpcts6el); it records only the operator's live reading of the existing console view (fct-jsjdprl5), which changes no decision or contract of obs-plan, so every picked row, the marked ones included, stands true and D-obs-instrumentation, D-obs-stack and D-obs-pii find nothing to read.

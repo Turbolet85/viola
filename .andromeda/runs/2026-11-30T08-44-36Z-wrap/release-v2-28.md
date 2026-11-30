@@ -1,1 +1,0 @@
-2026-11-30 (2026-11-28-the-fleet-on-the-founder-s-host, wrap P5): R4b read green after the operator's real reboot and v2-12 verified; v2-28 still waits on v2-14 and v2-15 verified at the two console records' gated wraps and on the founder's own confirmation → «The fleet run by viola, confirmed»

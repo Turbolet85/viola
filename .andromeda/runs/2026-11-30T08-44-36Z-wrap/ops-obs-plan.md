@@ -1,2 +1,0 @@
-@none
-reason: The gated part changed no code and made no decision about observability. It added no symbol, dependency, schema or logging (fct-xopy7vdl, fct-wvcxz5lc, fct-w4wp2krw, fct-w45whd6f, fct-zj5h56ef), so D-obs-instrumentation, D-obs-stack and D-obs-pii read nothing. Its moved facts (the R4b rehearsal count, a renamed test case, an evidence file name) stand only in a ledger acceptance with no master site (fct-tmo2fwma), so every obs-plan row stays true as it reads.

@@ -1,0 +1,28 @@
+[
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-11-30T09:56:36Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-11-30T09-55-42Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-11-30T09-55-42Z-wrap",
+"--marker",
+"2026-11-28-fleet-console-view"
+],
+"cwd": ".",
+"exit": 3,
+"stdout": [
+"baseline b62b0d5a (pre-pass — HEAD)",
+"view-fit-case · control UNFIRED over the seven masters (bodies and sets) at b62b0d5a"
+],
+"stderr": "control: view-fit-case never fired over the seven masters' pre-pass text, bodies and sets (b62b0d5a) — no master holds them: none left: no re-fire; this refusal, the trail's record, is the basis of each named pattern's master zero",
+"wrote": [],
+"before": null,
+"after": null
+}
+]
