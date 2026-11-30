@@ -1,0 +1,16 @@
+# P1 site sweep — the moved facts of 2026-11-30-version-done-check
+
+# Fact 1: the CLI frame verbs, 8 -> 9 with `switch` (Counts / qualifiers moved; Expected amendments x5)
+[[pattern]]
+id = 'frame-verbs'
+regex = '(?i)eight (CLI )?frame(-writing)? verbs|frame(-writing)? verbs|security_negatives_socket_dir'
+
+# Fact 1, the list form: a list of the frame verbs naming link and unlink side by side
+[[pattern]]
+id = 'verb-list'
+regex = '`?link`?,? (and |or )?`?unlink`?'
+
+# Fact 2: a switch is busy only from its request to the new child's session-start (SendSlot::begin_switch)
+[[pattern]]
+id = 'switch-busy'
+regex = 'begin_switch|switch(ing)? mark|another switch|second switch|switch-refusal-order|running-turn rung'

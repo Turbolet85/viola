@@ -8,6 +8,17 @@ _This file is entirely wrap-session's territory. `/setup-project` creates it if 
 
 ---
 
+## 2026-11-30 — A frame-verb count in the masters names one of two sets
+The masters count «the frame verbs» over two different sets. The verbs that reach the endpoint connect (the
+socket-directory and server-verify refusals) are nine with `switch`; the frame verbs refused by the instance
+strict-modes check are seven (`send`, `wait`, `last`, `answer`, `pause`, `release`, `switch`), beside `link`,
+`unlink` and `focus`, which that check also refuses. A sweep pattern on «frame verbs» lists both kinds of row at once,
+so a moved count is read against its own call — the connect for the first set, the strict-modes check for the second —
+before a row is called stale or true. Measured at the «Version done-check» wrap: the strict-modes rows still counting
+six and the instance-check lists still lacking `switch` and `focus` were found this way, and carried to viola-0.3.0.
+
+---
+
 ## 2026-11-30 — A push entry fired with `--run-dir` into a committed run dir reads its own trail as a dirty tree
 An operator pass's push entry (`git diff --quiet && git diff --cached --quiet && git push`) fired through `gate.py run
 --operator N --run-dir {run_dir}` read red with nothing of the chunk's dirty: the gate tool writes the call's open

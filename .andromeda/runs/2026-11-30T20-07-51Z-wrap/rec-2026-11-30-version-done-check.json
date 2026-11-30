@@ -1,0 +1,1203 @@
+[
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:11:10Z",
+"argv": [
+"put",
+"--root",
+".",
+"--doc",
+"report",
+"--owner",
+"chk:2026-11-30-version-done-check",
+"--section-file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/after-implement.md",
+"--heading",
+"## After implement",
+"--before",
+"## New text, by line",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-11-30-version-done-check/report rev 2 · 10 new · 0 revised · 0 retired · 62 kept · tx 6004"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:11:14Z",
+"argv": [
+"put",
+"--root",
+".",
+"--doc",
+"report",
+"--owner",
+"chk:2026-11-30-version-done-check",
+"--section-file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/new-text.md",
+"--heading",
+"## New text, by line",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-11-30-version-done-check/report rev 3 · 18 new · 0 revised · 0 retired · 72 kept · tx 6005"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:11:39Z",
+"argv": [
+"cites-land",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/cites-land-2026-11-30-version-done-check.ndjson",
+"--base",
+"46fae1f05fc2d8eeaab8d342d739bafac5619ca3",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dry-run · would land 0 fact(s) · 0 edge(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:11:44Z",
+"argv": [
+"cites-land",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/cites-land-2026-11-30-version-done-check.ndjson",
+"--base",
+"46fae1f05fc2d8eeaab8d342d739bafac5619ca3",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 0 fact(s) · 0 edge(s) · tx 6007"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:13:21Z",
+"argv": [
+"rows-packs",
+"--root",
+".",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--side",
+"wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"architecture: rows 1054 · packs 11 · pack 100 · 305477 B",
+"security-plan: rows 680 · packs 7 · pack 100 · 213907 B",
+"design-system: rows 382 · packs 4 · pack 100 · 97333 B",
+"layout-templates: rows 248 · packs 3 · pack 100 · 63299 B",
+"test-plan: rows 1400 · packs 14 · pack 100 · 389063 B",
+"obs-plan: rows 1067 · packs 11 · pack 100 · 299467 B",
+"a11y-plan: rows 248 · packs 3 · pack 100 · 73846 B",
+"rows-packs: 7 master(s) · 5079 row(s) · 53 pack(s) · 2 draw(s) a pack · pin 6007"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/rows-packs.json"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:27:46Z",
+"argv": [
+"rows-union",
+"--root",
+".",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--side",
+"wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"architecture: rows 1054 · packs 11 · picked 26 (11 by every draw) · standing 0 · 222295 B · Established Decisions: by boundary, the rest under `also here:`",
+"security-plan: rows 680 · packs 7 · picked 13 (11 by every draw) · standing 0 · 117276 B",
+"design-system: rows 382 · packs 4 · picked 12 (5 by every draw) · standing 0 · 71363 B",
+"layout-templates: rows 248 · packs 3 · picked 3 (1 by every draw) · standing 0 · 53427 B",
+"test-plan: rows 1400 · packs 14 · picked 42 (23 by every draw) · standing 0 · 292629 B",
+"obs-plan: rows 1067 · packs 11 · picked 40 (18 by every draw) · standing 0 · 217857 B",
+"a11y-plan: rows 248 · packs 3 · picked 8 (6 by every draw) · standing 0 · 44859 B",
+"rows-union: 7 master(s) · picked 144 of 5079 · rule any"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/arch-rows.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/arch-standing.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/arch-pick-counts.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/security-rows.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/security-standing.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/security-pick-counts.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/design-rows.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/design-standing.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/design-pick-counts.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/layouts-rows.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/layouts-standing.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/layouts-pick-counts.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/tests-rows.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/tests-standing.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/tests-pick-counts.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/obs-rows.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/obs-standing.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/obs-pick-counts.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/a11y-rows.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/a11y-standing.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/a11y-pick-counts.md",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:32:52Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"architecture",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-architecture.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/switch-busy-window · rejected",
+"name/other/foot-mode · rejected",
+"fit: fits 1 · not_master 0 · stands 0",
+"## 2026-11-30-version-done-check — Conventions: 1 row(s)\n**Section:** Conventions\n**Change:** ~ contract/cli-exit-21/socket-dir-refused · promise: was «On send, wait, last, answer, pause, release, link and unlink a refused socket directory exits 21 and writes one process-exit line at WARN with exit_code 21, detail socket-dir-refused and during connect, and no channel-request.»; now «On send, wait, last, answer, pause, release, link, unlink and switch a refused socket directory exits 21 and writes one process-exit line at WARN with exit_code 21, detail socket-dir-refused and during connect, and no channel-request.»\n**Why:** contract/cli-exit-21/socket-dir-refused: The frame verbs reaching connect are nine with switch, which the socket-directory negatives now run, so the row's list of eight must name switch.\n**Ref:** .andromeda/runs/2026-11-30T20-07-51Z-wrap/",
+"patterns: none: 1 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:32:52Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"design-system",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-design-system.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 3 · not_master 0 · stands 0",
+"## 2026-11-30-version-done-check — Surface: cli: 3 row(s)\n**Section:** Surface: cli\n**Change:** ~ contract/refusal-hints/server-verify · promise: was «`the process on <name>'s endpoint is not its recorded wrapper; it was not contacted`, printed byte for byte by the eight frame-writing verbs, plain ASCII with no SGR, holding no pid, start time, path or endpoint.»; now «`the process on <name>'s endpoint is not its recorded wrapper; it was not contacted`, printed byte for byte by the nine frame-writing verbs, plain ASCII with no SGR, holding no pid, start time, path or endpoint.»\n~ contract/log-detail-codes/socket-dir-refused · promise: was «Written to the log by `send`, `wait`, `last`, `answer`, `pause`, `release`, `link` and `unlink` at their exit-21 socket-directory refusal, and at `run`'s and `revive`'s start.»; now «Written to the log by `send`, `wait`, `last`, `answer`, `pause`, `release`, `switch`, `link` and `unlink` at their exit-21 socket-directory refusal, and at `run`'s, `revive`'s and `adopt`'s start.»\n~ contract/log-detail-codes/server-verify-failed · promise: was «Written to the log by `send`, `wait`, `last`, `answer`, `pause`, `release`, `link` and `unlink` at their exit-21 server-verification refusal, whose `--json` document reads the same word.»; now «Written to the log by `send`, `wait`, `last`, `answer`, `pause`, `release`, `switch`, `link` and `unlink` at their exit-21 server-verification refusal, whose `--json` document reads the same word.»\n**Why:** contract/refusal-hints/server-verify: `switch` reaches the endpoint connect as a frame verb, so the frame-writing verbs printing the server-verify hint are nine, not eight, and the row's count must follow.\ncontract/log-detail-codes/socket-dir-refused: the socket-directory refusal is reached by nine frame verbs with `switch`, and `adopt`'s start runs the same start whose bind refusal is `socket-dir-refused`, so the row's two lists must name both.\ncontract/log-detail-codes/server-verify-failed: `switch` reaches the endpoint connect like the other frame verbs, so its server-verification refusal logs the same code and the row's list of eight must gain it.\n**Ref:** .andromeda/runs/2026-11-30T20-07-51Z-wrap/",
+"patterns: none: 3 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 3 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:32:52Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"obs-plan",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-obs-plan.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"contract/strict-modes-refusal-exit/21 · rejected",
+"contract/cli-frame-verbs/strict-modes-failed · rejected",
+"contract/hook-stdout/hook-event · rejected",
+"decision/switch-turn-running-window · rejected",
+"fit: fits 2 · not_master 0 · stands 0",
+"## 2026-11-30-version-done-check — 2. Telemetry Strategy: 1 row(s)\n**Section:** 2. Telemetry Strategy\n**Change:** ~ contract/socket-dir-refused-exit/codes · promise: was «A refused socket directory logs detail socket-dir-refused with no path, pid or uid, and exits 21 at the eight CLI frame verbs and 1 at the start of run, revive and adopt.»; now «A refused socket directory logs detail socket-dir-refused with no path, pid or uid, and exits 21 at the nine CLI frame verbs and 1 at the start of run, revive and adopt.»\n**Why:** contract/socket-dir-refused-exit/codes: switch reaches the socket-directory check at connect, so the CLI frame verbs that exit 21 on a refused socket directory are nine, not eight.\n**Ref:** .andromeda/runs/2026-11-30T20-07-51Z-wrap/",
+"## 2026-11-30-version-done-check — 6. Log Coverage: 1 row(s)\n**Section:** 6. Log Coverage\n**Change:** ~ contract/process-exit-detail/server-verify-failed · promise: was «The eight CLI frame verbs write it at WARN with exit 21, during connect, on a server of another euid, not the recorded wrapper, or an unverifiable check, with no pid, start time, path or endpoint.»; now «The nine CLI frame verbs write it at WARN with exit 21, during connect, on a server of another euid, not the recorded wrapper, or an unverifiable check, with no pid, start time, path or endpoint.»\n**Why:** contract/process-exit-detail/server-verify-failed: switch reaches the same connect and its server verification, so the frame verbs writing server-verify-failed are nine, not eight.\n**Ref:** .andromeda/runs/2026-11-30T20-07-51Z-wrap/",
+"patterns: none: 2 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 2 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:32:53Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-test-plan.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"contract/strict-modes-refusal/21 · rejected",
+"decision/frame-verbs-refuse-widened-instance · rejected",
+"decision/instance-check-before-role-file · rejected",
+"contract/fake-foot/foot-mode-end · rejected",
+"contract/viola-switch/turn-running · rejected",
+"contract/console-answer-key/while-an-action-runs · rejected",
+"contract/up-exit-1/not-live · rejected",
+"contract/up-exit-1/boot-time-unread · rejected",
+"fit: fits 1 · not_master 0 · stands 0",
+"## 2026-11-30-version-done-check — 7. Test Data & Fixtures: 1 row(s)\n**Section:** 7. Test Data & Fixtures\n**Change:** ~ contract/fake-agent-cli/argv-only-options · promise: was «The fake agent's modes and options are taken from argv and from a fake-args file beside its exe, one argument per line within MAX_FRAME, put ahead of argv so argv's own value wins, never from the environment; standing as hyprctl, its mode is read from a file beside its exe.»; now «The fake agent's modes and options are taken from argv and from a fake-args file beside its exe, one argument per line within MAX_FRAME, put ahead of argv so argv's own value wins, never from the environment; standing as hyprctl or as foot, its mode is read from a file beside its exe.»\n**Why:** contract/fake-agent-cli/argv-only-options: The fake foot stand-in now reads a mode from a foot-mode file beside its exe, so the promise that names only hyprctl's mode file is incomplete.\n**Ref:** .andromeda/runs/2026-11-30T20-07-51Z-wrap/",
+"patterns: none: 1 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:33:00Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"architecture",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-architecture.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/switch-busy-window · rejected",
+"name/other/foot-mode · rejected",
+"fit: fits 1 · not_master 0 · stands 0",
+"landed tx 6008 · 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:33:00Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"design-system",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-design-system.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 3 · not_master 0 · stands 0",
+"landed tx 6009 · 3 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:33:01Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"obs-plan",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-obs-plan.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"contract/strict-modes-refusal-exit/21 · rejected",
+"contract/cli-frame-verbs/strict-modes-failed · rejected",
+"contract/hook-stdout/hook-event · rejected",
+"decision/switch-turn-running-window · rejected",
+"fit: fits 2 · not_master 0 · stands 0",
+"landed tx 6010 · 2 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:33:02Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-test-plan.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"contract/strict-modes-refusal/21 · rejected",
+"decision/frame-verbs-refuse-widened-instance · rejected",
+"decision/instance-check-before-role-file · rejected",
+"contract/fake-foot/foot-mode-end · rejected",
+"contract/viola-switch/turn-running · rejected",
+"contract/console-answer-key/while-an-action-runs · rejected",
+"contract/up-exit-1/not-live · rejected",
+"contract/up-exit-1/boot-time-unread · rejected",
+"fit: fits 1 · not_master 0 · stands 0",
+"landed tx 6011 · 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:33:05Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"security-plan",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-security-plan.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/frame-verb-check-order · rejected",
+"decision/fake-agent-foot-mode-seam · rejected",
+"fit: fits 1 · not_master 0 · stands 0",
+"## 2026-11-30-version-done-check — Authentication & Authorization: 1 row(s)\n**Section:** Authentication & Authorization\n**Change:** ~ decision/switch-refusal-order · rule: was «A switch is refused in a fixed order, the first rung winning: human typing, a running turn, a pending dialog, an unverified CLI, then no session; no refusal appends a line or ends the child.»; now «A switch is refused in a fixed order, the first rung winning: human typing, a running turn (a send, or another switch standing from its request to the new child's session-start), a pending dialog, an unverified CLI, then no session; no refusal appends a line or ends the child.»\n**Why:** decision/switch-refusal-order: The running-turn rung now reads another switch busy only from its request to the new child's session-start, no longer while a standing switch mark still screens a late session-end, so the rung must name that window. — on delegate viola-overseer, 2026-11-30, inputs#I4 — its state marked provisional by ops-main-security-plan.2.md, PROVISIONAL\n**Ref:** .andromeda/runs/2026-11-30T20-07-51Z-wrap/",
+"patterns: none: 1 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:33:05Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"security-plan",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-main-security-plan.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 1 · not_master 0 · stands 0",
+"## 2026-11-30-version-done-check — Authentication & Authorization: 1 row(s)\n**Section:** Authentication & Authorization\n**Change:** ~ decision/frame-verb-check-order · why: was «The socket-directory negative test runs link and unlink alongside the other six frame verbs and expects exit 21 with no frame on either side.»; now «»\n**Why:** decision/frame-verb-check-order: The why counted the verbs beside link and unlink as six, false since switch joined the socket-directory negatives (seven now); fit read that inventory as the test file's, not the master's, so the cell is left out and the rule stands alone.\n**Ref:** .andromeda/runs/2026-11-30T20-07-51Z-wrap/",
+"patterns: none: 1 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:33:09Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"security-plan",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-security-plan.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/frame-verb-check-order · rejected",
+"decision/fake-agent-foot-mode-seam · rejected",
+"fit: fits 1 · not_master 0 · stands 0",
+"landed tx 6012 · 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:33:10Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"security-plan",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-main-security-plan.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 1 · not_master 0 · stands 0",
+"landed tx 6013 · 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:33:10Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"security-plan",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-main-security-plan.2.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 0 · not_master 0 · stands 0",
+"## 2026-11-30-version-done-check — Authentication & Authorization: 1 row(s)\n**Section:** Authentication & Authorization\n**Change:** ~ decision/switch-refusal-order · state: was «standing»; now «provisional»\n**Why:** decision/switch-refusal-order: The running-turn rung's new window rests on the P5 yes alone (delegate viola-overseer, inputs#I4), no answer of the operator's names it, so the row stands provisional until his own word (inputs#I5 item 1).\n**Ref:** .andromeda/runs/2026-11-30T20-07-51Z-wrap/",
+"patterns: none: 1 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:33:14Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"security-plan",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/ops-main-security-plan.2.md",
+"--results",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 0 · not_master 0 · stands 0",
+"landed tx 6014 · 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:40:19Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/a11y-summary.md",
+"--file",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap/staged-leaf-.claude__docs__a11y-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/a11y-summary.md rev 31 · 0 new · 1 revised · 0 retired · tx 6015"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+"./.claude/docs/a11y-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:40:20Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/conventions.md",
+"--file",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap/staged-leaf-.claude__docs__conventions.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/conventions.md rev 36 · 0 new · 1 revised · 0 retired · tx 6016"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+"./.claude/docs/conventions.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:40:20Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/services/viola.md",
+"--file",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap/staged-leaf-.claude__docs__services__viola.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/services/viola.md rev 40 · 0 new · 1 revised · 0 retired · tx 6017"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+"./.claude/docs/services/viola.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:40:21Z",
+"argv": [
+"harness",
+"land",
+".claude/rules/events.md",
+"--file",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap/staged-leaf-.claude__rules__events.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/events.md rev 27 · 0 new · 2 revised · 0 retired · tx 6018"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+"./.claude/rules/events.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:40:22Z",
+"argv": [
+"harness",
+"land",
+".claude/rules/api.md",
+"--file",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap/staged-leaf-.claude__rules__api.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/api.md rev 30 · 0 new · 2 revised · 0 retired · tx 6019"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+"./.claude/rules/api.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:40:22Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/design-summary.md",
+"--file",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap/staged-leaf-.claude__docs__design-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/design-summary.md rev 36 · 0 new · 1 revised · 0 retired · tx 6020"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+"./.claude/docs/design-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:40:23Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/obs-summary.md",
+"--file",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap/staged-leaf-.claude__docs__obs-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/obs-summary.md rev 34 · 0 new · 2 revised · 0 retired · tx 6021"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+"./.claude/docs/obs-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:40:23Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/security-summary.md",
+"--file",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap/staged-leaf-.claude__docs__security-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/security-summary.md rev 61 · 0 new · 1 revised · 0 retired · tx 6022"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+"./.claude/docs/security-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:40:24Z",
+"argv": [
+"harness",
+"land",
+".claude/rules/security.md",
+"--file",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap/staged-leaf-.claude__rules__security.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/security.md rev 62 · 0 new · 1 revised · 0 retired · tx 6023"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+"./.claude/rules/security.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:40:24Z",
+"argv": [
+"harness",
+"land",
+".claude/rules/observability.md",
+"--file",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap/staged-leaf-.claude__rules__observability.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/observability.md rev 42 · 0 new · 2 revised · 0 retired · tx 6024"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson",
+"./.claude/rules/observability.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:44:43Z",
+"argv": [
+"put",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/residuals-batch.txt",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dry-run · would land 12 record(s) · 0 edge(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:44:49Z",
+"argv": [
+"put",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/residuals-batch.txt",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dry-run · would land 12 record(s) · 0 edge(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:44:49Z",
+"argv": [
+"put",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/residuals-batch.txt",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 12 record(s) · 0 edge(s) · tx 6028 · res-xdygsppp … res-7d4qlbcp"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:45:16Z",
+"argv": [
+"put",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/run-node.txt",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) · 0 edge(s) · tx 6030 · run-vs52yudo … run-vs52yudo"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T20:48:49Z",
+"argv": [
+"land",
+"--root",
+".",
+"--chunk",
+"2026-11-30-version-done-check",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"unchanged · 12 file(s) of 2026-11-30-version-done-check"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+}
+]

@@ -1,46 +1,48 @@
 # Session Handoff
 
-**Last Updated:** 2026-11-30T17:22:54Z
+**Last Updated:** 2026-11-30T20:45:19Z
 **Branch:** build/viola-0.2.0 · 0 ahead of origin/build/viola-0.2.0 as read at this wrap's Setup (this wrap's push lands its commit)
 **Status:** clean
-**Last Commit:** this wrap's commit, `chore(route): operator-requested adaptation — 0-pending wrap`
+**Last Commit:** this wrap's commit, `chore(2026-11-30-version-done-check): …` — the close of viola-0.2.0
 
 ## Position
-- Done: the 0-pending boundary wrap after Epoch 6 (`.andromeda/runs/2026-11-30T17-16-05Z-wrap/`, directive
-  `inputs/I1-…`): every PROVISIONAL mark ended on the operator's own word; «The fleet run by viola, confirmed» folded
-  into «Version done-check»; the code audit's ranked items pinned (1 · 2 carries, 3 · 4 · 5 residuals for 0.3.0).
-- Next: «Version done-check» (`chk-2ukbxmh5`), the version's ONE markerless entry — 20 carries, among them
-  `cry-ufs7b7ha` (proves v2-28 by one operator-leg entry reading his recorded confirmation), `cry-sh2hk5wm` (the
-  truncated coverage profile written by the `viola` binary — the WATCH re-worded), `cry-77isipm2` (the console's and
-  `up`'s untested paths over the fakes).
+- Done: «Version done-check» (`2026-11-30-version-done-check`) wrapped — the last entry of viola-0.2.0, its
+  markerless tail empty, every carry homed. Wrap run `.andromeda/runs/2026-11-30T20-07-51Z-wrap/`, directive
+  inputs#I5.
+- Next: viola-0.3.0's route (`/andromeda-route`): its Phase A disposes the 16 open residuals
+  (`select id, origin, target from open_residuals`), `cry-va7zl3oi`'s requirement line among them (res-cdintgdl).
+  The Epoch 7 diagnosis and code audit were NOT run (the directive's word); the evolve nudge stands unanswered.
 - Gated: none.
 
 ## Work done
-- `marks` before `rows 26 · entries 89`, after `rows 0 · entries 0`: 26 `state: standing` sets (tx 5945–5951), 89
-  ratifying sidecar entries (`rec.py amend`, one a mark); F-N / F-N2's `not_master` operations stay out (his word).
-- Route: `chk-2ukbxmh5` re-scoped and three carries pinned, `cry-4gddmrco` re-worded (met outside the tree), tx 5959;
-  `chk-hiipxr5m` retired with its carries, tx 5960; residuals `res-cf6jzvtd` · `res-adge2q2y` · `res-6yqcjqse`
-  (target viola-0.3.0), tx 5961; `matrix.py note` on v2-28 records the fold.
+- Masters: architecture 1 · design-system 3 · obs-plan 2 · test-plan 1 · security-plan 3 row operations (tx
+  6008–6014) — the frame verbs eight → nine with `switch`, design-system's start list gains `adopt`,
+  security-plan `decision/switch-refusal-order`'s running-turn rung gains the request-to-`session-start` window and
+  stands **provisional** (it rests on the delegate's P5 `yes` alone; the operator's own word owed).
+- Leaves: whole mode (the epoch closed), 15 findings applied over 10 leaves.
+- Route: 12 residuals for viola-0.3.0 (tx 6028); 4 carries closed by name; `route-record.md`.
+- Matrix: v2-28 · v2-30 · v2-31 verified on the operator's own recorded words (P7).
 
 ## Drift resolved
-- None found by this path (it runs no report); no leaf restates the 26 rows as provisional.
+- The «eight frame verbs» rows (6 sites, 2 beyond the plan's list) and `decision/frame-verb-check-order`'s false why.
+- Not this chunk's drift, routed whole to res-7d4qlbcp: the strict-modes frame-verb rows still counting six or
+  listing without `switch` / `focus` (test-plan ×3, obs-plan ×3, architecture ×1).
 
 ## Notes
-- **Not applied — no door:** the obs-plan history sidecar holds no heading for marker
-  `2026-11-17-cli-machine-contract` (the diagnosis's P1, its CITES case); no letter gives a 0-pending wrap a form for
-  a past chunk's history entry.
-- **Deferred learnings (carried, not curated here — this path curates only conversation corrections):**
+- **Owed his word:** security-plan `decision/switch-refusal-order` `state: provisional` (`rec.py marks`).
+- **No door, named again:** obs-plan's history sidecar holds no heading for marker
+  `2026-11-17-cli-machine-contract`; no chunk-wrap or 0-pending letter writes a past marker's history entry.
+- **v2-28's release paragraph** still names the retired `chk-hiipxr5m`: a dated note beside it says where it went
+  (notes are append-only; the paragraph stands).
+- **Deferred learnings (carried, not curated here — this path curates only this window's corrections):**
   recurrence-despite-learning, the `date -u` timestamp rule; host-linux.md §Processes (the `pgrep -f` self-match);
   host-linux «Transports»; verification-harness.md 2026-10-04 «a socket-binding test under a short /tmp root»;
   testing.md 2026-09-24 «wait on the exact line asserted». Review with `/andromeda-wrap-session --review`.
-- **Desk (his to remove; nothing removed):** `$XDG_RUNTIME_DIR/viola-r4b/`, the instance `child-a` in his home, the R4
-  rehearsal homes `target/r4/rehearse-*`, `target/tmp/compositor-*`, `~/.cache/viola-r4fail-20261129T122850Z/`,
-  `$XDG_RUNTIME_DIR/viola-r7/`, `~/.viola/instances/adopt-probe`, `$XDG_RUNTIME_DIR/viola-r5a*/`, `viola-r5b/`,
-  `viola-r3/`, `~/.cache/viola-adopt-probe-kept/`, `~/.cache/viola-r4/live-20261124T170559Z/`,
-  `~/.cache/viola-v257-backup-2026-11-24T18-36-18Z/`, `~/dev/projects/viola-mutants-scratch/m5/`, `m6/`, `m6-out/`,
-  the scratch clone `rebase-670409a1`; the audit's truncated profile and traces in its session scratch.
+- **Desk (his to remove; nothing removed):** as the last handoff listed it — `$XDG_RUNTIME_DIR/viola-r4b/`, the
+  instance `child-a` in his home, `target/r4/rehearse-*`, `target/tmp/compositor-*`,
+  `~/.cache/viola-r4fail-20261129T122850Z/`, `$XDG_RUNTIME_DIR/viola-r7/`, `~/.viola/instances/adopt-probe`,
+  `$XDG_RUNTIME_DIR/viola-r5a*/`, `viola-r5b/`, `viola-r3/`, `~/.cache/viola-adopt-probe-kept/`,
+  `~/.cache/viola-r4/live-20261124T170559Z/`, `~/.cache/viola-v257-backup-2026-11-24T18-36-18Z/`,
+  `~/dev/projects/viola-mutants-scratch/m5/`, `m6/`, `m6-out/`, the scratch clone `rebase-670409a1`.
 - **Last failed command:** none.
 - **Host:** no claude, window, `viola console` or timer started by this wrap.
-
-## Session End Status
-Completed normally at 2026-11-30 20:31:05
