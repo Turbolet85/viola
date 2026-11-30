@@ -154,5 +154,37 @@
 ],
 "before": null,
 "after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-30T09:13:23Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap",
+"--marker",
+"2026-11-28-the-fleet-on-the-founder-s-host"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5876 · 2026-11-28T19-25-47-2026-11-28-the-fleet-on-the-founder-s-host.ndjson",
+"ts 2026-11-30T09:13:14Z · clock 2026-11-30T09:13:22Z · the builders' bound 2026-11-30T09:07:40Z (line 4745)",
+"ids 2026-11-30T09:13:14Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T19-25-47-2026-11-28-the-fleet-on-the-founder-s-host.ndjson"
+],
+"before": null,
+"after": null
 }
 ]

@@ -1,0 +1,106 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-30T09:30:11Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-28-fleet-console-view",
+"--message-file",
+".andromeda/runs/2026-11-30T09-29-23Z-implement/relay-1.md",
+"--origin",
+"the overseer, the /andromeda-implement invocation in this session",
+"--kind",
+"relay",
+"--why",
+"the gated run of the view half (v2-14) only: cleared by the operator live re-reading of 2026-11-29; gated re-base, clearance, reading in evidence, gated report, operator pass with a push leaving no tracked trail dirty, ci.py read; no claude, window, console or timer",
+"--step",
+"implement",
+"--run-dir",
+".andromeda/runs/2026-11-30T09-29-23Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I8 · copy message · message: the overseer, the /andromeda-implement invocation in this session",
+"cite: inputs#I8"
+],
+"stderr": null,
+"wrote": [
+"inputs/I8-relay-1.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I8",
+"kind": "relay",
+"repo": null,
+"path": "message: the overseer, the /andromeda-implement invocation in this session",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "891768f2fc0a81ad715c9b2c5e7d581f99d8915dec51ebc22269b7c12d8379e5",
+"copy": "I8-relay-1.md.txt",
+"link": false,
+"read_at": "2026-11-30T09:30:10Z",
+"step": "implement",
+"why": "the gated run of the view half (v2-14) only: cleared by the operator live re-reading of 2026-11-29; gated re-base, clearance, reading in evidence, gated report, operator pass with a push leaving no tracked trail dirty, ci.py read; no claude, window, console or timer"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-30T09:30:11Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-28-fleet-console-view",
+"--source",
+"~/dev/projects/additional/viola-overseer/relay-console-reading-1129.md",
+"--kind",
+"relay",
+"--why",
+"the clearing artifact: the operator live re-reading of viola console on the product release build of 0899ca0d, 2026-11-29T08:54Z-09:21Z, his words and the overseer measurements; v2-14 view points read green",
+"--step",
+"implement",
+"--run-dir",
+".andromeda/runs/2026-11-30T09-29-23Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I9 · copy no-repo · ../additional/viola-overseer/relay-console-reading-1129.md",
+"cite: inputs#I9"
+],
+"stderr": null,
+"wrote": [
+"inputs/I9-relay-console-reading-1129.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I9",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/relay-console-reading-1129.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "d523784ec43bd124993cd0e3e44935291328ce098c46e8e22225acb72bfce87d",
+"copy": "I9-relay-console-reading-1129.md.txt",
+"link": false,
+"read_at": "2026-11-30T09:30:11Z",
+"step": "implement",
+"why": "the clearing artifact: the operator live re-reading of viola console on the product release build of 0899ca0d, 2026-11-29T08:54Z-09:21Z, his words and the overseer measurements; v2-14 view points read green"
+}
+}
+]
