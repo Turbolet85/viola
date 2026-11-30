@@ -1,6 +1,0 @@
-@pack_count n=1 doc=a11y-plan pack=1 draw=1 rows=95 yes=0 no=95 standing=0 file=a11y-pick-p1.md of=27ba11c2b495023d rule=any
-@pack_count n=2 doc=a11y-plan pack=1 draw=2 rows=95 yes=1 no=94 standing=0 file=a11y-pick-p1.d2.md of=cbcd33ed69fdc248 rule=any
-@pack_count n=3 doc=a11y-plan pack=2 draw=1 rows=54 yes=0 no=54 standing=0 file=a11y-pick-p2.md of=40ccf038c7ffbb56 rule=any
-@pack_count n=4 doc=a11y-plan pack=2 draw=2 rows=54 yes=0 no=54 standing=0 file=a11y-pick-p2.d2.md of=bc620ff2840511ca rule=any
-@pack_count n=5 doc=a11y-plan pack=3 draw=1 rows=99 yes=1 no=98 standing=0 file=a11y-pick-p3.md of=01e5f04ff5d05b97 rule=any
-@pack_count n=6 doc=a11y-plan pack=3 draw=2 rows=99 yes=1 no=98 standing=0 file=a11y-pick-p3.d2.md of=ab52fc1ddd34d267 rule=any

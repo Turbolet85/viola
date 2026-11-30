@@ -1,0 +1,2 @@
+@none
+reason: The gated report wrote no code and moved no symbol, dependency, schema, count or contract (fct-z2j7qphe, fct-ya6ag4gq, fct-xsdg5vt7, fct-xnzgb2nx, fct-vw7elpnt); its one disproved claim is the ledger's matrix#v2-15 question clause, owed at P7.3 with no master site (fct-nupcbf4j, fct-u4lrntdd). The console-key probe it names (fct-d37ccz5p) is a gate's output and states no decision about typed keys, so decision/typed-keys-never-logged stands as it reads, and no detector fires on a chunk with no new operation or telemetry dependency.

@@ -1,0 +1,2 @@
+@none
+reason: The gated part wrote no code and changed no symbol, schema, harness or surface (fct-z2j7qphe, fct-xnzgb2nx, fct-ttiqdbk7, fct-l2buisec); the operator's live reading of the console actions is no reading of the takeover clause, so decision/live-readings-never-gate stands, and the trust dialog on a revive is recorded as the CLI's own behaviour, unmeasured and not viola's bytes (fct-ilhdig7u), so decision/wrapped-tui-reads-as-unwrapped stands; no interactive element and no violation or log schema moved, so neither D-a11y-surface nor D-a11y-obs-schema fires.

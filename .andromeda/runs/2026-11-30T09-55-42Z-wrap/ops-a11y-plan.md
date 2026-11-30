@@ -1,2 +1,0 @@
-@none
-reason: the gated part wrote no code and moved no surface, schema, count or contract (fct-x6o3uekn, fct-vnd375vs, fct-rwpteuim, fct-kpcts6el); the operator's live reading of `viola console` (fct-jsjdprl5) speaks of the console's own frame, its seven captions and its keys, not of `viola list`'s caption literal or the manual keyboard pass, so no row of a11y-plan reads false or incomplete, and neither D-a11y-surface (no new interactive element) nor D-a11y-obs-schema (no schema change) fires.

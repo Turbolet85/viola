@@ -1,0 +1,214 @@
+[
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-30T11:15:30Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap",
+"--marker",
+"2026-11-28-console-actions"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5918 · 2026-11-28T13-47-40-2026-11-28-console-actions.ndjson",
+"ts 2026-11-30T11:15:24Z · clock 2026-11-30T11:15:30Z · the builders' bound 2026-11-30T10:51:07Z (line 4765)",
+"ids 2026-11-30T11:15:24Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T13-47-40-2026-11-28-console-actions.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-30T11:34:27Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"4",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap",
+"--marker",
+"2026-11-28-console-actions"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 4 record(s) in the store · tx 5928 · 2026-11-28T13-47-40-2026-11-28-console-actions.ndjson",
+"ts 2026-11-30T11:34:06Z · clock 2026-11-30T11:34:27Z · the builders' bound 2026-11-30T11:15:24Z (line 4766)",
+"ids 2026-11-30T11:34:06Z-a … 2026-11-30T11:34:06Z-d (4)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T13-47-40-2026-11-28-console-actions.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-30T11:36:42Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap",
+"--marker",
+"2026-11-28-console-actions"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 5929 · 2026-11-28T13-47-40-2026-11-28-console-actions.ndjson",
+"ts 2026-11-30T11:36:35Z · clock 2026-11-30T11:36:42Z · the builders' bound 2026-11-30T11:34:06Z (line 4770)",
+"ids 2026-11-30T11:36:35Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T13-47-40-2026-11-28-console-actions.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-30T11:38:18Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"3",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap",
+"--marker",
+"2026-11-28-console-actions"
+],
+"cwd": ".",
+"exit": 3,
+"stdout": [
+"REFUSED ts: 2026-11-30T11:41:51Z · 2026-11-30T11:41:51Z-a … 2026-11-30T11:41:51Z-c (3) — later than the clock 2026-11-30T11:38:18Z"
+],
+"stderr": "refused — nothing written: 3 of 3 record(s) out of time; re-read `date -u`, re-letter the ids, re-fire",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-30T11:38:30Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"3",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap",
+"--marker",
+"2026-11-28-console-actions"
+],
+"cwd": ".",
+"exit": 3,
+"stdout": [
+"REFUSED ts: 2026-11-30T11:38:34Z · 2026-11-30T11:38:34Z-a … 2026-11-30T11:38:34Z-c (3) — later than the clock 2026-11-30T11:38:30Z"
+],
+"stderr": "refused — nothing written: 3 of 3 record(s) out of time; re-read `date -u`, re-letter the ids, re-fire",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-30T11:38:44Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"4",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap",
+"--marker",
+"2026-11-28-console-actions"
+],
+"cwd": ".",
+"exit": 3,
+"stdout": [
+"REFUSED ts: 2026-11-30T11:38:56Z · 2026-11-30T11:38:56Z-a … 2026-11-30T11:38:56Z-d (4) — later than the clock 2026-11-30T11:38:43Z"
+],
+"stderr": "refused — nothing written: 4 of 4 record(s) out of time; re-read `date -u`, re-letter the ids, re-fire",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-11-30T11:38:56Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"4",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap",
+"--marker",
+"2026-11-28-console-actions"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 4 record(s) in the store · tx 5932 · 2026-11-28T13-47-40-2026-11-28-console-actions.ndjson",
+"ts 2026-11-30T11:38:43Z · clock 2026-11-30T11:38:56Z · the builders' bound 2026-11-30T11:36:35Z (line 4771)",
+"ids 2026-11-30T11:38:43Z-a … 2026-11-30T11:38:43Z-d (4)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T13-47-40-2026-11-28-console-actions.ndjson"
+],
+"before": null,
+"after": null
+}
+]

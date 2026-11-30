@@ -1,4 +1,0 @@
-[[pattern]]
-id = 'view-fit-case'
-regex = 'view_lines_that_fit_are_drawn_whole|lines that fit are drawn whole'
-ignore_case = true

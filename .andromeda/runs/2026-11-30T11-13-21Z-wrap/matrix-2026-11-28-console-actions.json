@@ -1,0 +1,202 @@
+[
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-30T11:42:11Z",
+"argv": [
+"refine",
+"--dir",
+"viola-0.2.0",
+"--id",
+"v2-15",
+"--chunk",
+"2026-11-28-console-actions",
+"--text-file",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap/refine-v2-15.md",
+"--acceptance-file",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap/refine-v2-15-acceptance.txt",
+"--run-dir",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"refine v2-15 (chunk 2026-11-28-console-actions; status implemented kept)",
+"acceptance: From a selected wrapped row of `viola console`, by key bytes alone int… (831 chars)",
+"         → From a selected wrapped row of `viola console`, by key bytes alone int… (911 chars)",
+"notes: +1526 chars (total 4908)",
+"dry-run: nothing written"
+],
+"stderr": null,
+"wrote": [],
+"before": {
+"id": "v2-15",
+"chunk": "2026-11-28-console-actions",
+"status": "implemented",
+"method": "e2e",
+"ref": "live: chunks/2026-11-28-console-actions/evidence/live-reading-2026-11-29.md (the operator's live re-reading of 2026-11-2… (779 chars)",
+"acceptance": "From a selected wrapped row of `viola console`, by key bytes alone into a real PTY: `o` and a typed name open a child (`… (831 chars)",
+"notes_chars": 3380
+},
+"after": {
+"id": "v2-15",
+"chunk": "2026-11-28-console-actions",
+"status": "implemented",
+"method": "e2e",
+"ref": "live: chunks/2026-11-28-console-actions/evidence/live-reading-2026-11-29.md (the operator's live re-reading of 2026-11-2… (779 chars)",
+"acceptance": "From a selected wrapped row of `viola console`, by key bytes alone into a real PTY: `o` and a typed name open a child (`… (911 chars)",
+"notes_chars": 4908
+}
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-30T11:42:15Z",
+"argv": [
+"refine",
+"--dir",
+"viola-0.2.0",
+"--id",
+"v2-15",
+"--chunk",
+"2026-11-28-console-actions",
+"--text-file",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap/refine-v2-15.md",
+"--acceptance-file",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap/refine-v2-15-acceptance.txt",
+"--run-dir",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"refine v2-15 (chunk 2026-11-28-console-actions; status implemented kept)",
+"acceptance: From a selected wrapped row of `viola console`, by key bytes alone int… (831 chars)",
+"         → From a selected wrapped row of `viola console`, by key bytes alone int… (911 chars)",
+"notes: +1526 chars (total 4908)",
+"landed, rendered ./.andromeda/db/log/2026-11-28T13-47-40-2026-11-28-console-actions.ndjson · 1 entry changed"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T13-47-40-2026-11-28-console-actions.ndjson"
+],
+"before": {
+"id": "v2-15",
+"chunk": "2026-11-28-console-actions",
+"status": "implemented",
+"method": "e2e",
+"ref": "live: chunks/2026-11-28-console-actions/evidence/live-reading-2026-11-29.md (the operator's live re-reading of 2026-11-2… (779 chars)",
+"acceptance": "From a selected wrapped row of `viola console`, by key bytes alone into a real PTY: `o` and a typed name open a child (`… (831 chars)",
+"notes_chars": 3380
+},
+"after": {
+"id": "v2-15",
+"chunk": "2026-11-28-console-actions",
+"status": "implemented",
+"method": "e2e",
+"ref": "live: chunks/2026-11-28-console-actions/evidence/live-reading-2026-11-29.md (the operator's live re-reading of 2026-11-2… (779 chars)",
+"acceptance": "From a selected wrapped row of `viola console`, by key bytes alone into a real PTY: `o` and a typed name open a child (`… (911 chars)",
+"notes_chars": 4908
+}
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-30T11:42:15Z",
+"argv": [
+"flip",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-28-console-actions",
+"--run-dir",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claimed by 2026-11-28-console-actions: 1 · to flip 1 · already verified 0 · below 0",
+"flipped v2-15 → verified — From a selected wrapped row of `viola console`, by key bytes alone into a real P… (911 chars)",
+"dry-run: nothing written",
+"version: verified 32/37"
+],
+"stderr": null,
+"wrote": [],
+"before": [
+{
+"id": "v2-15",
+"chunk": "2026-11-28-console-actions",
+"status": "implemented",
+"method": "e2e",
+"ref": "live: chunks/2026-11-28-console-actions/evidence/live-reading-2026-11-29.md (the operator's live re-reading of 2026-11-2… (779 chars)",
+"acceptance": "From a selected wrapped row of `viola console`, by key bytes alone into a real PTY: `o` and a typed name open a child (`… (911 chars)",
+"notes_chars": 4908
+}
+],
+"after": [
+{
+"id": "v2-15",
+"chunk": "2026-11-28-console-actions",
+"status": "verified",
+"method": "e2e",
+"ref": "live: chunks/2026-11-28-console-actions/evidence/live-reading-2026-11-29.md (the operator's live re-reading of 2026-11-2… (779 chars)",
+"acceptance": "From a selected wrapped row of `viola console`, by key bytes alone into a real PTY: `o` and a typed name open a child (`… (911 chars)",
+"notes_chars": 4908
+}
+]
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-30T11:42:18Z",
+"argv": [
+"flip",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-28-console-actions",
+"--run-dir",
+".andromeda/runs/2026-11-30T11-13-21Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claimed by 2026-11-28-console-actions: 1 · to flip 1 · already verified 0 · below 0",
+"flipped v2-15 → verified — From a selected wrapped row of `viola console`, by key bytes alone into a real P… (911 chars)",
+"landed, rendered ./.andromeda/db/log/2026-11-28T13-47-40-2026-11-28-console-actions.ndjson · 1 entry changed",
+"version: verified 32/37"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T13-47-40-2026-11-28-console-actions.ndjson"
+],
+"before": [
+{
+"id": "v2-15",
+"chunk": "2026-11-28-console-actions",
+"status": "implemented",
+"method": "e2e",
+"ref": "live: chunks/2026-11-28-console-actions/evidence/live-reading-2026-11-29.md (the operator's live re-reading of 2026-11-2… (779 chars)",
+"acceptance": "From a selected wrapped row of `viola console`, by key bytes alone into a real PTY: `o` and a typed name open a child (`… (911 chars)",
+"notes_chars": 4908
+}
+],
+"after": [
+{
+"id": "v2-15",
+"chunk": "2026-11-28-console-actions",
+"status": "verified",
+"method": "e2e",
+"ref": "live: chunks/2026-11-28-console-actions/evidence/live-reading-2026-11-29.md (the operator's live re-reading of 2026-11-2… (779 chars)",
+"acceptance": "From a selected wrapped row of `viola console`, by key bytes alone into a real PTY: `o` and a typed name open a child (`… (911 chars)",
+"notes_chars": 4908
+}
+]
+}
+]
