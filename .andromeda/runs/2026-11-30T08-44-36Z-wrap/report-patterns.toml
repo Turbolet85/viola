@@ -1,0 +1,15 @@
+[[pattern]]
+id = 'rehearse-count'
+regex = '''placed=2/2|placed=3/3|live=3 placed|rehearsal of R4b|R4b rehearsal|R4b's rehearsal'''
+
+[[pattern]]
+id = 'renamed-case'
+regex = 'up_leaves_out_an_instance_ended_on_purpose_or_this_boot|up_unnamed_takes_a_shutdown_end_leaves_out_an_exit_or_this_boot'
+
+[[pattern]]
+id = 'r4b-live'
+regex = '\bR4b\b'
+
+[[pattern]]
+id = 'evidence-file'
+regex = 'evidence/r4\.md|r4b-2\.md|evidence/r4b\.md'

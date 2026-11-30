@@ -1,0 +1,170 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-30T08:45:05Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-28-the-fleet-on-the-founder-s-host",
+"--source",
+"~/dev/projects/additional/viola-overseer/gated-wrap-fleet-host-directive.md",
+"--kind",
+"sibling",
+"--why",
+"the overseer's directive for this gated wrap: v2-12 flips on R4b green, v2-28 per its premises, no question dialog for the operator, forks to the overseer",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I14 · copy no-repo · ../additional/viola-overseer/gated-wrap-fleet-host-directive.md",
+"cite: inputs#I14"
+],
+"stderr": null,
+"wrote": [
+"inputs/I14-gated-wrap-fleet-host-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I14",
+"kind": "sibling",
+"repo": null,
+"path": "../additional/viola-overseer/gated-wrap-fleet-host-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "a0901c67838193e977d81dc4684e93046f8d4eed30b3acb3f3b9b708cf2ca1ef",
+"copy": "I14-gated-wrap-fleet-host-directive.md.txt",
+"link": false,
+"read_at": "2026-11-30T08:45:04Z",
+"step": "wrap",
+"why": "the overseer's directive for this gated wrap: v2-12 flips on R4b green, v2-28 per its premises, no question dialog for the operator, forks to the overseer"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-30T08:45:36Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-11-28-the-fleet-on-the-founder-s-host",
+"--run-dir",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-fleet-host-directive.md",
+"I1 cited scope.md:6 · scope.md:17 · scope.md:37 · scope.md:56 · scope.md:61 · research.md:8 · research.md:59 · plan.md:39 · plan.md:49 · plan.md:113 · plan.md:238 (in fence) · plan.md:316 · plan.md:342 · plan.md:379 · report.md:40",
+"I2 n/a — a message has no live source · copy message · message: the overseer, the /andromeda-phase invocation in this session",
+"I2 cited scope.md:6 · research.md:9",
+"I3 unchanged · copy no-repo · ../additional/viola-overseer/relay-fleet-host-scripts.md",
+"I3 cited scope.md:18 · scope.md:23 · scope.md:45 · research.md:112 · plan.md:11 · plan.md:342 · plan.md:352 · report.md:41",
+"I4 n/a — a message has no live source · copy message · message: the overseer, its message at the P3 hold in this session",
+"I4 cited scope.md:36 · scope.md:44 · research.md:112 · research.md:122 · plan.md:342 · plan.md:374 · report.md:42",
+"I5 unchanged · copy no-repo · ../additional/viola-overseer/relay-fleet-host-forks.md",
+"I5 cited scope.md:21 · scope.md:38 · research.md:111 · research.md:122 · plan.md:10 · plan.md:17 · plan.md:320 · plan.md:333 · plan.md:343 · plan.md:352 · plan.md:354 · plan.md:379 · plan.md:383 · report.md:43 · report.md:48 · report.md:235",
+"I6 n/a — a message has no live source · copy message · message: the overseer, the P5 word in this session",
+"I6 cited report.md:44",
+"I7 n/a — a message has no live source · copy message · message: the overseer, the /andromeda-implement invocation in this session",
+"I7 cited report.md:58 · report.md:95 · report.md:105 · report.md:111 · report.md:170 · report.md:266",
+"I8 unchanged · copy no-repo · ../additional/viola-overseer/wrap-fleet-host-directive.md",
+"I8 cited report.md:187 · report.md:243 · report.md:286 · report.md:287",
+"I9 unchanged · copy no-repo · ../additional/viola-overseer/relay-fleet-host-ub2.md",
+"I9 cited report.md:191 · report.md:192 · report.md:239 · report.md:285",
+"I10 n/a — a message has no live source · copy message · message: the overseer (delegate viola-overseer), its route-dialog answers, 2026-11-28T21:37:30Z",
+"I10 UNCITED",
+"I11 unchanged · copy no-repo · ../additional/viola-overseer/relay-r4b-gated.md",
+"I11 UNCITED",
+"I12 unchanged · copy no-repo · ../additional/viola-overseer/relay-r4b-gated-2.md",
+"I12 cited report-gated.md:21",
+"I13 n/a — a message has no live source · copy message · message: the overseer (viola-overseer), its message in this session",
+"I13 cited report-gated.md:22 · report-gated.md:65",
+"I14 unchanged · copy no-repo · ../additional/viola-overseer/gated-wrap-fleet-host-directive.md",
+"I14 UNCITED",
+"inputs: 14 entries — unchanged 8 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 6 · uncited 3 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 14,
+"counts": {
+"unchanged": 8,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 6
+},
+"uncited": 3,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-30T09:00:08Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-28-the-fleet-on-the-founder-s-host",
+"--message-file",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap/relay-1.md",
+"--origin",
+"the overseer (delegate viola-overseer), its answer to the P2 halt card",
+"--kind",
+"relay",
+"--why",
+"the overseer's answers to this wrap's P2 card: Q1 reject (the PATH copy is the product build itself), the answer card confirmed for amd-bswkjh5s on his own F-R answer, v2-28 released onto Version done-check or a follow-up directly ahead of it",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I15 · copy message · message: the overseer (delegate viola-overseer), its answer to the P2 halt card",
+"cite: inputs#I15"
+],
+"stderr": null,
+"wrote": [
+"inputs/I15-relay-1.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I15",
+"kind": "relay",
+"repo": null,
+"path": "message: the overseer (delegate viola-overseer), its answer to the P2 halt card",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "7fd7564f4e5a7b988b40414c3a2c04d6bacf1cf63f93f27a08715a766c54c8af",
+"copy": "I15-relay-1.md.txt",
+"link": false,
+"read_at": "2026-11-30T09:00:08Z",
+"step": "wrap",
+"why": "the overseer's answers to this wrap's P2 card: Q1 reject (the PATH copy is the product build itself), the answer card confirmed for amd-bswkjh5s on his own F-R answer, v2-28 released onto Version done-check or a follow-up directly ahead of it"
+}
+}
+]

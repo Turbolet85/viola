@@ -1,0 +1,2 @@
+@row_none n=1 fact=F1 type=4
+relied: At a graceful host shutdown each wrapped instance's events log takes a session-end and no child-exited, which viola up's unnamed selection (no child-exited after the newest session-start, heartbeat before the boot) relies on to re-open it, parents first, resumed on its logged session id and placed on its recorded workspace — a live reading of rules decision/up-selection-rule, decision/up-parents-first and decision/revive-resumes-in-place already state.

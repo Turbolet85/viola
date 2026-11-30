@@ -1,0 +1,164 @@
+[
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T09:04:05Z",
+"argv": [
+"harness",
+"land",
+"--root",
+".",
+".claude/rules/host-linux.md",
+"--file",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap/draft-.claude-rules-host-linux.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dry-run · would land .claude/rules/host-linux.md rev 6 · 2 node(s) · 1 edge(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T09:04:06Z",
+"argv": [
+"harness",
+"land",
+"--root",
+".",
+".claude/docs/session-learnings.md",
+"--file",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap/draft-.claude-docs-session-learnings.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dry-run · would land .claude/docs/session-learnings.md rev 22 · 7 node(s) · 6 edge(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T09:04:10Z",
+"argv": [
+"harness",
+"land",
+"--root",
+".",
+".claude/rules/host-linux.md",
+"--file",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap/draft-.claude-rules-host-linux.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/host-linux.md rev 6 · 1 new · 0 revised · 0 retired · tx 5862"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T09-04-10-2026-11-30T08-44-36Z-wrap.ndjson",
+"./.claude/rules/host-linux.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T09:04:11Z",
+"argv": [
+"harness",
+"land",
+"--root",
+".",
+".claude/docs/session-learnings.md",
+"--file",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap/draft-.claude-docs-session-learnings.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/session-learnings.md rev 22 · 4 new · 0 revised · 0 retired · tx 5863"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T09-04-10-2026-11-30T08-44-36Z-wrap.ndjson",
+"./.claude/docs/session-learnings.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T09:10:38Z",
+"argv": [
+"outputs",
+"land",
+"--root",
+".",
+"--run-dir",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"left · security-plan-entries.md · masters' records alone — main lands them after its ruling",
+"landed tx 5871 · 299 record(s) of 125 payload(s)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T09-04-10-2026-11-30T08-44-36Z-wrap.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T09:10:42Z",
+"argv": [
+"seal",
+"--root",
+".",
+"--run-dir",
+".andromeda/runs/2026-11-30T08-44-36Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"sealed 2026-11-29T18-16-53Z-wrap · 200 file(s) · 2026-11-29T18-16-53Z-wrap.parquet · tx 5872 · 200 removed · 278 set aside",
+"sealed 2026-11-30T08-13-11Z-implement · 10 file(s) · 2026-11-30T08-13-11Z-implement.parquet · tx 5873 · 10 removed · 0 set aside",
+"seal · 2 run(s) · own 2026-11-30T08-44-36Z-wrap left as files"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+}
+]

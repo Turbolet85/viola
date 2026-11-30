@@ -8,6 +8,27 @@ _This file is entirely wrap-session's territory. `/setup-project` creates it if 
 
 ---
 
+## 2026-11-30 — A push entry fired with `--run-dir` into a committed run dir reads its own trail as a dirty tree
+An operator pass's push entry (`git diff --quiet && git diff --cached --quiet && git push`) fired through `gate.py run
+--operator N --run-dir {run_dir}` read red with nothing of the chunk's dirty: the gate tool writes the call's open
+record into `{run_dir}/gate-{marker}.json` just before the entry fires, and that run dir was already tracked by the
+pre-CI commit, so the entry's own `git diff --quiet` read the tool's write. The gated pass of «The fleet on the
+founder's host» (2026-11-30) took the overseer's form: the UNPUSHED pre-CI commit amended to carry the dirtied files,
+then the push and the `ci.py conclusion` read fired without `--run-dir`, their logs kept under the gate's tmp dir and
+recorded in the pass's evidence. Applies to every operator pass whose push entry asserts a clean tree.
+
+---
+
+## 2026-11-30 — A matrix acceptance that names test cases goes stale when a later chunk renames one
+A gated record's ledger acceptance is written at its phase and verified only at its gated wrap, which can come several
+chunks later: v2-12's acceptance named `up_leaves_out_an_instance_ended_on_purpose_or_this_boot`, renamed meanwhile by
+`2026-11-29-up-after-a-graceful-shutdown`, and a rehearsal count (`placed=2/2`) and an evidence file name another
+later chunk moved. Read each case, count and file an acceptance names in the tree before writing it into a ref, and
+correct the acceptance by a premise-correction refine at the wrap, old beside new; the gated implement's ref was first
+written with the stale name and had to be re-written.
+
+---
+
 ## 2026-11-28 — A fail side on a heartbeat-liveness board must remove a restored instance, never count not-live items
 On a board where liveness is read from a heartbeat, a remove-one control written as «one wrapper fewer ended» measures
 nothing: the wrapper left running stays live, so the reading still counts it. And a board that omits gone instances
