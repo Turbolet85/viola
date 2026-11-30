@@ -147,7 +147,7 @@ fn without_clocks(line: &Value) -> String {
 
 /// The verb's words after `--home <home>`, and its stdin. `pause` first: the wheel it takes makes
 /// `send`'s control reach the wrapper and refuse at once.
-const VERBS: [(&[&str], Option<&str>); 8] = [
+const VERBS: [(&[&str], Option<&str>); 9] = [
     (&["pause", "builder"], None),
     (&["send", "builder"], Some("hello\n")),
     (
@@ -159,6 +159,7 @@ const VERBS: [(&[&str], Option<&str>); 8] = [
     (&["release", "builder"], None),
     (&["link", "overseer", "builder"], None),
     (&["unlink", "overseer", "builder"], None),
+    (&["switch", "builder", "--model", "haiku"], None),
 ];
 
 fn in_mode<'a>(words: &[&'a str], json: bool) -> Vec<&'a str> {
@@ -226,7 +227,7 @@ fn security_negative_a_start_refuses_the_socket_directory_before_any_bind(#[case
     assert_names_nothing("line", &without_clocks(exit), &paths, &[&own_uid()]);
 }
 
-/// The eight frame verbs in both modes against a live wrapper whose directory was loosened after it
+/// The nine frame verbs in both modes against a live wrapper whose directory was loosened after it
 /// bound: exit 21, no frame on either side, the directory as found. Taken back, each same verb
 /// reaches the wrapper: the control.
 #[rstest]

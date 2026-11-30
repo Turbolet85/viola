@@ -763,6 +763,49 @@ fn up_without_foot_refuses_terminal_not_found_and_spawns_nothing() {
     assert_eq!(case.spawns().len(), before);
 }
 
+/// The one hint `up` prints once an instance reads not live (design · viola-up-output).
+const UP_NOT_LIVE_HINT: &str = "hint: an instance not live may still be verifying a new claude version; viola list shows when it is live\n";
+
+/// A stand-in terminal that ends before the revive it was asked to run comes up reads `not-live`:
+/// exit 1, its line and the hint, under `--json` the document with no hint, and the caller's
+/// `process-exit` names `not-live`.
+#[test]
+fn up_of_an_instance_whose_terminal_ends_first_reads_not_live() {
+    let case = Case::new();
+    let _terminals = Terminals(case.bin.clone());
+    case.open("gone", &[]);
+    case.rebooted(&["gone"]);
+    fs::write(case.bin.join("foot-mode"), "end").expect("the foot mode");
+    let before = case.spawns().len();
+    let mut command = case.viola(&["up"]);
+    command.env("VIOLA_NAME", "caller");
+    let ran = Running::over(command.spawn().expect("viola")).finish();
+    assert_eq!(ran.code, Some(1), "stderr {}", ran.stderr);
+    assert_eq!(ran.stdout, "gone  not-live\n");
+    assert_eq!(ran.stderr, UP_NOT_LIVE_HINT);
+    assert_eq!(
+        since(case.spawns(), before).len(),
+        1,
+        "the terminal's spawn"
+    );
+    let exits: Vec<Value> = read_lines(&case.home().join("diagnostics").join("cli-caller.ndjson"))
+        .into_iter()
+        .filter(|l| l["event"] == "process-exit" && l["subject"] == "self")
+        .collect();
+    assert_eq!(exits.len(), 1, "{exits:?}");
+    assert_eq!(exits[0]["exit_code"], 1);
+    assert_eq!(exits[0]["detail"], "not-live");
+
+    let ran = case.ran(&["up", "--json"]);
+    assert_eq!(ran.code, Some(1), "stderr {}", ran.stderr);
+    assert_eq!(
+        ran.stdout,
+        "{\"v\":1,\"ok\":{\"instances\":[{\"name\":\"gone\",\"outcome\":\"not-live\",\"placement\":null}]}}\n"
+    );
+    assert_eq!(ran.stderr, "");
+    case.assert_lines_schema_valid();
+}
+
 #[test]
 fn up_writes_neither_snapshot_nor_stamps() {
     let case = Case::new();

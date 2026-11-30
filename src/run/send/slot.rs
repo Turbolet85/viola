@@ -179,14 +179,15 @@ impl SendSlot {
     }
 
     /// A switch's start, under the flight guard a send's own reads take: `decide` reads whether a
-    /// send or another switch stands, and its `Ok` id arms the switch mark before the guard is let
-    /// go, so no send passes its rung while the child is replaced.
+    /// send or another switch stands (a switch from its request to its new child's
+    /// `session-start`), and its `Ok` id arms the switch mark before the guard is let go, so no
+    /// send passes its rung while the child is replaced.
     pub(crate) fn begin_switch<R>(
         &self,
         decide: impl FnOnce(bool) -> Result<String, R>,
     ) -> Result<String, R> {
         let mut flight = self.flight();
-        let busy = flight.send.is_some() || flight.switch.is_some();
+        let busy = flight.send.is_some() || flight.switching();
         let id = decide(busy)?;
         flight.switch = Some(SwitchMark {
             id: id.clone(),

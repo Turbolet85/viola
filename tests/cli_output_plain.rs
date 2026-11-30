@@ -75,6 +75,21 @@ fn help_is_the_grouped_verb_table() {
     assert_eq!(String::from_utf8(out.stdout).expect("utf-8"), HELP);
 }
 
+/// `viola run --help` names the launch pair's two options, plain.
+#[test]
+fn run_help_names_the_launch_pair() {
+    let out = forced_into_a_pipe(&["run", "--help"]);
+    assert_eq!(out.status.code(), Some(0));
+    assert_eq!(escapes(&out.stdout), 0);
+    let text = String::from_utf8_lossy(&out.stdout).into_owned();
+    let opens = |option: &str| {
+        text.lines()
+            .any(|line| line.trim_start().starts_with(option))
+    };
+    assert!(opens("--model"), "{text}");
+    assert!(opens("--effort"), "{text}");
+}
+
 /// Every verb the table lists answers its own `--help`; the table offers no verb that exits 2. A
 /// verb is its path of words: `plugin install` is one entry.
 #[test]

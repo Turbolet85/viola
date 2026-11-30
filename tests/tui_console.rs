@@ -1351,6 +1351,57 @@ fn console_answer_plan_by_n(stamped_home: StampedHome) {
     assert_eq!(keys(&all), ["action", "no", "quit"]);
 }
 
+#[rstest]
+fn console_answer_permission_by_n(stamped_home: StampedHome) {
+    let builder = support::events::boot(stamped_home, None, &[]);
+    let home = builder.home().to_owned();
+    let hook = raised(
+        &builder,
+        "permission-request",
+        "PermissionRequest.permission-1.json",
+        "permission",
+    );
+    let bin = fake::empty_bin(home.parent().expect("a parent"));
+    let mut pty = start_acting(&home, Size::DEFAULT, &bin);
+    wait_shown(&mut pty, &home, 1);
+    pty.write(b"a");
+    wait_keys(&mut pty, &home, 1);
+    pty.write(b"n");
+    let seen = wait_actions(&mut pty, &home, 1);
+    assert_eq!(actions(&seen), [("answer".to_owned(), 0)]);
+    assert_eq!(decided(hook), "deny");
+    assert_eq!(dialogs_answered(&home), 1);
+    let all = quit(&mut pty, &home);
+    assert_eq!(keys(&all), ["action", "no", "quit"]);
+}
+
+/// `y` on a plan approves it: an approve is answered on the plan's PreToolUse hook, which allows
+/// the tool with its input unchanged (a PermissionRequest carries no approve body).
+#[rstest]
+fn console_answer_plan_by_y(stamped_home: StampedHome) {
+    let builder = support::events::boot(stamped_home, None, &[]);
+    let home = builder.home().to_owned();
+    let hook = raised(&builder, "pre-tool-use", "PreToolUse.plan-1.json", "plan");
+    let bin = fake::empty_bin(home.parent().expect("a parent"));
+    let mut pty = start_acting(&home, Size::DEFAULT, &bin);
+    wait_shown(&mut pty, &home, 1);
+    pty.write(b"a");
+    wait_keys(&mut pty, &home, 1);
+    pty.write(b"y");
+    let seen = wait_actions(&mut pty, &home, 1);
+    assert_eq!(actions(&seen), [("answer".to_owned(), 0)]);
+    let ran = hook.finish();
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    let body: Value = serde_json::from_str(&ran.stdout).expect("one decision body");
+    assert_eq!(
+        body["hookSpecificOutput"]["permissionDecision"], "allow",
+        "an approve allows the plan's tool"
+    );
+    assert_eq!(dialogs_answered(&home), 1);
+    let all = quit(&mut pty, &home);
+    assert_eq!(keys(&all), ["action", "yes", "quit"]);
+}
+
 /// `a` on a question pauses the session, then focuses it: the wheel the human's, no answer. A
 /// session booted outside a stand-in terminal has no window by ancestry, so its focus exits as a
 /// shell's `viola focus` does over the same fake compositor (`window-not-found`).

@@ -1,0 +1,146 @@
+[
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-30T19:45:06Z",
+"argv": [
+"implement",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-30-version-done-check",
+"--id",
+"v2-28",
+"--ref-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-30T19-31-15Z-implement",
+"--cleared-file",
+".andromeda/runs/2026-11-30T19-31-15Z-implement/cleared-v2-28.md"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"implement v2-28 · status planned → implemented · ref gate entry 15 (operator): rec.py runs --kind 2026-11-30T17-16-05Z-wrap --file in… (213 chars)",
+"cleared: notes +1001 chars",
+"landed, rendered ./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson · 1 entry changed"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson"
+],
+"before": {
+"id": "v2-28",
+"chunk": "2026-11-30-version-done-check",
+"status": "planned",
+"method": "manual",
+"ref": "null",
+"acceptance": "On the founder's Omarchy host Viola's own sessions under the product are started by viola, restored by his one `viola up… (581 chars)",
+"notes_chars": 3515
+},
+"after": {
+"id": "v2-28",
+"chunk": "2026-11-30-version-done-check",
+"status": "implemented",
+"method": "manual",
+"ref": "gate entry 15 (operator): rec.py runs --kind 2026-11-30T17-16-05Z-wrap --file inputs/I1-boundary-wrap-0.2.0-e6-directive… (213 chars)",
+"acceptance": "On the founder's Omarchy host Viola's own sessions under the product are started by viola, restored by his one `viola up… (581 chars)",
+"notes_chars": 4518
+}
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-30T19:45:07Z",
+"argv": [
+"implement",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-30-version-done-check",
+"--id",
+"v2-31",
+"--ref-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-30T19-31-15Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"implement v2-31 · status planned → implemented · ref gate entry 16 (operator): inputs#I3 «Да, verified (Recommended)» — last line 1; … (179 chars)",
+"landed, rendered ./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson · 1 entry changed"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson"
+],
+"before": {
+"id": "v2-31",
+"chunk": "2026-11-30-version-done-check",
+"status": "planned",
+"method": "integration",
+"ref": "null",
+"acceptance": "Switching a running session's model and effort takes effect for its next turn and leaves the user's own settings byte-id… (554 chars)",
+"notes_chars": 2474
+},
+"after": {
+"id": "v2-31",
+"chunk": "2026-11-30-version-done-check",
+"status": "implemented",
+"method": "integration",
+"ref": "gate entry 16 (operator): inputs#I3 «Да, verified (Recommended)» — last line 1; evidence/live-reading-2026-11-30.md; tes… (179 chars)",
+"acceptance": "Switching a running session's model and effort takes effect for its next turn and leaves the user's own settings byte-id… (554 chars)",
+"notes_chars": 2474
+}
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-30T19:45:10Z",
+"argv": [
+"implement",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-30-version-done-check",
+"--id",
+"v2-30",
+"--ref-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-11-30T19-31-15Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"implement v2-30 · status planned → implemented · ref gate entry 17 (operator): inputs#I3 «Verified на этом чтении (Recommended)» — la… (126 chars)",
+"landed, rendered ./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson · 1 entry changed"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson"
+],
+"before": {
+"id": "v2-30",
+"chunk": "2026-11-30-version-done-check",
+"status": "planned",
+"method": "integration",
+"ref": "null",
+"acceptance": "A session started with no model or effort given runs on viola's configured default pair, one started with a pair runs on… (652 chars)",
+"notes_chars": 2984
+},
+"after": {
+"id": "v2-30",
+"chunk": "2026-11-30-version-done-check",
+"status": "implemented",
+"method": "integration",
+"ref": "gate entry 17 (operator): inputs#I3 «Verified на этом чтении (Recommended)» — last line 1; evidence/live-reading-2026-11… (126 chars)",
+"acceptance": "A session started with no model or effort given runs on viola's configured default pair, one started with a pair runs on… (652 chars)",
+"notes_chars": 2984
+}
+}
+]

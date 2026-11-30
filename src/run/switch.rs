@@ -628,4 +628,45 @@ mod tests {
             Some("session-end")
         );
     }
+
+    /// Whether a switch begun now reads busy; a switch it lets through arms its own mark.
+    fn begins_busy(send: &SendSlot) -> bool {
+        let mut seen = None;
+        send.begin_switch(|busy| {
+            seen = Some(busy);
+            if busy { Err(()) } else { Ok(ID.to_owned()) }
+        })
+        .ok();
+        seen.expect("decided")
+    }
+
+    /// A switch whose new child started, with no late `session-end` of the old one, no longer
+    /// stands: a second switch reads not busy and arms its own mark, which stands in turn.
+    #[test]
+    fn switch_after_a_started_switch_with_no_late_end_is_not_refused() {
+        let rig = rig(false, false);
+        let feed = WaitFeed::new(SystemClock);
+        assert!(!begins_busy(&rig.send));
+        rig.send.switched_to(Some(std::process::id()));
+        append_hook_event(
+            &rig.send,
+            &feed,
+            &rig.dir,
+            line(EventKind::SessionStart, ID),
+            None,
+        )
+        .expect("append");
+        assert!(rig.send.flight_switching(), "the late screen stands");
+        assert!(!begins_busy(&rig.send));
+        assert!(begins_busy(&rig.send), "the second switch's mark stands");
+    }
+
+    /// A switch whose new child has not started yet still reads busy.
+    #[test]
+    fn switch_before_the_new_childs_start_is_still_refused() {
+        let rig = rig(false, false);
+        assert!(!begins_busy(&rig.send));
+        rig.send.switched_to(Some(std::process::id()));
+        assert!(begins_busy(&rig.send));
+    }
 }

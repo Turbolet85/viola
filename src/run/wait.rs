@@ -300,6 +300,58 @@ mod tests {
         )
     }
 
+    /// Runs `waiter` on a scope thread beside `main`. When `main` panics, a turn end appended to
+    /// `dir` and signalled on `feed` wakes a waiter still parked, so the scope's join ends, and
+    /// the panic goes on from there.
+    fn parked_scope(
+        feed: &WaitFeed,
+        dir: &Path,
+        waiter: impl FnOnce() + Send,
+        main: impl FnOnce(),
+    ) {
+        let unwound = std::thread::scope(|s| {
+            s.spawn(waiter);
+            let unwound = std::panic::catch_unwind(std::panic::AssertUnwindSafe(main));
+            if unwound.is_err() {
+                let wake = turn(json!("unwound"));
+                append(dir, &wake);
+                signal(feed, &wake);
+            }
+            unwound
+        });
+        if let Err(panic) = unwound {
+            std::panic::resume_unwind(panic);
+        }
+    }
+
+    /// The scope a main side that fails ends all the same: its waiter, parked with no deadline in
+    /// reach, is woken and the panic comes back.
+    #[test]
+    fn parked_waiter_scope_ends_when_the_main_side_panics() {
+        let (ended, returned) = mpsc::channel();
+        std::thread::spawn(move || {
+            let tmp = tempfile::tempdir().expect("tempdir");
+            let (clock, parked) = announcing();
+            let feed = WaitFeed::new(clock);
+            let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                parked_scope(
+                    &feed,
+                    tmp.path(),
+                    || {
+                        let params = json!({"v": 1, "after": 0, "timeout_ms": 1_000_000_000});
+                        let _ = feed.wait(tmp.path(), &params);
+                    },
+                    || {
+                        parked.recv_timeout(PARK_BOUND).expect("parked");
+                        panic!("the main side fails on purpose");
+                    },
+                );
+            }));
+            let _ = ended.send(outcome.is_err());
+        });
+        assert_eq!(returned.recv_timeout(PARK_BOUND), Ok(true));
+    }
+
     fn append(dir: &Path, line: &EventLine) -> u64 {
         append_event(dir, line).expect("append");
         end_offset(dir).expect("end")
@@ -477,29 +529,33 @@ mod tests {
         let (clock, parked) = announcing();
         let feed = WaitFeed::new(clock);
         let (done, result) = mpsc::channel();
-        std::thread::scope(|s| {
-            s.spawn(|| {
+        parked_scope(
+            &feed,
+            tmp.path(),
+            || {
                 let params = json!({"v": 1, "after": 0, "timeout_ms": 1_000_000_000});
                 let _ = done.send(feed.wait(tmp.path(), &params));
-            });
-            parked.recv_timeout(PARK_BOUND).expect("parked");
-            let ended = turn(json!("woken"));
-            let end = append(tmp.path(), &ended);
-            for _ in 0..3 {
-                parked.recv_timeout(PARK_BOUND).expect("still parked");
-            }
-            assert!(result.try_recv().is_err(), "woke without a signal");
-            signal(&feed, &ended);
-            let reply = result
-                .recv_timeout(Duration::from_secs(5))
-                .expect("woken")
-                .expect("answered");
-            assert_eq!(reply["ok"]["cursor"], end);
-            assert_eq!(
-                reply["ok"]["event"]["data"]["last_assistant_message"],
-                "woken"
-            );
-        });
+            },
+            || {
+                parked.recv_timeout(PARK_BOUND).expect("parked");
+                let ended = turn(json!("woken"));
+                let end = append(tmp.path(), &ended);
+                for _ in 0..3 {
+                    parked.recv_timeout(PARK_BOUND).expect("still parked");
+                }
+                assert!(result.try_recv().is_err(), "woke without a signal");
+                signal(&feed, &ended);
+                let reply = result
+                    .recv_timeout(Duration::from_secs(5))
+                    .expect("woken")
+                    .expect("answered");
+                assert_eq!(reply["ok"]["cursor"], end);
+                assert_eq!(
+                    reply["ok"]["event"]["data"]["last_assistant_message"],
+                    "woken"
+                );
+            },
+        );
     }
 
     /// A signal for a log-only line re-scans and parks again.
@@ -509,26 +565,30 @@ mod tests {
         let (clock, parked) = announcing();
         let feed = WaitFeed::new(clock);
         let (done, result) = mpsc::channel();
-        std::thread::scope(|s| {
-            s.spawn(|| {
+        parked_scope(
+            &feed,
+            tmp.path(),
+            || {
                 let params = json!({"v": 1, "after": 0, "timeout_ms": 1_000_000_000});
                 let _ = done.send(feed.wait(tmp.path(), &params));
-            });
-            parked.recv_timeout(PARK_BOUND).expect("parked");
-            let activity = line(EventKind::Activity, json!({}));
-            append(tmp.path(), &activity);
-            signal(&feed, &activity);
-            parked.recv_timeout(PARK_BOUND).expect("parked again");
-            assert!(result.try_recv().is_err(), "an activity line woke it");
-            let ended = turn(Value::Null);
-            append(tmp.path(), &ended);
-            signal(&feed, &ended);
-            let reply = result
-                .recv_timeout(Duration::from_secs(5))
-                .expect("woken")
-                .expect("answered");
-            assert_eq!(reply["ok"]["event"]["kind"], "turn-ended");
-        });
+            },
+            || {
+                parked.recv_timeout(PARK_BOUND).expect("parked");
+                let activity = line(EventKind::Activity, json!({}));
+                append(tmp.path(), &activity);
+                signal(&feed, &activity);
+                parked.recv_timeout(PARK_BOUND).expect("parked again");
+                assert!(result.try_recv().is_err(), "an activity line woke it");
+                let ended = turn(Value::Null);
+                append(tmp.path(), &ended);
+                signal(&feed, &ended);
+                let reply = result
+                    .recv_timeout(Duration::from_secs(5))
+                    .expect("woken")
+                    .expect("answered");
+                assert_eq!(reply["ok"]["event"]["kind"], "turn-ended");
+            },
+        );
     }
 
     /// A turn end wakes by its kind alone: a background task still held, and a message asking
@@ -599,38 +659,42 @@ mod tests {
         let (clock, parked) = announcing();
         let feed = WaitFeed::new(clock);
         let (done, result) = mpsc::channel();
-        std::thread::scope(|s| {
-            s.spawn(|| {
+        parked_scope(
+            &feed,
+            tmp.path(),
+            || {
                 let params = json!({"v": 1, "after": cursor, "timeout_ms": 1_000_000_000});
                 let _ = done.send(feed.wait(tmp.path(), &params));
-            });
-            parked.recv_timeout(PARK_BOUND).expect("parked");
-            let notification = line(EventKind::Activity, json!({}));
-            append(tmp.path(), &notification);
-            signal(&feed, &notification);
-            parked
-                .recv_timeout(PARK_BOUND)
-                .expect("parked after the notification");
-            let harness = line(
-                EventKind::PromptSubmitted,
-                json!({"text": "<task-notification>done</task-notification>", "origin": "harness"}),
-            );
-            append(tmp.path(), &harness);
-            signal(&feed, &harness);
-            parked
-                .recv_timeout(PARK_BOUND)
-                .expect("parked after the harness turn");
-            assert!(result.try_recv().is_err(), "a log-only line woke it");
-            let next = turn(json!("next"));
-            let end = append(tmp.path(), &next);
-            signal(&feed, &next);
-            let reply = result
-                .recv_timeout(Duration::from_secs(5))
-                .expect("woken")
-                .expect("answered");
-            assert_eq!(reply["ok"]["event"]["kind"], "turn-ended");
-            assert_eq!(reply["ok"]["cursor"], end);
-        });
+            },
+            || {
+                parked.recv_timeout(PARK_BOUND).expect("parked");
+                let notification = line(EventKind::Activity, json!({}));
+                append(tmp.path(), &notification);
+                signal(&feed, &notification);
+                parked
+                    .recv_timeout(PARK_BOUND)
+                    .expect("parked after the notification");
+                let harness = line(
+                    EventKind::PromptSubmitted,
+                    json!({"text": "<task-notification>done</task-notification>", "origin": "harness"}),
+                );
+                append(tmp.path(), &harness);
+                signal(&feed, &harness);
+                parked
+                    .recv_timeout(PARK_BOUND)
+                    .expect("parked after the harness turn");
+                assert!(result.try_recv().is_err(), "a log-only line woke it");
+                let next = turn(json!("next"));
+                let end = append(tmp.path(), &next);
+                signal(&feed, &next);
+                let reply = result
+                    .recv_timeout(Duration::from_secs(5))
+                    .expect("woken")
+                    .expect("answered");
+                assert_eq!(reply["ok"]["event"]["kind"], "turn-ended");
+                assert_eq!(reply["ok"]["cursor"], end);
+            },
+        );
     }
 
     /// The largest `timeout_ms` is either no deadline (where `Instant` cannot hold it) or one

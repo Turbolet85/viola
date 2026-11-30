@@ -2109,6 +2109,36 @@ mod tests {
     }
 
     #[test]
+    fn answer_key_while_an_action_runs_is_busy_and_starts_nothing() {
+        let mut state = State::new();
+        let (_tx, outcomes) = mpsc::channel();
+        state.running = Some(Running {
+            name: "bbb".to_owned(),
+            outcomes,
+            pair: false,
+            lines: Vec::new(),
+            finished: false,
+            wheel: false,
+        });
+        let calls = Cell::new(0);
+        let mut act = |_: Action| {
+            calls.set(calls.get() + 1);
+            mpsc::channel().1
+        };
+        let dialog = Pending {
+            kind: "permission".to_owned(),
+            id: 7,
+        };
+        let pressed = state.answer_key(Key::Char('y'), "aaa".to_owned(), dialog, &mut act);
+        assert_eq!(pressed, ("busy", None));
+        assert_eq!(calls.get(), 0);
+        let running = state.running.as_ref().expect("the running action stands");
+        assert_eq!(running.name, "bbb");
+        assert!(!running.finished && !running.pair && !running.wheel);
+        assert!(running.lines.is_empty());
+    }
+
+    #[test]
     fn console_state_below_the_floor_keeps_the_answer_prompt() {
         let started = Started::default();
         let mut act = started.starter();

@@ -1,17 +1,17 @@
 # Coverage — viola-0.2.0
 
-verified 32/37 · deferred 2 · planned 3 · implemented 0 · unclaimed 3
+verified 32/37 · deferred 2 · planned 0 · implemented 3 · unclaimed 0
 
 ## deferred (2)
 - v2-21 · A key answering the CLI's session-feedback survey keeps the wheel
 - v2-22 · Product-owned session settings
 
-## planned, unclaimed (2)
-- v2-30 · Model and effort named at launch
-- v2-31 · Switch a session's model and effort
+## implemented (2)
+- v2-30 · Model and effort named at launch · 2026-11-30-version-done-check
+- v2-31 · Switch a session's model and effort · 2026-11-30-version-done-check
 
-## planned, unclaimed, gated (1)
-- v2-28 · The fleet run by viola
+## implemented, gated (1)
+- v2-28 · The fleet run by viola · 2026-11-30-version-done-check
 
 ## verified (32)
 - v2-01 · Epoch 8 cleanup · 2026-11-13-epoch-8-cleanup

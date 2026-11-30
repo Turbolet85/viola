@@ -24,7 +24,8 @@ use support::home::{
 };
 use support::hygiene::load_schema;
 use support::ndjson::read_lines;
-use support::tied::{gone_within, recorded_tree, tie};
+use support::terminal::end_trees;
+use support::tied::tie;
 use support::verify::{seed_user_home, trust_config_of, user_home_of};
 
 /// The dispatches the fake `hyprctl`'s `terminal` mode answers on the stand-in's window: its
@@ -247,23 +248,10 @@ impl Started {
         if let Some(pid) = self.root.take()
             && let Some(started) = process_start(pid)
         {
-            let mut tree = recorded_tree(pid);
-            tree.push((pid, started));
-            for &(member, when) in &tree {
-                if process_start(member) == Some(when)
-                    && let Ok(member) = libc::pid_t::try_from(member)
-                {
-                    // SAFETY: a plain signal to a process this case started, its start time read
-                    // just above.
-                    unsafe {
-                        libc::kill(member, libc::SIGKILL);
-                    }
-                }
-            }
+            end_trees(&[(pid, started)], &[("started", pid)]);
             if let Some(mut child) = self.child.take() {
                 let _ = child.wait();
             }
-            gone_within(&tree, &[("started", pid)]);
         }
         if let Some(mut child) = self.child.take() {
             let _ = child.kill();

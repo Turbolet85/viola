@@ -186,7 +186,7 @@ pub(crate) fn up(home: &Path, args: &UpArgs) -> anyhow::Result<ExitCode> {
     }
     // The log's open may have created the home: from here on its one canonical spelling.
     let home = super::canonical_home(&home);
-    upped(&home, &scan, args)
+    upped(&home, &scan, args, boot_time())
 }
 
 /// Exit 21's output: the one `--json` document, or the pair for what failed.
@@ -208,8 +208,13 @@ fn refuse_board(json: bool, refused: &ScanRefused) {
 }
 
 #[instrument(skip_all, name = "cli.up", fields(dry_run = args.dry_run))]
-fn upped(home: &Path, scan: &board::Scan, args: &UpArgs) -> anyhow::Result<ExitCode> {
-    let Some(boot) = boot_time() else {
+fn upped(
+    home: &Path,
+    scan: &board::Scan,
+    args: &UpArgs,
+    boot: Option<SystemTime>,
+) -> anyhow::Result<ExitCode> {
+    let Some(boot) = boot else {
         return Ok(refused(args.json, "boot-time-unread", || {
             let (unable, hint) = human::boot_time_unread_pair();
             human::refuse(unable, hint);
@@ -477,6 +482,68 @@ mod tests {
             beat_before,
             exited,
         }
+    }
+
+    /// Every line `f` writes, its fields as one object.
+    fn lines_of<R>(f: impl FnOnce() -> R) -> (R, Vec<Value>) {
+        use std::sync::{Arc, Mutex};
+        use tracing_subscriber::layer::{Context, Layer, SubscriberExt as _};
+
+        #[derive(Clone, Default)]
+        struct Lines(Arc<Mutex<Vec<Value>>>);
+        impl<S: tracing::Subscriber> Layer<S> for Lines {
+            fn on_event(&self, event: &tracing::Event<'_>, _: Context<'_, S>) {
+                let mut fields = viola_channel::test_support::JsonFields::default();
+                event.record(&mut fields);
+                self.0.lock().expect("lines").push(Value::Object(fields.0));
+            }
+        }
+        let lines = Lines::default();
+        let subscriber = tracing_subscriber::registry().with(lines.clone());
+        let result = crate::test_support::with_scoped_default(subscriber, f);
+        let seen = lines.0.lock().expect("lines").clone();
+        (result, seen)
+    }
+
+    /// With no boot reading `up` refuses before it plans, over a home holding a gone instance:
+    /// exit 1, its `process-exit` naming `boot-time-unread`, and no terminal started.
+    #[test]
+    fn upped_with_no_boot_reading_refuses_boot_time_unread_and_spawns_nothing() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let home = tmp.path().join("home");
+        let dir = home.join("instances").join("builder");
+        viola_state::fs::create_private_dir(&dir).expect("instance dir");
+        let name = ViolaName::try_new("builder".to_owned()).expect("name");
+        let line = viola_state::events::EventLine::new(
+            &name,
+            viola_core::EventKind::SessionStart,
+            viola_state::events::Source::Hook,
+            json!({"cause": "startup", "agent_session_id": "s-1"}),
+            chrono::Utc::now(),
+        );
+        viola_state::events::append_event(&dir, &line).expect("append");
+        let scan = board::scan(&home).expect("scan").expect("a scan");
+        assert_eq!(scan.instances().len(), 1);
+        let args = UpArgs {
+            names: Vec::new(),
+            dry_run: false,
+            json: true,
+        };
+        let (code, lines) = lines_of(|| upped(&home, &scan, &args, None).expect("upped"));
+        assert_eq!(code, ExitCode::from(1));
+        let exits: Vec<&Value> = lines
+            .iter()
+            .filter(|l| l["event"] == "process-exit")
+            .collect();
+        assert_eq!(exits.len(), 1, "{lines:?}");
+        assert_eq!(exits[0]["detail"], "boot-time-unread");
+        assert_eq!(exits[0]["exit_code"], 1);
+        assert!(
+            !lines
+                .iter()
+                .any(|l| l["event"] == "process-start" && l["subject"] == "terminal"),
+            "{lines:?}"
+        );
     }
 
     #[rstest]

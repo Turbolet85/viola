@@ -138,6 +138,40 @@ fn switch_of_an_idle_session_resumes_it_on_the_new_pair(stamped_home: StampedHom
     assert_eq!(wrapper.stop().code(), Some(0));
 }
 
+/// A second switch once the first one's new child has started switches too: neither child fires a
+/// session end, and the first switch's mark no longer reads as a running turn.
+#[rstest]
+fn switch_twice_in_a_row_switches_both_times(stamped_home: StampedHome) {
+    let wrapper = adopted(stamped_home, None);
+    let dir = wrapper.instance_dir();
+    let home = wrapper.home().to_path_buf();
+    let offset = log_end(&dir);
+
+    let first = switch(&home, &["--model", "sonnet", "--effort", "high"]);
+    assert_eq!(first.code, Some(0), "{}", first.stderr);
+    resumed_from(&dir, offset);
+    wait_session_start_hooks(&wrapper.receipt(), 2);
+
+    let second = switch(&home, &["--model", "opus", "--effort", "low"]);
+    assert_eq!(second.code, Some(0), "{}", second.stderr);
+    assert_eq!(second.stdout, "builder  switched  opus low\n");
+    assert_eq!(second.stderr, "");
+
+    wait_session_start_hooks(&wrapper.receipt(), 3);
+    wait_events(&dir, "the second resumed session-start", |_| {
+        of_kind(&lines_from(&dir, offset), "session-start").len() >= 2
+    });
+    let lines = lines_from(&dir, offset);
+    let launches = of_kind(&lines, "launch");
+    assert_eq!(launches.len(), 2, "{lines:?}");
+    assert_eq!(launches[1]["data"]["model"], "opus");
+    assert_eq!(launches[1]["data"]["effort"], "low");
+    let data = snapshot_data(&dir).expect("the snapshot");
+    assert_eq!(data["launch"]["model"], "opus");
+    assert_eq!(data["launch"]["effort"], "low");
+    assert_eq!(wrapper.stop().code(), Some(0));
+}
+
 /// Every file under `dir`, its bytes and modification time.
 fn tree_state(dir: &Path, out: &mut Vec<(PathBuf, Vec<u8>, std::time::SystemTime)>) {
     for entry in fs::read_dir(dir).expect("dir").flatten() {

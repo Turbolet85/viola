@@ -1,7 +1,8 @@
 //! The stand-in `foot`: when this executable's own file name is `foot`, it records its argv and
 //! its pid beside itself, then runs the words after its three `--…=` options as its direct child in
 //! the `--working-directory` folder, waits on it and exits with its code (no env var and no option
-//! selects it).
+//! selects it). With `end` in the `foot-mode` file beside it, it exits 0 after its receipts and runs
+//! no child: a terminal that ends before what it was asked to run comes up.
 
 use super::*;
 
@@ -13,6 +14,8 @@ const FOOT_ARGV: &str = "foot-argv";
 pub(super) const FOOT_SPAWNS: &str = "foot-spawns.ndjson";
 /// Beside the executable: its own pid, read by the fake `hyprctl`'s `terminal` mode.
 pub(super) const FOOT_PID: &str = "foot-pid";
+/// Beside the executable: `end` makes it exit 0 after its receipts, starting nothing.
+const FOOT_MODE: &str = "foot-mode";
 const WORKING_DIRECTORY: &str = "--working-directory=";
 
 /// Whether this process was started under the file name `foot`.
@@ -31,6 +34,9 @@ pub(super) fn foot(args: &[String]) -> ExitCode {
         let staged = dir.join(format!("{FOOT_PID}.next"));
         if fs::write(&staged, std::process::id().to_string()).is_ok() {
             let _ = fs::rename(&staged, dir.join(FOOT_PID));
+        }
+        if fs::read_to_string(dir.join(FOOT_MODE)).is_ok_and(|mode| mode.trim() == "end") {
+            return ExitCode::SUCCESS;
         }
     }
     let (working, words) = split_options(args);
