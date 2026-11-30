@@ -9,7 +9,10 @@
 - Done: «Version done-check» (`2026-11-30-version-done-check`) wrapped — the last entry of viola-0.2.0, its
   markerless tail empty, every carry homed. Wrap run `.andromeda/runs/2026-11-30T20-07-51Z-wrap/`, directive
   inputs#I5.
-- Next: viola-0.3.0's route (`/andromeda-route`): its Phase A disposes the 16 open residuals
+- CI over the wrap commit c3b6223b9: **red**, ci#46510548087 — `open_with_no_window_of_its_terminal_is_window_unseen`
+  hung (`viola never exited`, no value assertion failed) on the code tree ci#46499527224 read green; not re-run;
+  pinned open as res-ha2bqp5g (cause unread).
+- Next: viola-0.3.0's route (`/andromeda-route`): its Phase A disposes the 17 open residuals
   (`select id, origin, target from open_residuals`), `cry-va7zl3oi`'s requirement line among them (res-cdintgdl).
   The Epoch 7 diagnosis and code audit were NOT run (the directive's word); the evolve nudge stands unanswered.
 - Gated: none.

@@ -1199,5 +1199,60 @@
 "wrote": [],
 "before": null,
 "after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T21:11:56Z",
+"argv": [
+"put",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/residuals-batch-2.txt",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dry-run · would land 1 record(s) · 0 edge(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T21:11:56Z",
+"argv": [
+"put",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap/residuals-batch-2.txt",
+"--run-dir",
+".andromeda/runs/2026-11-30T20-07-51Z-wrap",
+"--marker",
+"2026-11-30-version-done-check"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) · 0 edge(s) · tx 6040 · res-ha2bqp5g … res-ha2bqp5g"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T18-01-20-2026-11-30-version-done-check.ndjson"
+],
+"before": null,
+"after": null
 }
 ]
