@@ -1,0 +1,102 @@
+[
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-30T08:18:39Z",
+"argv": [
+"implement",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-28-the-fleet-on-the-founder-s-host",
+"--id",
+"v2-12",
+"--ref-file",
+"-",
+"--cleared-file",
+".andromeda/runs/2026-11-30T08-13-11Z-implement/cleared-v2-12.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T08-13-11Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"implement v2-12 · status planned → implemented · ref chunks/2026-11-28-the-fleet-on-the-founder-s-host/evidence/r4b-2.md (R4b live: r… (504 chars)",
+"cleared: notes +954 chars",
+"landed, rendered ./.andromeda/db/log/2026-11-28T19-25-47-2026-11-28-the-fleet-on-the-founder-s-host.ndjson · 1 entry changed"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T19-25-47-2026-11-28-the-fleet-on-the-founder-s-host.ndjson"
+],
+"before": {
+"id": "v2-12",
+"chunk": "2026-11-28-the-fleet-on-the-founder-s-host",
+"status": "planned",
+"method": "e2e",
+"ref": "null",
+"acceptance": "After a real host restart, one `viola up` re-opens the instances that were live before it — read as a heartbeat older th… (1855 chars)",
+"notes_chars": 1273
+},
+"after": {
+"id": "v2-12",
+"chunk": "2026-11-28-the-fleet-on-the-founder-s-host",
+"status": "implemented",
+"method": "e2e",
+"ref": "chunks/2026-11-28-the-fleet-on-the-founder-s-host/evidence/r4b-2.md (R4b live: r4: green phase=after live=2 placed=2/2 o… (504 chars)",
+"acceptance": "After a real host restart, one `viola up` re-opens the instances that were live before it — read as a heartbeat older th… (1855 chars)",
+"notes_chars": 2229
+}
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-11-30T08:19:03Z",
+"argv": [
+"implement",
+"--dir",
+"viola-0.2.0",
+"--chunk",
+"2026-11-28-the-fleet-on-the-founder-s-host",
+"--id",
+"v2-12",
+"--ref-file",
+"-",
+"--cleared-file",
+".andromeda/runs/2026-11-30T08-13-11Z-implement/cleared-v2-12.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T08-13-11Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"implement v2-12 · status implemented → implemented · ref chunks/2026-11-28-the-fleet-on-the-founder-s-host/evidence/r4b-2.md (R4b live: r… (512 chars)",
+"cleared: notes +954 chars",
+"landed, rendered ./.andromeda/db/log/2026-11-28T19-25-47-2026-11-28-the-fleet-on-the-founder-s-host.ndjson · 1 entry changed"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T19-25-47-2026-11-28-the-fleet-on-the-founder-s-host.ndjson"
+],
+"before": {
+"id": "v2-12",
+"chunk": "2026-11-28-the-fleet-on-the-founder-s-host",
+"status": "implemented",
+"method": "e2e",
+"ref": "chunks/2026-11-28-the-fleet-on-the-founder-s-host/evidence/r4b-2.md (R4b live: r4: green phase=after live=2 placed=2/2 o… (504 chars)",
+"acceptance": "After a real host restart, one `viola up` re-opens the instances that were live before it — read as a heartbeat older th… (1855 chars)",
+"notes_chars": 2229
+},
+"after": {
+"id": "v2-12",
+"chunk": "2026-11-28-the-fleet-on-the-founder-s-host",
+"status": "implemented",
+"method": "e2e",
+"ref": "chunks/2026-11-28-the-fleet-on-the-founder-s-host/evidence/r4b-2.md (R4b live: r4: green phase=after live=2 placed=2/2 o… (512 chars)",
+"acceptance": "After a real host restart, one `viola up` re-opens the instances that were live before it — read as a heartbeat older th… (1855 chars)",
+"notes_chars": 3185
+}
+}
+]
