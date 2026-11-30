@@ -1,12 +1,12 @@
 # Coverage — viola-0.2.0
 
-verified 31/37 · deferred 2 · planned 4 · implemented 0 · unclaimed 3
+verified 31/37 · deferred 2 · planned 3 · implemented 1 · unclaimed 3
 
 ## deferred (2)
 - v2-21 · A key answering the CLI's session-feedback survey keeps the wheel
 - v2-22 · Product-owned session settings
 
-## planned, gated (1)
+## implemented, gated (1)
 - v2-15 · Every verb from the console · 2026-11-28-console-actions
 
 ## planned, unclaimed (2)

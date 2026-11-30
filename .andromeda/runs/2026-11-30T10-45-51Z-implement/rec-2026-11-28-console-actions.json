@@ -1,0 +1,109 @@
+[
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T10:46:04Z",
+"argv": [
+"files",
+"--root",
+".",
+"2026-11-28-console-actions",
+"--run-dir",
+".andromeda/runs/2026-11-30T10-45-51Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"16 file(s) of 2026-11-28-console-actions · 0 written · ./.andromeda/cache/chunks/2026-11-28-console-actions"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T10:51:07Z",
+"argv": [
+"put",
+"--root",
+".",
+"--doc",
+"report-gated",
+"--owner",
+"chk:2026-11-28-console-actions",
+"--file",
+".andromeda/cache/docs/2026-11-28-console-actions/report-gated.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T10-45-51Z-implement",
+"--marker",
+"2026-11-28-console-actions"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-11-28-console-actions/report-gated rev 1 · 36 new · 0 revised · 0 retired · 0 kept · tx 5911"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T13-47-40-2026-11-28-console-actions.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T10:51:15Z",
+"argv": [
+"land",
+"--root",
+".",
+"--chunk",
+"2026-11-28-console-actions",
+"--run-dir",
+".andromeda/runs/2026-11-30T10-45-51Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-11-28-console-actions · 2 new · 0 changed · 0 gone · 16 kept · tx 5913"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T13-47-40-2026-11-28-console-actions.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T10:53:27Z",
+"argv": [
+"land",
+"--root",
+".",
+"--chunk",
+"2026-11-28-console-actions",
+"--run-dir",
+".andromeda/runs/2026-11-30T10-45-51Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-11-28-console-actions · 1 new · 0 changed · 0 gone · 18 kept · tx 5914"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-28T13-47-40-2026-11-28-console-actions.ndjson"
+],
+"before": null,
+"after": null
+}
+]

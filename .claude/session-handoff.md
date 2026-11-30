@@ -41,3 +41,6 @@
   `~/dev/projects/viola-mutants-scratch/m5/`, `m6/`, `m6-out/`, the scratch clone `rebase-670409a1`.
 - **Last failed command:** none.
 - **Host:** no claude, window, `viola console` or timer started by this wrap; the product pin not re-measured here.
+
+## Session End Status
+Completed normally at 2026-11-30 11:45:43
