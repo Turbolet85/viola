@@ -1,0 +1,275 @@
+[
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T17:18:19Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"architecture",
+"--file",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/ops-main-architecture.md",
+"--results",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/fanout-results.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap",
+"--marker",
+"2026-11-30T17-16-05Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 0 · not_master 0 · stands 0",
+"## 2026-11-30T17-16-05Z-wrap — Infrastructure Patterns: 1 row(s)\n**Section:** Infrastructure Patterns\n**Change:** ~ decision/one-gone-reader · state: was «provisional»; now «standing»\n**Why:** decision/one-gone-reader: the operator's own word «Ратифицировать всё (Recommended)» (relayed verbatim by the overseer, inputs#I1) ends every PROVISIONAL mark standing at 46fae1f0; the row's text stands as written. — on operator, 2026-11-30: «Ратифицировать всё (Recommended)», relayed verbatim by the overseer, inputs#I1\n**Ref:** .andromeda/runs/2026-11-30T17-16-05Z-wrap/",
+"## 2026-11-30T17-16-05Z-wrap — Stack and Technologies: 1 row(s)\n**Section:** Stack and Technologies\n**Change:** ~ decision/unicode-width-column-widths · state: was «provisional»; now «standing»\n**Why:** decision/unicode-width-column-widths: the operator's own word «Ратифицировать всё (Recommended)» (relayed verbatim by the overseer, inputs#I1) ends every PROVISIONAL mark standing at 46fae1f0; the row's text stands as written. — on operator, 2026-11-30: «Ратифицировать всё (Recommended)», relayed verbatim by the overseer, inputs#I1\n**Ref:** .andromeda/runs/2026-11-30T17-16-05Z-wrap/",
+"patterns: none: 2 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 2 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T17:18:23Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"architecture",
+"--file",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/ops-main-architecture.md",
+"--results",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/fanout-results.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap",
+"--marker",
+"2026-11-30T17-16-05Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 0 · not_master 0 · stands 0",
+"landed tx 5945 · 2 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T17-18-23-2026-11-30T17-16-05Z-wrap.ndjson",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T17:18:23Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"security-plan",
+"--file",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/ops-main-security-plan.md",
+"--results",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/fanout-results.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap",
+"--marker",
+"2026-11-30T17-16-05Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 0 · not_master 0 · stands 0",
+"landed tx 5946 · 6 operation(s) · 3 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T17-18-23-2026-11-30T17-16-05Z-wrap.ndjson",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T17:18:24Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"design-system",
+"--file",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/ops-main-design-system.md",
+"--results",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/fanout-results.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap",
+"--marker",
+"2026-11-30T17-16-05Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 0 · not_master 0 · stands 0",
+"landed tx 5947 · 4 operation(s) · 3 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T17-18-23-2026-11-30T17-16-05Z-wrap.ndjson",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T17:18:24Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"layout-templates",
+"--file",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/ops-main-layout-templates.md",
+"--results",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/fanout-results.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap",
+"--marker",
+"2026-11-30T17-16-05Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 0 · not_master 0 · stands 0",
+"landed tx 5948 · 5 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T17-18-23-2026-11-30T17-16-05Z-wrap.ndjson",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T17:18:24Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/ops-main-test-plan.md",
+"--results",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/fanout-results.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap",
+"--marker",
+"2026-11-30T17-16-05Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 0 · not_master 0 · stands 0",
+"landed tx 5949 · 5 operation(s) · 3 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T17-18-23-2026-11-30T17-16-05Z-wrap.ndjson",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T17:18:25Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"obs-plan",
+"--file",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/ops-main-obs-plan.md",
+"--results",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/fanout-results.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap",
+"--marker",
+"2026-11-30T17-16-05Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 0 · not_master 0 · stands 0",
+"landed tx 5950 · 3 operation(s) · 3 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T17-18-23-2026-11-30T17-16-05Z-wrap.ndjson",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-11-30T17:18:25Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"a11y-plan",
+"--file",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/ops-main-a11y-plan.md",
+"--results",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/fanout-results.md",
+"--run-dir",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap",
+"--marker",
+"2026-11-30T17-16-05Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 0 · not_master 0 · stands 0",
+"landed tx 5951 · 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T17-18-23-2026-11-30T17-16-05Z-wrap.ndjson",
+".andromeda/runs/2026-11-30T17-16-05Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+}
+]

@@ -1,2 +1,0 @@
-@none
-reason: The gated part wrote no code and added no symbol, dependency, input surface, auth or secret handling (fct-z2j7qphe, fct-ya6ag4gq, fct-xsdg5vt7, fct-l2buisec); its one moved fact, matrix#v2-15's question clause, has no master site (fct-u4lrntdd), and its provisional rows stay for the epoch batch on a delegate's technical word (fct-sgtge56m), so every security-plan row it touches stays true as it reads.

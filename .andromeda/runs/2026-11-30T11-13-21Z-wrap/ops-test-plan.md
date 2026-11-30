@@ -1,2 +1,0 @@
-@none
-reason: The gated part wrote no code and changed no symbol, module, dependency, harness surface or count (fct-z2j7qphe, fct-ya6ag4gq, fct-ttiqdbk7, fct-vw7elpnt, fct-l2buisec); the operator's live re-reading cleared v2-15 as the standing rows already require, the pause-then-focus answer of a question already holds in the build and in no test-plan row, and the stale question clause is the ledger's and the plan's (fct-nupcbf4j, fct-u4lrntdd), so every touched test-plan row, the picker-marked ones included, stays true.

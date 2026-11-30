@@ -1,7 +1,0 @@
-# The close's site sweep — one pattern per moved fact of the gated report
-# Q1: matrix#v2-15's question clause («one line naming the session and no child»), disproved by the build he read
-#     (a question by `a` runs pause then focus); its wording, the mended wording and its name tokens
-[[pattern]]
-id = 'Q1'
-regex = '''naming the session and no child|one line naming the session|pause,? then focus|pauses then focuses|answer_opened|console_answer_question'''
-ignore_case = true
