@@ -1,0 +1,198 @@
+[
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-01T11:05:33Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 3,
+"stdout": [
+"baseline 0bc1a679 (pre-pass — HEAD)",
+"client-notify · control UNFIRED over the seven masters (bodies and sets) at 0bc1a679"
+],
+"stderr": "control: client-notify never fired over the seven masters' pre-pass text, bodies and sets (0bc1a679) — no master holds them: re-fire with --pattern hookevent-req --pattern hook-corr --pattern hook-deadline --pattern failopen-detail --pattern jsonrpc-dec --pattern perf-start; this refusal, the trail's record, is the basis of each named pattern's master zero",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-01T11:05:43Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append",
+"--pattern",
+"hookevent-req",
+"--pattern",
+"hook-corr",
+"--pattern",
+"hook-deadline",
+"--pattern",
+"failopen-detail",
+"--pattern",
+"jsonrpc-dec",
+"--pattern",
+"perf-start"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"baseline 0bc1a679 (pre-pass — HEAD)",
+"architecture · 16 rows over 1 files · new 0 · standing 16 · 5 patterns",
+"security-plan · 15 rows over 1 files · new 0 · standing 15 · 3 patterns",
+"test-plan · 27 rows over 1 files · new 0 · standing 27 · 4 patterns",
+"obs-plan · 44 rows over 1 files · new 0 · standing 44 · 5 patterns",
+"a11y-plan · 1 rows over 1 files · new 0 · standing 1 · 1 pattern",
+"by line · 0 lines · 0 offsets",
+"total (6 patterns) · 125 rows over 14 files",
+"per class · new 0/0 · standing 103/5 · leaf 22/9 · curation 0/0 · base 0/0",
+"rows 1/1 · .andromeda/runs/2026-12-01T11-04-11Z-wrap/sweep-pre-pass-1.1.txt · 138 lines · 16779 B"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-01T11-04-11Z-wrap/sweep-pre-pass-1.1.txt"
+],
+"before": null,
+"after": null,
+"extra": {
+"baseline": "0bc1a67913382c0b17df13182230e93360ab111e",
+"how": "pre-pass — HEAD",
+"counts": {
+"hookevent-req": {
+"new": 0,
+"standing": 9,
+"leaf": 4,
+"curation": 0,
+"base": 0
+},
+"hook-corr": {
+"new": 0,
+"standing": 66,
+"leaf": 8,
+"curation": 0,
+"base": 0
+},
+"hook-deadline": {
+"new": 0,
+"standing": 6,
+"leaf": 4,
+"curation": 0,
+"base": 0
+},
+"failopen-detail": {
+"new": 0,
+"standing": 20,
+"leaf": 6,
+"curation": 0,
+"base": 0
+},
+"jsonrpc-dec": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"perf-start": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+}
+},
+"bare": [],
+"masters": {
+"architecture": {
+"rows": 16,
+"files": 1,
+"new": 0,
+"standing": 16,
+"patterns": 5
+},
+"security-plan": {
+"rows": 15,
+"files": 1,
+"new": 0,
+"standing": 15,
+"patterns": 3
+},
+"test-plan": {
+"rows": 27,
+"files": 1,
+"new": 0,
+"standing": 27,
+"patterns": 4
+},
+"obs-plan": {
+"rows": 44,
+"files": 1,
+"new": 0,
+"standing": 44,
+"patterns": 5
+},
+"a11y-plan": {
+"rows": 1,
+"files": 1,
+"new": 0,
+"standing": 1,
+"patterns": 1
+}
+},
+"per_master": {
+"hookevent-req": {
+"architecture": 4,
+"security-plan": 2,
+"test-plan": 1,
+"obs-plan": 2
+},
+"hook-corr": {
+"architecture": 7,
+"security-plan": 5,
+"test-plan": 20,
+"obs-plan": 34
+},
+"hook-deadline": {
+"architecture": 2,
+"test-plan": 3,
+"obs-plan": 1
+},
+"failopen-detail": {
+"architecture": 2,
+"security-plan": 8,
+"test-plan": 3,
+"obs-plan": 6,
+"a11y-plan": 1
+},
+"jsonrpc-dec": {
+"architecture": 1
+},
+"perf-start": {
+"obs-plan": 1
+}
+},
+"forms": {},
+"parts": [
+"sweep-pre-pass-1.1.txt"
+]
+}
+}
+]

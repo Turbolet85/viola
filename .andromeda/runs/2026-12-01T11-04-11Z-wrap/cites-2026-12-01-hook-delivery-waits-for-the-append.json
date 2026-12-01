@@ -1,0 +1,217 @@
+[
+{
+"tool": "cites",
+"v": "1.17",
+"sha8": "39afbf07",
+"ts": "2026-12-01T11:05:08Z",
+"argv": [
+"added",
+"--out",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap/new-text.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"base: a4c8e4e6 — the parent of the oldest pre-CI commit 0bc1a679",
+"src/cmd/hook.rs — added 210 line(s) in 7 range(s)",
+"tests/cli_open.rs — added 8 line(s) in 3 range(s)",
+"tests/hook_agent_kind.rs — added 6 line(s) in 1 range(s)",
+"new text: 3 file(s) · 0 new · 11 added range(s) · 224 line(s) · 21 block(s) → .andromeda/runs/2026-12-01T11-04-11Z-wrap/new-text.md (32 lines) · written"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-01T11-04-11Z-wrap/new-text.md"
+],
+"before": null,
+"after": null,
+"extra": {
+"base": "a4c8e4e6099902d5d53b3a326e02358b7ab8ca79",
+"counts": {
+"files": 3,
+"new": 0,
+"ranges": 11,
+"lines": 224,
+"blocks": 21
+},
+"out": ".andromeda/runs/2026-12-01T11-04-11Z-wrap/new-text.md",
+"state": "written",
+"lines": 32
+}
+},
+{
+"tool": "cites",
+"v": "1.17",
+"sha8": "39afbf07",
+"ts": "2026-12-01T11:07:17Z",
+"argv": [
+"apply",
+"--dry-run",
+"--run-dir",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"base: a4c8e4e6 — the previous sweep (2026-12-01T07-36-19Z-wrap)",
+"masters: rows — a row holds no citation",
+"sites 1 (bare \":digits\" 108) over 33 file(s) · unmoved 1 · moved 0 · stretched 0 · changed 0",
+"out-of-range 0 · unresolved 0 · new 0 · repointed 0 · hand 0 · held 0 · INDETERMINATE 0 · listed, not written 0",
+"rows: 0 owed a read — the cites batch reads them from this call's trail record",
+"dry-run · would land 0 fact(s) · 0 edge(s)",
+"dry-run: 0 citation(s) in 0 file(s) — nothing written"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"mode": "sweep",
+"base": "a4c8e4e6099902d5d53b3a326e02358b7ab8ca79",
+"counts": {
+"unmoved": 1,
+"moved": 0,
+"stretched": 0,
+"changed": 0,
+"out-of-range": 0,
+"unresolved": 0,
+"new": 0,
+"repointed": 0,
+"hand": 0,
+"INDETERMINATE": 0,
+"held": 0,
+"listed": 0
+},
+"rows": [],
+"applied": false,
+"owed": []
+}
+},
+{
+"tool": "cites",
+"v": "1.17",
+"sha8": "39afbf07",
+"ts": "2026-12-01T11:07:22Z",
+"argv": [
+"apply",
+"--run-dir",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"base: a4c8e4e6 — the previous sweep (2026-12-01T07-36-19Z-wrap)",
+"masters: rows — a row holds no citation",
+"sites 1 (bare \":digits\" 108) over 33 file(s) · unmoved 1 · moved 0 · stretched 0 · changed 0",
+"out-of-range 0 · unresolved 0 · new 0 · repointed 0 · hand 0 · held 0 · INDETERMINATE 0 · listed, not written 0",
+"rows: 0 owed a read — the cites batch reads them from this call's trail record",
+"landed 0 fact(s) · 0 edge(s) · tx 6310",
+"re-pointed 0 citation(s) in 0 file(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"mode": "sweep",
+"base": "a4c8e4e6099902d5d53b3a326e02358b7ab8ca79",
+"counts": {
+"unmoved": 1,
+"moved": 0,
+"stretched": 0,
+"changed": 0,
+"out-of-range": 0,
+"unresolved": 0,
+"new": 0,
+"repointed": 0,
+"hand": 0,
+"INDETERMINATE": 0,
+"held": 0,
+"listed": 0
+},
+"rows": [],
+"applied": true,
+"owed": []
+}
+},
+{
+"tool": "cites",
+"v": "1.17",
+"sha8": "39afbf07",
+"ts": "2026-12-01T11:07:23Z",
+"argv": [
+"dispositions",
+"--write",
+"--run-dir",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dispositions: 0 row(s) · ",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap/citation-dispositions.md (1 lines) · written",
+"hand re-points: 0 written in 0 file(s) · 0 already written"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-01T11-04-11Z-wrap/citation-dispositions.md"
+],
+"before": null,
+"after": null,
+"extra": {
+"rows": 0,
+"tally": {},
+"state": "written"
+}
+},
+{
+"tool": "cites",
+"v": "1.17",
+"sha8": "39afbf07",
+"ts": "2026-12-01T11:41:50Z",
+"argv": [
+"added",
+"--out",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap/new-text.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"base: a4c8e4e6 — the parent of the oldest pre-CI commit 0bc1a679",
+"src/cmd/hook.rs — added 210 line(s) in 7 range(s)",
+"tests/cli_open.rs — added 8 line(s) in 3 range(s)",
+"tests/hook_agent_kind.rs — added 6 line(s) in 1 range(s)",
+"new text: 3 file(s) · 0 new · 11 added range(s) · 224 line(s) · 21 block(s) → .andromeda/runs/2026-12-01T11-04-11Z-wrap/new-text.md (32 lines) · unchanged"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"base": "a4c8e4e6099902d5d53b3a326e02358b7ab8ca79",
+"counts": {
+"files": 3,
+"new": 0,
+"ranges": 11,
+"lines": 224,
+"blocks": 21
+},
+"out": ".andromeda/runs/2026-12-01T11-04-11Z-wrap/new-text.md",
+"state": "unchanged",
+"lines": 32
+}
+}
+]
