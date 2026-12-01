@@ -1,0 +1,17 @@
+--- a/.andromeda/test-plan.md
++++ b/.andromeda/test-plan.md
+@@ -52,3 +52,3 @@
+ decision/property-fuzz-for-parsers · Property and fuzz tests for parsers — Property and fuzz generators cover the parser surfaces.
+-decision/r8-claude-env-strip · R8 CLAUDE* environment strip — Every inherited CLAUDE* environment name, CLAUDE_CODE_MESSAGING_TOKEN and _SOCKET among them, is stripped from the child, always including every identity-floor name. · except: Persistent-environment names listed in config.json claude_env_keep are kept.
++decision/r8-claude-env-strip · R8 CLAUDE* environment strip — Every inherited CLAUDE* environment name, CLAUDE_CODE_MESSAGING_TOKEN and _SOCKET among them, is stripped from the child, always including every identity-floor name. · except: Persistent-environment names listed in config.json claude_env_keep are kept for a claude child alone.
+ decision/readiness-gate-tested-by-refusals · Readiness gate tested by its refusals — The readiness gate of viola run is tested through its refusal outputs and by one delivered case: a send on a verified CLI past a modal label quoted in the transcript over an idle input box.
+@@ -549,3 +549,4 @@
+ decision/child-env-names-viola-instance · Child given its viola name, instance dir and binary — The agent child is given VIOLA_NAME, VIOLA_DIR (its instance directory) and VIOLA_BIN (the pinned copy path).
+-decision/child-env-strip · Child environment strip — No stripped environment name reaches the agent child. · guard: the secret scan of the canary values · except: a name listed in claude_env_keep survives
++decision/child-env-strip · Child environment strip — No stripped environment name reaches the agent child. · guard: the secret scan of the canary values · except: a name listed in claude_env_keep survives for a claude child alone
++decision/claude-floor-witnessed-at-unit-tier · CLAUDE* floor witnessed at the unit tier — Every adapter's child loses every inherited CLAUDE* name, claude_env_keep keeping a name for a claude child alone; the floor and its join with an adapter's own strip are witnessed at the unit tier under remove-the-guard controls. · why: Only the claude adapter exists, so no other kind of child can be started end to end. · guard: floor-keep and floor-join controls; tui_env_strip
+ decision/cross-user-peers-untestable · Cross-OS-user peers skipped as untestable — Cross-OS-user peers are skipped as untestable, covered by the peer-credential boundary unit test and same-user socket modes read-back; the euid wiring at the three client seams is held by no committed test.
+@@ -692,2 +693,3 @@
+ decision/no-fd-count-assertion · No fd-count assertion on the child — The child fd test asserts what the child holds, never a count of its descriptors. · why: portable-pty closes every inherited descriptor above 2 at spawn, so a planted leak cannot turn a count red, and the fake agent's own files add fds.
++decision/no-flags-adapter-refused-at-unit-tier · No-flags adapter refusal held at the unit tier — An adapter that declares no model and effort flags is handed no pair; a start of it is refused internal-error before any snapshot, child or bind, and a switch to it answers -32603 before its flight guard; both are held at the unit tier. · why: No kind of the closed agent set declares no flags, so no end-to-end start can reach the refusal.
+ decision/no-serde-json-unbounded-depth · serde_json unbounded depth banned — The serde_json unbounded-depth feature is banned in deny.toml. · guard: serde_json_unbounded_depth_is_banned_in_deny_toml

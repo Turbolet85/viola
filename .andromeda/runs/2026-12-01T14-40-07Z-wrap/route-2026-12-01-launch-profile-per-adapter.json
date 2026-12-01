@@ -1,0 +1,63 @@
+[
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-12-01T15:28:50Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-12-01-launch-profile-per-adapter",
+"--date",
+"2026-12-01",
+"--run-dir",
+".andromeda/runs/2026-12-01T14-40-07Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin listing NOT DERIVED -- 2026-12-01-launch-profile-per-adapter carries no freight (already compact)",
+"dry-run · would flip 2026-12-01-launch-profile-per-adapter pending -> complete"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-12-01T15:28:55Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-12-01-launch-profile-per-adapter",
+"--date",
+"2026-12-01",
+"--run-dir",
+".andromeda/runs/2026-12-01T14-40-07Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin listing NOT DERIVED -- 2026-12-01-launch-profile-per-adapter carries no freight (already compact)",
+"flip 2026-12-01-launch-profile-per-adapter pending -> complete · tx 6404",
+"compacted 0 complete line(s) — their freight spent in the spine, no archive (U61)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T13-03-30-2026-12-01-launch-profile-per-adapter.ndjson",
+"./.andromeda/master-route.md"
+],
+"before": null,
+"after": null
+}
+]

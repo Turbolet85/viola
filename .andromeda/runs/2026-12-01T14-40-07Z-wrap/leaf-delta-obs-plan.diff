@@ -1,0 +1,7 @@
+--- a/.andromeda/obs-plan.md
++++ b/.andromeda/obs-plan.md
+@@ -419,3 +419,3 @@
+ decision/child-exited-line-untraced · Child-exited line has no trace of its own — The child-exited line the wrapper appends once after the claude child's own clean exit read on its process handle is log-only product audit data: it opens no span, writes no process-log line and prints nothing.
+-decision/claude-env-strip · CLAUDE environment strip — The child loses every inherited CLAUDE* name, matched exactly, except the persistent set kept in the claude_env_keep config key.
++decision/claude-env-strip · CLAUDE environment strip — Every adapter's child loses every inherited CLAUDE* name, matched exactly; the persistent set kept in the claude_env_keep config key is kept for a claude child alone.
+ decision/cli-log-only-under-viola-name · cli process log only under a parsed name — A short-lived cli verb opens its process log and writes process-start and process-exit only when an instance resolves: for list, plugin install and revive --list under a parsed VIOLA_NAME (with no name no log), for the frame verbs under the named target (link and unlink the driven) instance.

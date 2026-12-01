@@ -1,9 +1,6 @@
 # Coverage — viola-0.3.0
 
-verified 2/17 · deferred 0 · planned 14 · implemented 1 · unclaimed 14
-
-## implemented (1)
-- v3-06 · Provider-prefixed model identifiers · 2026-12-01-launch-profile-per-adapter
+verified 3/17 · deferred 0 · planned 14 · implemented 0 · unclaimed 14
 
 ## planned, unclaimed (14)
 - v3-02 · The agent chosen at launch, claude by default
@@ -21,6 +18,7 @@ verified 2/17 · deferred 0 · planned 14 · implemented 1 · unclaimed 14
 - v3-16 · The mixed fleet on the board and console
 - v3-17 · revive and up per adapter
 
-## verified (2)
+## verified (3)
 - v3-01 · The agent adapter seam · 2026-12-01-agent-selection-and-kind
 - v3-04 · The agent kind recorded per instance · 2026-12-01-agent-selection-and-kind
+- v3-06 · Provider-prefixed model identifiers · 2026-12-01-launch-profile-per-adapter
