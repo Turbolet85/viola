@@ -40,3 +40,4 @@ Path-scoped rules for viola's interfaces: the wrapper channel, the MCP tools and
 ## Session Additions
 _This section is owned by `/wrap-session`. setup-project preserves content added here on re-run._
 - 2026-11-24: A verb that opens its log on a home it resolved before that home existed holds the pre-creation spelling (through a link such as `target/e2e-home`): re-canonicalise the home after the log creates it, as `run` and `open` do, before any path from it reaches a child's argv or a record.
+- 2026-12-01: A stream's send timeout (`set_send_timeout`, Linux `SO_SNDTIMEO`) cuts only a blocked `send` that moves no byte, never a whole `write_all`: a peer that reads slowly but steadily holds the write past it. Name such a bound per blocked send; a total bound on a write needs a deadline of its own.
