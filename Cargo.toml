@@ -151,6 +151,7 @@ required-features = ["fake-agent"]
 [dependencies]
 viola-core = { path = "crates/viola-core" }
 viola-pty = { path = "crates/viola-pty" }
+viola-agent = { path = "crates/viola-agent" }
 viola-agent-claude = { path = "crates/viola-agent-claude" }
 viola-state = { path = "crates/viola-state" }
 viola-channel = { path = "crates/viola-channel" }

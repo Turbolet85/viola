@@ -8,38 +8,10 @@ use std::collections::BTreeMap;
 
 use serde_json::{Map, Value, json};
 use veil::Redact;
-use viola_core::EventKind;
 
 use crate::AgentError;
 use crate::hook::HookEvent;
-
-/// The three dialog kinds an `answer` normalises to.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum DialogKind {
-    Question,
-    Permission,
-    Plan,
-}
-
-impl DialogKind {
-    pub const ALL: [Self; 3] = [Self::Question, Self::Permission, Self::Plan];
-
-    pub const fn as_str(self) -> &'static str {
-        self.event_kind().as_str()
-    }
-
-    pub const fn event_kind(self) -> EventKind {
-        match self {
-            Self::Question => EventKind::Question,
-            Self::Permission => EventKind::Permission,
-            Self::Plan => EventKind::Plan,
-        }
-    }
-
-    pub fn from_name(kind: &str) -> Option<Self> {
-        Self::ALL.into_iter().find(|k| k.as_str() == kind)
-    }
-}
+pub use viola_agent::{DialogKind, Permit, Response, Verdict};
 
 /// The two tools whose dialog the CLI raises through PreToolUse and then, with the same
 /// `tool_input`, through PermissionRequest (measured on the 2.1.287 captures).
@@ -167,183 +139,6 @@ fn question_data(question: &Value) -> Result<Value, AgentError> {
     }))
 }
 
-/// A permission's `behavior`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Permit {
-    Allow,
-    Deny,
-}
-
-/// A plan's `behavior`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Verdict {
-    Approve,
-    Revise,
-}
-
-/// An `answer`'s `response`, normalised per dialog kind (architecture §Standard Contracts `answer`).
-/// No permission suggestion is carried: a deliberate v1 limit. The answers, annotations and
-/// messages are content: their `Debug` is redacted.
-#[derive(Clone, PartialEq, Redact)]
-pub enum Response {
-    Question {
-        #[redact]
-        answers: BTreeMap<String, String>,
-        #[redact]
-        annotations: Option<Map<String, Value>>,
-    },
-    Permission {
-        behavior: Permit,
-        #[redact]
-        message: Option<String>,
-    },
-    Plan {
-        behavior: Verdict,
-        #[redact]
-        message: Option<String>,
-    },
-}
-
-impl Response {
-    pub const fn kind(&self) -> DialogKind {
-        match self {
-            Self::Question { .. } => DialogKind::Question,
-            Self::Permission { .. } => DialogKind::Permission,
-            Self::Plan { .. } => DialogKind::Plan,
-        }
-    }
-
-    /// `response` as one of the three shapes, the shape decided by its own fields: `answers` makes a
-    /// question, `allow` / `deny` a permission, `approve` / `revise` a plan. Unknown fields are
-    /// skipped; a field of the wrong type, or a shape that is none of the three, is
-    /// `ResponseMalformed`.
-    pub fn parse(response: &Value) -> Result<Self, AgentError> {
-        let object = response.as_object().ok_or(AgentError::ResponseMalformed)?;
-        if let Some(answers) = object.get("answers") {
-            return question_response(answers, object.get("annotations"));
-        }
-        let message = match object.get("message") {
-            None | Some(Value::Null) => None,
-            Some(Value::String(m)) => Some(m.clone()),
-            Some(_) => return Err(AgentError::ResponseMalformed),
-        };
-        match object.get("behavior").and_then(Value::as_str) {
-            Some("allow") => Ok(Self::Permission {
-                behavior: Permit::Allow,
-                message,
-            }),
-            Some("deny") => Ok(Self::Permission {
-                behavior: Permit::Deny,
-                message,
-            }),
-            Some("approve") => Ok(Self::Plan {
-                behavior: Verdict::Approve,
-                message,
-            }),
-            Some("revise") => Ok(Self::Plan {
-                behavior: Verdict::Revise,
-                message,
-            }),
-            _ => Err(AgentError::ResponseMalformed),
-        }
-    }
-
-    /// Every free-text value the response carries — each answer, every string inside
-    /// `annotations`, the message — for `validate_paste_text`.
-    pub fn free_text(&self) -> Vec<&str> {
-        match self {
-            Self::Question {
-                answers,
-                annotations,
-            } => {
-                let mut texts: Vec<&str> = answers.values().map(String::as_str).collect();
-                if let Some(annotations) = annotations {
-                    for (key, value) in annotations {
-                        texts.push(key);
-                        strings(value, &mut texts);
-                    }
-                }
-                texts
-            }
-            Self::Permission { message, .. } | Self::Plan { message, .. } => {
-                message.iter().map(String::as_str).collect()
-            }
-        }
-    }
-
-    /// The response as the channel carries it.
-    pub fn to_value(&self) -> Value {
-        match self {
-            Self::Question {
-                answers,
-                annotations,
-            } => {
-                let mut value = json!({"answers": answers});
-                if let Some(annotations) = annotations {
-                    value["annotations"] = Value::Object(annotations.clone());
-                }
-                value
-            }
-            Self::Permission { behavior, message } => {
-                let behavior = match behavior {
-                    Permit::Allow => "allow",
-                    Permit::Deny => "deny",
-                };
-                with_message(behavior, message.as_deref())
-            }
-            Self::Plan { behavior, message } => {
-                let behavior = match behavior {
-                    Verdict::Approve => "approve",
-                    Verdict::Revise => "revise",
-                };
-                with_message(behavior, message.as_deref())
-            }
-        }
-    }
-}
-
-fn with_message(behavior: &str, message: Option<&str>) -> Value {
-    let mut value = json!({"behavior": behavior});
-    if let Some(message) = message {
-        value["message"] = json!(message);
-    }
-    value
-}
-
-fn question_response(answers: &Value, annotations: Option<&Value>) -> Result<Response, AgentError> {
-    let answers = answers
-        .as_object()
-        .ok_or(AgentError::ResponseMalformed)?
-        .iter()
-        .map(|(q, a)| {
-            a.as_str()
-                .map(|a| (q.clone(), a.to_owned()))
-                .ok_or(AgentError::ResponseMalformed)
-        })
-        .collect::<Result<_, _>>()?;
-    let annotations = match annotations {
-        None | Some(Value::Null) => None,
-        Some(Value::Object(map)) => Some(map.clone()),
-        Some(_) => return Err(AgentError::ResponseMalformed),
-    };
-    Ok(Response::Question {
-        answers,
-        annotations,
-    })
-}
-
-fn strings<'a>(value: &'a Value, out: &mut Vec<&'a str>) {
-    match value {
-        Value::String(s) => out.push(s),
-        Value::Array(items) => items.iter().for_each(|v| strings(v, out)),
-        Value::Object(map) => map.iter().for_each(|(k, v)| {
-            out.push(k);
-            strings(v, out);
-        }),
-        _ => {}
-    }
-}
-
 /// The decision body `response` maps to on `hook`, given the tool's `input`; `None` is no decision
 /// (the hook prints nothing):
 /// - question on PreToolUse → `allow` + `updatedInput` = the input plus `answers` and any
@@ -440,6 +235,7 @@ fn permission_decision(behavior: &str, message: Option<&str>, updated: Option<Va
 mod tests {
     use super::*;
     use rstest::rstest;
+    use viola_core::EventKind;
 
     const CANARY: &str = "canary-chain-value-5c1e";
 
@@ -636,74 +432,6 @@ mod tests {
             response["annotations"] = annotations;
         }
         Response::parse(&response).expect("a question")
-    }
-
-    #[rstest]
-    #[case::question(json!({"answers": {"q": "a"}}), DialogKind::Question)]
-    #[case::question_annotated(json!({"answers": {}, "annotations": {"q": {"notes": "n"}}}), DialogKind::Question)]
-    #[case::allow(json!({"behavior": "allow"}), DialogKind::Permission)]
-    #[case::deny(json!({"behavior": "deny", "message": "no"}), DialogKind::Permission)]
-    #[case::approve(json!({"behavior": "approve", "later": 1}), DialogKind::Plan)]
-    #[case::revise(json!({"behavior": "revise", "message": null}), DialogKind::Plan)]
-    fn response_parse_reads_each_shape(#[case] response: Value, #[case] kind: DialogKind) {
-        assert_eq!(Response::parse(&response).map(|r| r.kind()), Ok(kind));
-    }
-
-    #[rstest]
-    #[case::not_object(json!("allow"))]
-    #[case::no_behavior(json!({"message": "m"}))]
-    #[case::unknown_behavior(json!({"behavior": "maybe"}))]
-    #[case::behavior_not_string(json!({"behavior": 1}))]
-    #[case::message_not_string(json!({"behavior": "deny", "message": 3}))]
-    #[case::answers_not_object(json!({"answers": ["a"]}))]
-    #[case::answer_not_string(json!({"answers": {"q": 1}}))]
-    #[case::annotations_not_object(json!({"answers": {}, "annotations": "n"}))]
-    fn response_parse_refuses_a_shape_it_cannot_take(#[case] response: Value) {
-        assert_eq!(
-            Response::parse(&response),
-            Err(AgentError::ResponseMalformed)
-        );
-    }
-
-    #[test]
-    fn response_round_trips_through_its_value() {
-        for response in [
-            json!({"answers": {"q": "a"}, "annotations": {"q": {"notes": "n"}}}),
-            json!({"answers": {"q": "a"}}),
-            json!({"behavior": "allow"}),
-            json!({"behavior": "deny", "message": "no"}),
-            json!({"behavior": "approve"}),
-            json!({"behavior": "revise", "message": "rename it"}),
-        ] {
-            let parsed = Response::parse(&response).expect("parsed");
-            assert_eq!(parsed.to_value(), response);
-            assert_eq!(Response::parse(&parsed.to_value()), Ok(parsed));
-        }
-    }
-
-    #[test]
-    fn response_free_text_is_every_answer_annotation_and_message() {
-        let annotated = question(Some(
-            json!({"Which color?": {"notes": ["n1", {"k": "n2"}], "x": 1}}),
-        ));
-        let mut texts = annotated.free_text();
-        texts.sort_unstable();
-        assert_eq!(
-            texts,
-            [
-                "Which color?",
-                "canary-chain-value-5c1e red",
-                "k",
-                "n1",
-                "n2",
-                "notes",
-                "x"
-            ]
-        );
-        let revise = Response::parse(&json!({"behavior": "revise", "message": "m"})).expect("plan");
-        assert_eq!(revise.free_text(), ["m"]);
-        let allow = Response::parse(&json!({"behavior": "allow"})).expect("permission");
-        assert!(allow.free_text().is_empty());
     }
 
     fn body(hook: HookEvent, input: &Value, response: &Response) -> Option<Value> {

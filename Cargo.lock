@@ -1791,6 +1791,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "unicode-width",
+ "viola-agent",
  "viola-agent-claude",
  "viola-channel",
  "viola-core",
@@ -1798,6 +1799,18 @@ dependencies = [
  "viola-mcp",
  "viola-pty",
  "viola-state",
+]
+
+[[package]]
+name = "viola-agent"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "rstest",
+ "serde_json",
+ "thiserror 2.0.20",
+ "veil",
+ "viola-core",
 ]
 
 [[package]]
@@ -1813,6 +1826,7 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.20",
  "veil",
+ "viola-agent",
  "viola-core",
  "vt100",
 ]
@@ -1899,7 +1913,7 @@ dependencies = [
  "tokio",
  "tracing",
  "veil",
- "viola-agent-claude",
+ "viola-agent",
  "viola-channel",
  "viola-core",
  "viola-state",

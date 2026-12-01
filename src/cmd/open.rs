@@ -131,7 +131,8 @@ fn opened(home: &Path, args: &OpenArgs, exe: &[u8]) -> anyhow::Result<ExitCode> 
         .or_else(|| caller.filter(|own| own != &args.name));
     let here = std::env::current_dir()?;
     let (persistent, _) = run::persistent_names(home);
-    let strip = viola_agent_claude::plan_strip(std::env::vars_os().map(|(k, _)| k), &persistent);
+    let strip =
+        crate::agent::adapter().strip(&mut std::env::vars_os().map(|(k, _)| k), &persistent);
     let target = args.workspace.or_else(|| {
         let parent = parent.as_ref()?;
         let hyprctl = run::resolve_program(OsStr::new(viola_hyprland::PROGRAM), &here).ok();

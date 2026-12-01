@@ -14,7 +14,7 @@ use std::process::ExitCode;
 
 use serde_json::{Map, Value, json};
 use tracing::instrument;
-use viola_agent_claude::dialog::Response;
+use viola_agent::Response;
 use viola_core::{MAX_FRAME, RefusalReason, ViolaName};
 
 use viola_state::liveness::{LiveEndpoint, live_endpoint};

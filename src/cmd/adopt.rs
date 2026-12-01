@@ -7,7 +7,6 @@ use std::ffi::OsString;
 use std::path::Path;
 use std::process::ExitCode;
 
-use viola_agent_claude::{PROGRAM, resume_args};
 use viola_core::ViolaName;
 use viola_pty::PumpEnd;
 use viola_state::replay::{Recovered, read_snapshot_or_replay};
@@ -195,8 +194,8 @@ fn preflight(home: &Path, args: AdoptArgs) -> anyhow::Result<Result<Launch, Star
     let lineage = lineage_of(args.parent, &args.name, client::own_name());
     Ok(Ok(Launch {
         name: args.name,
-        program: OsString::from(PROGRAM),
-        args: resume_args(&args.id, false),
+        program: OsString::from(crate::agent::adapter().program()),
+        args: crate::agent::adapter().resume_args(&args.id, false),
         spawn_dir: cwd,
         json,
         lineage,

@@ -659,13 +659,14 @@ const PLUMBING: &[(&str, &str, &str)] = &[
     ),
 ];
 
-const PRODUCT_ROOTS: [&str; 8] = [
+const PRODUCT_ROOTS: [&str; 9] = [
     "src",
     "crates/viola-core/src",
     "crates/viola-pty/src",
     "crates/viola-channel/src",
     "crates/viola-state/src",
     "crates/viola-agent-claude/src",
+    "crates/viola-agent/src",
     "crates/viola-mcp/src",
     "crates/viola-hyprland/src",
 ];

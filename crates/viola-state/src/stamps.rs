@@ -1,6 +1,6 @@
 //! `ledger/stamps.json`: the capability stamps `viola verify` writes and `viola run` reads
 //! (security-plan §Data Protection; architecture §Occupied Resources → Filesystem). Bytes only:
-//! their shape belongs to viola-agent-claude. `update_stamps` is the one writer path, replacing the
+//! their shape belongs to the Claude adapter crate. `update_stamps` is the one writer path, replacing the
 //! file whole under an exclusive lock on its `.lock` sibling.
 
 use std::fs::File;

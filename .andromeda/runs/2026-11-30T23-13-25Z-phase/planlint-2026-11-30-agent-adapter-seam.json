@@ -1,0 +1,274 @@
+[
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-11-30T23:58:53Z",
+"argv": [
+"check",
+"--chunk",
+"2026-11-30-agent-adapter-seam",
+"--run-dir",
+".andromeda/runs/2026-11-30T23-13-25Z-phase",
+"--marker",
+"2026-11-30-agent-adapter-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 32 entries · plan: doc:2026-11-30-agent-adapter-seam/plan · research: doc:2026-11-30-agent-adapter-seam/research",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — the one CI red Setu…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 0 · Harness rules consulted: none · `none — no live leg in this chunk (inputs#I1 i…`",
+"check 4 (5) · leg entries with a content atom: 3 · note without `atom from`: 0",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 2",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 27 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 3",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 10 of 15 — listed, P5's read",
+"  line 20 · «unchanged» · viola-agent-claude (step 1) · Claude (step 2) · src/agent.rs (step 6)",
+"  line 47 · «byte-equal» · AgentError (step 3) · crates/viola-agent-claude/src/lib.rs (step 3)",
+"  line 69 · «unchanged» · viola-e2e (step 10)",
+"  line 79 · «byte for byte» · crates/viola-agent-claude/src/adapter.rs (Test Commands)",
+"  line 441 · «untouched» · scripts/sync-crates.txt (step 1)",
+"  line 446 · «untouched» · claude_adapter_answers_as_its_literals (step 5)",
+"  line 449 · «untouched» · only_the_named_files_name_the_claude_adapter (step 10) · CLAUDE_ADAPTER_NAMERS (step 10)",
+"  line 459 · «untouched» · typed_text_drops_every_trailing_newline (step 2)",
+"      typed_text_every_inner_cr_is_one_lf (step 2)",
+"  line 461 · «untouched» · tests/contract_mcp_deadline.rs (step 9) · crates/viola-mcp/src/tools.rs (step 8)",
+"  line 467 · «untouched» · tests/contract_bounded_readers.rs,tests/contract_error_bodies.rs (step 11)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 0",
+"hits: 0 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "none",
+"live": 0,
+"hit": false
+},
+"atom": {
+"atomed": 3,
+"bare": []
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 4,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 4,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 2,
+"hits": []
+},
+"wrap": {
+"asserting": 27,
+"listed": []
+},
+"check2": {
+"entries": 16,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 12,
+"refs": 3,
+"hits": []
+},
+"claims": {
+"read": 15,
+"listed": [
+20,
+47,
+69,
+79,
+441,
+446,
+449,
+459,
+461,
+467
+]
+},
+"c44": {
+"paths": 0,
+"hits": [],
+"skipped": []
+},
+"hits": 0
+}
+},
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-12-01T00:05:34Z",
+"argv": [
+"check",
+"--chunk",
+"2026-11-30-agent-adapter-seam",
+"--run-dir",
+".andromeda/runs/2026-11-30T23-13-25Z-phase",
+"--marker",
+"2026-11-30-agent-adapter-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 35 entries · plan: doc:2026-11-30-agent-adapter-seam/plan · research: doc:2026-11-30-agent-adapter-seam/research",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — the one CI red Setu…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 0 · Harness rules consulted: none · `none — no live leg in this chunk (inputs#I1 i…`",
+"check 4 (5) · leg entries with a content atom: 5 · note without `atom from`: 0",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 2",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 27 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 3",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 10 of 15 — listed, P5's read",
+"  line 23 · «unchanged» · viola-agent-claude (step 1) · Claude (step 2) · src/agent.rs (step 6)",
+"  line 52 · «byte-equal» · AgentError (step 3) · crates/viola-agent-claude/src/lib.rs (step 1)",
+"  line 74 · «unchanged» · viola-e2e (step 10)",
+"  line 84 · «byte for byte» · crates/viola-agent-claude/src/adapter.rs (Test Commands)",
+"  line 500 · «untouched» · scripts/sync-crates.txt (step 1)",
+"  line 505 · «untouched» · claude_adapter_answers_as_its_literals (step 5)",
+"  line 508 · «untouched» · only_the_named_files_name_the_claude_adapter (step 10) · CLAUDE_ADAPTER_NAMERS (step 10)",
+"  line 518 · «untouched» · typed_text_drops_every_trailing_newline (step 2)",
+"      typed_text_every_inner_cr_is_one_lf (step 2)",
+"  line 520 · «untouched» · tests/contract_mcp_deadline.rs (step 9) · crates/viola-mcp/src/tools.rs (step 8)",
+"  line 526 · «untouched» · tests/contract_bounded_readers.rs,tests/contract_error_bodies.rs (step 11)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 0",
+"hits: 0 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "none",
+"live": 0,
+"hit": false
+},
+"atom": {
+"atomed": 5,
+"bare": []
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 7,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 7,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 2,
+"hits": []
+},
+"wrap": {
+"asserting": 27,
+"listed": []
+},
+"check2": {
+"entries": 19,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 12,
+"refs": 3,
+"hits": []
+},
+"claims": {
+"read": 15,
+"listed": [
+23,
+52,
+74,
+84,
+500,
+505,
+508,
+518,
+520,
+526
+]
+},
+"c44": {
+"paths": 0,
+"hits": [],
+"skipped": []
+},
+"hits": 0
+}
+}
+]

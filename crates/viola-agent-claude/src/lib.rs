@@ -1,6 +1,7 @@
 //! What `viola run` must know about the `claude` CLI: which inherited variables carry the parent
 //! session's identity (the R8 strip) and how the program it starts resolves to an executable.
 
+mod adapter;
 pub mod agents;
 pub mod dialog;
 pub mod hook;
@@ -11,6 +12,9 @@ pub mod trust;
 
 use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
+
+pub use adapter::Claude;
+pub use viola_agent::{AgentError, Search, StripPlan};
 
 /// Parent-session identity; always stripped, whatever the persistent environment says
 /// (security-plan §Secret Management → Storage). Eleven names were measured on a wrapped host;
@@ -42,35 +46,6 @@ pub const NON_IDENTITY_HOOK_NAMES: [&str; 4] = [
     "CLAUDE_ENV_FILE",
     "CLAUDE_PLUGIN_DATA",
 ];
-
-#[derive(Debug, Default, Clone, PartialEq, Eq)]
-pub struct StripPlan {
-    /// Names to remove from the child's environment, as inherited.
-    pub remove: Vec<OsString>,
-    /// `CLAUDE*` names left in place because the persistent environment defines them.
-    pub kept: Vec<String>,
-}
-
-impl StripPlan {
-    pub fn count(&self) -> usize {
-        self.remove.len()
-    }
-
-    /// The removed names, sorted and comma-joined; names only, never values.
-    pub fn removed_names(&self) -> String {
-        joined(self.remove.iter().map(|n| n.to_string_lossy().into_owned()))
-    }
-
-    pub fn kept_names(&self) -> String {
-        joined(self.kept.iter().cloned())
-    }
-}
-
-fn joined(names: impl Iterator<Item = String>) -> String {
-    let mut names: Vec<String> = names.collect();
-    names.sort();
-    names.join(",")
-}
 
 /// Every inherited `CLAUDE*` name is removed unless the persistent environment defines it and it
 /// is not on [`IDENTITY_FLOOR`]. Names are matched exactly.
@@ -224,30 +199,6 @@ fn render(template: &str, pinned_bin_fwd: &str) -> String {
 /// The plugin folder's files, each as `(relative path, content)`, rewritten on every start.
 pub fn plugin_files(pinned_bin_fwd: &str) -> [(&'static str, String); 3] {
     PLUGIN_FILES.map(|(path, template)| (path, render(template, pinned_bin_fwd)))
-}
-
-/// The crate's one error: fixed messages only, so no payload or stamp byte reaches a `Display`
-/// (security-plan §Error Handling).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum AgentError {
-    #[error("the hook payload is not one JSON object")]
-    Malformed,
-    #[error("the capability stamps are malformed")]
-    StampsMalformed,
-    #[error("a dialog hook payload is not a hook event")]
-    NotAnEvent,
-    #[error("the dialog hook payload lacks a field it needs")]
-    DialogMalformed,
-    #[error("the dialog answer has the wrong shape")]
-    ResponseMalformed,
-    #[error("the command was not found")]
-    ProgramNotFound,
-}
-
-/// Where a bare program name is looked up.
-#[derive(Debug, Clone, Copy)]
-pub struct Search<'a> {
-    pub path: Option<&'a OsStr>,
 }
 
 /// Resolves the program after `--` to the file to spawn. A path is used as given; a bare name is

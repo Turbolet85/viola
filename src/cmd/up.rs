@@ -17,7 +17,6 @@ use std::time::SystemTime;
 
 use serde_json::{Value, json};
 use tracing::instrument;
-use viola_agent_claude::is_session_id;
 use viola_core::{UnreachableCause, ViolaName};
 use viola_state::board::{self, InstanceRead, RowLiveness, ScanRefused, gone_instances, read_one};
 use viola_state::liveness::{Liveness, boot_time};
@@ -433,7 +432,7 @@ fn newest_id(dir: &Path) -> Option<String> {
         .links
         .into_iter()
         .map(|link| link.agent_session_id)
-        .rfind(|id| is_session_id(id))
+        .rfind(|id| crate::agent::adapter().is_session_id(id))
 }
 
 /// The session ids one `claude agents --json` read lists; a failed read lists none.

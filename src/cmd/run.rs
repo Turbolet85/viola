@@ -9,7 +9,7 @@ use anyhow::Context as _;
 use chrono::Utc;
 use serde_json::{Value, json};
 use tracing::instrument;
-use viola_agent_claude::StripPlan;
+use viola_agent::StripPlan;
 use viola_agent_claude::ledger::transcript_path_ok;
 use viola_agent_claude::screen::PASTE_BOUND;
 use viola_channel::{Call, ChannelError, Dispatch, ProtocolError, Server, Serving};
@@ -96,7 +96,7 @@ pub(super) fn parse_model(word: &str) -> Result<String, String> {
 }
 
 pub(super) fn parse_effort(word: &str) -> Result<String, String> {
-    if viola_agent_claude::is_effort_level(word) {
+    if crate::agent::adapter().is_effort_level(word) {
         Ok(word.to_owned())
     } else {
         Err("an effort is one of low, medium, high, xhigh, max".to_owned())
@@ -463,7 +463,7 @@ pub(super) fn start(
             refuse_tampered_pin,
         ));
     };
-    let strip = viola_agent_claude::plan_strip(std::env::vars_os().map(|(k, _)| k), persistent);
+    let strip = crate::agent::adapter().strip(&mut std::env::vars_os().map(|(k, _)| k), persistent);
     let gate = version_gate(&home, &program, &cwd, &strip);
     let (endpoint, server) = match bind_endpoint(name, &home)? {
         Bound::Serving(endpoint, server) => (endpoint, server),
@@ -694,7 +694,7 @@ fn pin_and_plugin(home: &Path, exe: &[u8]) -> anyhow::Result<Option<(Pinned, Pat
     };
     tracing::Span::current().record("outcome", "ok");
     let plugin_dir = home.join("plugin").join(&pinned.key);
-    for (rel, content) in viola_agent_claude::plugin_files(&pinned.path_fwd) {
+    for (rel, content) in crate::agent::adapter().plugin_files(&pinned.path_fwd) {
         let path = plugin_dir.join(rel);
         create_private_dir(path.parent().unwrap_or(&plugin_dir))?;
         replace_private_shared(&path, content.as_bytes(), FILE_MODE)?;

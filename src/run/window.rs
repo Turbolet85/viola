@@ -11,7 +11,7 @@ use std::path::Path;
 use std::time::{Duration, Instant};
 
 use tracing::instrument;
-use viola_agent_claude::StripPlan;
+use viola_agent::StripPlan;
 use viola_hyprland::{Address, HyprlandError, Reply, Request, WorkspaceId};
 use viola_state::snapshot::Window;
 

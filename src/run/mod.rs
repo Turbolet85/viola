@@ -19,7 +19,7 @@ pub(crate) mod window;
 use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
 
-use viola_agent_claude::{AgentError, PLUGIN_DIR_FLAG, Search, StripPlan};
+use viola_agent::{AgentError, Search, StripPlan};
 use viola_core::obs::ObsEvent;
 use viola_core::{SERVICE_NAME, VERSION, ViolaName, obs_event};
 use viola_pty::Exit;
@@ -148,11 +148,9 @@ pub(crate) fn child_launch(
         ("VIOLA_BIN".into(), OsString::from(&pinned.path_fwd)),
         ("PATH".into(), path),
     ];
-    let mut args = vec![
-        OsString::from(PLUGIN_DIR_FLAG),
-        plugin_dir.as_os_str().to_owned(),
-    ];
-    args.extend(viola_agent_claude::launch_args(&pair.model, &pair.effort));
+    let agent = crate::agent::adapter();
+    let mut args = agent.plugin_args(plugin_dir);
+    args.extend(agent.launch_args(&pair.model, &pair.effort));
     args.extend_from_slice(user_args);
     ChildLaunch { env_set, args }
 }
@@ -164,7 +162,7 @@ pub(crate) fn resolve_program(program: &OsStr, cwd: &Path) -> Result<PathBuf, Ag
     let search = Search {
         path: path.as_deref(),
     };
-    viola_agent_claude::resolve_program(program, cwd, search, &|p: &Path| p.is_file())
+    crate::agent::adapter().resolve_program(program, cwd, search, &|p: &Path| p.is_file())
 }
 
 #[cfg(test)]

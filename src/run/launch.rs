@@ -1,6 +1,6 @@
 //! The model and effort a start hands its child: the pair given at the start, each missing half
 //! from `<home>/config.json`'s `default_model` / `default_effort`, else from the compiled
-//! `DEFAULT_PAIR`.
+//! default pair.
 
 use std::ffi::OsString;
 use std::fs::File;
@@ -8,11 +8,11 @@ use std::io::Read as _;
 use std::path::Path;
 
 use serde_json::{Map, Value};
-use viola_agent_claude::{DEFAULT_PAIR, EFFORT_FLAG, MODEL_FLAG, is_effort_level};
 use viola_core::{MAX_FRAME, is_model_word};
 
 pub(crate) use viola_state::snapshot::Launch as Pair;
 
+use crate::agent::adapter;
 use crate::obs::ConfigRejection;
 
 const MODEL_KEY: &str = "default_model";
@@ -21,8 +21,8 @@ const EFFORT_KEY: &str = "default_effort";
 /// The compiled default pair.
 pub(crate) fn compiled() -> Pair {
     Pair {
-        model: DEFAULT_PAIR.0.to_owned(),
-        effort: DEFAULT_PAIR.1.to_owned(),
+        model: adapter().default_pair().0.to_owned(),
+        effort: adapter().default_pair().1.to_owned(),
     }
 }
 
@@ -52,14 +52,14 @@ fn parse_default(bytes: &[u8]) -> (Pair, Vec<ConfigRejection>) {
         &map,
         MODEL_KEY,
         is_model_word,
-        DEFAULT_PAIR.0,
+        adapter().default_pair().0,
         &mut rejections,
     );
     let effort = half(
         &map,
         EFFORT_KEY,
-        is_effort_level,
-        DEFAULT_PAIR.1,
+        |word| adapter().is_effort_level(word),
+        adapter().default_pair().1,
         &mut rejections,
     );
     (Pair { model, effort }, rejections)
@@ -97,7 +97,8 @@ pub(crate) fn resolve(model: Option<String>, effort: Option<String>, default: Pa
 pub(crate) fn names_pair(words: &[OsString]) -> bool {
     words.iter().any(|word| {
         let word = word.as_encoded_bytes();
-        [MODEL_FLAG, EFFORT_FLAG].iter().any(|flag| {
+        let (model_flag, effort_flag) = adapter().launch_flags();
+        [model_flag, effort_flag].iter().any(|flag| {
             let flag = flag.as_bytes();
             word == flag || (word.starts_with(flag) && word.get(flag.len()) == Some(&b'='))
         })
@@ -178,8 +179,8 @@ mod tests {
         assert_eq!(
             got,
             pair(
-                model.unwrap_or(DEFAULT_PAIR.0),
-                effort.unwrap_or(DEFAULT_PAIR.1)
+                model.unwrap_or(adapter().default_pair().0),
+                effort.unwrap_or(adapter().default_pair().1)
             )
         );
         assert_eq!(rejections, vec![ConfigRejection::Malformed; rejected]);

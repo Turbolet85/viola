@@ -1,0 +1,74 @@
+[
+{
+"tool": "cites",
+"v": "1.17",
+"sha8": "39afbf07",
+"ts": "2026-12-01T00:22:13Z",
+"argv": [
+"added",
+"--out",
+".andromeda/runs/2026-12-01T00-09-35Z-implement/new-text.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T00-09-35Z-implement",
+"--marker",
+"2026-11-30-agent-adapter-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"base: 9cebcc92 — no pre-CI commit",
+"Cargo.lock — added 15 line(s) in 4 range(s)",
+"Cargo.toml — added 1 line(s) in 1 range(s)",
+"crates/viola-agent-claude/Cargo.toml — added 1 line(s) in 1 range(s)",
+"crates/viola-agent-claude/src/adapter.rs — new file · 135 line(s)",
+"crates/viola-agent-claude/src/dialog.rs — added 2 line(s) in 2 range(s)",
+"crates/viola-agent-claude/src/hook.rs — added 1 line(s) in 1 range(s)",
+"crates/viola-agent-claude/src/lib.rs — added 4 line(s) in 2 range(s)",
+"crates/viola-agent/Cargo.toml — new file · 25 line(s)",
+"crates/viola-agent/src/lib.rs — new file · 562 line(s)",
+"crates/viola-mcp/Cargo.toml — added 1 line(s) in 1 range(s)",
+"crates/viola-mcp/src/tools.rs — added 1 line(s) in 1 range(s)",
+"crates/viola-state/src/stamps.rs — added 1 line(s) in 1 range(s)",
+"scripts/sync-crates.txt — added 1 line(s) in 1 range(s)",
+"src/agent.rs — new file · 10 line(s)",
+"src/cmd/adopt.rs — added 2 line(s) in 1 range(s)",
+"src/cmd/answer.rs — added 1 line(s) in 1 range(s)",
+"src/cmd/focus.rs — added 2 line(s) in 1 range(s)",
+"src/cmd/open.rs — added 2 line(s) in 1 range(s)",
+"src/cmd/revive.rs — added 16 line(s) in 7 range(s)",
+"src/cmd/run.rs — added 4 line(s) in 4 range(s)",
+"src/cmd/send.rs — added 1 line(s) in 1 range(s)",
+"src/cmd/up.rs — added 1 line(s) in 1 range(s)",
+"src/console/action.rs — added 2 line(s) in 2 range(s)",
+"src/main.rs — added 1 line(s) in 1 range(s)",
+"src/run/launch.rs — added 11 line(s) in 7 range(s)",
+"src/run/mod.rs — added 5 line(s) in 3 range(s)",
+"src/run/switch.rs — added 10 line(s) in 3 range(s)",
+"src/run/window.rs — added 1 line(s) in 1 range(s)",
+"tests/contract_agent_seam.rs — new file · 133 line(s)",
+"tests/contract_bounded_readers.rs — added 2 line(s) in 2 range(s)",
+"tests/contract_error_bodies.rs — added 2 line(s) in 2 range(s)",
+"tests/contract_mcp_deadline.rs — new file · 38 line(s)",
+"new text: 32 file(s) · 6 new · 59 added range(s) · 994 line(s) · 99 block(s) → .andromeda/runs/2026-12-01T00-09-35Z-implement/new-text.md (162 lines) · written"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-01T00-09-35Z-implement/new-text.md"
+],
+"before": null,
+"after": null,
+"extra": {
+"base": "9cebcc926864e2d4a078d8606d80b33d102c1a09",
+"counts": {
+"files": 32,
+"new": 6,
+"ranges": 59,
+"lines": 994,
+"blocks": 99
+},
+"out": ".andromeda/runs/2026-12-01T00-09-35Z-implement/new-text.md",
+"state": "written",
+"lines": 162
+}
+}
+]

@@ -1,0 +1,25 @@
+[package]
+name = "viola-agent"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# No code behind it: it exists so that a `--features fake-agent` build scoped to this package
+# (cargo-mutants) resolves.
+fake-agent = []
+
+[dependencies]
+viola-core = { path = "../viola-core" }
+serde_json.workspace = true
+thiserror.workspace = true
+veil.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+rstest.workspace = true
+
+[lints]
+workspace = true

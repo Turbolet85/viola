@@ -1,0 +1,24 @@
+# 1A tree — viola-0.3.0 (depth 1 per epoch, from complexity-outline.md)
+
+- Epoch 1 — Foundation
+  - Agent adapter seam (source: requirements v3-01; arch decision/second-agent-sibling-crate; crate-dependency-direction decision/root-bin-consumes-normalised-events, decision/mcp-dependencies; vision §Measured corrections)
+  - Agent selection and the recorded agent kind (source: requirements v3-02, v3-04; intent F-01)
+  - Launch profile per adapter (source: requirements v3-05, v3-06; security-plan decision/parent-identity-env-stripped, decision/child-path-trust, decision/cli-input-trust-boundary; vision §Boundary widenings 3)
+  - Claude default proved unchanged (source: requirements v3-03; intent §Definition of done 1; test-plan key test-data-bootstrap decision/fake-agent-replay-for-stamps)
+- Epoch 2 — The generic worker bridge
+  - Generic worker start (source: requirements v3-07; vision §Boundary widenings 2)
+  - Generic send (source: requirements v3-08; security-plan decision/bridge-send-one-bracketed-paste, decision/human-typing-takes-wheel; arch decision/send-confirmed-after-the-fact; vision §Boundary widenings 1)
+  - Generic output tail behind `last` (source: requirements v3-09; security-plan contract/wrapper-channel-methods/last)
+- Epoch 3 — The normalised hook seam
+  - `viola emit` lifecycle kinds and trust boundary (source: requirements v3-10; security-plan decision/hook-fails-open, decision/hook-strict-check-first; vision §Boundary widenings 4; res-7d4qlbcp, res-rno4bx4v)
+  - Emitted session id, last message and root session (source: requirements v3-10, v3-11, v3-08's confirmed arm)
+  - Emitted blocking dialogs (source: requirements v3-12; security-plan contract/wrapper-channel-methods/hook-dialog, contract/mcp-tools/answer)
+- Epoch 4 — The agy profile
+  - `agy` declarative profile (source: requirements v3-13; intent F-04, decision 2)
+  - `agy` hook shim (source: requirements v3-14; vision §Boundary widenings 5; security-plan decision/ci-no-secrets-no-real-claude)
+- Epoch 5 — The mixed fleet
+  - Mixed-fleet board and console (source: requirements v3-16; design-system §Surface: console contract/fleet-console-view/gone-row; layout-templates §Surface: console decision/console-fleet-body-lines; res-oullecbc, res-adge2q2y)
+  - Revive and up per adapter (source: requirements v3-17; intent F-05)
+- Epoch 6 — Polish & ship
+  - Live Overseer → visible agy worker loop (source: requirements v3-15; intent §Definition of done 4; directive item 6; res-6yqcjqse, res-kpv3g7z7)
+  - Version done-check (source: requirements v3-01…v3-17; carried residuals)

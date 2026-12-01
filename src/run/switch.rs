@@ -12,7 +12,7 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use chrono::Utc;
 use serde_json::{Value, json};
-use viola_agent_claude::{StripPlan, is_effort_level, is_session_id, resume_args};
+use viola_agent::StripPlan;
 use viola_channel::{Call, ProtocolError};
 use viola_core::{EventKind, HumanTyping, RefusalReason, ViolaName, is_model_word};
 use viola_pty::{PtyError, Respawn, Size, SpawnSpec};
@@ -238,7 +238,7 @@ impl SwitchSlot {
             &self.child.plugin_dir,
             self.child.path.clone(),
             pair,
-            &resume_args(id, false),
+            &crate::agent::adapter().resume_args(id, false),
         );
         let spec = SpawnSpec {
             program: self.child.program.clone(),
@@ -301,6 +301,14 @@ impl SwitchSlot {
             })
             .map_err(|_| ())
     }
+}
+
+fn is_effort_level(word: &str) -> bool {
+    crate::agent::adapter().is_effort_level(word)
+}
+
+fn is_session_id(id: &str) -> bool {
+    crate::agent::adapter().is_session_id(id)
 }
 
 #[cfg(test)]

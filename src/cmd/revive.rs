@@ -10,7 +10,6 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use serde_json::{Value, json};
-use viola_agent_claude::{PROGRAM, RESUME_FLAG, is_effort_level, is_session_id, resume_args};
 use viola_core::{ViolaName, is_model_word};
 use viola_state::replay::{Recovered, SessionLink, read_snapshot_or_replay, session_chain};
 use viola_state::snapshot::{Launch as Pair, Lineage};
@@ -87,25 +86,27 @@ impl Refusal {
     /// The `unable:` and `hint:` texts: fixed words and the instance's name, never the recorded
     /// directory, a pid or an id read from the log.
     fn pair(self, name: &str) -> (String, String) {
+        let agent = crate::agent::adapter();
+        let (program, resume_flag) = (agent.program(), agent.resume_flag());
         match self {
             Self::StrictModes => human::instance_state_pair(name),
             Self::NoSession => (
                 format!("{name} has no logged session to resume"),
-                format!("start one: viola run {name} -- {PROGRAM}"),
+                format!("start one: viola run {name} -- {program}"),
             ),
             Self::UnknownId => (
                 format!("{name} has no logged session with that id"),
                 format!("viola revive {name} --list"),
             ),
             Self::SessionLive => (
-                format!("{name}'s session is open in another {PROGRAM}"),
+                format!("{name}'s session is open in another {program}"),
                 format!("close it there first, or start a copy: viola revive {name} --fork"),
             ),
             Self::CwdMissing => (
                 format!("{name}'s recorded directory is missing"),
                 format!(
-                    "resume it by hand from a directory you choose: viola run {name} -- {PROGRAM} \
-                     {RESUME_FLAG} <id>, ids from viola revive {name} --list"
+                    "resume it by hand from a directory you choose: viola run {name} -- {program} \
+                     {resume_flag} <id>, ids from viola revive {name} --list"
                 ),
             ),
         }
@@ -230,12 +231,12 @@ fn preflight(home: &Path, args: ReviveArgs) -> anyhow::Result<Result<Launch, Sta
         Ok(passed) => passed,
         Err(refusal) => return Ok(Err(refusal)),
     };
-    let mut child_args = resume_args(&id, args.fork);
+    let mut child_args = crate::agent::adapter().resume_args(&id, args.fork);
     child_args.extend(args.extra);
     let given = given_pair((args.model, args.effort), &recovered);
     Ok(Ok(Launch {
         name: args.name,
-        program: OsString::from(PROGRAM),
+        program: OsString::from(crate::agent::adapter().program()),
         args: child_args,
         spawn_dir,
         json,
@@ -387,6 +388,14 @@ fn cause_word(cause: &str) -> &'static str {
         "compact" => "compact",
         _ => "unknown",
     }
+}
+
+fn is_effort_level(word: &str) -> bool {
+    crate::agent::adapter().is_effort_level(word)
+}
+
+fn is_session_id(id: &str) -> bool {
+    crate::agent::adapter().is_session_id(id)
 }
 
 #[cfg(test)]

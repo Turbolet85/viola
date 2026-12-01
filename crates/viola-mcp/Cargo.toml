@@ -15,7 +15,7 @@ fake-agent = []
 viola-core = { path = "../viola-core" }
 viola-channel = { path = "../viola-channel", features = ["tokio"] }
 viola-state = { path = "../viola-state" }
-viola-agent-claude = { path = "../viola-agent-claude" }
+viola-agent = { path = "../viola-agent" }
 rmcp.workspace = true
 schemars.workspace = true
 serde_json.workspace = true

@@ -1,0 +1,9 @@
+@pack_count n=1 doc=a11y-plan pack=1 draw=1 rows=95 yes=29 no=66 standing=1 file=a11y-pick-p1.md of=b8a03ab4fd3ad131 rule=any
+@pack_count n=2 doc=a11y-plan pack=1 draw=2 rows=95 yes=25 no=70 standing=1 file=a11y-pick-p1.d2.md of=7c8fc98be080066c rule=any
+@pack_count n=3 doc=a11y-plan pack=1 draw=3 rows=95 yes=27 no=68 standing=1 file=a11y-pick-p1.d3.md of=651cfbc27eb2c534 rule=any
+@pack_count n=4 doc=a11y-plan pack=2 draw=1 rows=54 yes=7 no=47 standing=0 file=a11y-pick-p2.md of=c7f9a091b1b89dc9 rule=any
+@pack_count n=5 doc=a11y-plan pack=2 draw=2 rows=54 yes=9 no=45 standing=0 file=a11y-pick-p2.d2.md of=e4a4d619609bf102 rule=any
+@pack_count n=6 doc=a11y-plan pack=2 draw=3 rows=54 yes=17 no=37 standing=0 file=a11y-pick-p2.d3.md of=78e6fd4d16e23e93 rule=any
+@pack_count n=7 doc=a11y-plan pack=3 draw=1 rows=99 yes=41 no=58 standing=7 file=a11y-pick-p3.md of=8ea7912d0e55cf79 rule=any
+@pack_count n=8 doc=a11y-plan pack=3 draw=2 rows=99 yes=33 no=66 standing=7 file=a11y-pick-p3.d2.md of=fbb2b95cf14aabfc rule=any
+@pack_count n=9 doc=a11y-plan pack=3 draw=3 rows=99 yes=31 no=68 standing=9 file=a11y-pick-p3.d3.md of=e662320e8ace6519 rule=any

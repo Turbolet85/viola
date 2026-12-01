@@ -14,7 +14,7 @@ use std::process::ExitCode;
 use chrono::Utc;
 use serde_json::{Map, Value, json};
 use tracing::instrument;
-use viola_agent_claude::hook::typed_text;
+use viola_agent::typed_text;
 use viola_core::obs::ObsEvent;
 use viola_core::{MAX_FRAME, NotDelivered, RefusalReason, ViolaName, obs_event};
 

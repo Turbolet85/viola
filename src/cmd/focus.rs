@@ -63,7 +63,8 @@ fn focused(home: &Path, args: &FocusArgs) -> anyhow::Result<ExitCode> {
     };
     let here = std::env::current_dir()?;
     let (persistent, _) = run::persistent_names(home);
-    let strip = viola_agent_claude::plan_strip(std::env::vars_os().map(|(k, _)| k), &persistent);
+    let strip =
+        crate::agent::adapter().strip(&mut std::env::vars_os().map(|(k, _)| k), &persistent);
     let hyprctl = run::resolve_program(OsStr::new(viola_hyprland::PROGRAM), &here).ok();
     let mut read =
         |request: &Request| viola_hyprland::read(hyprctl.as_deref(), request, &strip.remove).reply;

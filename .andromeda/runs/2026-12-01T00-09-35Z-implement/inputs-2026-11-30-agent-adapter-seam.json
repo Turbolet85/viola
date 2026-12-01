@@ -1,0 +1,108 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T00:24:52Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-30-agent-adapter-seam",
+"--message-file",
+".andromeda/runs/2026-12-01T00-09-35Z-implement/relay-1.md",
+"--origin",
+"viola-overseer (driving overseer, operator away)",
+"--kind",
+"relay",
+"--why",
+"the overseer rules the route files go into the operator pre-CI commit, hygiene reading them first, and orders the operator pass 32-35",
+"--step",
+"implement",
+"--run-dir",
+".andromeda/runs/2026-12-01T00-09-35Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I5 · copy message · message: viola-overseer (driving overseer, operator away)",
+"cite: inputs#I5"
+],
+"stderr": null,
+"wrote": [
+"inputs/I5-relay-1.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I5",
+"kind": "relay",
+"repo": null,
+"path": "message: viola-overseer (driving overseer, operator away)",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "396b1c7628ed2f702fb2e287a2a796313b670f57f06c6d6f84c618ee262e1645",
+"copy": "I5-relay-1.md.txt",
+"link": false,
+"read_at": "2026-12-01T00:24:51Z",
+"step": "implement",
+"why": "the overseer rules the route files go into the operator pre-CI commit, hygiene reading them first, and orders the operator pass 32-35"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T00:28:26Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-30-agent-adapter-seam",
+"--message-file",
+".andromeda/runs/2026-12-01T00-09-35Z-implement/relay-2.md",
+"--origin",
+"viola-overseer (driving overseer, operator away)",
+"--kind",
+"relay",
+"--why",
+"option 1: the pre-push red pinned open as not this chunk s, a viola-0.3.0 residual whose owner the wrap names (the entry that next edits src/cmd/hook.rs); continue the pass; a CI red on the same case alone is recorded beside the pin, any other red stops",
+"--step",
+"implement",
+"--run-dir",
+".andromeda/runs/2026-12-01T00-09-35Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I6 · copy message · message: viola-overseer (driving overseer, operator away)",
+"cite: inputs#I6"
+],
+"stderr": null,
+"wrote": [
+"inputs/I6-relay-2.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I6",
+"kind": "relay",
+"repo": null,
+"path": "message: viola-overseer (driving overseer, operator away)",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "683d1373fdf89555b405a11267d18485b9601ef1ff4dd6814a7a41687fa4c9fb",
+"copy": "I6-relay-2.md.txt",
+"link": false,
+"read_at": "2026-12-01T00:28:25Z",
+"step": "implement",
+"why": "option 1: the pre-push red pinned open as not this chunk s, a viola-0.3.0 residual whose owner the wrap names (the entry that next edits src/cmd/hook.rs); continue the pass; a CI red on the same case alone is recorded beside the pin, any other red stops"
+}
+}
+]

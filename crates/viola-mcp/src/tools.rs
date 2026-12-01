@@ -25,8 +25,7 @@ use schemars::JsonSchema;
 use serde_json::{Map, Value};
 use tracing::instrument;
 use veil::Redact;
-use viola_agent_claude::dialog::Response;
-use viola_agent_claude::hook::typed_text;
+use viola_agent::{Response, typed_text};
 use viola_channel::peer_admitted;
 use viola_channel::tokio_client::TokioClient;
 use viola_core::obs::ObsEvent;
@@ -653,37 +652,6 @@ mod tests {
     #[case::the_largest(Some(u64::MAX), 50_000)]
     fn wait_timeout_is_clamped_to_the_cap(#[case] given: Option<u64>, #[case] sent: u64) {
         assert_eq!(wait_timeout(given), sent);
-    }
-
-    #[test]
-    fn mcp_call_deadline_sits_between_the_wrapper_bounds_and_the_client_read() {
-        use viola_agent_claude::MCP_CLIENT_BOUND_READ;
-        use viola_agent_claude::screen::{
-            COMPACT_CONFIRM_WINDOW, CONFIRM_WINDOW_FALLBACK, GATE_MAX_WAIT, PASTE_BOUND,
-        };
-        assert_eq!(MCP_CALL_DEADLINE, Duration::from_secs(55));
-        assert_eq!(MCP_CLIENT_BOUND_READ, Duration::from_secs(120));
-        assert_eq!(
-            GATE_MAX_WAIT + COMPACT_CONFIRM_WINDOW,
-            Duration::from_millis(48_500)
-        );
-        assert!(GATE_MAX_WAIT + COMPACT_CONFIRM_WINDOW < MCP_CALL_DEADLINE);
-        assert_eq!(
-            GATE_MAX_WAIT + CONFIRM_WINDOW_FALLBACK,
-            Duration::from_millis(18_500)
-        );
-        assert!(GATE_MAX_WAIT + CONFIRM_WINDOW_FALLBACK < MCP_CALL_DEADLINE);
-        assert_eq!(
-            GATE_MAX_WAIT + PASTE_BOUND + COMPACT_CONFIRM_WINDOW,
-            Duration::from_millis(53_500)
-        );
-        assert!(GATE_MAX_WAIT + PASTE_BOUND + COMPACT_CONFIRM_WINDOW < MCP_CALL_DEADLINE);
-        assert_eq!(
-            GATE_MAX_WAIT + PASTE_BOUND + CONFIRM_WINDOW_FALLBACK,
-            Duration::from_millis(23_500)
-        );
-        assert!(Duration::from_millis(WAIT_CAP) < MCP_CALL_DEADLINE);
-        assert!(MCP_CALL_DEADLINE < MCP_CLIENT_BOUND_READ);
     }
 
     /// Every refused input, before any frame: an `invalid-params` naming its field, or the

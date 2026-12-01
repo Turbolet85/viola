@@ -108,7 +108,7 @@ impl Action {
             .split(' ')
             .filter(|word| !word.is_empty())
             .map(|word| {
-                if viola_agent_claude::is_effort_level(word) {
+                if crate::agent::adapter().is_effort_level(word) {
                     format!("--effort={word}")
                 } else {
                     format!("--model={word}")
@@ -431,7 +431,7 @@ mod tests {
                 ["--home", "/h/viola-home", "answer", "builder", "7"]
             );
             let value: serde_json::Value = serde_json::from_str(body).expect("json");
-            assert!(viola_agent_claude::dialog::Response::parse(&value).is_ok());
+            assert!(viola_agent::Response::parse(&value).is_ok());
         }
     }
 

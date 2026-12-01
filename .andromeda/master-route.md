@@ -154,3 +154,7 @@
 2026-11-29-up-after-a-graceful-shutdown · complete · up after a graceful shutdown — one unnamed `viola up` after a reboot reopens every instance live at the shutdown, parents first, none ended on purpose; the R4b rehearsal ends its fleet as a shutdown does · → chk:2026-11-29-up-after-a-graceful-shutdown
 2026-11-29-session-workspace-restored-by-up · complete · every session's workspace in its record however it started, and `viola up` returning each there, a hand-started root included; R4b's rehearsal failing on the root's placement · → chk:2026-11-29-session-workspace-restored-by-up
 2026-11-30-version-done-check · complete · viola-0.2.0's close: the audit's two built, the carries disposed by name, v2-28 read from the founder's confirmation · → chk:2026-11-30-version-done-check
+
+## viola-0.3.0
+
+2026-11-30-agent-adapter-seam · pending · Agent adapter seam: one adapter contract behind run, hook, revive, up and MCP, Claude the only adapter built · → chk:2026-11-30-agent-adapter-seam

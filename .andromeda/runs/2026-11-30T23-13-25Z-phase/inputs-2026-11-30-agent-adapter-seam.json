@@ -1,0 +1,305 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-30T23:14:34Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-30-agent-adapter-seam",
+"--source",
+"~/dev/projects/additional/viola-overseer/phase-adapter-seam-directive.md",
+"--kind",
+"relay",
+"--why",
+"the overseer directive for this take-up: operator away, no live start, Claude the only adapter, whole suite green with no expectation edited, STOP at P3 with one block",
+"--step",
+"phase:P1",
+"--run-dir",
+".andromeda/runs/2026-11-30T23-13-25Z-phase",
+"--marker",
+"2026-11-30-agent-adapter-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I1 · copy no-repo · ../additional/viola-overseer/phase-adapter-seam-directive.md",
+"cite: inputs#I1"
+],
+"stderr": null,
+"wrote": [
+"inputs/.gitattributes",
+"inputs/I1-phase-adapter-seam-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I1",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/phase-adapter-seam-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "86b6f60ffc57d38f0b6a6f3206bab4a88e3744cc3fc782abedce1872bd10e175",
+"copy": "I1-phase-adapter-seam-directive.md.txt",
+"link": false,
+"read_at": "2026-11-30T23:14:33Z",
+"step": "phase:P1",
+"why": "the overseer directive for this take-up: operator away, no live start, Claude the only adapter, whole suite green with no expectation edited, STOP at P3 with one block"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-11-30T23:52:01Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-30-agent-adapter-seam",
+"--source",
+"~/dev/projects/additional/viola-overseer/relay-adapter-seam-p3.md",
+"--kind",
+"relay",
+"--why",
+"the driving overseer answers the P3 block: T1 A, T2 trait, T3 neutral, T4 moved byte-equal, T5 not folded; OF-1 and OF-2 PROVISIONAL, Part 1 alone claiming nothing; census allow-list one named constant",
+"--step",
+"phase:P4",
+"--run-dir",
+".andromeda/runs/2026-11-30T23-13-25Z-phase",
+"--marker",
+"2026-11-30-agent-adapter-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I2 · copy no-repo · ../additional/viola-overseer/relay-adapter-seam-p3.md",
+"cite: inputs#I2"
+],
+"stderr": null,
+"wrote": [
+"inputs/I2-relay-adapter-seam-p3.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I2",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/relay-adapter-seam-p3.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "461d645691fe48193ab016ca37bf1179898c13f36ffe39fc26e8eac67c4acc4e",
+"copy": "I2-relay-adapter-seam-p3.md.txt",
+"link": false,
+"read_at": "2026-11-30T23:52:00Z",
+"step": "phase:P4",
+"why": "the driving overseer answers the P3 block: T1 A, T2 trait, T3 neutral, T4 moved byte-equal, T5 not folded; OF-1 and OF-2 PROVISIONAL, Part 1 alone claiming nothing; census allow-list one named constant"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T00:02:00Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-11-30-agent-adapter-seam",
+"--run-dir",
+".andromeda/runs/2026-11-30T23-13-25Z-phase",
+"--marker",
+"2026-11-30-agent-adapter-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-adapter-seam-directive.md",
+"I1 cited scope.md:23 · scope.md:29 · scope.md:61 · research.md:5 · research.md:7 · plan.md:184 · plan.md:187 · plan.md:213 (in fence) · plan.md:451 (in fence) · plan.md:496 · plan.md:519 · plan.md:550 · plan.md:574",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-adapter-seam-p3.md",
+"I2 cited research.md:66 · research.md:67 · research.md:69 · research.md:70 · research.md:71 · research.md:109 · plan.md:9 · plan.md:11 · plan.md:14 · plan.md:21 · plan.md:25 · plan.md:31 · plan.md:53 · plan.md:54 · plan.md:89 · plan.md:111 · plan.md:464 · plan.md:519 · plan.md:532 · plan.md:534 · plan.md:551 · plan.md:558 · plan.md:573 · plan.md:578",
+"inputs: 2 entries — unchanged 2 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 0 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 2,
+"counts": {
+"unchanged": 2,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 0
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T00:03:10Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-30-agent-adapter-seam",
+"--message-file",
+".andromeda/runs/2026-11-30T23-13-25Z-phase/relay-1.md",
+"--origin",
+"viola-overseer (delegate), 2026-12-01T00:02:48Z",
+"--kind",
+"relay",
+"--why",
+"the trait-home dialog against decision/second-agent-sibling-crate: keep the new crate viola-agent, PROVISIONAL as OF-3, one module tree with no dependency core could not take; the row amendment proposed at the wrap for his word",
+"--step",
+"phase:P5",
+"--run-dir",
+".andromeda/runs/2026-11-30T23-13-25Z-phase",
+"--marker",
+"2026-11-30-agent-adapter-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I3 · copy message · message: viola-overseer (delegate), 2026-12-01T00:02:48Z",
+"cite: inputs#I3"
+],
+"stderr": null,
+"wrote": [
+"inputs/I3-relay-1.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I3",
+"kind": "relay",
+"repo": null,
+"path": "message: viola-overseer (delegate), 2026-12-01T00:02:48Z",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "fe5774b6561363c0da6f1a6c67382873df974661c5dddb1d5895682be177ec34",
+"copy": "I3-relay-1.md.txt",
+"link": false,
+"read_at": "2026-12-01T00:03:09Z",
+"step": "phase:P5",
+"why": "the trait-home dialog against decision/second-agent-sibling-crate: keep the new crate viola-agent, PROVISIONAL as OF-3, one module tree with no dependency core could not take; the row amendment proposed at the wrap for his word"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T00:05:34Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-11-30-agent-adapter-seam",
+"--run-dir",
+".andromeda/runs/2026-11-30T23-13-25Z-phase",
+"--marker",
+"2026-11-30-agent-adapter-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-adapter-seam-directive.md",
+"I1 cited scope.md:23 · scope.md:29 · scope.md:61 · research.md:5 · research.md:7 · plan.md:189 · plan.md:192 · plan.md:218 (in fence) · plan.md:483 (in fence) · plan.md:528 · plan.md:551 · plan.md:585 · plan.md:612",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-adapter-seam-p3.md",
+"I2 cited research.md:66 · research.md:67 · research.md:69 · research.md:70 · research.md:71 · research.md:109 · plan.md:9 · plan.md:11 · plan.md:14 · plan.md:24 · plan.md:28 · plan.md:34 · plan.md:58 · plan.md:59 · plan.md:94 · plan.md:116 · plan.md:496 · plan.md:551 · plan.md:564 · plan.md:569 · plan.md:586 · plan.md:593 · plan.md:611 · plan.md:616",
+"I3 n/a — a message has no live source · copy message · message: viola-overseer (delegate), 2026-12-01T00:02:48Z",
+"I3 cited plan.md:15 · plan.md:47 · plan.md:567 · plan.md:595",
+"inputs: 3 entries — unchanged 2 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 1 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 3,
+"counts": {
+"unchanged": 2,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 1
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T00:08:40Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-11-30-agent-adapter-seam",
+"--message-file",
+".andromeda/runs/2026-11-30T23-13-25Z-phase/relay-2.md",
+"--origin",
+"viola-overseer (delegate)",
+"--kind",
+"relay",
+"--why",
+"the P5 word yes on .andromeda/runs/2026-11-30T23-13-25Z-phase/p5-card-1.md, delegate viola-overseer for the away operator; its three Beyond-the-plan rows approved as proposals for the wrap",
+"--step",
+"phase:P5",
+"--run-dir",
+".andromeda/runs/2026-11-30T23-13-25Z-phase",
+"--marker",
+"2026-11-30-agent-adapter-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I4 · copy message · message: viola-overseer (delegate)",
+"cite: inputs#I4"
+],
+"stderr": null,
+"wrote": [
+"inputs/I4-relay-2.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I4",
+"kind": "relay",
+"repo": null,
+"path": "message: viola-overseer (delegate)",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "ce1e1af04fcb38863f45c1be21510ba16842d85f0d0fd5db7c6bc1166a08922c",
+"copy": "I4-relay-2.md.txt",
+"link": false,
+"read_at": "2026-12-01T00:08:40Z",
+"step": "phase:P5",
+"why": "the P5 word yes on .andromeda/runs/2026-11-30T23-13-25Z-phase/p5-card-1.md, delegate viola-overseer for the away operator; its three Beyond-the-plan rows approved as proposals for the wrap"
+}
+}
+]
