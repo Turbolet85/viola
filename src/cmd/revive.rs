@@ -127,7 +127,8 @@ impl Refusal {
 /// The arguments clap cannot check alone: a model or an effort among the child's words is a usage
 /// error, as on `run`.
 fn checked(args: ReviveArgs) -> Result<ReviveArgs, clap::Error> {
-    if crate::run::launch::names_pair(&args.extra) {
+    if crate::run::launch::names_pair(&args.extra, crate::agent::adapter().launch_flags().as_ref())
+    {
         return Err(pair_after_dashes());
     }
     Ok(args)
@@ -762,7 +763,7 @@ mod tests {
     #[case::effort_alone(&["builder", "--effort", "max"], Ok((None, Some("max"))))]
     #[case::neither(&["builder"], Ok((None, None)))]
     #[case::bad_effort(&["builder", "--effort", "huge"], Err(clap::error::ErrorKind::ValueValidation))]
-    #[case::bad_model(&["builder", "--model", "a/b"], Err(clap::error::ErrorKind::ValueValidation))]
+    #[case::bad_model(&["builder", "--model", "a_b"], Err(clap::error::ErrorKind::ValueValidation))]
     #[case::list_beside_model(&["builder", "--list", "--model", "haiku"], Err(clap::error::ErrorKind::ArgumentConflict))]
     #[case::list_beside_effort(&["builder", "--list", "--effort", "low"], Err(clap::error::ErrorKind::ArgumentConflict))]
     #[case::a_pair_after_the_dashes(&["builder", "--", "--effort=low"], Err(clap::error::ErrorKind::ArgumentConflict))]

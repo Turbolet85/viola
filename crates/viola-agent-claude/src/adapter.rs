@@ -6,8 +6,8 @@ use std::time::{Duration, Instant};
 
 use serde_json::Value;
 use viola_agent::{
-    Agent, AgentError, Dialog, DialogTool, Hook, HookTier, LiveFailure, LiveList, LiveSession,
-    LiveStatus, Normalised, PostCondition, Response, ScreenModel, Search, StripPlan,
+    Agent, AgentError, Dialog, DialogTool, Hook, HookTier, LaunchFlags, LiveFailure, LiveList,
+    LiveSession, LiveStatus, Normalised, PostCondition, Response, ScreenModel, Search, StripPlan,
 };
 
 use crate::agents::{self, AgentStatus, AgentsFailure};
@@ -85,20 +85,17 @@ impl Agent for Claude {
         crate::plugin_files(pinned_bin_fwd).into()
     }
 
-    fn default_pair(&self) -> (&'static str, &'static str) {
-        crate::DEFAULT_PAIR
-    }
-
     fn is_effort_level(&self, word: &str) -> bool {
         crate::is_effort_level(word)
     }
 
-    fn launch_flags(&self) -> (&'static str, &'static str) {
-        (crate::MODEL_FLAG, crate::EFFORT_FLAG)
-    }
-
-    fn launch_args(&self, model: &str, effort: &str) -> Vec<OsString> {
-        crate::launch_args(model, effort)
+    fn launch_flags(&self) -> Option<LaunchFlags> {
+        Some(LaunchFlags {
+            model_flag: crate::MODEL_FLAG,
+            effort_flag: crate::EFFORT_FLAG,
+            default_model: crate::DEFAULT_PAIR.0,
+            default_effort: crate::DEFAULT_PAIR.1,
+        })
     }
 
     fn resume_flag(&self) -> &'static str {
@@ -224,11 +221,14 @@ mod tests {
             agent.plugin_args(Path::new("/p/plugin")),
             os(&["--plugin-dir", "/p/plugin"])
         );
-        assert_eq!(agent.default_pair(), ("opus", "medium"));
-        assert_eq!(agent.launch_flags(), ("--model", "--effort"));
         assert_eq!(
-            agent.launch_args("opus", "medium"),
-            os(&["--model", "opus", "--effort", "medium"])
+            agent.launch_flags(),
+            Some(LaunchFlags {
+                model_flag: "--model",
+                effort_flag: "--effort",
+                default_model: "opus",
+                default_effort: "medium",
+            })
         );
         let id = "0123abcd-4567-89ef-ABCD-0123456789ab";
         assert_eq!(agent.resume_flag(), "--resume");

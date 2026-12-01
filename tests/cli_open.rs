@@ -247,6 +247,25 @@ fn open_spawns_the_terminal_with_the_closed_argv() {
     case.assert_lines_schema_valid();
 }
 
+/// A provider-qualified model word stands on the terminal's argv as one element, directly after
+/// `--model`.
+#[test]
+fn open_hands_a_provider_model_word_as_one_terminal_argv_element() {
+    let case = Case::new(Hyprctl::Mode("terminal"), true);
+    let (ran, _terminal) = case.open(
+        &["child", "--model", "ollama/qwen2.5:7b", "--", "claude"],
+        &[],
+    );
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    let argv = case.foot_argv().expect("the terminal's recorded argv");
+    let at = argv
+        .iter()
+        .position(|a| a == "--model")
+        .expect("--model on the terminal's argv");
+    assert_eq!(argv[at + 1], "ollama/qwen2.5:7b");
+    assert_eq!(argv.iter().filter(|a| *a == "--model").count(), 1);
+}
+
 #[test]
 fn open_records_the_window_found_by_the_terminal_pid() {
     let case = Case::new(Hyprctl::Mode("terminal"), true);

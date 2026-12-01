@@ -283,7 +283,7 @@ mod tests {
         &[ID, "--name", "builder", "--parent", "builder"],
         ErrorKind::ArgumentConflict
     )]
-    #[case::a_bad_model(&[ID, "--name", "builder", "--model", "a/b"], ErrorKind::ValueValidation)]
+    #[case::a_bad_model(&[ID, "--name", "builder", "--model", "a_b"], ErrorKind::ValueValidation)]
     #[case::a_bad_effort(&[ID, "--name", "builder", "--effort", "huge"], ErrorKind::ValueValidation)]
     #[case::a_word_after_the_dashes(
         &[ID, "--name", "builder", "--", "--verbose"],

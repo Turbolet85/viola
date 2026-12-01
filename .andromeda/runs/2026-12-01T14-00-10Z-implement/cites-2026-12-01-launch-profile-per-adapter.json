@@ -1,0 +1,60 @@
+[
+{
+"tool": "cites",
+"v": "1.17",
+"sha8": "39afbf07",
+"ts": "2026-12-01T14:14:40Z",
+"argv": [
+"added",
+"--out",
+".andromeda/runs/2026-12-01T14-00-10Z-implement/new-text.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T14-00-10Z-implement",
+"--marker",
+"2026-12-01-launch-profile-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"base: 73919844 — no pre-CI commit",
+"crates/viola-agent-claude/src/adapter.rs — added 16 line(s) in 3 range(s)",
+"crates/viola-agent/src/lib.rs — added 40 line(s) in 4 range(s)",
+"crates/viola-core/src/lib.rs — added 48 line(s) in 8 range(s)",
+"crates/viola-state/src/board.rs — added 1 line(s) in 1 range(s)",
+"schemas/config.v1.json — added 1 line(s) in 1 range(s)",
+"src/agent.rs — added 146 line(s) in 2 range(s)",
+"src/cmd/adopt.rs — added 1 line(s) in 1 range(s)",
+"src/cmd/revive.rs — added 3 line(s) in 2 range(s)",
+"src/cmd/run.rs — added 21 line(s) in 11 range(s)",
+"src/cmd/run/test_cases.rs — added 15 line(s) in 2 range(s)",
+"src/cmd/run/test_cases_start.rs — added 5 line(s) in 1 range(s)",
+"src/run/launch.rs — added 61 line(s) in 21 range(s)",
+"src/run/mod.rs — added 57 line(s) in 15 range(s)",
+"src/run/switch.rs — added 34 line(s) in 10 range(s)",
+"tests/cli_controls_not_disableable.rs — added 1 line(s) in 1 range(s)",
+"tests/cli_open.rs — added 19 line(s) in 1 range(s)",
+"tests/contract_bounded_readers.rs — added 1 line(s) in 1 range(s)",
+"tests/path1_run_start.rs — added 27 line(s) in 1 range(s)",
+"new text: 18 file(s) · 0 new · 86 added range(s) · 497 line(s) · 37 block(s) → .andromeda/runs/2026-12-01T14-00-10Z-implement/new-text.md (79 lines) · written"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-01T14-00-10Z-implement/new-text.md"
+],
+"before": null,
+"after": null,
+"extra": {
+"base": "73919844b9c708545a201218cc5f1fbb5e501974",
+"counts": {
+"files": 18,
+"new": 0,
+"ranges": 86,
+"lines": 497,
+"blocks": 37
+},
+"out": ".andromeda/runs/2026-12-01T14-00-10Z-implement/new-text.md",
+"state": "written",
+"lines": 79
+}
+}
+]

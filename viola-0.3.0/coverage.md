@@ -1,12 +1,14 @@
 # Coverage — viola-0.3.0
 
-verified 2/17 · deferred 0 · planned 15 · implemented 0 · unclaimed 15
+verified 2/17 · deferred 0 · planned 14 · implemented 1 · unclaimed 14
 
-## planned, unclaimed (15)
+## implemented (1)
+- v3-06 · Provider-prefixed model identifiers · 2026-12-01-launch-profile-per-adapter
+
+## planned, unclaimed (14)
 - v3-02 · The agent chosen at launch, claude by default
 - v3-03 · claude unchanged under the default
 - v3-05 · Launch defaults and environment hygiene per adapter
-- v3-06 · Provider-prefixed model identifiers
 - v3-07 · Any interactive CLI wrapped as a visible worker
 - v3-08 · A generic send typed and submitted separately
 - v3-09 · A generic worker's last output read back

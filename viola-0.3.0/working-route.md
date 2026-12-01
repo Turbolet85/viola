@@ -6,7 +6,7 @@
 [2026-12-01-hook-and-readiness-seam] Hook parsing and readiness behind the seam — hook events, dialog answers, send gating and confirmation, the live-session listing through the adapter contract (v3-01)
 [2026-12-01-agent-selection-and-kind] Agent selection and kind — `--agent claude|generic|agy` on run, open, hook, `claude` default; kind in snapshot and events log, older state read `claude` (v3-02, v3-04)
 [2026-12-01-hook-delivery-waits-for-the-append] Hook delivery waits for the append — `viola hook` exits only after the wrapper's append, inside its deadline; five wire rows re-written; a fail-open detail past the deadline
-Launch profile per adapter — declared model and effort defaults; adapter strip plus the CLAUDE floor, names only; closed model grammar with `/` `:` (v3-05, v3-06)
+[2026-12-01-launch-profile-per-adapter] Launch profile per adapter — declared model and effort defaults; adapter strip plus the CLAUDE floor, names only; closed model grammar with `/` `:` (v3-05, v3-06)
 Diagnostics schema for adapters — new process role, child subject, emitted-kind and parser words through Decisions Log entries; event enum and schema kept equal
 Harness boot per adapter — `--agent` on boot; readiness and status per adapter kind; unstamped sessions; a fake stand-in program on a test PATH
 Claude default proved unchanged — every claude test, ledger row and stamp green over the seam; one live drive at the operator's cap (v3-03)

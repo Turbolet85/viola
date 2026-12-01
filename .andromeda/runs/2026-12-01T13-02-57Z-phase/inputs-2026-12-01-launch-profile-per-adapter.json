@@ -1,0 +1,307 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T13:03:35Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-launch-profile-per-adapter",
+"--source",
+"~/dev/projects/additional/viola-overseer/phase-launch-profile-directive.md",
+"--kind",
+"sibling",
+"--why",
+"the operator phase directive for this entry: scope by v3-05 clause, research points 2a-2e, master search by subject, stop at P3 end with one block",
+"--step",
+"phase:P1",
+"--run-dir",
+".andromeda/runs/2026-12-01T13-02-57Z-phase",
+"--marker",
+"2026-12-01-launch-profile-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I1 · copy no-repo · ../additional/viola-overseer/phase-launch-profile-directive.md",
+"cite: inputs#I1"
+],
+"stderr": null,
+"wrote": [
+"inputs/.gitattributes",
+"inputs/I1-phase-launch-profile-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I1",
+"kind": "sibling",
+"repo": null,
+"path": "../additional/viola-overseer/phase-launch-profile-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "1ada0b5480c5e1668a80767265ed11a349e1fbd120fa7a7d88db0fbb2af72a33",
+"copy": "I1-phase-launch-profile-directive.md.txt",
+"link": false,
+"read_at": "2026-12-01T13:03:34Z",
+"step": "phase:P1",
+"why": "the operator phase directive for this entry: scope by v3-05 clause, research points 2a-2e, master search by subject, stop at P3 end with one block"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T13:38:28Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-launch-profile-per-adapter",
+"--source",
+"~/dev/projects/additional/viola-overseer/relay-launch-profile-p3.md",
+"--kind",
+"relay",
+"--why",
+"answers to the P3 block: fork B every CLAUDE name floor and fork C model grammar are the operator own live word; A and D and the v3-05/v3-06 claim rule are the overseer technical answers",
+"--step",
+"phase:P4",
+"--run-dir",
+".andromeda/runs/2026-12-01T13-02-57Z-phase",
+"--marker",
+"2026-12-01-launch-profile-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I2 · copy no-repo · ../additional/viola-overseer/relay-launch-profile-p3.md",
+"cite: inputs#I2"
+],
+"stderr": null,
+"wrote": [
+"inputs/I2-relay-launch-profile-p3.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I2",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/relay-launch-profile-p3.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "a79dcbed2e0d793d82a85bc49bc422fdc6536e62f816480c6fad5ac8b4bc474f",
+"copy": "I2-relay-launch-profile-p3.md.txt",
+"link": false,
+"read_at": "2026-12-01T13:38:28Z",
+"step": "phase:P4",
+"why": "answers to the P3 block: fork B every CLAUDE name floor and fork C model grammar are the operator own live word; A and D and the v3-05/v3-06 claim rule are the overseer technical answers"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T13:43:05Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-launch-profile-per-adapter",
+"--message-file",
+".andromeda/runs/2026-12-01T13-02-57Z-phase/relay-1.md",
+"--origin",
+"the operator, through the overseer question dialog",
+"--kind",
+"relay",
+"--why",
+"P4 fork keep list: claude_env_keep is Claude own; a non-Claude child starts with no CLAUDE name, kept or not (the operator own word)",
+"--step",
+"phase:P4",
+"--run-dir",
+".andromeda/runs/2026-12-01T13-02-57Z-phase",
+"--marker",
+"2026-12-01-launch-profile-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I3 · copy message · message: the operator, through the overseer question dialog",
+"cite: inputs#I3"
+],
+"stderr": null,
+"wrote": [
+"inputs/I3-relay-1.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I3",
+"kind": "relay",
+"repo": null,
+"path": "message: the operator, through the overseer question dialog",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "755af4e034d8f303ac987d95728ba2904c77c47e830cc1576d0e5f32cba67296",
+"copy": "I3-relay-1.md.txt",
+"link": false,
+"read_at": "2026-12-01T13:43:04Z",
+"step": "phase:P4",
+"why": "P4 fork keep list: claude_env_keep is Claude own; a non-Claude child starts with no CLAUDE name, kept or not (the operator own word)"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T13:53:35Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-12-01-launch-profile-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T13-02-57Z-phase",
+"--marker",
+"2026-12-01-launch-profile-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-launch-profile-directive.md",
+"I1 cited scope.md:67 · research.md:5 · research.md:7 · plan.md:8 · plan.md:139 · plan.md:385 · plan.md:412",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-launch-profile-p3.md",
+"I2 cited plan.md:8 · plan.md:24 · plan.md:29 · plan.md:34 · plan.md:104 · plan.md:371 · plan.md:381 · plan.md:403 · plan.md:432 · plan.md:444",
+"I3 n/a — a message has no live source · copy message · message: the operator, through the overseer question dialog",
+"I3 cited plan.md:9 · plan.md:27 · plan.md:76 · plan.md:381 · plan.md:405 · plan.md:444 · plan.md:446",
+"inputs: 3 entries — unchanged 2 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 1 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 3,
+"counts": {
+"unchanged": 2,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 1
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T13:56:37Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-12-01-launch-profile-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T13-02-57Z-phase",
+"--marker",
+"2026-12-01-launch-profile-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-launch-profile-directive.md",
+"I1 cited scope.md:67 · research.md:5 · research.md:7 · plan.md:8 · plan.md:141 · plan.md:395 · plan.md:422",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-launch-profile-p3.md",
+"I2 cited plan.md:8 · plan.md:24 · plan.md:29 · plan.md:34 · plan.md:105 · plan.md:381 · plan.md:391 · plan.md:413 · plan.md:447 · plan.md:459",
+"I3 n/a — a message has no live source · copy message · message: the operator, through the overseer question dialog",
+"I3 cited plan.md:9 · plan.md:27 · plan.md:77 · plan.md:391 · plan.md:415 · plan.md:459 · plan.md:461",
+"inputs: 3 entries — unchanged 2 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 1 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 3,
+"counts": {
+"unchanged": 2,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 1
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T13:59:08Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-launch-profile-per-adapter",
+"--message-file",
+".andromeda/runs/2026-12-01T13-02-57Z-phase/relay-2.md",
+"--origin",
+"the session user turn (the driving overseer pair; not marked as the operator own word)",
+"--kind",
+"relay",
+"--why",
+"the P5 word yes on .andromeda/runs/2026-12-01T13-02-57Z-phase/p5-card-1.md, its Beyond-the-plan row included; authority: relayed by the driving overseer",
+"--step",
+"phase:P5",
+"--run-dir",
+".andromeda/runs/2026-12-01T13-02-57Z-phase",
+"--marker",
+"2026-12-01-launch-profile-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I4 · copy message · message: the session user turn (the driving overseer pair; not marked as the operator own word)",
+"cite: inputs#I4"
+],
+"stderr": null,
+"wrote": [
+"inputs/I4-relay-2.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I4",
+"kind": "relay",
+"repo": null,
+"path": "message: the session user turn (the driving overseer pair; not marked as the operator own word)",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "b6c15101c173cb5f5f86206eddd41001a9731b2b9fe4474e9a5933137ff40c61",
+"copy": "I4-relay-2.md.txt",
+"link": false,
+"read_at": "2026-12-01T13:59:07Z",
+"step": "phase:P5",
+"why": "the P5 word yes on .andromeda/runs/2026-12-01T13-02-57Z-phase/p5-card-1.md, its Beyond-the-plan row included; authority: relayed by the driving overseer"
+}
+}
+]

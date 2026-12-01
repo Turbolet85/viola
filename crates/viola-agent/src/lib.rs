@@ -58,17 +58,12 @@ pub trait Agent: Send + Sync {
     /// forward-slash absolute path `pinned_bin_fwd`.
     fn plugin_files(&self, pinned_bin_fwd: &str) -> Vec<(&'static str, String)>;
 
-    /// The `(model, effort)` pair a start hands when nothing names a half.
-    fn default_pair(&self) -> (&'static str, &'static str);
-
     /// Whether `word` is an effort level the agent takes.
     fn is_effort_level(&self, word: &str) -> bool;
 
-    /// The two flag words that name the model and the effort on the child's command line.
-    fn launch_flags(&self) -> (&'static str, &'static str);
-
-    /// The child's arguments that name its model and effort.
-    fn launch_args(&self, model: &str, effort: &str) -> Vec<OsString>;
+    /// The agent's model and effort flags and its default pair; `None` when the agent takes no
+    /// model or effort on its command line, and then no pair is handed.
+    fn launch_flags(&self) -> Option<LaunchFlags>;
 
     /// The flag word that reopens a session by its id.
     fn resume_flag(&self) -> &'static str;
@@ -133,11 +128,33 @@ pub trait Agent: Send + Sync {
     fn parse_live(&self, bytes: &[u8]) -> Result<LiveList, LiveFailure>;
 }
 
+/// An agent's launch profile: the flag words that name the model and the effort on the child's
+/// command line, and the pair a start hands when nothing names a half.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LaunchFlags {
+    pub model_flag: &'static str,
+    pub effort_flag: &'static str,
+    pub default_model: &'static str,
+    pub default_effort: &'static str,
+}
+
+impl LaunchFlags {
+    /// The child's arguments that name `model` and `effort`, each word one element.
+    pub fn args(&self, model: &str, effort: &str) -> Vec<OsString> {
+        vec![
+            OsString::from(self.model_flag),
+            OsString::from(model),
+            OsString::from(self.effort_flag),
+            OsString::from(effort),
+        ]
+    }
+}
+
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub struct StripPlan {
     /// Names to remove from the child's environment, as inherited.
     pub remove: Vec<OsString>,
-    /// `CLAUDE*` names left in place because the persistent environment defines them.
+    /// Names left in place because the persistent environment defines them.
     pub kept: Vec<String>,
 }
 
@@ -467,6 +484,20 @@ mod tests {
     use rstest::rstest;
 
     const CANARY: &str = "canary-chain-value-5c1e";
+
+    #[test]
+    fn launch_flags_args_are_the_model_then_the_effort() {
+        let flags = LaunchFlags {
+            model_flag: "--m",
+            effort_flag: "--e",
+            default_model: "dm",
+            default_effort: "de",
+        };
+        assert_eq!(
+            flags.args("ollama/qwen2.5:7b", "high"),
+            ["--m", "ollama/qwen2.5:7b", "--e", "high"].map(OsString::from)
+        );
+    }
 
     #[test]
     fn agent_kind_word_parses_claude_alone() {

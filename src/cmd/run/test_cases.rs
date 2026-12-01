@@ -563,7 +563,16 @@ fn first_snapshot(instance_dir: &Path, spawn_dir: &Path) -> InstanceSnapshot {
 }
 
 fn first_snapshot_of(instance_dir: &Path, spawn_dir: &Path, lineage: Lineage) -> InstanceSnapshot {
-    first_snapshot_with(instance_dir, spawn_dir, lineage, run::launch::compiled())
+    first_snapshot_with(
+        instance_dir,
+        spawn_dir,
+        lineage,
+        run::launch::compiled(
+            &crate::agent::adapter()
+                .launch_flags()
+                .expect("claude declares its flags"),
+        ),
+    )
 }
 
 fn first_snapshot_with(
@@ -606,7 +615,11 @@ fn first_snapshot_read(
         instance_dir,
         spawn_dir,
         Lineage::default(),
-        run::launch::compiled(),
+        run::launch::compiled(
+            &crate::agent::adapter()
+                .launch_flags()
+                .expect("claude declares its flags"),
+        ),
         window,
         window_line,
     )

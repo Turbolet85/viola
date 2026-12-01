@@ -1,0 +1,125 @@
+[
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-12-01T13:59:20Z",
+"argv": [
+"claim",
+"--dir",
+"viola-0.3.0",
+"--id",
+"v3-06",
+"--chunk",
+"2026-12-01-launch-profile-per-adapter",
+"--acceptance-file",
+".andromeda/runs/2026-12-01T13-02-57Z-phase/acceptance-v3-06.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T13-02-57Z-phase"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claim v3-06 → chunk 2026-12-01-launch-profile-per-adapter (was null; status planned kept)",
+"acceptance: A provider-prefixed tag and a local tag with a colon are accepted and … (213 chars)",
+"         → `is_model_word` accepts `ollama/qwen2.5:7b`, `openrouter/anthropic/cla… (938 chars)",
+"landed, rendered ./.andromeda/db/log/2026-12-01T13-03-30-2026-12-01-launch-profile-per-adapter.ndjson · 1 entry changed",
+"pool: unclaimed 14 [v3-02 v3-03 v3-05 v3-07 v3-08 v3-09 v3-10 v3-11 v3-12 v3-13 v3-14 v3-15 v3-16 v3-17]"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T13-03-30-2026-12-01-launch-profile-per-adapter.ndjson"
+],
+"before": {
+"id": "v3-06",
+"chunk": null,
+"status": "planned",
+"method": "unit",
+"ref": "null",
+"acceptance": "A provider-prefixed tag and a local tag with a colon are accepted and reach the session as one argument; an identifier w… (213 chars)",
+"notes_chars": 0
+},
+"after": {
+"id": "v3-06",
+"chunk": "2026-12-01-launch-profile-per-adapter",
+"status": "planned",
+"method": "unit",
+"ref": "null",
+"acceptance": "`is_model_word` accepts `ollama/qwen2.5:7b`, `openrouter/anthropic/claude-sonnet-4`, `a/b`, `m:1` and a 64-byte word hol… (938 chars)",
+"notes_chars": 0
+}
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-12-01T13:59:21Z",
+"argv": [
+"note",
+"--dir",
+"viola-0.3.0",
+"--id",
+"v3-05",
+"--text-file",
+".andromeda/runs/2026-12-01T13-02-57Z-phase/note-v3-05.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T13-02-57Z-phase",
+"--marker",
+"2026-12-01-launch-profile-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"note v3-05: +808 chars (total 808) · status planned · ref/acceptance untouched",
+"landed, rendered ./.andromeda/db/log/2026-12-01T13-03-30-2026-12-01-launch-profile-per-adapter.ndjson · 1 entry changed"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T13-03-30-2026-12-01-launch-profile-per-adapter.ndjson"
+],
+"before": {
+"id": "v3-05",
+"chunk": null,
+"status": "planned",
+"method": "integration",
+"ref": "null",
+"acceptance": "A claude start carries its model and effort as before; a generic or agy start carries only the user's own arguments; eac… (286 chars)",
+"notes_chars": 0
+},
+"after": {
+"id": "v3-05",
+"chunk": null,
+"status": "planned",
+"method": "integration",
+"ref": "null",
+"acceptance": "A claude start carries its model and effort as before; a generic or agy start carries only the user's own arguments; eac… (286 chars)",
+"notes_chars": 808
+}
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-12-01T13:59:21Z",
+"argv": [
+"audit",
+"--dir",
+"viola-0.3.0",
+"--chunk",
+"2026-12-01-launch-profile-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T13-02-57Z-phase"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claimed by 2026-12-01-launch-profile-per-adapter: 1 · ## Acceptance Criteria: line 370, 29 lines",
+"v3-06: cited in ## Acceptance Criteria (line 371)",
+"pool: unclaimed 14 [v3-02 v3-03 v3-05 v3-07 v3-08 v3-09 v3-10 v3-11 v3-12 v3-13 v3-14 v3-15 v3-16 v3-17]"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+}
+]

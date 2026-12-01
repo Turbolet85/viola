@@ -1,0 +1,126 @@
+[
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-01T14:05:09Z",
+"argv": [
+"put",
+"--root",
+".",
+"--doc",
+"scope-record",
+"--owner",
+"chk:2026-12-01-launch-profile-per-adapter",
+"--file",
+".andromeda/cache/docs/2026-12-01-launch-profile-per-adapter/scope-record.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T14-00-10Z-implement",
+"--marker",
+"2026-12-01-launch-profile-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-12-01-launch-profile-per-adapter/scope-record rev 1 · 2 new · 0 revised · 0 retired · 0 kept · tx 6363"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T13-03-30-2026-12-01-launch-profile-per-adapter.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-01T14:09:07Z",
+"argv": [
+"put",
+"--root",
+".",
+"--doc",
+"scope-record",
+"--owner",
+"chk:2026-12-01-launch-profile-per-adapter",
+"--file",
+".andromeda/cache/docs/2026-12-01-launch-profile-per-adapter/scope-record.md",
+"--expect-rev",
+"1",
+"--run-dir",
+".andromeda/runs/2026-12-01T14-00-10Z-implement",
+"--marker",
+"2026-12-01-launch-profile-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-12-01-launch-profile-per-adapter/scope-record rev 2 · 1 new · 0 revised · 0 retired · 2 kept · tx 6365"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T13-03-30-2026-12-01-launch-profile-per-adapter.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-01T14:15:59Z",
+"argv": [
+"put",
+"--root",
+".",
+"--doc",
+"report",
+"--owner",
+"chk:2026-12-01-launch-profile-per-adapter",
+"--file",
+".andromeda/cache/docs/2026-12-01-launch-profile-per-adapter/report.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T14-00-10Z-implement",
+"--marker",
+"2026-12-01-launch-profile-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-12-01-launch-profile-per-adapter/report rev 1 · 42 new · 0 revised · 0 retired · 0 kept · tx 6369"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T13-03-30-2026-12-01-launch-profile-per-adapter.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-01T14:16:09Z",
+"argv": [
+"land",
+"--root",
+".",
+"--chunk",
+"2026-12-01-launch-profile-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T14-00-10Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-12-01-launch-profile-per-adapter · 2 new · 0 changed · 0 gone · 5 kept · tx 6371"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T13-03-30-2026-12-01-launch-profile-per-adapter.ndjson"
+],
+"before": null,
+"after": null
+}
+]

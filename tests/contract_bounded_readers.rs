@@ -80,7 +80,7 @@ const BOUNDARIES: &[Boundary] = &[
     Boundary {
         boundary: "config.json default_model and default_effort",
         file: "src/run/launch.rs",
-        needle: "Ok(file) => match file.take(MAX_FRAME).read_to_end(&mut bytes) {\n            Ok(_) => parse_default(&bytes),",
+        needle: "Ok(file) => match file.take(MAX_FRAME).read_to_end(&mut bytes) {\n            Ok(_) => parse_default(&bytes, agent, flags),",
         cap: "MAX_FRAME",
         depth: DEFAULT_DEPTH,
         types: "a model word and one of the five effort levels",

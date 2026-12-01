@@ -1,0 +1,62 @@
+[[control]]
+id = 'model-class'
+entry = 4
+guard = 'the class clause of is_model_word'
+case = 'model_word_takes_the_closed_shape'
+[[control.edit]]
+path = 'crates/viola-core/src/lib.rs'
+old = '''        && bytes.first().is_some_and(u8::is_ascii_lowercase)
+        && bytes.iter().copied().all(is_model_byte)
+'''
+new = '''        && bytes.first().is_some_and(u8::is_ascii_lowercase)
+'''
+
+[[control]]
+id = 'model-first'
+entry = 4
+guard = 'the first-byte clause of is_model_word'
+case = 'model_word_takes_the_closed_shape'
+[[control.edit]]
+path = 'crates/viola-core/src/lib.rs'
+old = '''        && bytes.first().is_some_and(u8::is_ascii_lowercase)
+        && bytes.iter().copied().all(is_model_byte)
+'''
+new = '''        && bytes.iter().copied().all(is_model_byte)
+'''
+
+[[control]]
+id = 'model-len'
+entry = 4
+guard = 'the 64-byte clause of is_model_word'
+case = 'model_word_takes_the_closed_shape'
+[[control.edit]]
+path = 'crates/viola-core/src/lib.rs'
+old = '''    bytes.len() <= 64
+        && bytes.first().is_some_and(u8::is_ascii_lowercase)
+        && bytes.iter().copied().all(is_model_byte)
+'''
+new = '''    bytes.first().is_some_and(u8::is_ascii_lowercase)
+        && bytes.iter().copied().all(is_model_byte)
+'''
+
+[[control]]
+id = 'floor-keep'
+entry = 8
+guard = 'the keep-list narrowing of the floor (the floor always honours the keep list)'
+case = 'floor_without_the_keep_list_removes_every_claude_name_kept_or_not'
+[[control.edit]]
+path = 'src/agent.rs'
+old = '''    kept = if keeps { kept } else { &[] };
+'''
+new = ''
+
+[[control]]
+id = 'floor-join'
+entry = 8
+guard = 'the join of the floor into the child plan'
+case = 'child_strip_joins_the_adapter_set_and_the_floor_once_each'
+[[control.edit]]
+path = 'src/agent.rs'
+old = '''    plan = joined(inherited, plan, floor(inherited, persistent, keeps));
+'''
+new = ''

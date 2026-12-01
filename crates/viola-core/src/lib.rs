@@ -410,15 +410,18 @@ pub fn is_code_word(word: &str) -> bool {
 }
 
 /// A model word's shape: 1 to 64 bytes, a lowercase letter first, then lowercase letters, digits,
-/// `.` and `-` only, so an alias or a full model name passes and no control byte, space or path
-/// separator reaches a child's arguments.
+/// `.`, `-`, `/` and `:` only, so an alias, a full model name or a provider-qualified one
+/// (`ollama/qwen2.5:7b`) passes and no control byte or space reaches a child's arguments. The word
+/// is handed as one argument and never read as a path.
 pub fn is_model_word(word: &str) -> bool {
     let bytes = word.as_bytes();
     bytes.len() <= 64
         && bytes.first().is_some_and(u8::is_ascii_lowercase)
-        && bytes
-            .iter()
-            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || *b == b'.' || *b == b'-')
+        && bytes.iter().copied().all(is_model_byte)
+}
+
+fn is_model_byte(b: u8) -> bool {
+    b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'.' | b'-' | b'/' | b':')
 }
 
 fn is_valid_name(name: &str) -> bool {
@@ -751,20 +754,58 @@ mod tests {
     fn model_word_takes_the_closed_shape() {
         let sixty_four = "m".repeat(64);
         let sixty_five = "m".repeat(65);
+        let sixty_four_qualified = format!("o/{}:7b", "q".repeat(59));
         for (word, accepted) in [
             ("opus", true),
             ("claude-opus-5-5", true),
             ("claude-haiku-4.5", true),
             (sixty_four.as_str(), true),
+            ("ollama/qwen2.5:7b", true),
+            ("openrouter/anthropic/claude-sonnet-4", true),
+            ("a/b", true),
+            ("m:1", true),
+            (sixty_four_qualified.as_str(), true),
             ("", false),
             (sixty_five.as_str(), false),
             ("Opus", false),
-            ("9x", false),
+            ("Ollama/x", false),
+            ("a_b", false),
+            ("a@b", false),
             ("a b", false),
-            ("a/b", false),
+            ("a\tb", false),
+            ("a\u{7}b", false),
             ("a\u{7f}", false),
+            ("9x", false),
+            ("-x", false),
+            ("/x", false),
+            (":x", false),
         ] {
             assert_eq!(is_model_word(word), accepted, "{word:?}");
+        }
+    }
+
+    fn outside_the_model_class() -> impl Strategy<Value = char> {
+        any::<char>().prop_filter(
+            "inside the class",
+            |c| !matches!(c, 'a'..='z' | '0'..='9' | '.' | '-' | '/' | ':'),
+        )
+    }
+
+    proptest! {
+        #![proptest_config(config())]
+
+        #[test]
+        fn model_word_prop_takes_exactly_the_closed_class(
+            word in "[a-z][a-z0-9.:/-]{0,63}",
+            bad in outside_the_model_class(),
+            at in any::<prop::sample::Index>(),
+        ) {
+            prop_assert!(is_model_word(&word));
+            let mut chars: Vec<char> = word.chars().collect();
+            let i = at.index(chars.len() + 1);
+            chars.insert(i, bad);
+            let injected: String = chars.into_iter().collect();
+            prop_assert!(!is_model_word(&injected));
         }
     }
 

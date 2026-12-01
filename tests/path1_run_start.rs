@@ -197,6 +197,33 @@ fn path1_run_start_hands_the_default_pair(stamped_home: StampedHome) {
     assert_eq!(wrapper.stop().code(), Some(0));
 }
 
+/// A provider-qualified model word crosses whole: the child's own argv holds `--model` directly
+/// followed by the one element `ollama/qwen2.5:7b`, and the `launch` line and the snapshot record it.
+#[rstest]
+fn path1_run_start_hands_a_provider_model_word_as_one_argv_element(stamped_home: StampedHome) {
+    let word = "ollama/qwen2.5:7b";
+    let wrapper =
+        Wrapper::boot_flagged(stamped_home, "builder", None, &["--model", word], None, &[]);
+    let (_, recorded) = handed_and_recorded(&wrapper);
+    let (_, effort) = viola_agent_claude::DEFAULT_PAIR;
+    assert_eq!(
+        recorded,
+        json!({"model": word, "effort": effort, "agent": "claude"})
+    );
+    let data = snapshot_data(&wrapper.instance_dir()).expect("the snapshot");
+    assert_eq!(data["launch"]["model"], word);
+    let child = data["child_pid"].as_u64().expect("child_pid");
+    let raw = fs::read(format!("/proc/{child}/cmdline")).expect("cmdline");
+    let argv: Vec<&[u8]> = raw.split(|b| *b == 0).collect();
+    let at = argv
+        .iter()
+        .position(|a| *a == b"--model")
+        .expect("--model on the child's argv");
+    assert_eq!(argv[at + 1], word.as_bytes());
+    assert_eq!(argv.iter().filter(|a| **a == b"--model").count(), 1);
+    assert_eq!(wrapper.stop().code(), Some(0));
+}
+
 /// A given pair is handed and recorded; a given effort alone takes the default's model.
 #[rstest]
 fn path1_run_start_hands_the_given_pair(stamped_home: StampedHome) {

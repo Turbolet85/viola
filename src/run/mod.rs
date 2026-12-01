@@ -19,7 +19,7 @@ pub(crate) mod window;
 use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
 
-use viola_agent::{AgentError, Search, StripPlan};
+use viola_agent::{AgentError, LaunchFlags, Search, StripPlan};
 use viola_core::obs::ObsEvent;
 use viola_core::{SERVICE_NAME, VERSION, ViolaName, obs_event};
 use viola_pty::Exit;
@@ -125,13 +125,16 @@ pub(crate) struct ChildLaunch {
     pub(crate) args: Vec<OsString>,
 }
 
+/// `plugin_args` are the adapter's words that hand it the plugin folder; `pair` is the adapter's
+/// declared flags with the pair it names, `None` for an adapter that declares none, which is then
+/// handed no pair.
 pub(crate) fn child_launch(
     name: &ViolaName,
     instance_dir: &Path,
     pinned: &Pinned,
-    plugin_dir: &Path,
+    plugin_args: Vec<OsString>,
     inherited_path: Option<OsString>,
-    pair: &launch::Pair,
+    pair: Option<(&LaunchFlags, &launch::Pair)>,
     user_args: &[OsString],
 ) -> ChildLaunch {
     let pinned_dir = pinned.path.parent().unwrap_or(&pinned.path).to_path_buf();
@@ -148,9 +151,10 @@ pub(crate) fn child_launch(
         ("VIOLA_BIN".into(), OsString::from(&pinned.path_fwd)),
         ("PATH".into(), path),
     ];
-    let agent = crate::agent::adapter();
-    let mut args = agent.plugin_args(plugin_dir);
-    args.extend(agent.launch_args(&pair.model, &pair.effort));
+    let mut args = plugin_args;
+    if let Some((flags, pair)) = pair {
+        args.extend(flags.args(&pair.model, &pair.effort));
+    }
     args.extend_from_slice(user_args);
     ChildLaunch { env_set, args }
 }
@@ -185,6 +189,16 @@ mod tests {
         }
     }
 
+    fn plugin(dir: &Path) -> Vec<OsString> {
+        crate::agent::adapter().plugin_args(dir)
+    }
+
+    fn flags() -> LaunchFlags {
+        crate::agent::adapter()
+            .launch_flags()
+            .expect("claude declares its flags")
+    }
+
     fn pair_words() -> [OsString; 4] {
         ["--model", "haiku", "--effort", "low"].map(OsString::from)
     }
@@ -214,9 +228,9 @@ mod tests {
             &name,
             &instance_dir,
             &pinned(&exe),
-            &plugin_dir,
+            plugin(&plugin_dir),
             Some(inherited),
-            &pair(),
+            Some((&flags(), &pair())),
             &user_args,
         );
         assert_eq!(env(&launch, "VIOLA_NAME"), "builder");
@@ -253,9 +267,9 @@ mod tests {
                 &name,
                 Path::new("d"),
                 &pinned(&pin_dir.join("viola")),
-                Path::new("p"),
+                plugin(Path::new("p")),
                 inherited,
-                &pair(),
+                Some((&flags(), &pair())),
                 &[],
             );
             assert_eq!(env(&launch, "PATH"), pin_dir.as_os_str());
@@ -279,9 +293,9 @@ mod tests {
                 &name,
                 Path::new("d"),
                 &pinned(&exe),
-                Path::new("p"),
+                plugin(Path::new("p")),
                 None,
-                &pair(),
+                Some((&flags(), &pair())),
                 &user_args,
             )
             .args;
@@ -308,13 +322,16 @@ mod tests {
             &name,
             Path::new("d"),
             &pinned(&exe),
-            Path::new("p"),
+            plugin(Path::new("p")),
             None,
-            &launch::Pair {
-                model: "claude-opus-5-5".to_owned(),
-                effort: "xhigh".to_owned(),
-                agent: None,
-            },
+            Some((
+                &flags(),
+                &launch::Pair {
+                    model: "claude-opus-5-5".to_owned(),
+                    effort: "xhigh".to_owned(),
+                    agent: None,
+                },
+            )),
             &user_args,
         )
         .args;
@@ -332,6 +349,28 @@ mod tests {
                 "--fork-session",
             ]
             .map(OsString::from)
+        );
+    }
+
+    /// An adapter that declares no model or effort flags is handed the plugin words and the
+    /// caller's words alone.
+    #[test]
+    fn child_launch_with_no_declared_flags_hands_no_pair() {
+        let name = ViolaName::try_new("builder".to_owned()).expect("valid");
+        let exe = std::env::temp_dir().join("bin").join("k").join("viola");
+        let args = child_launch(
+            &name,
+            Path::new("d"),
+            &pinned(&exe),
+            plugin(Path::new("p")),
+            None,
+            None,
+            &[OsString::from("--model"), OsString::from("x")],
+        )
+        .args;
+        assert_eq!(
+            args,
+            ["--plugin-dir", "p", "--model", "x"].map(OsString::from)
         );
     }
 }

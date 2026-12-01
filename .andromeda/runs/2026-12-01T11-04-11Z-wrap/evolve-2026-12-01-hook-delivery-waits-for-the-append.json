@@ -126,5 +126,37 @@
 ],
 "before": null,
 "after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-12-01T11:46:59Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-12-01T11-04-11Z-wrap",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 6337 · 2026-12-01T08-53-32-2026-12-01-hook-delivery-waits-for-the-append.ndjson",
+"ts 2026-12-01T11:46:53Z · clock 2026-12-01T11:46:59Z · the builders' bound 2026-12-01T11:41:13Z (line 4929)",
+"ids 2026-12-01T11:46:53Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T08-53-32-2026-12-01-hook-delivery-waits-for-the-append.ndjson"
+],
+"before": null,
+"after": null
 }
 ]

@@ -12,7 +12,7 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use chrono::Utc;
 use serde_json::{Value, json};
-use viola_agent::{AgentKind, StripPlan};
+use viola_agent::{Agent, AgentKind, LaunchFlags, StripPlan};
 use viola_channel::{Call, ProtocolError};
 use viola_core::{EventKind, HumanTyping, RefusalReason, ViolaName, is_model_word};
 use viola_pty::{PtyError, Respawn, Size, SpawnSpec};
@@ -129,14 +129,25 @@ fn halves(params: &Value) -> Result<(Option<String>, Option<String>), ProtocolEr
     Ok((model, effort))
 }
 
-/// Each half given, else the recorded one; with no record, the compiled default's.
-fn pair_of(given: (Option<String>, Option<String>), recorded: Option<Pair>) -> Pair {
-    let recorded = recorded.unwrap_or_else(launch::compiled);
+/// Each half given, else the recorded one; with no record, the declared default's.
+fn pair_of(
+    given: (Option<String>, Option<String>),
+    recorded: Option<Pair>,
+    flags: &LaunchFlags,
+) -> Pair {
+    let recorded = recorded.unwrap_or_else(|| launch::compiled(flags));
     Pair {
         model: given.0.unwrap_or(recorded.model),
         effort: given.1.unwrap_or(recorded.effort),
         agent: None,
     }
+}
+
+/// The adapter of the recorded kind, an absent one as `claude`; a word outside the set keeps the
+/// default adapter, as the start that recorded it ran.
+fn adapter_of_recorded(recorded: Option<&Pair>) -> &'static dyn Agent {
+    let word = recorded.and_then(|pair| pair.agent.as_deref());
+    AgentKind::of_recorded(word).map_or_else(crate::agent::adapter, crate::agent::adapter_of)
 }
 
 /// The kind a switch keeps: the recorded one, an absent one as `claude`, a word outside the set
@@ -179,6 +190,9 @@ impl SwitchSlot {
             Ok(Recovered::Snapshot(snapshot)) => Some(*snapshot),
             _ => None,
         };
+        let recorded = snapshot.as_ref().and_then(|s| s.launch.clone());
+        let agent = adapter_of_recorded(recorded.as_ref());
+        let flags = agent.launch_flags().ok_or(ProtocolError::Internal)?;
         let id = self.send.begin_switch(|busy| {
             first_refusal(&Reads {
                 human: self.wheel.human_typing(),
@@ -196,10 +210,9 @@ impl SwitchSlot {
             Ok(id) => id,
             Err(rung) => return Ok(rung.reply()),
         };
-        let recorded = snapshot.as_ref().and_then(|s| s.launch.clone());
-        let mut pair = pair_of(given, recorded.clone());
+        let mut pair = pair_of(given, recorded.clone(), &flags);
         pair.agent = kind_of(recorded.as_ref());
-        let outcome = self.respawn(&id, &pair);
+        let outcome = self.respawn(&id, &pair, agent, &flags);
         match outcome {
             Ok((Respawn::Respawned { exit, child_pid }, appended)) => {
                 self.send.switched_to(child_pid);
@@ -240,15 +253,21 @@ impl SwitchSlot {
     /// as a `session-start` clears it) once the old child has exited and before the new one is
     /// spawned: a wrapper ended past that point leaves the new pair recorded. With it, whether
     /// that append landed.
-    fn respawn(&self, id: &str, pair: &Pair) -> Result<(Respawn, Result<(), ()>), PtyError> {
+    fn respawn(
+        &self,
+        id: &str,
+        pair: &Pair,
+        agent: &dyn Agent,
+        flags: &LaunchFlags,
+    ) -> Result<(Respawn, Result<(), ()>), PtyError> {
         let launched = crate::run::child_launch(
             &self.name,
             &self.instance_dir,
             &self.child.pinned,
-            &self.child.plugin_dir,
+            agent.plugin_args(&self.child.plugin_dir),
             self.child.path.clone(),
-            pair,
-            &crate::agent::adapter().resume_args(id, false),
+            Some((flags, pair)),
+            &agent.resume_args(id, false),
         );
         let spec = SpawnSpec {
             program: self.child.program.clone(),
@@ -418,7 +437,10 @@ mod tests {
         #[case] want: Pair,
     ) {
         let given = (given.0.map(str::to_owned), given.1.map(str::to_owned));
-        assert_eq!(pair_of(given, recorded), want);
+        let flags = crate::agent::adapter()
+            .launch_flags()
+            .expect("claude declares its flags");
+        assert_eq!(pair_of(given, recorded, &flags), want);
     }
 
     #[rstest]

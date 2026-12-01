@@ -161,3 +161,4 @@
 2026-12-01-hook-and-readiness-seam · complete · hook events, dialog answers, send gating and confirmation and the live-session listing through the adapter contract · → chk:2026-12-01-hook-and-readiness-seam
 2026-12-01-agent-selection-and-kind · complete · `--agent claude|generic|agy` on run, open and hook, `claude` the default; the kind in the snapshot and the events log, older state read `claude` · → chk:2026-12-01-agent-selection-and-kind
 2026-12-01-hook-delivery-waits-for-the-append · complete · viola hook waits for the wrapper's append of hook.event inside its deadline; a fail-open detail past it · → chk:2026-12-01-hook-delivery-waits-for-the-append
+2026-12-01-launch-profile-per-adapter · pending · launch profile per adapter — declared model/effort defaults, the adapter's env strip over the CLAUDE* floor, the model grammar grown by / and : · → chk:2026-12-01-launch-profile-per-adapter

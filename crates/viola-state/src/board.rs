@@ -1373,7 +1373,7 @@ mod tests {
         for (label, model, effort, shown) in [
             ("bad-model", "Opus 5", "low", (None, Some("low"))),
             ("bad-effort", "haiku", "Not A Word", (Some("haiku"), None)),
-            ("both-bad", "a/b", "", (None, None)),
+            ("both-bad", "A/b", "", (None, None)),
             ("good", "haiku", "max", (Some("haiku"), Some("max"))),
         ] {
             let tmp = tempfile::tempdir().expect("tempdir");

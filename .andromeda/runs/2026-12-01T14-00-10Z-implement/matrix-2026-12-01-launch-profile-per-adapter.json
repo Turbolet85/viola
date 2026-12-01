@@ -1,0 +1,49 @@
+[
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-12-01T14:13:41Z",
+"argv": [
+"implement",
+"--dir",
+"viola-0.3.0",
+"--chunk",
+"2026-12-01-launch-profile-per-adapter",
+"--id",
+"v3-06",
+"--ref-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-12-01T14-00-10Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"implement v3-06 · status planned → implemented · ref crates/viola-core/src/lib.rs::tests::model_word_takes_the_closed_shape + crates/… (383 chars)",
+"landed, rendered ./.andromeda/db/log/2026-12-01T13-03-30-2026-12-01-launch-profile-per-adapter.ndjson · 1 entry changed"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T13-03-30-2026-12-01-launch-profile-per-adapter.ndjson"
+],
+"before": {
+"id": "v3-06",
+"chunk": "2026-12-01-launch-profile-per-adapter",
+"status": "planned",
+"method": "unit",
+"ref": "null",
+"acceptance": "`is_model_word` accepts `ollama/qwen2.5:7b`, `openrouter/anthropic/claude-sonnet-4`, `a/b`, `m:1` and a 64-byte word hol… (938 chars)",
+"notes_chars": 0
+},
+"after": {
+"id": "v3-06",
+"chunk": "2026-12-01-launch-profile-per-adapter",
+"status": "implemented",
+"method": "unit",
+"ref": "crates/viola-core/src/lib.rs::tests::model_word_takes_the_closed_shape + crates/viola-core/src/lib.rs::tests::model_word… (383 chars)",
+"acceptance": "`is_model_word` accepts `ollama/qwen2.5:7b`, `openrouter/anthropic/claude-sonnet-4`, `a/b`, `m:1` and a 64-byte word hol… (938 chars)",
+"notes_chars": 0
+}
+}
+]

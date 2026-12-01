@@ -9,7 +9,7 @@ use anyhow::Context as _;
 use chrono::Utc;
 use serde_json::{Value, json};
 use tracing::instrument;
-use viola_agent::{AgentKind, StripPlan};
+use viola_agent::{Agent, AgentKind, StripPlan};
 use viola_channel::{Call, ChannelError, Dispatch, ProtocolError, Server, Serving};
 use viola_core::obs::ObsProcess;
 use viola_core::{EventKind, SystemClock, TurnEndCause, ViolaName, WheelCause};
@@ -93,7 +93,7 @@ pub(super) fn parse_model(word: &str) -> Result<String, String> {
     if viola_core::is_model_word(word) {
         Ok(word.to_owned())
     } else {
-        Err("a model is [a-z0-9.-], 1-64 characters, starting with a letter".to_owned())
+        Err("a model is [a-z0-9.:/-], 1-64 characters, starting with a letter".to_owned())
     }
 }
 
@@ -128,7 +128,8 @@ fn checked(args: RunArgs) -> Result<RunArgs, clap::Error> {
             "the argument '--place <N>' needs '--origin <WORD>'\n",
         ));
     }
-    if run::launch::names_pair(&args.program) {
+    let flags = crate::agent::adapter_of(args.agent).launch_flags();
+    if run::launch::names_pair(&args.program, flags.as_ref()) {
         return Err(pair_after_dashes());
     }
     Ok(args)
@@ -452,6 +453,11 @@ pub(super) fn start(
         Ok(program) => program,
         Err(_) => return Ok(refused_with(launch.json, "internal-error", || {})),
     };
+    // No kind of the closed set declares no flags: its start is «Generic worker start»'s.
+    let agent = crate::agent::adapter_of(launch.agent);
+    let Some(flags) = agent.launch_flags() else {
+        return Ok(refused_with(launch.json, "internal-error", || {}));
+    };
 
     // The log's open created the home, so this is its one canonical spelling: the endpoint, the
     // child's `VIOLA_DIR` and every path below are built over it.
@@ -461,14 +467,15 @@ pub(super) fn start(
     if let Some(refusal) = collision_check(name, &instance_dir, recovered.as_ref(), launch.json) {
         return Ok(refusal);
     }
-    let Some((pinned, plugin_dir)) = pin_and_plugin(&home, exe)? else {
+    let Some((pinned, plugin_dir)) = pin_and_plugin(&home, exe, agent)? else {
         return Ok(refused_with(
             launch.json,
             "pinned-hash-mismatch",
             refuse_tampered_pin,
         ));
     };
-    let strip = crate::agent::adapter().strip(&mut std::env::vars_os().map(|(k, _)| k), persistent);
+    let inherited: Vec<OsString> = std::env::vars_os().map(|(k, _)| k).collect();
+    let strip = crate::agent::child_strip(launch.agent, &inherited, persistent);
     let gate = version_gate(&home, &program, &cwd, &strip);
     let (endpoint, server) = match bind_endpoint(name, &home)? {
         Bound::Serving(endpoint, server) => (endpoint, server),
@@ -521,7 +528,7 @@ pub(super) fn start(
     for rejection in rejections {
         obs::log_config_rejection(rejection);
     }
-    let (default, rejections) = run::launch::read_default(&home);
+    let (default, rejections) = run::launch::read_default(&home, agent, &flags);
     for rejection in rejections {
         obs::log_config_rejection(rejection);
     }
@@ -607,9 +614,9 @@ pub(super) fn start(
         name,
         &instance_dir,
         &pinned,
-        &plugin_dir,
+        agent.plugin_args(&plugin_dir),
         std::env::var_os("PATH"),
-        &pair,
+        Some((&flags, &pair)),
         &launch.args,
     );
     let spawned = spawn_child(
@@ -689,7 +696,11 @@ pub(super) fn collision_check(
 /// The pinned copy of this exe's bytes, then `plugin/<key>/` rewritten whole; `None` when the
 /// pinned copy failed its re-hash.
 #[instrument(skip_all, name = "run.pin_copy", fields(outcome = tracing::field::Empty))]
-fn pin_and_plugin(home: &Path, exe: &[u8]) -> anyhow::Result<Option<(Pinned, PathBuf)>> {
+fn pin_and_plugin(
+    home: &Path,
+    exe: &[u8],
+    agent: &dyn Agent,
+) -> anyhow::Result<Option<(Pinned, PathBuf)>> {
     let pinned = match pin_bytes(home, exe) {
         Ok(pinned) => pinned,
         Err(PinError::HashMismatch) => {
@@ -700,7 +711,7 @@ fn pin_and_plugin(home: &Path, exe: &[u8]) -> anyhow::Result<Option<(Pinned, Pat
     };
     tracing::Span::current().record("outcome", "ok");
     let plugin_dir = home.join("plugin").join(&pinned.key);
-    for (rel, content) in crate::agent::adapter().plugin_files(&pinned.path_fwd) {
+    for (rel, content) in agent.plugin_files(&pinned.path_fwd) {
         let path = plugin_dir.join(rel);
         create_private_dir(path.parent().unwrap_or(&plugin_dir))?;
         replace_private_shared(&path, content.as_bytes(), FILE_MODE)?;

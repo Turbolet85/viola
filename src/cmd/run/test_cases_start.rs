@@ -145,7 +145,11 @@ fn start_state_writes_the_window_line_after_the_launch_line() {
         &instance_dir,
         tmp.path(),
         Lineage::default(),
-        run::launch::compiled(),
+        run::launch::compiled(
+            &crate::agent::adapter()
+                .launch_flags()
+                .expect("claude declares its flags"),
+        ),
         Some(window.clone()),
     );
     assert_eq!(snapshot.window, Some(window));

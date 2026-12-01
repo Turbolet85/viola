@@ -868,7 +868,7 @@ fn pair_start_under(config: &str) -> PairStart {
 #[case::good(r#""default_model":"haiku","default_effort":"low""#, (Some("haiku"), Some("low")), 0)]
 #[case::a_bad_model(r#""default_model":"Opus Max""#, (None, None), 1)]
 #[case::a_bad_effort(r#""default_model":"haiku","default_effort":"off""#, (Some("haiku"), None), 1)]
-#[case::both_bad(r#""default_model":"a/b","default_effort":7"#, (None, None), 2)]
+#[case::both_bad(r#""default_model":"A/b","default_effort":7"#, (None, None), 2)]
 fn setting_the_default_pair_does_not_disable_a_control(
     #[case] config: &str,
     #[case] pair: (Option<&str>, Option<&str>),
