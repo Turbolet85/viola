@@ -14,7 +14,9 @@ use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
 
 pub use adapter::Claude;
-pub use viola_agent::{AgentError, Search, StripPlan};
+pub use viola_agent::{
+    AgentError, GateStep, Normalised, PostCondition, Readiness, Search, StripPlan,
+};
 
 /// Parent-session identity; always stripped, whatever the persistent environment says
 /// (security-plan §Secret Management → Storage). Eleven names were measured on a wrapped host;

@@ -8,12 +8,12 @@ use std::ffi::{OsStr, OsString};
 use std::path::Path;
 use std::time::{Duration, Instant};
 
-use viola_agent_claude::agents::{self, AgentsFailure, AgentsList};
-use viola_agent_claude::{PROGRAM, StripPlan};
+use viola_agent::{LiveFailure, LiveList, StripPlan};
 use viola_core::obs::ObsEvent;
 use viola_core::{MAX_FRAME, obs_event};
 
 use super::version_gate::run_capped;
+use crate::agent::adapter;
 
 /// The agents read's own kill bound. Its value is the version probe's, kept: it was not measured
 /// against the real CLI's agents read.
@@ -32,7 +32,7 @@ pub(crate) enum ReadFailure {
 /// stop ended it.
 #[derive(Debug)]
 pub(crate) struct AgentsRead {
-    pub(crate) list: Result<AgentsList, ReadFailure>,
+    pub(crate) list: Result<LiveList, ReadFailure>,
     pub(crate) stdout: Vec<u8>,
     pub(crate) stopped: bool,
 }
@@ -48,7 +48,7 @@ pub(crate) fn read_logged(
 ) -> AgentsRead {
     let started = Instant::now();
     obs_event!(INFO, ObsEvent::ProcessStart, subject = "agents-probe");
-    let args = agents::ARGS.map(OsString::from);
+    let args: Vec<OsString> = adapter().live_args().iter().map(OsString::from).collect();
     let ran = run_capped(
         program,
         &args,
@@ -79,7 +79,7 @@ pub(crate) fn read_logged(
             ..unread(ran.stopped)
         };
     }
-    let list = agents::parse(&ran.stdout).map_err(|failure| {
+    let list = adapter().parse_live(&ran.stdout).map_err(|failure| {
         obs_event!(
             WARN,
             ObsEvent::ParseRejected,
@@ -88,8 +88,8 @@ pub(crate) fn read_logged(
             count = 1u64,
         );
         match failure {
-            AgentsFailure::Oversize => ReadFailure::Oversize,
-            AgentsFailure::Malformed => ReadFailure::Malformed,
+            LiveFailure::Oversize => ReadFailure::Oversize,
+            LiveFailure::Malformed => ReadFailure::Malformed,
         }
     });
     AgentsRead {
@@ -110,12 +110,12 @@ fn unread(stopped: bool) -> AgentsRead {
 /// The read `list` and `revive` make: `claude` looked up on this process's `PATH` from `cwd`, the
 /// strip planned against the home's pass list. A program not found or refused is a failed read
 /// with no spawn and no line.
-pub(crate) fn read_here(home: &Path, cwd: &Path) -> Result<AgentsList, ReadFailure> {
-    let Ok(program) = super::resolve_program(OsStr::new(PROGRAM), cwd) else {
+pub(crate) fn read_here(home: &Path, cwd: &Path) -> Result<LiveList, ReadFailure> {
+    let Ok(program) = super::resolve_program(OsStr::new(adapter().program()), cwd) else {
         return Err(ReadFailure::Unreadable);
     };
     let (persistent, _) = super::persistent_names(home);
-    let strip = viola_agent_claude::plan_strip(std::env::vars_os().map(|(k, _)| k), &persistent);
+    let strip = adapter().strip(&mut std::env::vars_os().map(|(k, _)| k), &persistent);
     read_logged(&program, cwd, &strip, super::version_gate::never_stopped).list
 }
 

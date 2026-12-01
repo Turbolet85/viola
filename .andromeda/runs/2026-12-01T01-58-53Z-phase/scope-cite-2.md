@@ -1,0 +1,2 @@
+old: it the operator's fork; none makes it technical (directive item 3)
+new: it the operator's fork; none makes it technical (directive item 3) [decided at P4: no row promises the order, yet NEITHER arm is taken in this chunk — the overseer ruled the choice between loosening a test and changing the wire the operator's fork OF-4, this chunk a pure move with `deliver` keeping `notify` and the test untouched (inputs#I2)]

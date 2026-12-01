@@ -21,9 +21,7 @@ use std::time::{Duration, Instant};
 use chrono::Utc;
 use serde_json::{Value, json};
 use tracing::instrument;
-use viola_agent_claude::hook::typed_text;
-use viola_agent_claude::ledger::{PostCondition, local_command_of};
-use viola_agent_claude::screen::{COMPACT_CONFIRM_WINDOW, CONFIRM_WINDOW_FALLBACK, Readiness};
+use viola_agent::{PostCondition, Readiness, typed_text};
 use viola_channel::{Call, ProtocolError};
 use viola_core::obs::ObsEvent;
 use viola_core::{
@@ -33,6 +31,7 @@ use viola_pty::PtyError;
 use viola_state::StateError;
 use viola_state::events::{EventLine, Source, append_event, append_event_at, end_offset};
 
+use crate::agent::adapter;
 use crate::run::gate::Gate;
 use crate::run::links::LinkSet;
 use crate::run::snapshot::Snapshots;

@@ -5,6 +5,9 @@
 
 use std::time::{Duration, Instant};
 
+use viola_agent::ScreenModel;
+pub use viola_agent::{GateStep, Readiness};
+
 /// How long the screen must show no new byte before the signatures are read. A compiled value that
 /// the stamped `quiet-period` row validates per CLI version; `run` reads no number from the stamps.
 pub const QUIET_PERIOD: Duration = Duration::from_millis(300);
@@ -291,27 +294,6 @@ pub struct RowFacts {
     pub last_col: Option<usize>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Readiness {
-    Ready,
-    InputNotReady,
-}
-
-impl Readiness {
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::Ready => "ready",
-            Self::InputNotReady => "input-not-ready",
-        }
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum GateStep {
-    Wait,
-    Done(Readiness),
-}
-
 /// The screen as fed so far. Once poisoned (a vt100 panic) it drops every byte unread until the
 /// next resize builds a fresh parser.
 pub struct Screen {
@@ -398,6 +380,52 @@ impl Screen {
         } else {
             GateStep::Done(Readiness::InputNotReady)
         }
+    }
+}
+
+/// A [`Screen`] with its signatures bound at construction: [`SIGNATURES`] on a verified CLI
+/// version, none on an unverified one (the partial gate). The contract's screen model.
+pub struct BoundScreen {
+    screen: Screen,
+    sigs: Option<&'static Signatures>,
+}
+
+impl BoundScreen {
+    pub fn new(rows: u16, cols: u16, now: Instant, verified: bool) -> Self {
+        Self {
+            screen: Screen::new(rows, cols, now),
+            sigs: verified.then_some(&SIGNATURES),
+        }
+    }
+}
+
+impl ScreenModel for BoundScreen {
+    fn feed(&mut self, bytes: &[u8], now: Instant) {
+        self.screen.feed(bytes, now);
+    }
+
+    fn resize(&mut self, rows: u16, cols: u16, now: Instant) {
+        self.screen.resize(rows, cols, now);
+    }
+
+    fn poison(&mut self) {
+        self.screen.poison();
+    }
+
+    fn is_poisoned(&self) -> bool {
+        self.screen.is_poisoned()
+    }
+
+    fn size(&self) -> (u16, u16) {
+        self.screen.size()
+    }
+
+    fn rows(&self) -> Option<Vec<String>> {
+        self.screen.rows()
+    }
+
+    fn verdict(&self, waiting_since: Instant, now: Instant) -> GateStep {
+        self.screen.verdict(self.sigs, waiting_since, now)
     }
 }
 

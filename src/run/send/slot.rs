@@ -88,7 +88,7 @@ impl Flight {
         match self.send.as_mut() {
             Some(f)
                 if matches!((f.confirms, &f.state), (Confirms::Prompt, Match::Waiting))
-                    && viola_agent_claude::hook::is_submitted_form(&f.text, text) =>
+                    && adapter().is_submitted_form(&f.text, text) =>
             {
                 f.state = Match::Claimed;
                 true
@@ -281,13 +281,14 @@ impl SendSlot {
         }
     }
 
-    /// The in-flight send's window: [`COMPACT_CONFIRM_WINDOW`] for a send that waits for its
-    /// compacted session, [`CONFIRM_WINDOW_FALLBACK`] for every other, an echo send's included.
+    /// The in-flight send's window, the agent's for what it waits for: its post-condition, or a
+    /// prompt's (an echo send's included).
     fn window(&self) -> Duration {
-        match self.flight().send.as_ref().map(|f| f.confirms) {
-            Some(Confirms::Post(PostCondition::CompactedSession)) => COMPACT_CONFIRM_WINDOW,
-            _ => CONFIRM_WINDOW_FALLBACK,
-        }
+        let post = match self.flight().send.as_ref().map(|f| f.confirms) {
+            Some(Confirms::Post(post)) => Some(post),
+            _ => None,
+        };
+        adapter().confirm_window(post)
     }
 }
 
@@ -457,7 +458,7 @@ mod tests {
         let tmp = tempfile::tempdir().expect("tempdir");
         let opened = Instant::now();
         let slot = SendSlot::new(
-            FixedClock(opened + CONFIRM_WINDOW_FALLBACK),
+            FixedClock(opened + Duration::from_secs(10)),
             false,
             Arc::default(),
         );

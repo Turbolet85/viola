@@ -52,7 +52,7 @@ const BOUNDARIES: &[Boundary] = &[
     },
     Boundary {
         boundary: "hook --capture stdin",
-        file: "src/cmd/hook.rs",
+        file: "src/cmd/hook/capture.rs",
         needle: "stdin.take(MAX_FRAME + 1).read_to_end(&mut bytes).ok()?;\n    file_from(event, dir, bytes, free_k(dir)?)",
         cap: "MAX_FRAME + 1",
         depth: NO_PARSE,
@@ -61,7 +61,7 @@ const BOUNDARIES: &[Boundary] = &[
     },
     Boundary {
         boundary: "hook --capture --answers file",
-        file: "src/cmd/hook.rs",
+        file: "src/cmd/hook/capture.rs",
         needle: "file.take(ANSWER_CAP).read_to_string(&mut id)",
         cap: "ANSWER_CAP",
         depth: NO_PARSE,

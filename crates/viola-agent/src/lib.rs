@@ -3,19 +3,32 @@
 //! the environment strip plan, the program search, the agent error and viola's own typing rule.
 //! Pure: no I/O.
 
+mod hook;
+mod live;
+mod screen;
+mod send;
+
 use std::borrow::Cow;
 use std::collections::BTreeMap;
 use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
 
 use serde_json::{Map, Value, json};
 use veil::Redact;
 use viola_core::EventKind;
 
-/// The decisions a start makes about its agent: which program it runs, how that program is
-/// found, which inherited names leave the child's environment, what the child is handed to load
-/// viola's hooks, which model and effort it starts on, and how a session is resumed. One adapter
-/// per agent answers them; the caller holds it as `&'static dyn Agent`.
+pub use hook::{Dialog, DialogTool, Hook, HookTier, Normalised};
+pub use live::{LiveFailure, LiveList, LiveSession, LiveStatus};
+pub use screen::{GateStep, Readiness, ScreenModel};
+pub use send::PostCondition;
+
+/// The decisions viola makes about the agent a session runs: at the start, which program it runs,
+/// how that program is found, which inherited names leave the child's environment, what the child
+/// is handed to load viola's hooks, which model and effort it starts on, and how a session is
+/// resumed; in the session, what its hooks mean, how a dialog is answered, when its input is ready,
+/// what confirms a send, and which sessions it lists live. One adapter per agent answers them; the
+/// caller holds it as `&'static dyn Agent`.
 pub trait Agent: Send + Sync {
     /// The program a start runs when the caller names none.
     fn program(&self) -> &'static str;
@@ -65,6 +78,59 @@ pub trait Agent: Send + Sync {
 
     /// Whether `id` has the agent's session-id shape; nothing else reaches the child's arguments.
     fn is_session_id(&self, id: &str) -> bool;
+
+    /// The hook a `viola hook <word>` names; `None` for a word the agent registers no hook for.
+    fn hook(&self, word: &str) -> Option<Hook>;
+
+    /// A spine, activity or session-end hook's payload as its normalised event. A payload that is
+    /// not one JSON object is `Malformed`; a dialog-tier hook is `NotAnEvent`.
+    fn normalise(&self, hook: Hook, bytes: &[u8]) -> Result<Normalised, AgentError>;
+
+    /// A dialog-tier hook's payload as its dialog. `Ok(None)` is a tool gate for a tool that raises
+    /// no dialog; a spine hook is `NotAnEvent`.
+    fn classify_dialog(&self, hook: Hook, bytes: &[u8]) -> Result<Option<Dialog>, AgentError>;
+
+    /// The decision body the agent reads for `response` to the dialog `hook` raised over `input`;
+    /// `None` where the answer maps to no decision.
+    fn decision_body(&self, hook: Hook, input: &Value, response: &Response) -> Option<String>;
+
+    /// The tool named `name` when its call raises a dialog.
+    fn dialog_tool(&self, name: &str) -> Option<DialogTool>;
+
+    /// Whether `path` is a transcript path the agent declared for `session_id`.
+    fn transcript_path_ok(&self, path: &str, session_id: &str) -> bool;
+
+    /// A fresh screen model of `rows` by `cols` fed at `now`. `verified` binds the agent's compiled
+    /// signatures (the full gate); without them the gate is partial.
+    fn screen(
+        &self,
+        rows: u16,
+        cols: u16,
+        now: Instant,
+        verified: bool,
+    ) -> Box<dyn ScreenModel + Send>;
+
+    /// How long a send's bracketed paste may take before it is cut.
+    fn paste_bound(&self) -> Duration;
+
+    /// Whether `typed` is a local command by name: `None` when it is not, else the post-condition
+    /// that confirms it, or none.
+    fn local_command(&self, typed: &str) -> Option<Option<PostCondition>>;
+
+    /// The delivery-confirmation window of a send that waits for `post`, or for its prompt.
+    fn confirm_window(&self, post: Option<PostCondition>) -> Duration;
+
+    /// Whether `submitted`, a submitted prompt's text, is the agent's submission of `typed`.
+    fn is_submitted_form(&self, typed: &str, submitted: &str) -> bool;
+
+    /// How many echo tags stand wholly in `bytes`, a stretch of the session transcript.
+    fn count_echoes(&self, bytes: &[u8]) -> u64;
+
+    /// The arguments that make the agent list its live sessions.
+    fn live_args(&self) -> &'static [&'static str];
+
+    /// The live-session list from the agent's output.
+    fn parse_live(&self, bytes: &[u8]) -> Result<LiveList, LiveFailure>;
 }
 
 #[derive(Debug, Default, Clone, PartialEq, Eq)]

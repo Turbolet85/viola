@@ -1,5 +1,5 @@
 //! The one transcript read `send` makes (obs-plan · decision/transcripts-not-a-contract, its one
-//! exception): a local command's own [`ECHO_TAG`] counted in the session transcript the CLI
+//! exception): a local command's own echo tag counted, by the agent, in the session transcript the CLI
 //! declared, from the send's pre-paste end, bounded at `MAX_FRAME`. Only the count leaves: no
 //! byte of the file is kept, logged or returned, and a failed read confirms nothing.
 
@@ -8,10 +8,11 @@ use std::io::Read;
 use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 use std::path::Path;
 
-use viola_agent_claude::ledger::ECHO_TAG;
 use viola_core::MAX_FRAME;
 
-/// How much of the file one read takes at a time.
+use crate::agent::adapter;
+
+/// The read buffer's first capacity.
 const CHUNK: usize = 64 * 1024;
 
 /// The file opened read-only without following a symbolic link at `path`, only when it is a
@@ -33,37 +34,22 @@ pub(crate) fn end_of(path: &Path) -> Option<u64> {
     open(path)?.metadata().ok().map(|meta| meta.len())
 }
 
-/// How many [`ECHO_TAG`]s stand wholly past `offset`, reading at most `MAX_FRAME` bytes from it.
+/// How many echo tags stand wholly past `offset`, reading at most `MAX_FRAME` bytes from it.
 pub(crate) fn tags_since(path: &Path, offset: u64) -> Option<usize> {
     let file = open(path)?;
     let mut reader = std::io::BufReader::new(file);
     std::io::Seek::seek(&mut reader, std::io::SeekFrom::Start(offset)).ok()?;
-    let mut reader = reader.take(MAX_FRAME);
-    let tag = ECHO_TAG.as_bytes();
-    let mut window: Vec<u8> = Vec::with_capacity(CHUNK + tag.len());
-    let mut chunk = vec![0; CHUNK];
-    let mut count = 0;
-    loop {
-        let read = reader.read(&mut chunk).ok()?;
-        if read == 0 {
-            return Some(count);
-        }
-        window.extend_from_slice(&chunk[..read]);
-        let mut at = 0;
-        while let Some(found) = window[at..].windows(tag.len()).position(|w| w == tag) {
-            count += 1;
-            at += found + tag.len();
-        }
-        // Keep only a tail too short to hold a whole tag, so a tag split across two reads counts
-        // once.
-        let keep = window.len().saturating_sub(at).min(tag.len() - 1);
-        window.drain(..window.len() - keep);
-    }
+    let mut bytes = Vec::with_capacity(CHUNK);
+    reader.take(MAX_FRAME).read_to_end(&mut bytes).ok()?;
+    usize::try_from(adapter().count_echoes(&bytes)).ok()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The transcript tag a local command's own output is written under.
+    const ECHO_TAG: &str = "<local-command-stdout>";
 
     fn written(bytes: &[u8]) -> (tempfile::TempDir, std::path::PathBuf) {
         let tmp = tempfile::tempdir().expect("tempdir");

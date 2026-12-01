@@ -126,5 +126,37 @@
 ],
 "before": null,
 "after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-12-01T01:32:13Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"2",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-12-01T00-47-09Z-wrap",
+"--marker",
+"2026-11-30-agent-adapter-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2 record(s) in the store · tx 6110 · 2026-11-30T23-14-30-2026-11-30-agent-adapter-seam.ndjson",
+"ts 2026-12-01T01:32:02Z · clock 2026-12-01T01:32:12Z · the builders' bound 2026-12-01T01:24:00Z (line 4840)",
+"ids 2026-12-01T01:32:02Z-a … 2026-12-01T01:32:02Z-b (2)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-11-30T23-14-30-2026-11-30-agent-adapter-seam.ndjson"
+],
+"before": null,
+"after": null
 }
 ]

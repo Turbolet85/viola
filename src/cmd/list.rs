@@ -12,7 +12,7 @@ use std::time::SystemTime;
 
 use serde_json::{Value, json};
 use tracing::instrument;
-use viola_agent_claude::agents::{AgentStatus, AgentsList};
+use viola_agent::{LiveList, LiveStatus};
 use viola_core::UnreachableCause;
 use viola_state::board::{self, Board, Observation, Scan, ScanRefused, SessionStatus};
 
@@ -106,16 +106,16 @@ fn read(home: &Path, scan: &Scan, json: bool) -> Board {
 }
 
 /// Each listed session as the board reads it: the name is the session id, never the CLI's title.
-pub(crate) fn observations(list: AgentsList) -> Vec<Observation> {
+pub(crate) fn observations(list: LiveList) -> Vec<Observation> {
     list.rows
         .into_iter()
         .map(|row| Observation {
             pid: row.pid,
             session_id: row.session_id,
             status: match row.status {
-                AgentStatus::Idle => SessionStatus::Idle,
-                AgentStatus::Busy => SessionStatus::Busy,
-                AgentStatus::Unknown => SessionStatus::Unknown,
+                LiveStatus::Idle => SessionStatus::Idle,
+                LiveStatus::Busy => SessionStatus::Busy,
+                LiveStatus::Unknown => SessionStatus::Unknown,
             },
         })
         .collect()
@@ -133,8 +133,8 @@ fn document(board: &Board) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::agent::adapter;
     use clap::Parser as _;
-    use viola_agent_claude::agents;
     use viola_state::board::{BoardLink, Item, JoinKeys, RowLiveness, SkippedTotal};
     use viola_state::snapshot::Wheel;
 
@@ -222,7 +222,7 @@ mod tests {
     /// `cwd` and its `kind` reach no observation.
     #[test]
     fn list_observations_take_the_session_id_pid_and_status() {
-        let list = agents::parse(
+        let list = adapter().parse_live(
             br#"[{"pid":7,"sessionId":"s-1","status":"idle","name":"a title","cwd":"/w"},{"sessionId":"s-2","status":"busy"},{"pid":9,"sessionId":"s-3","status":"later"}]"#,
         )
         .expect("a list");

@@ -9,10 +9,13 @@ use std::path::{Path, PathBuf};
 
 /// Every file outside `crates/viola-agent-claude/` and `crates/viola-e2e/` that names the Claude
 /// adapter crate. An entry ending in `/` names every file under that directory.
-const CLAUDE_ADAPTER_NAMERS: [&str; 21] = [
-    // The Claude host half: the one adapter handle, verify, the version gate, the trust record,
-    // the marketplace, the fake agent and the tracing target.
+const CLAUDE_ADAPTER_NAMERS: [&str; 11] = [
+    // The Claude host half: the one adapter handle, verify and the hook's probe capture arms, the
+    // version gate, the trust record, the marketplace, the fake agent and the tracing target. The
+    // session paths — hook parsing, readiness, send confirmation and the live-session listing —
+    // reach the agent through the contract.
     "src/agent.rs",
+    "src/cmd/hook/capture.rs",
     "src/cmd/verify.rs",
     "src/cmd/verify/",
     "src/run/version_gate.rs",
@@ -22,19 +25,6 @@ const CLAUDE_ADAPTER_NAMERS: [&str; 21] = [
     "src/bin/viola-fake-agent.rs",
     "src/bin/viola-fake-agent/",
     "src/obs.rs",
-    // Owed by the seam's second part: hook parsing, readiness, send confirmation and the
-    // live-session listing.
-    "src/cmd/hook.rs",
-    "src/run/dialog.rs",
-    "src/run/gate.rs",
-    "src/run/send.rs",
-    "src/run/send/slot.rs",
-    "src/run/send/classify.rs",
-    "src/run/send/echo.rs",
-    "src/run/send/test_support.rs",
-    "src/cmd/run.rs",
-    "src/cmd/list.rs",
-    "src/run/agents.rs",
 ];
 
 const EXCLUDED_CRATES: [&str; 2] = ["crates/viola-agent-claude", "crates/viola-e2e"];

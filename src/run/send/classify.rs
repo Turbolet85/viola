@@ -22,12 +22,12 @@ pub(super) enum Confirms {
     Nothing,
 }
 
-/// The compiled list read by command name (`local_command_of`): exactly a name, or a name, one
+/// The compiled list read by command name (`local_command`): exactly a name, or a name, one
 /// space and its arguments; no trim, no case folding, never a leading slash.
 pub(super) fn classify(text: &str, cli_verified: bool) -> Confirms {
-    match local_command_of(text) {
+    match adapter().local_command(text) {
         None => Confirms::Prompt,
-        Some((_, Some(post))) if cli_verified => Confirms::Post(*post),
+        Some(Some(post)) if cli_verified => Confirms::Post(post),
         Some(_) => Confirms::Nothing,
     }
 }
@@ -531,7 +531,11 @@ mod tests {
         );
     }
 
-    use viola_agent_claude::ledger::{ECHO_TAG, PROBE_CONTEXT_COMMAND, PROBE_ECHO_COMMAND};
+    /// The transcript tag a local command's own output is written under.
+    const ECHO_TAG: &str = "<local-command-stdout>";
+    /// A `/mcp` call naming a server no config holds: one echo tag, nothing changed.
+    const PROBE_ECHO_COMMAND: &str = "/mcp disable viola-probe-absent";
+    const PROBE_CONTEXT_COMMAND: &str = "/context";
 
     /// One transcript line holding the echo tag.
     fn tag_line() -> String {

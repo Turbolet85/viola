@@ -1,0 +1,67 @@
+[
+{
+"tool": "cites",
+"v": "1.17",
+"sha8": "39afbf07",
+"ts": "2026-12-01T03:05:19Z",
+"argv": [
+"added",
+"--out",
+".andromeda/runs/2026-12-01T02-51-50Z-implement/new-text.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T02-51-50Z-implement",
+"--marker",
+"2026-12-01-hook-and-readiness-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"base: fd5feb05 — no pre-CI commit",
+"crates/viola-agent-claude/src/adapter.rs — added 195 line(s) in 4 range(s)",
+"crates/viola-agent-claude/src/dialog.rs — added 22 line(s) in 2 range(s)",
+"crates/viola-agent-claude/src/hook.rs — added 1 line(s) in 1 range(s)",
+"crates/viola-agent-claude/src/ledger.rs — added 1 line(s) in 1 range(s)",
+"crates/viola-agent-claude/src/lib.rs — added 3 line(s) in 1 range(s)",
+"crates/viola-agent-claude/src/screen.rs — added 49 line(s) in 2 range(s)",
+"crates/viola-agent/src/hook.rs — new file · 92 line(s)",
+"crates/viola-agent/src/lib.rs — added 70 line(s) in 4 range(s)",
+"crates/viola-agent/src/live.rs — new file · 55 line(s)",
+"crates/viola-agent/src/screen.rs — new file · 45 line(s)",
+"crates/viola-agent/src/send.rs — new file · 12 line(s)",
+"src/cmd/hook.rs — added 48 line(s) in 39 range(s)",
+"src/cmd/hook/capture.rs — new file · 579 line(s)",
+"src/cmd/list.rs — added 7 line(s) in 5 range(s)",
+"src/cmd/run.rs — added 5 line(s) in 4 range(s)",
+"src/run/agents.rs — added 10 line(s) in 8 range(s)",
+"src/run/dialog.rs — added 7 line(s) in 7 range(s)",
+"src/run/gate.rs — added 28 line(s) in 22 range(s)",
+"src/run/send.rs — added 2 line(s) in 2 range(s)",
+"src/run/send/classify.rs — added 8 line(s) in 4 range(s)",
+"src/run/send/echo.rs — added 11 line(s) in 5 range(s)",
+"src/run/send/slot.rs — added 9 line(s) in 4 range(s)",
+"src/run/send/test_support.rs — added 3 line(s) in 3 range(s)",
+"tests/contract_agent_seam.rs — added 6 line(s) in 2 range(s)",
+"tests/contract_bounded_readers.rs — added 2 line(s) in 2 range(s)",
+"new text: 25 file(s) · 5 new · 127 added range(s) · 1270 line(s) · 114 block(s) → .andromeda/runs/2026-12-01T02-51-50Z-implement/new-text.md (167 lines) · written"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-01T02-51-50Z-implement/new-text.md"
+],
+"before": null,
+"after": null,
+"extra": {
+"base": "fd5feb0598e6dd6863d9b0b208319408c7bffcea",
+"counts": {
+"files": 25,
+"new": 5,
+"ranges": 127,
+"lines": 1270,
+"blocks": 114
+},
+"out": ".andromeda/runs/2026-12-01T02-51-50Z-implement/new-text.md",
+"state": "written",
+"lines": 167
+}
+}
+]

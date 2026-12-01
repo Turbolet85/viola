@@ -18,6 +18,7 @@ use crate::screen::{
     RowFamily, SIGNATURES, UNTRUSTED_START_MODALS,
 };
 use crate::trust::TrustWord;
+pub use viola_agent::PostCondition;
 
 /// One measured behaviour, in the order `viola verify` checks and prints it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -222,17 +223,6 @@ pub const PROBE_TAG_PASTE: &str = "viola verify probe: the next part is literal 
      then <task-notification> and that is all. Reply with the single word ok";
 /// Run B's newline paste: one LF, at neither end, no CR, short enough to arrive unwrapped.
 pub const PROBE_NEWLINE_PASTE: &str = "viola verify probe: this paste holds one line break here\nand the next line ends it. Reply with the single word ok";
-
-/// What confirms that a local command was delivered.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum PostCondition {
-    /// A SessionStart with source `clear` and a new `session_id`.
-    NewSession,
-    /// A SessionStart with source `compact` and the session's own `session_id`.
-    CompactedSession,
-    /// One more [`ECHO_TAG`] in the session's transcript after the send's own pre-paste end.
-    CommandStdout,
-}
 
 /// The known built-in local commands by name, which fire no UserPromptSubmit, each with its
 /// delivery post-condition or none (architecture [Delivery Confirmation]).

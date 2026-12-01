@@ -17,8 +17,7 @@ use std::time::{Duration, Instant};
 use chrono::Utc;
 use serde_json::{Value, json};
 use tracing::instrument;
-use viola_agent_claude::dialog::{DialogKind, DialogTool, Response, Verdict};
-use viola_agent_claude::hook::HookEvent;
+use viola_agent::{DialogKind, DialogTool, Hook, HookTier, Response, Verdict};
 use viola_channel::{Call, ProtocolError};
 use viola_core::obs::ObsEvent;
 use viola_core::{
@@ -28,6 +27,7 @@ use viola_core::{
 use viola_state::events::{EventLine, LoggedLine, Source, append_event, append_event_at};
 use viola_state::snapshot::{PendingDialog, Wheel};
 
+use crate::agent::adapter;
 use crate::obs::ConfigRejection;
 use crate::run::links::LinkSet;
 use crate::run::send::parse_from;
@@ -88,7 +88,7 @@ pub(crate) struct DialogSlot {
 struct Raise {
     kind: DialogKind,
     data: serde_json::Map<String, Value>,
-    hook: HookEvent,
+    hook: Hook,
     tool: Option<DialogTool>,
     input: Value,
     continuation: bool,
@@ -108,14 +108,14 @@ impl Raise {
             .ok_or(ProtocolError::InvalidParams)?;
         let hook = params["hook_event"]
             .as_str()
-            .and_then(HookEvent::from_arg)
+            .and_then(|word| adapter().hook(word))
             .filter(|h| h.is_dialog())
             .ok_or(ProtocolError::InvalidParams)?;
         let tool = match params.get("tool") {
             None | Some(Value::Null) => None,
             Some(name) => Some(
                 name.as_str()
-                    .and_then(DialogTool::from_name)
+                    .and_then(|name| adapter().dialog_tool(name))
                     .ok_or(ProtocolError::InvalidParams)?,
             ),
         };
@@ -123,7 +123,7 @@ impl Raise {
             None => false,
             Some(flag) => flag.as_bool().ok_or(ProtocolError::InvalidParams)?,
         };
-        let consistent = tool.is_none_or(|t| t.kind() == kind) && (!continuation || tool.is_some());
+        let consistent = tool.is_none_or(|t| t.kind == kind) && (!continuation || tool.is_some());
         if !consistent {
             return Err(ProtocolError::InvalidParams);
         }
@@ -249,7 +249,7 @@ impl DialogSlot {
         let hold =
             self.cli_verified && state.pending.is_none() && self.wheel.holder() == Wheel::Driver;
         let dialog_id = self.register(&mut state, &raise, hold)?;
-        if raise.hook == HookEvent::PreToolUse
+        if raise.hook.tier() == HookTier::ToolGate
             && let Some(tool) = raise.tool
         {
             state.arms.retain(|a| a.tool != tool);

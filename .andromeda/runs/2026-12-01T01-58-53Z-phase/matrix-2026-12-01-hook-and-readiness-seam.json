@@ -1,0 +1,74 @@
+[
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-12-01T02:51:03Z",
+"argv": [
+"note",
+"--dir",
+"viola-0.3.0",
+"--id",
+"v3-01",
+"--text-file",
+".andromeda/runs/2026-12-01T01-58-53Z-phase/note-v3-01.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T01-58-53Z-phase",
+"--marker",
+"2026-12-01-hook-and-readiness-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"note v3-01: +1127 chars (total 1127) · status planned · ref/acceptance untouched",
+"landed, rendered ./.andromeda/db/log/2026-12-01T01-59-46-2026-12-01-hook-and-readiness-seam.ndjson · 1 entry changed"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T01-59-46-2026-12-01-hook-and-readiness-seam.ndjson"
+],
+"before": {
+"id": "v3-01",
+"chunk": null,
+"status": "planned",
+"method": "integration",
+"ref": "null",
+"acceptance": "Every agent-specific decision a wrapped session makes is reached through the one adapter seam: no crate outside the adap… (233 chars)",
+"notes_chars": 0
+},
+"after": {
+"id": "v3-01",
+"chunk": null,
+"status": "planned",
+"method": "integration",
+"ref": "null",
+"acceptance": "Every agent-specific decision a wrapped session makes is reached through the one adapter seam: no crate outside the adap… (233 chars)",
+"notes_chars": 1127
+}
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-12-01T02:51:03Z",
+"argv": [
+"audit",
+"--dir",
+"viola-0.3.0",
+"--chunk",
+"2026-12-01-hook-and-readiness-seam",
+"--run-dir",
+".andromeda/runs/2026-12-01T01-58-53Z-phase"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claimed by 2026-12-01-hook-and-readiness-seam: 0 · ## Acceptance Criteria: line 405, 23 lines",
+"pool: unclaimed 17 [v3-01 v3-02 v3-03 v3-04 v3-05 v3-06 v3-07 v3-08 v3-09 v3-10 v3-11 v3-12 v3-13 v3-14 v3-15 v3-16 v3-17]"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+}
+]

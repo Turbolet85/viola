@@ -1,0 +1,3235 @@
+[
+{
+"sql": "SELECT callee_name, callee_file, file, COUNT(*) AS sites FROM refs WHERE callee_crate = 'viola-agent-claude' AND file NOT LIKE 'crates/viola-agent-claude/%' AND callee_kind <> 'module' GROUP BY 1,2,3 ORDER BY file, callee_name",
+"rows": 527,
+"result": [
+{
+"callee_name": "code",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/bin/viola-hypr-tap.rs",
+"sites": 1
+},
+{
+"callee_name": "screen_fault",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/bin/viola-hypr-tap.rs",
+"sites": 1
+},
+{
+"callee_name": "scrub",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/bin/viola-hypr-tap.rs",
+"sites": 1
+},
+{
+"callee_name": "why",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/bin/viola-hypr-tap.rs",
+"sites": 1
+},
+{
+"callee_name": "code",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/bin/viola-mcp-tap.rs",
+"sites": 1
+},
+{
+"callee_name": "screen_fault",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/bin/viola-mcp-tap.rs",
+"sites": 1
+},
+{
+"callee_name": "scrub",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/bin/viola-mcp-tap.rs",
+"sites": 1
+},
+{
+"callee_name": "why",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/bin/viola-mcp-tap.rs",
+"sites": 1
+},
+{
+"callee_name": "api_error_cause",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "crates/viola-e2e/src/rig/capture.rs",
+"sites": 2
+},
+{
+"callee_name": "ALL",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 1
+},
+{
+"callee_name": "ALLOWED_TOOLS_FLAG",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 1
+},
+{
+"callee_name": "BOX_LITERAL_IDS",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 2
+},
+{
+"callee_name": "BrowserToolsPrompt",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 1
+},
+{
+"callee_name": "LedgerRow",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 10
+},
+{
+"callee_name": "LocalCommandEcho",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 1
+},
+{
+"callee_name": "RowFamily",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 2
+},
+{
+"callee_name": "SIGNATURES",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 4
+},
+{
+"callee_name": "api_error_cause",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 2
+},
+{
+"callee_name": "as_str",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 3
+},
+{
+"callee_name": "box_any",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 1
+},
+{
+"callee_name": "counts",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 3
+},
+{
+"callee_name": "first_facts",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 1
+},
+{
+"callee_name": "first_row",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 1
+},
+{
+"callee_name": "first_screen",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 2
+},
+{
+"callee_name": "id",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 6
+},
+{
+"callee_name": "is_session_id",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 1
+},
+{
+"callee_name": "last_col",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 1
+},
+{
+"callee_name": "literals",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 1
+},
+{
+"callee_name": "relied",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 3
+},
+{
+"callee_name": "rows",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 1
+},
+{
+"callee_name": "rule_above_prompt",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/mod.rs",
+"sites": 1
+},
+{
+"callee_name": "SIGNATURES",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/screen.rs",
+"sites": 9
+},
+{
+"callee_name": "box_prompt",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/screen.rs",
+"sites": 5
+},
+{
+"callee_name": "input_box_up",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/screen.rs",
+"sites": 1
+},
+{
+"callee_name": "is_box_rule",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/screen.rs",
+"sites": 1
+},
+{
+"callee_name": "modals",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "crates/viola-e2e/src/rig/screen.rs",
+"sites": 2
+},
+{
+"callee_name": "Claude",
+"callee_file": "crates/viola-agent-claude/src/adapter.rs",
+"file": "src/agent.rs",
+"sites": 1
+},
+{
+"callee_name": "CROSS_SESSION_SENDER_HEAD",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 3
+},
+{
+"callee_name": "CROSS_SESSION_SENDER_TAIL",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 2
+},
+{
+"callee_name": "CROSS_SESSION_SETTINGS",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 2
+},
+{
+"callee_name": "CROSS_SESSION_STEM",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 3
+},
+{
+"callee_name": "CommandStdout",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 1
+},
+{
+"callee_name": "ECHO_TAG",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 1
+},
+{
+"callee_name": "ENV_RECORDED",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_COMPACT_COMMAND",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_CONTEXT_COMMAND",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_ECHO_COMMAND",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_LOCAL_COMMAND",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_LONG_PASTE",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_TAG_PASTE",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 2
+},
+{
+"callee_name": "PostCondition",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 2
+},
+{
+"callee_name": "SEND_TOOL",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 4
+},
+{
+"callee_name": "dialog_stem",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 2
+},
+{
+"callee_name": "framing_stem",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 6
+},
+{
+"callee_name": "local_command_of",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent.rs",
+"sites": 2
+},
+{
+"callee_name": "CLI_SOCKET_DIR",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/bin/viola-fake-agent/agents.rs",
+"sites": 1
+},
+{
+"callee_name": "CLI_SOCKET_SUFFIX",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/bin/viola-fake-agent/agents.rs",
+"sites": 1
+},
+{
+"callee_name": "UDS_SCHEME",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/bin/viola-fake-agent/agents.rs",
+"sites": 1
+},
+{
+"callee_name": "CROSS_SESSION_SETTINGS",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent/test_cases_modes.rs",
+"sites": 3
+},
+{
+"callee_name": "ENV_RECORDED",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent/test_cases_modes.rs",
+"sites": 1
+},
+{
+"callee_name": "PROBE_LONG_PASTE",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/bin/viola-fake-agent/test_cases_modes.rs",
+"sites": 1
+},
+{
+"callee_name": "Dialog",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/cmd/hook.rs",
+"sites": 3
+},
+{
+"callee_name": "HookEvent",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 84
+},
+{
+"callee_name": "Normalised",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 3
+},
+{
+"callee_name": "PermissionRequest",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 4
+},
+{
+"callee_name": "PostToolUse",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 4
+},
+{
+"callee_name": "PreToolUse",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 32
+},
+{
+"callee_name": "ProbeAnswer",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "SessionEnd",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 3
+},
+{
+"callee_name": "SessionStart",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 6
+},
+{
+"callee_name": "Stop",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 17
+},
+{
+"callee_name": "StopFailure",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 1
+},
+{
+"callee_name": "UserPromptSubmit",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 1
+},
+{
+"callee_name": "answer_file_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "as_str",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 9
+},
+{
+"callee_name": "capture_file_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 3
+},
+{
+"callee_name": "classify",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/cmd/hook.rs",
+"sites": 4
+},
+{
+"callee_name": "continuation",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/cmd/hook.rs",
+"sites": 1
+},
+{
+"callee_name": "data",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/cmd/hook.rs",
+"sites": 1
+},
+{
+"callee_name": "data",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "decision_body",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "drift",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "env_capture_document",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "env_file_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 4
+},
+{
+"callee_name": "from_arg",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 1
+},
+{
+"callee_name": "from_id",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 1
+},
+{
+"callee_name": "hook",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "input",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "is_dialog",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "kind",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/cmd/hook.rs",
+"sites": 1
+},
+{
+"callee_name": "kind",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "name",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/cmd/hook.rs",
+"sites": 1
+},
+{
+"callee_name": "normalise",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 1
+},
+{
+"callee_name": "parse_capture_file_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 3
+},
+{
+"callee_name": "parse_tool_file_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "probe_body",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "send_result_word",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "tool",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/cmd/hook.rs",
+"sites": 1
+},
+{
+"callee_name": "tool_capture_document",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "tool_file_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "tool_word",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/hook.rs",
+"sites": 2
+},
+{
+"callee_name": "transcript",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 1
+},
+{
+"callee_name": "unknown_value",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/hook.rs",
+"sites": 1
+},
+{
+"callee_name": "AgentStatus",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/list.rs",
+"sites": 4
+},
+{
+"callee_name": "AgentsList",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/list.rs",
+"sites": 2
+},
+{
+"callee_name": "Busy",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/list.rs",
+"sites": 1
+},
+{
+"callee_name": "Idle",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/list.rs",
+"sites": 1
+},
+{
+"callee_name": "Unknown",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/list.rs",
+"sites": 1
+},
+{
+"callee_name": "parse",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/list.rs",
+"sites": 1
+},
+{
+"callee_name": "pid",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/list.rs",
+"sites": 1
+},
+{
+"callee_name": "rows",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/list.rs",
+"sites": 1
+},
+{
+"callee_name": "session_id",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/list.rs",
+"sites": 1
+},
+{
+"callee_name": "status",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/list.rs",
+"sites": 1
+},
+{
+"callee_name": "NAME",
+"callee_file": "crates/viola-agent-claude/src/marketplace.rs",
+"file": "src/cmd/plugin.rs",
+"sites": 2
+},
+{
+"callee_name": "PLUGIN_REF",
+"callee_file": "crates/viola-agent-claude/src/marketplace.rs",
+"file": "src/cmd/plugin.rs",
+"sites": 2
+},
+{
+"callee_name": "marketplace_files",
+"callee_file": "crates/viola-agent-claude/src/marketplace.rs",
+"file": "src/cmd/plugin.rs",
+"sites": 1
+},
+{
+"callee_name": "rows",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/revive.rs",
+"sites": 1
+},
+{
+"callee_name": "session_id",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/revive.rs",
+"sites": 1
+},
+{
+"callee_name": "PASTE_BOUND",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/run.rs",
+"sites": 2
+},
+{
+"callee_name": "SIGNATURES",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/run.rs",
+"sites": 1
+},
+{
+"callee_name": "transcript_path_ok",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/run.rs",
+"sites": 2
+},
+{
+"callee_name": "rows",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/up.rs",
+"sites": 1
+},
+{
+"callee_name": "session_id",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/cmd/up.rs",
+"sites": 1
+},
+{
+"callee_name": "AGENTS_RECORDED",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "AgentsJoin",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "Box",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify.rs",
+"sites": 4
+},
+{
+"callee_name": "BrowserTools",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "BrowserToolsPrompt",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "CAPTURE_EVENTS",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "Capture",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 4
+},
+{
+"callee_name": "CrossSessionPrefix",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "Dialog",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "DialogConcurrency",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "DialogRun",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 3
+},
+{
+"callee_name": "DialogRuns",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 3
+},
+{
+"callee_name": "ENV_RECORDED",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 3
+},
+{
+"callee_name": "EnvReading",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "Exited",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "FirstReading",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "FirstScreen",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify.rs",
+"sites": 23
+},
+{
+"callee_name": "HookEvent",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/verify.rs",
+"sites": 7
+},
+{
+"callee_name": "IdentityFloor",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "Imports",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "LargestHookPayload",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "LedgerRow",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 28
+},
+{
+"callee_name": "LocalCommandClear",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "LocalCommandCompact",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "LocalCommandContext",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "LocalCommandEcho",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "LongPasteWrapper",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "None",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify.rs",
+"sites": 5
+},
+{
+"callee_name": "PLUGIN_DIR_FLAG",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_ANSWERS",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_PROMPT",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "PROGRAM",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "PasteNewline",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "PermissionRequestQuestion",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "Plan",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "PlanApproveRevise",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "ProbePlugin",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 5
+},
+{
+"callee_name": "ProbeRun",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 3
+},
+{
+"callee_name": "Probes",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 7
+},
+{
+"callee_name": "Questions",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "RELIED_COUNT",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 13
+},
+{
+"callee_name": "RUN_LETTERS",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "Readings",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "ResumeSession",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "Sender",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "SessionStart",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "ShimResolution",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "Spine",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "Stop",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "StopSessionCrons",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "TagEscaping",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "Trust",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify.rs",
+"sites": 7
+},
+{
+"callee_name": "TrustRecord",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "TypedRun",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 11
+},
+{
+"callee_name": "UserPromptSubmit",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "agents",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 3
+},
+{
+"callee_name": "agents_variant",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "alive",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "answer_file_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "answers_dir_fwd",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "as_str",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "box_any",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "browser_tools_stood",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "bytes",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 3
+},
+{
+"callee_name": "capture_plugin_files",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "captures",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 4
+},
+{
+"callee_name": "check",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "code",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 3
+},
+{
+"callee_name": "dialog_variants",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "dialogs",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 3
+},
+{
+"callee_name": "env",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 3
+},
+{
+"callee_name": "env_file_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "env_names_fault",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "env_reading",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "env_variant",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "event",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 5
+},
+{
+"callee_name": "event_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 4
+},
+{
+"callee_name": "exit",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "first",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 4
+},
+{
+"callee_name": "first_row",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "first_rows",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "framing_variants",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "id",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 3
+},
+{
+"callee_name": "largest",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "last_byte_ms",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "last_col",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "literals",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "merge_stamp",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "modal",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "of",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "parse_capture_file_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "parse_version",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "payload",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 4
+},
+{
+"callee_name": "plan",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "plan_strip",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "print",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 4
+},
+{
+"callee_name": "questions",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "read",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "ready",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "relied",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "resume_variants",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "resumed",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 3
+},
+{
+"callee_name": "row",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "row_word",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "rows",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "rule_above_prompt",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "screen",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 4
+},
+{
+"callee_name": "screen_fault",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "scrub",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "seam",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "settle_ms",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "signature_rows",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "trusted",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 3
+},
+{
+"callee_name": "turn",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "typed",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 8
+},
+{
+"callee_name": "unclean",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "version_answered",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "why",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 2
+},
+{
+"callee_name": "words",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify.rs",
+"sites": 1
+},
+{
+"callee_name": "AgentsCapture",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed.rs",
+"sites": 2
+},
+{
+"callee_name": "TrustWord",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/cmd/verify/typed.rs",
+"sites": 2
+},
+{
+"callee_name": "TypedRun",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed.rs",
+"sites": 4
+},
+{
+"callee_name": "GATE_MAX_WAIT",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/pty.rs",
+"sites": 2
+},
+{
+"callee_name": "QUIET_PERIOD",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/pty.rs",
+"sites": 3
+},
+{
+"callee_name": "SIGNATURES",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/pty.rs",
+"sites": 3
+},
+{
+"callee_name": "Screen",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/pty.rs",
+"sites": 4
+},
+{
+"callee_name": "feed",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/pty.rs",
+"sites": 1
+},
+{
+"callee_name": "holds_modal",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/pty.rs",
+"sites": 1
+},
+{
+"callee_name": "input_box_up",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/pty.rs",
+"sites": 2
+},
+{
+"callee_name": "is_poisoned",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/pty.rs",
+"sites": 6
+},
+{
+"callee_name": "new",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/pty.rs",
+"sites": 2
+},
+{
+"callee_name": "poison",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/pty.rs",
+"sites": 3
+},
+{
+"callee_name": "rows",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/pty.rs",
+"sites": 2
+},
+{
+"callee_name": "FirstReading",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 10
+},
+{
+"callee_name": "FirstScreen",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 2
+},
+{
+"callee_name": "None",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 1
+},
+{
+"callee_name": "PASTE_BOUND",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 2
+},
+{
+"callee_name": "RowFamily",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 1
+},
+{
+"callee_name": "SIGNATURES",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 3
+},
+{
+"callee_name": "Screen",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 3
+},
+{
+"callee_name": "Text",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 1
+},
+{
+"callee_name": "Trust",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 1
+},
+{
+"callee_name": "alive",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 5
+},
+{
+"callee_name": "as_str",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 5
+},
+{
+"callee_name": "box_any",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 1
+},
+{
+"callee_name": "box_any",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 4
+},
+{
+"callee_name": "bytes",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 4
+},
+{
+"callee_name": "exit",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 5
+},
+{
+"callee_name": "first_facts",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 1
+},
+{
+"callee_name": "first_row",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 1
+},
+{
+"callee_name": "first_row",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 5
+},
+{
+"callee_name": "first_screen",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 1
+},
+{
+"callee_name": "last_byte_ms",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 4
+},
+{
+"callee_name": "last_col",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 1
+},
+{
+"callee_name": "last_col",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 5
+},
+{
+"callee_name": "literals",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 5
+},
+{
+"callee_name": "literals",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 1
+},
+{
+"callee_name": "new",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 2
+},
+{
+"callee_name": "rows",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 2
+},
+{
+"callee_name": "rows",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 5
+},
+{
+"callee_name": "rule_above_prompt",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 1
+},
+{
+"callee_name": "rule_above_prompt",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 5
+},
+{
+"callee_name": "screen",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 7
+},
+{
+"callee_name": "settle_ms",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/run.rs",
+"sites": 4
+},
+{
+"callee_name": "AgentsCapture",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 2
+},
+{
+"callee_name": "CROSS_SESSION_SETTINGS",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 2
+},
+{
+"callee_name": "DIALOG_PROMPT_PARALLEL",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 2
+},
+{
+"callee_name": "DIALOG_PROMPT_PERMISSION",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 3
+},
+{
+"callee_name": "DIALOG_PROMPT_PERMISSION_QUESTION",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 3
+},
+{
+"callee_name": "DIALOG_PROMPT_QUESTIONS",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 2
+},
+{
+"callee_name": "DIALOG_SETTINGS",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 2
+},
+{
+"callee_name": "HookEvent",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 5
+},
+{
+"callee_name": "PLAN_PROMPT",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 2
+},
+{
+"callee_name": "PLUGIN_DIR_FLAG",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 5
+},
+{
+"callee_name": "Removed",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "SETTINGS_FLAG",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 4
+},
+{
+"callee_name": "SessionStart",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "Stop",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 3
+},
+{
+"callee_name": "TrustWord",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 7
+},
+{
+"callee_name": "TypedRun",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 5
+},
+{
+"callee_name": "Written",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 2
+},
+{
+"callee_name": "box_only_guards",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 2
+},
+{
+"callee_name": "first",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "first_rows",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "modal",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "plan_settings",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "ready",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 2
+},
+{
+"callee_name": "ready_settle_ms",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "record_key",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "resume_args",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "resume_target",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "trust_frame",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "trust_remove",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "trust_write",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 2
+},
+{
+"callee_name": "turn",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/runs.rs",
+"sites": 1
+},
+{
+"callee_name": "ALLOWED_TOOLS_FLAG",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 2
+},
+{
+"callee_name": "AgentsCapture",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 3
+},
+{
+"callee_name": "CrossSessionRun",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 2
+},
+{
+"callee_name": "Deadline",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "Exited",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 2
+},
+{
+"callee_name": "Failed",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "HookEvent",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 30
+},
+{
+"callee_name": "PLUGIN_DIR_FLAG",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_COMPACT_COMMAND",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_CONTEXT_COMMAND",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_ECHO_COMMAND",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_LOCAL_COMMAND",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_LONG_PASTE",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 3
+},
+{
+"callee_name": "PROBE_NEWLINE_PASTE",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_PROMPT",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 2
+},
+{
+"callee_name": "PROBE_TAG_PASTE",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 2
+},
+{
+"callee_name": "SEND_TOOL",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "SIGNATURES",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 3
+},
+{
+"callee_name": "SenderEnd",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 5
+},
+{
+"callee_name": "SessionStart",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 7
+},
+{
+"callee_name": "Stop",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 10
+},
+{
+"callee_name": "TypedRun",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 4
+},
+{
+"callee_name": "UserPromptSubmit",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 10
+},
+{
+"callee_name": "bytes",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "capture_file_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "child_pid",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "compact_latency_ms",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "context_latency_ms",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "cross_session",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "echo_latency_ms",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "holds_footer",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "input_box_up",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "latency_ms",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "long_turn",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "max_turn_gap_ms",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "parse_capture_file_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "parse_tool_file_name",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "prompt_latency_ms",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "prompts_before",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "send_result",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "sender",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "sender_prompt",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "sender_tools",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "sender_words",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "transcript_path_ok",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "turn",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 2
+},
+{
+"callee_name": "turn_settle_ms",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "uds_address",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/cmd/verify/typed/turns.rs",
+"sites": 1
+},
+{
+"callee_name": "ARGS",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/run/agents.rs",
+"sites": 1
+},
+{
+"callee_name": "AgentsFailure",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/run/agents.rs",
+"sites": 3
+},
+{
+"callee_name": "AgentsList",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/run/agents.rs",
+"sites": 3
+},
+{
+"callee_name": "Malformed",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/run/agents.rs",
+"sites": 1
+},
+{
+"callee_name": "Oversize",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/run/agents.rs",
+"sites": 1
+},
+{
+"callee_name": "PROGRAM",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/run/agents.rs",
+"sites": 2
+},
+{
+"callee_name": "detail",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/run/agents.rs",
+"sites": 1
+},
+{
+"callee_name": "parse",
+"callee_file": "crates/viola-agent-claude/src/agents.rs",
+"file": "src/run/agents.rs",
+"sites": 1
+},
+{
+"callee_name": "plan_strip",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/run/agents.rs",
+"sites": 1
+},
+{
+"callee_name": "ALL",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/auto_verify.rs",
+"sites": 1
+},
+{
+"callee_name": "LedgerRow",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/auto_verify.rs",
+"sites": 3
+},
+{
+"callee_name": "Readings",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/auto_verify.rs",
+"sites": 1
+},
+{
+"callee_name": "TypedRun",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/auto_verify.rs",
+"sites": 2
+},
+{
+"callee_name": "default",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/auto_verify.rs",
+"sites": 1
+},
+{
+"callee_name": "merge_stamp",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/auto_verify.rs",
+"sites": 2
+},
+{
+"callee_name": "relied",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/auto_verify.rs",
+"sites": 1
+},
+{
+"callee_name": "DialogTool",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/run/dialog.rs",
+"sites": 4
+},
+{
+"callee_name": "HookEvent",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/run/dialog.rs",
+"sites": 4
+},
+{
+"callee_name": "PreToolUse",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/run/dialog.rs",
+"sites": 1
+},
+{
+"callee_name": "as_str",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/run/dialog.rs",
+"sites": 1
+},
+{
+"callee_name": "from_arg",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/run/dialog.rs",
+"sites": 1
+},
+{
+"callee_name": "from_name",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/run/dialog.rs",
+"sites": 1
+},
+{
+"callee_name": "is_dialog",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/run/dialog.rs",
+"sites": 1
+},
+{
+"callee_name": "kind",
+"callee_file": "crates/viola-agent-claude/src/dialog.rs",
+"file": "src/run/dialog.rs",
+"sites": 1
+},
+{
+"callee_name": "Done",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 3
+},
+{
+"callee_name": "GateStep",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 5
+},
+{
+"callee_name": "InputNotReady",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 8
+},
+{
+"callee_name": "Readiness",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 16
+},
+{
+"callee_name": "Ready",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 6
+},
+{
+"callee_name": "SIGNATURES",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 2
+},
+{
+"callee_name": "Screen",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 5
+},
+{
+"callee_name": "Signatures",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 4
+},
+{
+"callee_name": "TRUST_LITERAL",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 2
+},
+{
+"callee_name": "as_str",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 1
+},
+{
+"callee_name": "feed",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 1
+},
+{
+"callee_name": "is_poisoned",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 7
+},
+{
+"callee_name": "new",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 2
+},
+{
+"callee_name": "poison",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 2
+},
+{
+"callee_name": "resize",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 1
+},
+{
+"callee_name": "size",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 1
+},
+{
+"callee_name": "verdict",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/gate.rs",
+"sites": 2
+},
+{
+"callee_name": "COMPACT_CONFIRM_WINDOW",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/send.rs",
+"sites": 1
+},
+{
+"callee_name": "CONFIRM_WINDOW_FALLBACK",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/send.rs",
+"sites": 1
+},
+{
+"callee_name": "CommandStdout",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/send.rs",
+"sites": 1
+},
+{
+"callee_name": "PostCondition",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/send.rs",
+"sites": 2
+},
+{
+"callee_name": "Readiness",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/send.rs",
+"sites": 2
+},
+{
+"callee_name": "Ready",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/send.rs",
+"sites": 1
+},
+{
+"callee_name": "local_command_of",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/send.rs",
+"sites": 1
+},
+{
+"callee_name": "ECHO_TAG",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/send/classify.rs",
+"sites": 1
+},
+{
+"callee_name": "PROBE_CONTEXT_COMMAND",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/send/classify.rs",
+"sites": 7
+},
+{
+"callee_name": "PROBE_ECHO_COMMAND",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/send/classify.rs",
+"sites": 8
+},
+{
+"callee_name": "PostCondition",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/send/classify.rs",
+"sites": 1
+},
+{
+"callee_name": "local_command_of",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/send/classify.rs",
+"sites": 1
+},
+{
+"callee_name": "ECHO_TAG",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/send/echo.rs",
+"sites": 9
+},
+{
+"callee_name": "COMPACT_CONFIRM_WINDOW",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/send/slot.rs",
+"sites": 1
+},
+{
+"callee_name": "CONFIRM_WINDOW_FALLBACK",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/send/slot.rs",
+"sites": 2
+},
+{
+"callee_name": "CompactedSession",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/send/slot.rs",
+"sites": 2
+},
+{
+"callee_name": "NewSession",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/send/slot.rs",
+"sites": 1
+},
+{
+"callee_name": "PostCondition",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/send/slot.rs",
+"sites": 3
+},
+{
+"callee_name": "is_submitted_form",
+"callee_file": "crates/viola-agent-claude/src/hook.rs",
+"file": "src/run/send/slot.rs",
+"sites": 1
+},
+{
+"callee_name": "SIGNATURES",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "src/run/send/test_support.rs",
+"sites": 2
+},
+{
+"callee_name": "ALL",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 3
+},
+{
+"callee_name": "AgentsJoin",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "BrowserToolsPrompt",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 3
+},
+{
+"callee_name": "ConfirmWindow",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "CrossSessionPrefix",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "DialogConcurrency",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "IdentityFloor",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "InputBoxSignature",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "LargestHookPayload",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "LedgerRow",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 51
+},
+{
+"callee_name": "LocalCommandClear",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "LocalCommandCompact",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "LocalCommandContext",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "LocalCommandEcho",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "LongPasteWrapper",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "ModalSignature",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "PasteNewline",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "PermissionRequestQuestion",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "PlanApproveRevise",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "PromptVerbatim",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "QuestionAnswer",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "QuestionNotes",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "QuietPeriod",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "Readings",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "ResumeSession",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "SessionStartFields",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "ShimResolution",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "SpineHooks",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "StopMessage",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "StopSessionCrons",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "TagEscaping",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "TrustRecord",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "TypedRun",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 3
+},
+{
+"callee_name": "attempted",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "default",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "id",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "merge_stamp",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 3
+},
+{
+"callee_name": "parse_version",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "relied",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 1
+},
+{
+"callee_name": "verified",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "src/run/version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "AlreadyTrusted",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 3
+},
+{
+"callee_name": "AtKey",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "CONFIG_DIR_VAR",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 2
+},
+{
+"callee_name": "ConfigAbsent",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 4
+},
+{
+"callee_name": "ConfigForeign",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 3
+},
+{
+"callee_name": "ConfigLink",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 3
+},
+{
+"callee_name": "ConfigMalformed",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 3
+},
+{
+"callee_name": "ConfigNotRegular",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 3
+},
+{
+"callee_name": "ConfigOversize",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 3
+},
+{
+"callee_name": "ConfigUnreadable",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 7
+},
+{
+"callee_name": "HomeFolder",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 3
+},
+{
+"callee_name": "KeyPresent",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 3
+},
+{
+"callee_name": "LOCK_SUFFIX",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 2
+},
+{
+"callee_name": "LockHeld",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 4
+},
+{
+"callee_name": "Lost",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 7
+},
+{
+"callee_name": "Parent",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "ParentTrusted",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 2
+},
+{
+"callee_name": "Removed",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 4
+},
+{
+"callee_name": "StartWord",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 31
+},
+{
+"callee_name": "TrustWord",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 47
+},
+{
+"callee_name": "Untrusted",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "UnverifiedCli",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 2
+},
+{
+"callee_name": "Walk",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 4
+},
+{
+"callee_name": "Written",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 5
+},
+{
+"callee_name": "as_str",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "config_file",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "holds_entry",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 2
+},
+{
+"callee_name": "holds_record",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "of",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 2
+},
+{
+"callee_name": "plan_strip",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "record_key",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "same_entry",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "trust_walk",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "with_flag",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "with_record",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "without_record",
+"callee_file": "crates/viola-agent-claude/src/trust.rs",
+"file": "src/trust_record.rs",
+"sites": 1
+},
+{
+"callee_name": "DEFAULT_PAIR",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "tests/cli_controls_not_disableable.rs",
+"sites": 1
+},
+{
+"callee_name": "DEFAULT_PAIR",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "tests/cli_instance_state.rs",
+"sites": 1
+},
+{
+"callee_name": "DEFAULT_PAIR",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "tests/cli_list.rs",
+"sites": 6
+},
+{
+"callee_name": "DEFAULT_PAIR",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "tests/cli_revive.rs",
+"sites": 1
+},
+{
+"callee_name": "LedgerRow",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "tests/cli_version_gate.rs",
+"sites": 3
+},
+{
+"callee_name": "counts",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "tests/cli_version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "id",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "tests/cli_version_gate.rs",
+"sites": 3
+},
+{
+"callee_name": "relied",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "tests/cli_version_gate.rs",
+"sites": 2
+},
+{
+"callee_name": "COMPACT_CONFIRM_WINDOW",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "tests/contract_mcp_deadline.rs",
+"sites": 5
+},
+{
+"callee_name": "CONFIRM_WINDOW_FALLBACK",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "tests/contract_mcp_deadline.rs",
+"sites": 4
+},
+{
+"callee_name": "GATE_MAX_WAIT",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "tests/contract_mcp_deadline.rs",
+"sites": 8
+},
+{
+"callee_name": "MCP_CLIENT_BOUND_READ",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "tests/contract_mcp_deadline.rs",
+"sites": 3
+},
+{
+"callee_name": "PASTE_BOUND",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "tests/contract_mcp_deadline.rs",
+"sites": 4
+},
+{
+"callee_name": "DEFAULT_PAIR",
+"callee_file": "crates/viola-agent-claude/src/lib.rs",
+"file": "tests/path1_run_start.rs",
+"sites": 2
+},
+{
+"callee_name": "SIGNATURES",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "tests/support/fake.rs",
+"sites": 2
+},
+{
+"callee_name": "TRUST_LITERAL",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "tests/support/fake.rs",
+"sites": 1
+},
+{
+"callee_name": "input_box",
+"callee_file": "crates/viola-agent-claude/src/screen.rs",
+"file": "tests/support/fake.rs",
+"sites": 1
+},
+{
+"callee_name": "DialogConcurrency",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "tests/support/home.rs",
+"sites": 1
+},
+{
+"callee_name": "LedgerRow",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "tests/support/home.rs",
+"sites": 8
+},
+{
+"callee_name": "PermissionRequestQuestion",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "tests/support/home.rs",
+"sites": 1
+},
+{
+"callee_name": "PlanApproveRevise",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "tests/support/home.rs",
+"sites": 1
+},
+{
+"callee_name": "QuestionAnswer",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "tests/support/home.rs",
+"sites": 1
+},
+{
+"callee_name": "QuestionNotes",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "tests/support/home.rs",
+"sites": 1
+},
+{
+"callee_name": "relied",
+"callee_file": "crates/viola-agent-claude/src/ledger.rs",
+"file": "tests/support/home.rs",
+"sites": 1
+}
+],
+"db_state": "fresh",
+"plane": "rust"
+},
+{
+"sql": "SELECT file, string_agg(DISTINCT callee_name, ' ' ORDER BY callee_name) AS names, COUNT(*) AS sites FROM refs WHERE callee_crate = 'viola-agent-claude' AND callee_kind <> 'module' AND file IN ('src/cmd/hook.rs','src/run/dialog.rs','src/run/gate.rs','src/run/send.rs','src/run/send/slot.rs','src/run/send/classify.rs','src/run/send/echo.rs','src/run/send/test_support.rs','src/cmd/run.rs','src/cmd/list.rs','src/run/agents.rs') GROUP BY file ORDER BY file",
+"rows": 11,
+"result": [
+{
+"file": "src/cmd/hook.rs",
+"names": "Dialog HookEvent Normalised PermissionRequest PostToolUse PreToolUse ProbeAnswer SessionEnd SessionStart Stop StopFailure UserPromptSubmit answer_file_name as_str capture_file_name classify continuation data decision_body drift env_capture_document env_file_name from_arg from_id hook input is_dialog kind name normalise parse_capture_file_name parse_tool_file_name probe_body send_result_word tool tool_capture_document tool_file_name tool_word transcript unknown_value",
+"sites": 223
+},
+{
+"file": "src/cmd/list.rs",
+"names": "AgentStatus AgentsList Busy Idle Unknown parse pid rows session_id status",
+"sites": 14
+},
+{
+"file": "src/cmd/run.rs",
+"names": "PASTE_BOUND SIGNATURES transcript_path_ok",
+"sites": 5
+},
+{
+"file": "src/run/agents.rs",
+"names": "ARGS AgentsFailure AgentsList Malformed Oversize PROGRAM detail parse plan_strip",
+"sites": 14
+},
+{
+"file": "src/run/dialog.rs",
+"names": "DialogTool HookEvent PreToolUse as_str from_arg from_name is_dialog kind",
+"sites": 14
+},
+{
+"file": "src/run/gate.rs",
+"names": "Done GateStep InputNotReady Readiness Ready SIGNATURES Screen Signatures TRUST_LITERAL as_str feed is_poisoned new poison resize size verdict",
+"sites": 68
+},
+{
+"file": "src/run/send.rs",
+"names": "COMPACT_CONFIRM_WINDOW CONFIRM_WINDOW_FALLBACK CommandStdout PostCondition Readiness Ready local_command_of",
+"sites": 9
+},
+{
+"file": "src/run/send/classify.rs",
+"names": "ECHO_TAG PROBE_CONTEXT_COMMAND PROBE_ECHO_COMMAND PostCondition local_command_of",
+"sites": 18
+},
+{
+"file": "src/run/send/echo.rs",
+"names": "ECHO_TAG",
+"sites": 9
+},
+{
+"file": "src/run/send/slot.rs",
+"names": "COMPACT_CONFIRM_WINDOW CONFIRM_WINDOW_FALLBACK CompactedSession NewSession PostCondition is_submitted_form",
+"sites": 10
+},
+{
+"file": "src/run/send/test_support.rs",
+"names": "SIGNATURES",
+"sites": 2
+}
+],
+"db_state": "fresh",
+"plane": "rust"
+}
+]

@@ -10,8 +10,6 @@ use chrono::Utc;
 use serde_json::{Value, json};
 use tracing::instrument;
 use viola_agent::StripPlan;
-use viola_agent_claude::ledger::transcript_path_ok;
-use viola_agent_claude::screen::PASTE_BOUND;
 use viola_channel::{Call, ChannelError, Dispatch, ProtocolError, Server, Serving};
 use viola_core::obs::ObsProcess;
 use viola_core::{EventKind, SystemClock, TurnEndCause, ViolaName, WheelCause};
@@ -29,6 +27,7 @@ use viola_state::snapshot::{InstanceSnapshot, Lineage, Wheel, Window};
 use viola_state::strict::{TreeRefused, check_home_tree};
 use viola_state::strict::{check_endpoint_dir, check_instance};
 
+use crate::agent::adapter;
 use crate::run::ChildLaunch;
 use crate::run::auto_verify::{self, Attempt, Outcome, auto_verify};
 use crate::run::dialog::DialogSlot;
@@ -215,7 +214,7 @@ impl Methods {
                 kind == EventKind::SessionStart
                     && data["agent_session_id"]
                         .as_str()
-                        .is_some_and(|id| transcript_path_ok(path, id))
+                        .is_some_and(|id| adapter().transcript_path_ok(path, id))
             })
             .map(PathBuf::from);
         let line = EventLine::new(&self.name, kind, Source::Hook, data.clone(), Utc::now());
@@ -895,11 +894,11 @@ pub(super) fn pump_end(launched: Launched) -> anyhow::Result<PumpEnd> {
     } = launched;
     #[cfg(feature = "fake-agent")]
     hold_pump_start();
-    let sigs = cli_verified.then_some(&viola_agent_claude::screen::SIGNATURES);
-    let (feed, gate, _feed_thread) = gate::start(SystemClock, size, sigs);
+    let (feed, gate, _feed_thread) = gate::start(SystemClock, size, cli_verified);
     let paste = PasteHandle::default();
     let typed = paste.clone();
-    send.attach(Box::new(move |text| typed.paste(text, PASTE_BOUND)), gate);
+    let bound = adapter().paste_bound();
+    send.attach(Box::new(move |text| typed.paste(text, bound)), gate);
     let respawn = RespawnHandle::default();
     let respawning = respawn.clone();
     switch.respawn_with(Box::new(move |spec, between| {

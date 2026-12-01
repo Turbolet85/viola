@@ -1,0 +1,305 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T01:59:51Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-hook-and-readiness-seam",
+"--source",
+"~/dev/projects/additional/viola-overseer/phase-hook-seam-directive.md",
+"--kind",
+"relay",
+"--why",
+"the operator-away directive for this take-up: scope, OF-1 provisional reading, the three carries, the P3 stop and the P5 card rules",
+"--step",
+"phase:P1",
+"--run-dir",
+".andromeda/runs/2026-12-01T01-58-53Z-phase",
+"--marker",
+"2026-12-01-hook-and-readiness-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I1 · copy no-repo · ../additional/viola-overseer/phase-hook-seam-directive.md",
+"cite: inputs#I1"
+],
+"stderr": null,
+"wrote": [
+"inputs/.gitattributes",
+"inputs/I1-phase-hook-seam-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I1",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/phase-hook-seam-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "48c271279ca0f90efa07809920ec6238f09167f037181886b37f8a112e5a38ac",
+"copy": "I1-phase-hook-seam-directive.md.txt",
+"link": false,
+"read_at": "2026-12-01T01:59:50Z",
+"step": "phase:P1",
+"why": "the operator-away directive for this take-up: scope, OF-1 provisional reading, the three carries, the P3 stop and the P5 card rules"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T02:36:38Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-hook-and-readiness-seam",
+"--source",
+"~/dev/projects/additional/viola-overseer/relay-hook-seam-p3.md",
+"--kind",
+"relay",
+"--why",
+"the overseer delegate answers to the P3 block: contract table as written, listing arm (a), hook-order red to operator fork OF-4 with the chunk a pure move, v3-01 claimed PROVISIONAL on OF-1",
+"--step",
+"phase:P4",
+"--run-dir",
+".andromeda/runs/2026-12-01T01-58-53Z-phase",
+"--marker",
+"2026-12-01-hook-and-readiness-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I2 · copy no-repo · ../additional/viola-overseer/relay-hook-seam-p3.md",
+"cite: inputs#I2"
+],
+"stderr": null,
+"wrote": [
+"inputs/I2-relay-hook-seam-p3.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I2",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/relay-hook-seam-p3.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "53150ccc776b7b4eeed50ce31671450c4dd63ee524fc0d945e226c2402866ac0",
+"copy": "I2-relay-hook-seam-p3.md.txt",
+"link": false,
+"read_at": "2026-12-01T02:36:37Z",
+"step": "phase:P4",
+"why": "the overseer delegate answers to the P3 block: contract table as written, listing arm (a), hook-order red to operator fork OF-4 with the chunk a pure move, v3-01 claimed PROVISIONAL on OF-1"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T02:44:37Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-12-01-hook-and-readiness-seam",
+"--run-dir",
+".andromeda/runs/2026-12-01T01-58-53Z-phase",
+"--marker",
+"2026-12-01-hook-and-readiness-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-hook-seam-directive.md",
+"I1 cited scope.md:7 · research.md:5 · research.md:7 · plan.md:8 · plan.md:150 · plan.md:441",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-hook-seam-p3.md",
+"I2 cited research.md:7 · research.md:89 · plan.md:9 · plan.md:27 · plan.md:81 · plan.md:110 · plan.md:159 · plan.md:232 (in fence) · plan.md:250 (in fence) · plan.md:335 (in fence) · plan.md:377 (in fence) · plan.md:401 (in fence) · plan.md:409 · plan.md:420 · plan.md:441 · plan.md:445 · plan.md:447 · plan.md:449 · plan.md:451 · plan.md:478 · plan.md:482",
+"inputs: 2 entries — unchanged 2 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 0 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 2,
+"counts": {
+"unchanged": 2,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 0
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T02:47:54Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-hook-and-readiness-seam",
+"--message-file",
+".andromeda/runs/2026-12-01T01-58-53Z-phase/relay-1.md",
+"--origin",
+"the driving overseer (delegate viola-overseer), its review of p5-card-1.md",
+"--kind",
+"relay",
+"--why",
+"the P5 review of card 1: this chunk claims nothing; v3-01 is claimed by the entry that follows the operator OF-1 answer, a carry on the next entry",
+"--step",
+"phase:P5",
+"--run-dir",
+".andromeda/runs/2026-12-01T01-58-53Z-phase",
+"--marker",
+"2026-12-01-hook-and-readiness-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I3 · copy message · message: the driving overseer (delegate viola-overseer), its review of p5-card-1.md",
+"cite: inputs#I3"
+],
+"stderr": null,
+"wrote": [
+"inputs/I3-relay-1.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I3",
+"kind": "relay",
+"repo": null,
+"path": "message: the driving overseer (delegate viola-overseer), its review of p5-card-1.md",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "54665754d68fb68b1e7a005b1724249011c9a850c1997cda2cbbbeb55562e3af",
+"copy": "I3-relay-1.md.txt",
+"link": false,
+"read_at": "2026-12-01T02:47:54Z",
+"step": "phase:P5",
+"why": "the P5 review of card 1: this chunk claims nothing; v3-01 is claimed by the entry that follows the operator OF-1 answer, a carry on the next entry"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T02:48:20Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-12-01-hook-and-readiness-seam",
+"--run-dir",
+".andromeda/runs/2026-12-01T01-58-53Z-phase",
+"--marker",
+"2026-12-01-hook-and-readiness-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-hook-seam-directive.md",
+"I1 cited scope.md:7 · research.md:5 · research.md:7 · plan.md:8 · plan.md:151 · plan.md:443",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-hook-seam-p3.md",
+"I2 cited scope.md:64 · research.md:7 · research.md:89 · plan.md:9 · plan.md:28 · plan.md:82 · plan.md:111 · plan.md:160 · plan.md:233 (in fence) · plan.md:251 (in fence) · plan.md:336 (in fence) · plan.md:378 (in fence) · plan.md:402 (in fence) · plan.md:422 · plan.md:443 · plan.md:447 · plan.md:449 · plan.md:451 · plan.md:453 · plan.md:486",
+"I3 n/a — a message has no live source · copy message · message: the driving overseer (delegate viola-overseer), its review of p5-card-1.md",
+"I3 cited scope.md:85 · plan.md:11 · plan.md:411 · plan.md:480 · plan.md:483",
+"inputs: 3 entries — unchanged 2 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 1 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 3,
+"counts": {
+"unchanged": 2,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 1
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T02:50:52Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-hook-and-readiness-seam",
+"--message-file",
+".andromeda/runs/2026-12-01T01-58-53Z-phase/relay-2.md",
+"--origin",
+"the driving overseer (delegate viola-overseer), in session",
+"--kind",
+"relay",
+"--why",
+"the P5 word yes on .andromeda/runs/2026-12-01T01-58-53Z-phase/p5-card-2.md, its Beyond-the-plan rows included; authority delegate viola-overseer",
+"--step",
+"phase:P5",
+"--run-dir",
+".andromeda/runs/2026-12-01T01-58-53Z-phase",
+"--marker",
+"2026-12-01-hook-and-readiness-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I4 · copy message · message: the driving overseer (delegate viola-overseer), in session",
+"cite: inputs#I4"
+],
+"stderr": null,
+"wrote": [
+"inputs/I4-relay-2.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I4",
+"kind": "relay",
+"repo": null,
+"path": "message: the driving overseer (delegate viola-overseer), in session",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "5040625b1fb6fa4af07226683f6e6003b29e5e70b16f8cfb24be7a752393f0ee",
+"copy": "I4-relay-2.md.txt",
+"link": false,
+"read_at": "2026-12-01T02:50:52Z",
+"step": "phase:P5",
+"why": "the P5 word yes on .andromeda/runs/2026-12-01T01-58-53Z-phase/p5-card-2.md, its Beyond-the-plan rows included; authority delegate viola-overseer"
+}
+}
+]

@@ -41,6 +41,14 @@ impl DialogTool {
             Self::ExitPlanMode => DialogKind::Plan,
         }
     }
+
+    /// The tool as the agent contract carries it.
+    pub const fn contract(self) -> viola_agent::DialogTool {
+        viola_agent::DialogTool {
+            name: self.name(),
+            kind: self.kind(),
+        }
+    }
 }
 
 /// A dialog-tier payload, classified: its kind and `data` (the dialog event's, without
@@ -57,6 +65,20 @@ pub struct Dialog {
     #[redact]
     pub input: Value,
     pub continuation: bool,
+}
+
+impl Dialog {
+    /// The dialog as the agent contract carries it, raised by `hook`.
+    pub fn contract(self, hook: viola_agent::Hook) -> viola_agent::Dialog {
+        viola_agent::Dialog {
+            hook,
+            kind: self.kind,
+            data: self.data,
+            tool: self.tool.map(DialogTool::contract),
+            input: self.input,
+            continuation: self.continuation,
+        }
+    }
 }
 
 /// `bytes` as `event`'s payload. `Ok(None)` is a PreToolUse for a tool outside the dialog matcher;

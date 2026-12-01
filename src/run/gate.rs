@@ -13,10 +13,12 @@ use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
 use tracing::instrument;
-use viola_agent_claude::screen::{GateStep, Readiness, Screen, Signatures};
+use viola_agent::{GateStep, Readiness, ScreenModel};
 use viola_core::obs::ObsEvent;
 use viola_core::{Clock, obs_event};
 use viola_pty::Size;
+
+use crate::agent::adapter;
 
 /// The feed queue's bound, in messages: the pump copies at most 8192 bytes per write, so at most
 /// 2 MiB of output waits for the model.
@@ -33,7 +35,7 @@ pub(crate) enum Feed {
 
 /// The screen and why it is poisoned. Only the feed thread feeds or resizes it.
 struct Model {
-    screen: Screen,
+    screen: Box<dyn ScreenModel + Send>,
     panicked: bool,
     overflowed: bool,
     /// The drop count the model has accounted for.
@@ -42,8 +44,8 @@ struct Model {
 
 impl Model {
     /// The vt100 step, caught inside the lock holder, so a vt100 panic never poisons the mutex.
-    fn step(&mut self, step: impl FnOnce(&mut Screen)) {
-        if catch_unwind(AssertUnwindSafe(|| step(&mut self.screen))).is_err() {
+    fn step(&mut self, step: impl FnOnce(&mut dyn ScreenModel)) {
+        if catch_unwind(AssertUnwindSafe(|| step(&mut *self.screen))).is_err() {
             self.screen.poison();
             self.panicked = true;
             parse_rejected("panicked");
@@ -87,8 +89,6 @@ fn parse_rejected(detail: &'static str) {
 struct Shared {
     model: Mutex<Model>,
     drops: AtomicU64,
-    /// `Some` on a verified CLI version: the full gate. `None`: the partial gate.
-    sigs: Option<&'static Signatures>,
 }
 
 impl Shared {
@@ -164,9 +164,7 @@ impl Gate {
             let (step, panicked) = {
                 let mut model = self.shared.model();
                 model.catch_up(self.shared.drops.load(Ordering::SeqCst));
-                let step = model
-                    .screen
-                    .verdict(self.shared.sigs, waiting_since, clock.now());
+                let step = model.screen.verdict(waiting_since, clock.now());
                 (step, model.panicked)
             };
             if let GateStep::Done(readiness) = step {
@@ -181,22 +179,22 @@ impl Gate {
 }
 
 /// Spawns the feed thread at the child's spawned size; it ends when every `Feeder` is dropped.
-/// `sigs` is the compiled signature set on a verified CLI version, `None` on an unverified one.
+/// `verified` binds the agent's compiled signatures (the full gate); without them the gate is
+/// partial.
 pub(crate) fn start<C: Clock + 'static>(
     clock: C,
     size: Size,
-    sigs: Option<&'static Signatures>,
+    verified: bool,
 ) -> (Feeder, Gate, JoinHandle<()>) {
     let (tx, rx) = mpsc::sync_channel(FEED_CAPACITY);
     let shared = Arc::new(Shared {
         model: Mutex::new(Model {
-            screen: Screen::new(size.rows, size.cols, clock.now()),
+            screen: adapter().screen(size.rows, size.cols, clock.now(), verified),
             panicked: false,
             overflowed: false,
             seen: 0,
         }),
         drops: AtomicU64::new(0),
-        sigs,
     });
     let fed = Arc::clone(&shared);
     let thread = std::thread::spawn(move || {
@@ -225,6 +223,9 @@ mod tests {
 
     use serde_json::Value;
     use tracing_subscriber::layer::SubscriberExt as _;
+
+    /// The workspace trust dialog's confirm label, the measured literal.
+    const TRUST_LABEL: &str = "Yes, I trust this folder";
 
     /// U+4E2D, a wide character: at one column vt100 0.16.2 panics on it.
     const WIDE: &[u8] = b"\xe4\xb8\xad";
@@ -281,14 +282,13 @@ mod tests {
         let shared = Arc::new(Shared {
             model: Mutex::new(model(Size::DEFAULT, Instant::now())),
             drops: AtomicU64::new(0),
-            sigs: None,
         });
         (Feeder { tx, shared }, rx)
     }
 
     fn model(size: Size, now: Instant) -> Model {
         Model {
-            screen: Screen::new(size.rows, size.cols, now),
+            screen: adapter().screen(size.rows, size.cols, now, false),
             panicked: false,
             overflowed: false,
             seen: 0,
@@ -335,7 +335,7 @@ mod tests {
     /// what the queue cannot take is counted as dropped.
     #[test]
     fn tee_a_full_queue_never_blocks_the_passthrough() {
-        let (feeder, gate, thread) = start(FixedClock(Instant::now()), Size::DEFAULT, None);
+        let (feeder, gate, thread) = start(FixedClock(Instant::now()), Size::DEFAULT, false);
         let held = gate.shared.model();
         let mut tee = Tee::new(Vec::new(), feeder);
         let mut expected = Vec::new();
@@ -414,7 +414,7 @@ mod tests {
     }
 
     fn run_feed(size: Size, messages: Vec<Feed>) {
-        let (feeder, _gate, thread) = start(FixedClock(Instant::now()), size, None);
+        let (feeder, _gate, thread) = start(FixedClock(Instant::now()), size, false);
         for message in messages {
             feeder.tx.send(message).expect("feed thread alive");
         }
@@ -491,7 +491,7 @@ mod tests {
     }
 
     fn gate_at(screen_fed_at: Instant, bytes: &[u8]) -> Gate {
-        let (feeder, gate, thread) = start(FixedClock(screen_fed_at), Size::DEFAULT, None);
+        let (feeder, gate, thread) = start(FixedClock(screen_fed_at), Size::DEFAULT, false);
         feeder
             .tx
             .send(Feed::Bytes(bytes.to_vec()))
@@ -502,11 +502,7 @@ mod tests {
     }
 
     fn verified_gate_at(screen_fed_at: Instant, rows: &[&str]) -> Gate {
-        let (feeder, gate, thread) = start(
-            FixedClock(screen_fed_at),
-            Size::DEFAULT,
-            Some(&viola_agent_claude::screen::SIGNATURES),
-        );
+        let (feeder, gate, thread) = start(FixedClock(screen_fed_at), Size::DEFAULT, true);
         let bytes = rows.join("\r\n").into_bytes();
         feeder
             .tx
@@ -554,8 +550,8 @@ mod tests {
     }
 
     /// The browser-tools offer above the box's own rows: its first verdict, read once at the first
-    /// quiet instant with the clock fixed there, with `sigs` given and with none.
-    fn first_browser_tools_verdict(sigs: Option<&'static Signatures>) -> GateStep {
+    /// quiet instant with the clock fixed there, on a verified gate and on a partial one.
+    fn first_browser_tools_verdict(verified: bool) -> GateStep {
         let base = Instant::now();
         let rule = "─".repeat(80);
         let rows = [
@@ -566,7 +562,7 @@ mod tests {
             "❯ ",
             rule.as_str(),
         ];
-        let (feeder, gate, thread) = start(FixedClock(base), Size::DEFAULT, sigs);
+        let (feeder, gate, thread) = start(FixedClock(base), Size::DEFAULT, verified);
         feeder
             .tx
             .send(Feed::Bytes(rows.join("\r\n").into_bytes()))
@@ -576,13 +572,13 @@ mod tests {
         let model = gate.shared.model();
         model
             .screen
-            .verdict(gate.shared.sigs, base, base + Duration::from_millis(300))
+            .verdict(base, base + Duration::from_millis(300))
     }
 
     #[test]
     fn verdict_refuses_at_once_on_the_browser_tools_prompt() {
         assert_eq!(
-            first_browser_tools_verdict(Some(&viola_agent_claude::screen::SIGNATURES)),
+            first_browser_tools_verdict(true),
             GateStep::Done(Readiness::InputNotReady)
         );
     }
@@ -591,7 +587,7 @@ mod tests {
     #[test]
     fn verdict_without_signatures_reads_the_browser_tools_prompt_ready() {
         assert_eq!(
-            first_browser_tools_verdict(None),
+            first_browser_tools_verdict(false),
             GateStep::Done(Readiness::Ready)
         );
     }
@@ -633,10 +629,7 @@ mod tests {
     #[test]
     fn wait_ready_verified_past_a_quoted_label_above_the_box_is_ready() {
         let base = Instant::now();
-        let quoted = format!(
-            "  the card reads:\"{}\" and then it ends",
-            viola_agent_claude::screen::TRUST_LITERAL
-        );
+        let quoted = format!("  the card reads:\"{}\" and then it ends", TRUST_LABEL);
         let gate = verified_gate_over_the_box(base, &quoted);
         let clock = FixedClock(base + Duration::from_millis(300));
         assert_eq!(gate.wait_ready(&clock, base), (Readiness::Ready, false));
@@ -645,7 +638,7 @@ mod tests {
     #[test]
     fn wait_ready_verified_over_an_option_shaped_label_above_the_box_is_input_not_ready() {
         let base = Instant::now();
-        let shaped = format!("   {}", viola_agent_claude::screen::TRUST_LITERAL);
+        let shaped = format!("   {TRUST_LABEL}");
         let gate = verified_gate_over_the_box(base, &shaped);
         let clock = FixedClock(base + Duration::from_millis(300));
         assert_eq!(
@@ -707,7 +700,7 @@ mod tests {
     #[test]
     fn wait_ready_after_a_feed_panic_is_input_not_ready_and_says_so() {
         let base = Instant::now();
-        let (feeder, gate, thread) = start(FixedClock(base), Size { cols: 1, rows: 24 }, None);
+        let (feeder, gate, thread) = start(FixedClock(base), Size { cols: 1, rows: 24 }, false);
         feeder
             .tx
             .send(Feed::Bytes(WIDE.to_vec()))

@@ -9,7 +9,7 @@ use veil::Redact;
 use viola_core::{EventKind, TurnEndCause};
 
 use crate::AgentError;
-pub use viola_agent::{SUBMIT_TRIM, typed_text};
+pub use viola_agent::{Normalised, SUBMIT_TRIM, typed_text};
 
 /// The hook events this build registers, each by its `viola hook <event>` argument. The two
 /// dialog-tier events raise a dialog (`crate::dialog`), never a `hook.event`.
@@ -80,23 +80,6 @@ impl HookEvent {
             Self::PreToolUse | Self::PermissionRequest => None,
         }
     }
-}
-
-/// A hook payload mapped to its event: the kind, its `data`, and one drift entry per known field
-/// that arrived with the wrong type (read as absent). `data` is content: its `Debug` is redacted.
-#[derive(Clone, PartialEq, Redact)]
-pub struct Normalised {
-    pub kind: EventKind,
-    #[redact]
-    pub data: Value,
-    pub drift: Vec<Value>,
-    /// A SessionStart's own `transcript_path`, only when it passes
-    /// [`crate::ledger::transcript_path_ok`] against its own `session_id`; never in `data`.
-    #[redact]
-    pub transcript: Option<String>,
-    /// A StopFailure whose `error` is a string outside the CLI's declared words: noticed by this
-    /// mark alone, never by its text.
-    pub unknown_value: bool,
 }
 
 /// The payload fields viola reads; every other field is skipped. All are strings on the CLI build

@@ -1,0 +1,2 @@
+old: still NOT hold on the strict reading, and if it cannot be claimed honestly on the provisional one it is not claimed
+new: still NOT hold on the strict reading, and if it cannot be claimed honestly on the provisional one it is not claimed [decided at P5: NOT claimed by this chunk — a claim on a narrowed acceptance the operator has not ruled would read verified on OF-1's provisional arm; v3-01 stays pooled, claimed by the entry that follows his OF-1 answer (inputs#I3)]

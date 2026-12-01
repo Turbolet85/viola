@@ -6,7 +6,6 @@ use super::*;
 use std::sync::Arc;
 use std::sync::mpsc;
 
-use viola_agent_claude::screen::SIGNATURES;
 use viola_pty::Size;
 use viola_state::snapshot::Wheel;
 
@@ -73,7 +72,7 @@ pub(super) fn quiet_gate(base: Instant) -> Gate {
     let (feeder, gate, thread) = gate::start(
         FixedClock(base - Duration::from_secs(1)),
         Size::DEFAULT,
-        None,
+        false,
     );
     drop(feeder);
     thread.join().expect("feed thread");
@@ -82,7 +81,7 @@ pub(super) fn quiet_gate(base: Instant) -> Gate {
 
 /// A verified gate whose screen was fed `rows` at `fed_at`.
 pub(super) fn verified_gate(fed_at: Instant, rows: &[&str]) -> Gate {
-    let (feeder, gate, thread) = gate::start(FixedClock(fed_at), Size::DEFAULT, Some(&SIGNATURES));
+    let (feeder, gate, thread) = gate::start(FixedClock(fed_at), Size::DEFAULT, true);
     let mut tee = gate::Tee::new(Vec::new(), feeder);
     std::io::Write::write_all(&mut tee, rows.join("\r\n").as_bytes()).expect("write");
     drop(tee);
@@ -113,7 +112,7 @@ impl Clock for WaitClock {
 
 /// A gate poisoned by a vt100 panic (a wide character at one column).
 pub(super) fn poisoned_gate(base: Instant) -> Gate {
-    let (feeder, gate, thread) = gate::start(FixedClock(base), Size { cols: 1, rows: 24 }, None);
+    let (feeder, gate, thread) = gate::start(FixedClock(base), Size { cols: 1, rows: 24 }, false);
     let mut tee = gate::Tee::new(Vec::new(), feeder);
     std::io::Write::write_all(&mut tee, b"\xe4\xb8\xad").expect("write");
     drop(tee);

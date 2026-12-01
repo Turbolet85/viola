@@ -1,0 +1,40 @@
+[[control]]
+id = 'seam-allow'
+entry = 8
+guard = 'the src/cmd/hook/capture.rs entry of CLAUDE_ADAPTER_NAMERS (the array length follows it so the census compiles)'
+case = 'only_the_named_files_name_the_claude_adapter'
+
+[[control.edit]]
+path = 'tests/contract_agent_seam.rs'
+old = '''const CLAUDE_ADAPTER_NAMERS: [&str; 11] = ['''
+new = '''const CLAUDE_ADAPTER_NAMERS: [&str; 10] = ['''
+
+[[control.edit]]
+path = 'tests/contract_agent_seam.rs'
+old = '''    "src/cmd/hook/capture.rs",
+'''
+new = ''
+
+[[control]]
+id = 'hook-tier'
+entry = 5
+guard = 'the arm answering the session-end word with the SessionEnd tier (it falls to Spine)'
+case = 'claude_adapter_answers_as_its_literals'
+
+[[control.edit]]
+path = 'crates/viola-agent-claude/src/adapter.rs'
+old = '''        HookEvent::SessionEnd => HookTier::SessionEnd,
+'''
+new = ''
+
+[[control]]
+id = 'live-status'
+entry = 5
+guard = 'the Busy arm of the live status mapping (busy falls to Unknown)'
+case = 'claude_live_rows_keep_pid_session_and_status::case_2_busy'
+
+[[control.edit]]
+path = 'crates/viola-agent-claude/src/adapter.rs'
+old = '''        AgentStatus::Busy => LiveStatus::Busy,
+'''
+new = ''
