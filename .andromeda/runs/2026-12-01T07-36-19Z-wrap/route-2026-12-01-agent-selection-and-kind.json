@@ -1,0 +1,73 @@
+[
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-12-01T08:29:53Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-12-01-agent-selection-and-kind",
+"--date",
+"2026-12-01",
+"--run-dir",
+".andromeda/runs/2026-12-01T07-36-19Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin cry-ykuvtygj strip CARRY: 1464ch \"CARRY: v3-01 is claimed by the entry tha\"",
+"pin cry-qpcgfjtt strip CARRY: 1075ch \"CARRY: the hook-order red (OF-4, re-pinn\"",
+"pin cry-d3qkeorx strip CARRY: 596ch \"CARRY: the operator's word owed on OF-1 \"",
+"pin cry-3ctjnwal strip CARRY: 345ch \"CARRY: placement PROVISIONAL of «Hook pa\"",
+"pin next markerless chk-6sl2opzi holds CARRY:×1",
+"2026-12-01-agent-selection-and-kind · strip 4 block(s) · spent in the spine",
+"dry-run · would flip 2026-12-01-agent-selection-and-kind pending -> complete"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-12-01T08:29:57Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-12-01-agent-selection-and-kind",
+"--date",
+"2026-12-01",
+"--run-dir",
+".andromeda/runs/2026-12-01T07-36-19Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin cry-ykuvtygj strip CARRY: 1464ch \"CARRY: v3-01 is claimed by the entry tha\"",
+"pin cry-qpcgfjtt strip CARRY: 1075ch \"CARRY: the hook-order red (OF-4, re-pinn\"",
+"pin cry-d3qkeorx strip CARRY: 596ch \"CARRY: the operator's word owed on OF-1 \"",
+"pin cry-3ctjnwal strip CARRY: 345ch \"CARRY: placement PROVISIONAL of «Hook pa\"",
+"pin next markerless chk-6sl2opzi holds CARRY:×1",
+"flip 2026-12-01-agent-selection-and-kind pending -> complete · tx 6244",
+"compacted 1 complete line(s) — their freight spent in the spine, no archive (U61)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T04-32-45-2026-12-01-agent-selection-and-kind.ndjson",
+"./.andromeda/master-route.md",
+"./viola-0.3.0/working-route.md"
+],
+"before": null,
+"after": null
+}
+]

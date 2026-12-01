@@ -1,41 +1,35 @@
 # Session Handoff
 
-**Last Updated:** 2026-12-01T04:02:24Z
+**Last Updated:** 2026-12-01T08:22:41Z
 **Branch:** build/viola-0.3.0 · 0 ahead of origin/build/viola-0.3.0 as read at this wrap's Setup (this wrap's push lands its commit)
 **Status:** clean
-**Last Commit:** 2026-12-01-hook-and-readiness-seam — wrap of «Hook parsing and readiness behind the seam» (this wrap's commit)
+**Last Commit:** 2026-12-01-agent-selection-and-kind — wrap of «Agent selection and kind» (this wrap's commit)
 
 ## Position
-- Done: «Hook parsing and readiness behind the seam» (`2026-12-01-hook-and-readiness-seam`) — hook events, dialog
-  answers, the readiness gate, send confirmation and the live listing through the agent contract; a pure move, no
-  capability claimed; wrap run `.andromeda/runs/2026-12-01T03-27-47Z-wrap/`, directive inputs#I5.
-- Next: «Agent selection and kind» (`chk-xio2n4bj`): its carries name v3-01's claim (after the operator's OF-1 answer,
-  the five points and the census line), the OF-4 hook-order red with both arms, and his word owed on OF-1, OF-2, OF-3.
+- Done: «Agent selection and kind» (`2026-12-01-agent-selection-and-kind`) — `--agent claude` on run, open and hook,
+  the kind recorded at every start (v3-04) and the seam on the operator's soft reading (v3-01), both verified; wrap
+  run `.andromeda/runs/2026-12-01T07-36-19Z-wrap/`, directive inputs#I5.
+- Next: «Hook delivery waits for the append» (`chk-6sl2opzi`), minted directly after on the operator's OF-4 word
+  (arm A, a boundary widening he was told of); it carries `cry-k6r4ahic` (res-wmwjrte7, the hook-order case).
 - Gated: none.
 
 ## Work done
-- Masters: security-plan 1 (tx 6148, `decision/claude-agents-read-fail-open`: no upstream text crosses with a failure)
-  · test-plan 1 (tx 6149, `decision/control-edit-still-compiles`). Leaves: 3 findings (security.md,
-  security-summary.md, services/viola-agent-claude.md). Curation: one Tier 3 entry (a pure move widens a signature).
-- Route: 4 carries on «Agent selection and kind» and residual `res-wmwjrte7` (the product hook-order race), tx 6156.
+- Masters: architecture 9 ops + 2 ratification entries · security-plan 8 ops + 1 entry · layout-templates 2 ·
+  obs-plan 3 + 1 entry (tx 6209–6218); the widening rows on the operator's own word (Q1 card, Q2 hook, inputs#I6);
+  `rec.py marks` 3 rows · 4 entries → 0 · 0. Leaves: 28 findings in 13 files. Curation: one Tier 3 entry.
+- Route: the mint above; v3-02 carries on «Generic worker start» and «`agy` declarative profile» (tx 6235);
+  `cry-3ctjnwal`, `cry-d3qkeorx`, `cry-ykuvtygj` met.
 
 ## Drift resolved
-- The echo.rs departure (a whole capped read in place of 64 KiB chunks): every transcript-read row states only the
-  `MAX_FRAME` cap and a count-only result — no dialog, no row changed.
-- Not landed, held for his word: the P5 card's amendment of `decision/claude-first-behind-adapter-contract` (fit:
-  `not_master`, a delegate's approval). Rejected: an architecture add naming the host half as allowed namers (would
-  settle OF-1). `name/crate/viola-agent` has no surface cell; no test-plan row names a moved test.
+- Fit read `not_master`, not landed: `decision/fixed-phraseology-vocabulary` (the plan's expected agent word),
+  `decision/claude-first-behind-adapter-contract` (the fresh judgement the directive asked; stays as it stands),
+  three proposer adds. 16 cross-master duplicates rejected at check 2.
+- v3-01's requirement line cannot be re-worded under its ref (refine refuses an implemented cap): his reading stands in
+  its acceptance and a dated note; the line itself is the next route's Phase A.
 
 ## Notes
-- **Owed his word:** OF-1, OF-2, OF-3, OF-4 (`.andromeda/runs/2026-12-01T01-58-53Z-phase/founder-forks.md` and
-  `.andromeda/runs/2026-11-30T23-13-25Z-phase/founder-forks.md`, sealed into `.andromeda/db/sealed/`).
-- **Next entry's code line:** `tests/contract_agent_seam.rs`'s module doc is stale (named in `cry-ykuvtygj`).
-- **Deferred learnings:** carried from before: «A push entry fired with `--run-dir` …» recurrence; the `date -u`
-  timestamp rule recurrence; host-linux.md §Processes; host-linux «Transports»; verification-harness.md 2026-10-04;
-  testing.md 2026-09-24. Review with `/andromeda-wrap-session --review`.
-- **Desk (his to remove; nothing removed):** as the last handoff listed it.
+- **Light gate entry 13** red by the plan's own wording (the sixth file `tests/cli_instance_state.rs`, E12), on the
+  overseer's technical word in the directive.
+- **Deferred learnings:** carried from before — review with `/andromeda-wrap-session --review`.
 - **Last failed command:** none.
 - **Host:** no claude, window, `viola console` or timer started by this wrap.
-
-## Session End Status
-Completed normally at 2026-12-01 07:47:38

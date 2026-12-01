@@ -1,6 +1,0 @@
---- a/.andromeda/test-plan.md
-+++ b/.andromeda/test-plan.md
-@@ -271,2 +271,3 @@
- decision/cli-env-test-layers · CLI and env test layers — CLI and environment input is tested at unit and integration.
-+decision/control-edit-still-compiles · Remove-the-guard control edits still compile — A remove-the-guard control's edit must leave the code compiling so the case fails on its own assertion: a control that drops an entry of a fixed-size array moves the array's length with the line, and a mapping whose arm a control removes ends in a wildcard arm. · why: A control edit that does not compile reads no result on its own assertion.
- decision/cross-surface-trigger-layer · Cross-surface trigger layer — Cross-surface coordination is tested at E2E, with cross-surface parity checks.

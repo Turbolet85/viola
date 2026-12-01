@@ -1,0 +1,277 @@
+[
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-01T07:37:28Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-01T07-36-19Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T07-36-19Z-wrap",
+"--marker",
+"2026-12-01-agent-selection-and-kind"
+],
+"cwd": ".",
+"exit": 2,
+"stdout": [],
+"stderr": "--patterns-file: not TOML — Expected newline or end of document after a statement (at line 10, column 44)",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-01T07:37:35Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-01T07-36-19Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T07-36-19Z-wrap",
+"--marker",
+"2026-12-01-agent-selection-and-kind"
+],
+"cwd": ".",
+"exit": 3,
+"stdout": [
+"baseline 2e6cfff8 (pre-pass — HEAD)",
+"agent-flag · control UNFIRED over the seven masters (bodies and sets) at 2e6cfff8",
+"namers · control UNFIRED over the seven masters (bodies and sets) at 2e6cfff8",
+"expectations · control UNFIRED over the seven masters (bodies and sets) at 2e6cfff8"
+],
+"stderr": "control: agent-flag, namers, expectations never fired over the seven masters' pre-pass text, bodies and sets (2e6cfff8) — no master holds them: re-fire with --pattern launch-data --pattern snap-launch --pattern appends-launch --pattern verb-open --pattern verb-run --pattern open-allowlist --pattern launch-flags --pattern pair-kept --pattern pair-authn --pattern phraseology --pattern sibling-crate --pattern claude-first; this refusal, the trail's record, is the basis of each named pattern's master zero",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-01T07:37:47Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-01T07-36-19Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T07-36-19Z-wrap",
+"--marker",
+"2026-12-01-agent-selection-and-kind",
+"--pattern",
+"launch-data",
+"--pattern",
+"snap-launch",
+"--pattern",
+"appends-launch",
+"--pattern",
+"verb-open",
+"--pattern",
+"verb-run",
+"--pattern",
+"open-allowlist",
+"--pattern",
+"launch-flags",
+"--pattern",
+"pair-kept",
+"--pattern",
+"pair-authn",
+"--pattern",
+"phraseology",
+"--pattern",
+"sibling-crate",
+"--pattern",
+"claude-first"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"baseline 2e6cfff8 (pre-pass — HEAD)",
+"architecture · 9 rows over 1 files · new 0 · standing 9 · 6 patterns",
+"security-plan · 5 rows over 1 files · new 0 · standing 5 · 5 patterns",
+"design-system · 1 rows over 1 files · new 0 · standing 1 · 1 pattern",
+"layout-templates · 2 rows over 1 files · new 0 · standing 2 · 2 patterns",
+"by line · 0 lines · 0 offsets",
+"total (12 patterns) · 32 rows over 15 files",
+"per class · new 0/0 · standing 17/4 · leaf 15/11 · curation 0/0 · base 0/0",
+"rows 1/1 · .andromeda/runs/2026-12-01T07-36-19Z-wrap/sweep-pre-pass-1.1.txt · 57 lines · 5941 B"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-01T07-36-19Z-wrap/sweep-pre-pass-1.1.txt"
+],
+"before": null,
+"after": null,
+"extra": {
+"baseline": "2e6cfff8fb2946ad8eb7156adcb15272f1aac174",
+"how": "pre-pass — HEAD",
+"counts": {
+"launch-data": {
+"new": 0,
+"standing": 3,
+"leaf": 5,
+"curation": 0,
+"base": 0
+},
+"snap-launch": {
+"new": 0,
+"standing": 2,
+"leaf": 2,
+"curation": 0,
+"base": 0
+},
+"appends-launch": {
+"new": 0,
+"standing": 2,
+"leaf": 2,
+"curation": 0,
+"base": 0
+},
+"verb-open": {
+"new": 0,
+"standing": 2,
+"leaf": 3,
+"curation": 0,
+"base": 0
+},
+"verb-run": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"open-allowlist": {
+"new": 0,
+"standing": 1,
+"leaf": 1,
+"curation": 0,
+"base": 0
+},
+"launch-flags": {
+"new": 0,
+"standing": 1,
+"leaf": 1,
+"curation": 0,
+"base": 0
+},
+"pair-kept": {
+"new": 0,
+"standing": 1,
+"leaf": 1,
+"curation": 0,
+"base": 0
+},
+"pair-authn": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"phraseology": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"sibling-crate": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"claude-first": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+}
+},
+"bare": [],
+"masters": {
+"architecture": {
+"rows": 9,
+"files": 1,
+"new": 0,
+"standing": 9,
+"patterns": 6
+},
+"security-plan": {
+"rows": 5,
+"files": 1,
+"new": 0,
+"standing": 5,
+"patterns": 5
+},
+"design-system": {
+"rows": 1,
+"files": 1,
+"new": 0,
+"standing": 1,
+"patterns": 1
+},
+"layout-templates": {
+"rows": 2,
+"files": 1,
+"new": 0,
+"standing": 2,
+"patterns": 2
+}
+},
+"per_master": {
+"launch-data": {
+"architecture": 3
+},
+"snap-launch": {
+"architecture": 1,
+"security-plan": 1
+},
+"appends-launch": {
+"architecture": 2
+},
+"verb-open": {
+"architecture": 1,
+"layout-templates": 1
+},
+"verb-run": {
+"layout-templates": 1
+},
+"open-allowlist": {
+"security-plan": 1
+},
+"launch-flags": {
+"security-plan": 1
+},
+"pair-kept": {
+"security-plan": 1
+},
+"pair-authn": {
+"security-plan": 1
+},
+"phraseology": {
+"design-system": 1
+},
+"sibling-crate": {
+"architecture": 1
+},
+"claude-first": {
+"architecture": 1
+}
+},
+"forms": {},
+"parts": [
+"sweep-pre-pass-1.1.txt"
+]
+}
+}
+]

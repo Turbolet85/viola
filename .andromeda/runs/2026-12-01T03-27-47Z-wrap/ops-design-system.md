@@ -1,2 +1,0 @@
-@none
-reason: the chunk is a pure move of the hook, dialog, readiness, send and live-listing surfaces behind the agent contract with no assertion changed (fct-dlegj24y); it adds or changes no CLI output wording, IPC method, event kind or log event (fct-zgdxnhyk), renders no new UI (tokens n/a, fct-plzmqoxk), and its echo.rs read change keeps the MAX_FRAME cap and count-only result every row states (fct-xssp26ra) — every design-system row the pickers marked stays true as it reads.

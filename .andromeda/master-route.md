@@ -159,4 +159,4 @@
 
 2026-11-30-agent-adapter-seam · complete · Agent adapter seam: one adapter contract behind run, hook, revive, up and MCP, Claude the only adapter built · → chk:2026-11-30-agent-adapter-seam
 2026-12-01-hook-and-readiness-seam · complete · hook events, dialog answers, send gating and confirmation and the live-session listing through the adapter contract · → chk:2026-12-01-hook-and-readiness-seam
-2026-12-01-agent-selection-and-kind · pending · `--agent claude|generic|agy` on run, open and hook, `claude` the default; the kind in the snapshot and the events log, older state read `claude` · → chk:2026-12-01-agent-selection-and-kind
+2026-12-01-agent-selection-and-kind · complete · `--agent claude|generic|agy` on run, open and hook, `claude` the default; the kind in the snapshot and the events log, older state read `claude` · → chk:2026-12-01-agent-selection-and-kind

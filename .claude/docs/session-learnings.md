@@ -8,6 +8,16 @@ _This file is entirely wrap-session's territory. `/setup-project` creates it if 
 
 ---
 
+## 2026-12-01 — A list a plan derives from a pattern is checked against that pattern's printed hits
+At «Agent selection and kind» the plan fixed eleven expectations (E1–E11) «derived by» one `command grep` and said
+«every hit read», yet `tests/cli_instance_state.rs:66` was a hit of that very pattern and missing from the list. The
+integration layer read `path1_start_writes_state_before_the_spawn` red. The edit then needed a stop for a word (E12),
+and the preservation guard built on the same five-file list went red by the plan's own wording. Before a list fixed
+from a pattern binds a stop rule or a guard, re-run the pattern and match its printed output line by line against the
+list. Every hit is either in the list or named with why it is left out. A count is never taken alone.
+
+---
+
 ## 2026-12-01 — In a pure move a plan signature that would change behaviour is widened, never narrowed
 A chunk planned as a pure move (no assertion edited, a test that cannot pass unchanged stops the run) can meet a
 planned contract signature that cannot carry today's behaviour: at «Hook parsing and readiness behind the seam» a

@@ -1,0 +1,152 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T07:36:52Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-agent-selection-and-kind",
+"--source",
+"~/dev/projects/additional/viola-overseer/wrap-agent-kind-directive.md",
+"--kind",
+"sibling",
+"--why",
+"the wrap directive: v3-01 and v3-04 flip on the operator recorded words, the widening rows and the OF-3 row land on them, the marks ratified, the hook-delivery entry minted next, the last card",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-12-01T07-36-19Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I5 · copy no-repo · ../additional/viola-overseer/wrap-agent-kind-directive.md",
+"cite: inputs#I5"
+],
+"stderr": null,
+"wrote": [
+"inputs/I5-wrap-agent-kind-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I5",
+"kind": "sibling",
+"repo": null,
+"path": "../additional/viola-overseer/wrap-agent-kind-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "2a973172e78e6298580cf44fa78f8585c9d842ec30941cc83bf0daa321822430",
+"copy": "I5-wrap-agent-kind-directive.md.txt",
+"link": false,
+"read_at": "2026-12-01T07:36:51Z",
+"step": "wrap",
+"why": "the wrap directive: v3-01 and v3-04 flip on the operator recorded words, the widening rows and the OF-3 row land on them, the marks ratified, the hook-delivery entry minted next, the last card"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T07:36:55Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-12-01-agent-selection-and-kind",
+"--run-dir",
+".andromeda/runs/2026-12-01T07-36-19Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-agent-kind-directive.md",
+"I1 cited scope.md:24 · scope.md:54 · scope.md:57 · scope.md:77 · research.md:5 · research.md:7 · plan.md:171 · plan.md:481 · report.md:58",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-agent-kind-p3.md",
+"I2 cited scope.md:11 · scope.md:21 · scope.md:23 · scope.md:25 · scope.md:27 · scope.md:28 · research.md:69 · research.md:80 · plan.md:8 · plan.md:12 · plan.md:19 · plan.md:20 · plan.md:26 · plan.md:35 · plan.md:80 · plan.md:109 · plan.md:112 · plan.md:114 · plan.md:171 · plan.md:176 · plan.md:359 (in fence) · plan.md:401 (in fence) · plan.md:425 (in fence) · plan.md:447 · plan.md:455 · plan.md:481 · plan.md:484 · plan.md:489 · plan.md:496 · plan.md:497 · plan.md:521 · plan.md:527 · plan.md:530 · report.md:58 · report.md:66 · report.md:67 · report.md:68 · report.md:69 · report.md:70 · report.md:90 · report.md:98",
+"I3 n/a — a message has no live source · copy message · message: the driving overseer session (delegate viola-overseer), in this session, 2026-12-01",
+"I3 cited report.md:59 · report.md:62",
+"I4 n/a — a message has no live source · copy message · message: delegate viola-overseer (technical), through the implement session question dialog",
+"I4 cited report.md:53 · report.md:60 · report.md:120 · report.md:126 · report.md:144 · report.md:147 · report.md:170 · report.md:182",
+"I5 unchanged · copy no-repo · ../additional/viola-overseer/wrap-agent-kind-directive.md",
+"I5 UNCITED",
+"inputs: 5 entries — unchanged 3 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 2 · uncited 1 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 5,
+"counts": {
+"unchanged": 3,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 2
+},
+"uncited": 1,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T08:13:12Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-agent-selection-and-kind",
+"--message-file",
+".andromeda/runs/2026-12-01T07-36-19Z-wrap/relay-1.md",
+"--origin",
+"viola-overseer, relaying the operator verbatim (question dialog, read back 2026-12-01T08:13:02Z)",
+"--kind",
+"relay",
+"--why",
+"the operator own answers at the wrap halt: Q1 answer card confirmed (Podtverzhdayu), Q2 hook --agent allowed (Razreshayu)",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-12-01T07-36-19Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I6 · copy message · message: viola-overseer, relaying the operator verbatim (question dialog, read back 2026-12-01T08:13:02Z)",
+"cite: inputs#I6"
+],
+"stderr": null,
+"wrote": [
+"inputs/I6-relay-1.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I6",
+"kind": "relay",
+"repo": null,
+"path": "message: viola-overseer, relaying the operator verbatim (question dialog, read back 2026-12-01T08:13:02Z)",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "b1a766382caafa9b7519a3cc8f334c9a4c2c7b25a9b9642fce8c9534695bece2",
+"copy": "I6-relay-1.md.txt",
+"link": false,
+"read_at": "2026-12-01T08:13:11Z",
+"step": "wrap",
+"why": "the operator own answers at the wrap halt: Q1 answer card confirmed (Podtverzhdayu), Q2 hook --agent allowed (Razreshayu)"
+}
+}
+]
