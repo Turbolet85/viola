@@ -120,8 +120,8 @@ pub fn apply_lineage_line(lineage: &mut Option<Lineage>, line: &Value) {
 }
 
 /// One logged line applied to the held pair: a `launch` line replaces it whole when both its
-/// members are strings and clears it otherwise; a line of any other kind changes nothing. It writes
-/// nothing.
+/// members are strings, its agent kept only when a string, and clears it otherwise; a line of any
+/// other kind changes nothing. It writes nothing.
 pub fn apply_launch_line(launch: &mut Option<Launch>, line: &Value) {
     if line["kind"].as_str().and_then(EventKind::from_name) != Some(EventKind::Launch) {
         return;
@@ -131,9 +131,13 @@ pub fn apply_launch_line(launch: &mut Option<Launch>, line: &Value) {
         (Some(model), Some(effort)) => Some(Launch {
             model: model.to_owned(),
             effort: effort.to_owned(),
+            agent: None,
         }),
         _ => None,
     };
+    if let Some(held) = launch.as_mut() {
+        held.agent = data["agent"].as_str().map(str::to_owned);
+    }
 }
 
 /// One logged line applied to the held window: a `launch` line clears it, since a start that
@@ -831,6 +835,7 @@ mod tests {
         Some(Launch {
             model: model.to_owned(),
             effort: effort.to_owned(),
+            agent: None,
         })
     }
 

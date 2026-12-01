@@ -1298,6 +1298,7 @@ mod tests {
             launch: Some(Launch {
                 model: model.to_owned(),
                 effort: effort.to_owned(),
+                agent: None,
             }),
             ..with_lineage(None, Some("builder"))
         }

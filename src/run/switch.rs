@@ -12,7 +12,7 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use chrono::Utc;
 use serde_json::{Value, json};
-use viola_agent::StripPlan;
+use viola_agent::{AgentKind, StripPlan};
 use viola_channel::{Call, ProtocolError};
 use viola_core::{EventKind, HumanTyping, RefusalReason, ViolaName, is_model_word};
 use viola_pty::{PtyError, Respawn, Size, SpawnSpec};
@@ -135,7 +135,15 @@ fn pair_of(given: (Option<String>, Option<String>), recorded: Option<Pair>) -> P
     Pair {
         model: given.0.unwrap_or(recorded.model),
         effort: given.1.unwrap_or(recorded.effort),
+        agent: None,
     }
+}
+
+/// The kind a switch keeps: the recorded one, an absent one as `claude`, a word outside the set
+/// carried as recorded.
+fn kind_of(recorded: Option<&Pair>) -> Option<String> {
+    let word = recorded.and_then(|pair| pair.agent.clone());
+    AgentKind::of_recorded(word.as_deref()).map_or(word, |kind| Some(kind.as_str().to_owned()))
 }
 
 impl SwitchSlot {
@@ -188,7 +196,9 @@ impl SwitchSlot {
             Ok(id) => id,
             Err(rung) => return Ok(rung.reply()),
         };
-        let pair = pair_of(given, snapshot.as_ref().and_then(|s| s.launch.clone()));
+        let recorded = snapshot.as_ref().and_then(|s| s.launch.clone());
+        let mut pair = pair_of(given, recorded.clone());
+        pair.agent = kind_of(recorded.as_ref());
         let outcome = self.respawn(&id, &pair);
         match outcome {
             Ok((Respawn::Respawned { exit, child_pid }, appended)) => {
@@ -255,7 +265,7 @@ impl SwitchSlot {
             self.instance_dir.clone(),
             Arc::clone(&self.wheel),
         );
-        let data = json!({"model": pair.model, "effort": pair.effort});
+        let data = json!({"model": pair.model, "effort": pair.effort, "agent": pair.agent});
         let between = move || {
             wheel.count_wakes(None);
             let line = EventLine::new(&name, EventKind::Launch, Source::Wrapper, data, Utc::now());
@@ -393,6 +403,7 @@ mod tests {
         Pair {
             model: model.to_owned(),
             effort: effort.to_owned(),
+            agent: None,
         }
     }
 
@@ -547,7 +558,13 @@ mod tests {
         };
         assert_eq!(kinds(&rig.dir), want);
         let disk = viola_state::snapshot::read_snapshot(&rig.dir).expect("snapshot");
-        assert_eq!(disk.launch, Some(pair("sonnet", "medium")));
+        assert_eq!(
+            disk.launch,
+            Some(Pair {
+                agent: Some("claude".to_owned()),
+                ..pair("sonnet", "medium")
+            })
+        );
         assert_eq!(disk.child_pid, Some(7));
     }
 

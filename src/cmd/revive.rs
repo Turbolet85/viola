@@ -10,6 +10,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use serde_json::{Value, json};
+use viola_agent::AgentKind;
 use viola_core::{ViolaName, is_model_word};
 use viola_state::replay::{Recovered, SessionLink, read_snapshot_or_replay, session_chain};
 use viola_state::snapshot::{Launch as Pair, Lineage};
@@ -241,6 +242,7 @@ fn preflight(home: &Path, args: ReviveArgs) -> anyhow::Result<Result<Launch, Sta
         spawn_dir,
         json,
         lineage: recorded_lineage(&recovered),
+        agent: AgentKind::Claude,
         window: window_ask(args.origin, &recovered),
         window_read: crate::run::window::start_window,
         given,
@@ -782,6 +784,7 @@ mod tests {
         snapshot.launch = Some(Pair {
             model: model.to_owned(),
             effort: effort.to_owned(),
+            agent: None,
         });
         Recovered::Snapshot(snapshot)
     }

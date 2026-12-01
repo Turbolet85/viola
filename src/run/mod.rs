@@ -181,6 +181,7 @@ mod tests {
         launch::Pair {
             model: "haiku".to_owned(),
             effort: "low".to_owned(),
+            agent: None,
         }
     }
 
@@ -312,6 +313,7 @@ mod tests {
             &launch::Pair {
                 model: "claude-opus-5-5".to_owned(),
                 effort: "xhigh".to_owned(),
+                agent: None,
             },
             &user_args,
         )

@@ -63,7 +63,7 @@ fn path1_start_writes_state_before_the_spawn(booted_wrapper: Wrapper) {
         (
             &events[2],
             "launch",
-            json!({"model": model, "effort": effort}),
+            json!({"model": model, "effort": effort, "agent": "claude"}),
         ),
     ] {
         assert_eq!(line["v"], 1);

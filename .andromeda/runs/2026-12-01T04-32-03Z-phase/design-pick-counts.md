@@ -1,0 +1,12 @@
+@pack_count n=1 doc=design-system pack=1 draw=1 rows=96 yes=18 no=78 standing=5 file=design-pick-p1.md of=e64c3f95edbb3bf6 rule=any
+@pack_count n=2 doc=design-system pack=1 draw=2 rows=96 yes=25 no=71 standing=2 file=design-pick-p1.d2.md of=01666a641592483e rule=any
+@pack_count n=3 doc=design-system pack=1 draw=3 rows=96 yes=19 no=77 standing=2 file=design-pick-p1.d3.md of=842f041af472d77e rule=any
+@pack_count n=4 doc=design-system pack=2 draw=1 rows=97 yes=24 no=73 standing=1 file=design-pick-p2.md of=4cb828b34b375e0d rule=any
+@pack_count n=5 doc=design-system pack=2 draw=2 rows=97 yes=19 no=78 standing=2 file=design-pick-p2.d2.md of=d632cec76b93491a rule=any
+@pack_count n=6 doc=design-system pack=2 draw=3 rows=97 yes=23 no=74 standing=2 file=design-pick-p2.d3.md of=f67974d3a13b4691 rule=any
+@pack_count n=7 doc=design-system pack=3 draw=1 rows=91 yes=6 no=85 standing=2 file=design-pick-p3.md of=655de7aac465c298 rule=any
+@pack_count n=8 doc=design-system pack=3 draw=2 rows=91 yes=6 no=85 standing=14 file=design-pick-p3.d2.md of=09f2e552520f44de rule=any
+@pack_count n=9 doc=design-system pack=3 draw=3 rows=91 yes=5 no=86 standing=1 file=design-pick-p3.d3.md of=44ac897a7ac65d7a rule=any
+@pack_count n=10 doc=design-system pack=4 draw=1 rows=98 yes=18 no=80 standing=0 file=design-pick-p4.md of=af2c2577c09147ee rule=any
+@pack_count n=11 doc=design-system pack=4 draw=2 rows=98 yes=7 no=91 standing=3 file=design-pick-p4.d2.md of=f2a629c2f15bfe71 rule=any
+@pack_count n=12 doc=design-system pack=4 draw=3 rows=98 yes=12 no=86 standing=0 file=design-pick-p4.d3.md of=99d19ba23a18265a rule=any

@@ -88,11 +88,14 @@ pub struct Window {
     pub origin: String,
 }
 
-/// The model and effort words a start handed its child.
+/// The model and effort words a start handed its child, and the agent kind's word the start
+/// recorded (absent in state written before the kind was recorded, which reads as `claude`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Launch {
     pub model: String,
     pub effort: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub agent: Option<String>,
 }
 
 /// A start's self-reported parent and role, each absent when none was declared.

@@ -141,7 +141,7 @@ impl EventKind {
             Self::Link | Self::Unlink => &["driver", "driven"],
             Self::DialogExpired => &["dialog_id", "dialog_kind"],
             Self::Lineage => &["parent", "role"],
-            Self::Launch => &["model", "effort"],
+            Self::Launch => &["model", "effort", "agent"],
             Self::Window => &["address", "workspace", "placement", "origin"],
             Self::ChildExited => &[],
         }
@@ -687,7 +687,7 @@ mod tests {
             &["dialog_id", "dialog_kind"],
         ),
         (EventKind::Lineage, "lineage", &["parent", "role"]),
-        (EventKind::Launch, "launch", &["model", "effort"]),
+        (EventKind::Launch, "launch", &["model", "effort", "agent"]),
         (
             EventKind::Window,
             "window",

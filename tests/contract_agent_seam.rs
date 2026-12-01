@@ -1,7 +1,9 @@
 //! The agent seam: outside the Claude adapter crate and the test-only rig, only the files of one
-//! named list name that crate — the Claude host half, and the session paths the second part of the
-//! seam still owes. A new namer reads red, and so does a stale entry. The MCP server takes the
-//! agent contract, never the Claude adapter.
+//! named list name that crate — the Claude host half of the root bin (the adapter handle, verify
+//! and the probe capture arm, the version gate, auto-verify, the trust record, the plugin, the fake
+//! agent and the tracing target); every session path reaches the agent through the contract. A
+//! new namer reads red, and so does a stale entry. The MCP server takes the agent contract, never
+//! the Claude adapter.
 
 use std::collections::BTreeSet;
 use std::fs;

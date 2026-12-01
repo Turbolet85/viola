@@ -103,9 +103,16 @@ fn start_state_writes_the_launch_line_after_the_lineage_line() {
     let pair = Pair {
         model: "haiku".to_owned(),
         effort: "low".to_owned(),
+        agent: None,
     };
     let snapshot = first_snapshot_with(&instance_dir, tmp.path(), Lineage::default(), pair.clone());
-    assert_eq!(snapshot.launch, Some(pair));
+    assert_eq!(
+        snapshot.launch,
+        Some(Pair {
+            agent: Some("claude".to_owned()),
+            ..pair
+        })
+    );
     let events = events_in(&instance_dir);
     let read: Vec<(&Value, &Value)> = events.iter().map(|e| (&e["kind"], &e["source"])).collect();
     assert_eq!(
@@ -118,7 +125,7 @@ fn start_state_writes_the_launch_line_after_the_lineage_line() {
     );
     assert_eq!(
         events[2]["data"],
-        json!({"model": "haiku", "effort": "low"})
+        json!({"model": "haiku", "effort": "low", "agent": "claude"})
     );
 }
 

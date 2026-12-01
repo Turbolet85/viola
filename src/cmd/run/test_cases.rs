@@ -646,6 +646,7 @@ fn first_snapshot_recorded(
             links: links.current(),
             lineage,
             launch,
+            agent: AgentKind::Claude,
             window,
             window_line,
         },
@@ -778,6 +779,7 @@ fn start_opens_the_scenario_one_spans_under_run_start() {
         json: false,
         lineage: Lineage::default(),
         given: (None, None),
+        agent: AgentKind::Claude,
         window: None,
         // No compositor read from a unit test: the runner's PATH may hold the host's hyprctl.
         window_read: |_, _, _| None,

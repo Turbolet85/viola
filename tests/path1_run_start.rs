@@ -190,7 +190,10 @@ fn path1_run_start_hands_the_default_pair(stamped_home: StampedHome) {
     let (model, effort) = viola_agent_claude::DEFAULT_PAIR;
     let (handed, recorded) = handed_and_recorded(&wrapper);
     assert_eq!(handed, (json!(model), json!(effort)));
-    assert_eq!(recorded, json!({"model": model, "effort": effort}));
+    assert_eq!(
+        recorded,
+        json!({"model": model, "effort": effort, "agent": "claude"})
+    );
     assert_eq!(wrapper.stop().code(), Some(0));
 }
 
@@ -207,7 +210,10 @@ fn path1_run_start_hands_the_given_pair(stamped_home: StampedHome) {
     );
     let (handed, recorded) = handed_and_recorded(&wrapper);
     assert_eq!(handed, (json!("haiku"), json!("low")));
-    assert_eq!(recorded, json!({"model": "haiku", "effort": "low"}));
+    assert_eq!(
+        recorded,
+        json!({"model": "haiku", "effort": "low", "agent": "claude"})
+    );
     let (stopped, stamped) = wrapper.stop_keep();
     assert_eq!(stopped.code(), Some(0));
 
@@ -215,6 +221,9 @@ fn path1_run_start_hands_the_given_pair(stamped_home: StampedHome) {
     let (model, _) = viola_agent_claude::DEFAULT_PAIR;
     let (handed, recorded) = handed_and_recorded(&half);
     assert_eq!(handed, (json!(model), json!("max")));
-    assert_eq!(recorded, json!({"model": model, "effort": "max"}));
+    assert_eq!(
+        recorded,
+        json!({"model": model, "effort": "max", "agent": "claude"})
+    );
     assert_eq!(half.stop().code(), Some(0));
 }

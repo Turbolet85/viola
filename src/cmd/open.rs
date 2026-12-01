@@ -13,6 +13,7 @@ use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 use tracing::instrument;
+use viola_agent::AgentKind;
 use viola_core::obs::ObsEvent;
 use viola_core::{ViolaName, obs_event};
 use viola_hyprland::{HyprlandError, Reply, Request};
@@ -60,6 +61,9 @@ pub(crate) struct OpenArgs {
     /// The effort the session starts on: low, medium, high, xhigh or max; else the configured default
     #[arg(long, value_name = "EFFORT", value_parser = super::run::parse_effort)]
     effort: Option<String>,
+    /// The agent the session runs: claude
+    #[arg(long, value_name = "AGENT", value_parser = crate::agent::parse_agent)]
+    agent: Option<AgentKind>,
     /// Print one JSON document on stdout instead of the result line
     #[arg(long)]
     json: bool,
@@ -160,6 +164,7 @@ fn opened(home: &Path, args: &OpenArgs, exe: &[u8]) -> anyhow::Result<ExitCode> 
         role: args.role.as_deref(),
         model: args.model.as_deref(),
         effort: args.effort.as_deref(),
+        agent: args.agent,
         origin,
         place: target,
     });
@@ -268,6 +273,7 @@ struct Opened<'a> {
     role: Option<&'a str>,
     model: Option<&'a str>,
     effort: Option<&'a str>,
+    agent: Option<AgentKind>,
     origin: &'a str,
     place: Option<i32>,
 }
@@ -298,6 +304,7 @@ fn open_argv(opened: &Opened<'_>) -> Vec<OsString> {
     pair("--role", opened.role);
     pair("--model", opened.model);
     pair("--effort", opened.effort);
+    pair("--agent", opened.agent.map(AgentKind::as_str));
     pair("--origin", Some(opened.origin));
     let place = opened.place.map(|n| n.to_string());
     pair("--place", place.as_deref());
@@ -537,6 +544,7 @@ mod tests {
             role: Some("worker"),
             model: Some("haiku"),
             effort: None,
+            agent: None,
             origin: "agent",
             place: Some(2),
         });
@@ -574,12 +582,44 @@ mod tests {
             role: None,
             model: None,
             effort: None,
+            agent: None,
             origin: "cli",
             place: None,
         });
         assert_eq!(
             bare[8..],
             ["--origin", "cli", "--", "claude"].map(OsString::from)
+        );
+    }
+
+    #[test]
+    fn open_argv_passes_a_given_agent_and_none_by_default() {
+        let name = ViolaName::try_new("child".to_owned()).expect("valid");
+        let opened = |agent| {
+            open_argv(&Opened {
+                name: &name,
+                cwd: Path::new("/w"),
+                pinned: Path::new("/p"),
+                home: Path::new("/h"),
+                parent: None,
+                role: None,
+                model: None,
+                effort: Some("high"),
+                agent,
+                origin: "cli",
+                place: None,
+            })
+        };
+        assert_eq!(
+            opened(Some(AgentKind::Claude))[8..],
+            [
+                "--effort", "high", "--agent", "claude", "--origin", "cli", "--", "claude"
+            ]
+            .map(OsString::from)
+        );
+        assert_eq!(
+            opened(None)[8..],
+            ["--effort", "high", "--origin", "cli", "--", "claude"].map(OsString::from)
         );
     }
 

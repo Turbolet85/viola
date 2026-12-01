@@ -7,6 +7,7 @@ use std::ffi::OsString;
 use std::path::Path;
 use std::process::ExitCode;
 
+use viola_agent::AgentKind;
 use viola_core::ViolaName;
 use viola_pty::PumpEnd;
 use viola_state::replay::{Recovered, read_snapshot_or_replay};
@@ -200,6 +201,7 @@ fn preflight(home: &Path, args: AdoptArgs) -> anyhow::Result<Result<Launch, Star
         json,
         lineage,
         given: (args.model, args.effort),
+        agent: AgentKind::Claude,
         window: None,
         window_read: crate::run::window::start_window,
     }))

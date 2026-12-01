@@ -214,6 +214,38 @@ impl DialogKind {
     }
 }
 
+/// The agent a start runs, by its closed wire word; the set grows one word per adapter.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AgentKind {
+    Claude,
+}
+
+impl AgentKind {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Claude => "claude",
+        }
+    }
+
+    /// The kind a word names, none for a word outside the set.
+    pub fn from_word(word: &str) -> Option<Self> {
+        match word {
+            "claude" => Some(Self::Claude),
+            _ => None,
+        }
+    }
+
+    /// The kind a recorded word names: state written before the kind was recorded holds none and
+    /// reads as `claude`.
+    pub fn of_recorded(word: Option<&str>) -> Option<Self> {
+        match word.map(Self::from_word) {
+            None => Some(Self::Claude),
+            Some(Some(kind)) => Some(kind),
+            _ => None,
+        }
+    }
+}
+
 /// A permission's `behavior`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Permit {
@@ -435,6 +467,26 @@ mod tests {
     use rstest::rstest;
 
     const CANARY: &str = "canary-chain-value-5c1e";
+
+    #[test]
+    fn agent_kind_word_parses_claude_alone() {
+        assert_eq!(AgentKind::from_word("claude"), Some(AgentKind::Claude));
+        assert_eq!(AgentKind::Claude.as_str(), "claude");
+        for word in ["generic", "agy", "Claude", ""] {
+            assert_eq!(AgentKind::from_word(word), None, "{word}");
+        }
+    }
+
+    #[test]
+    fn agent_kind_of_recorded_reads_an_absent_kind_as_claude() {
+        assert_eq!(AgentKind::of_recorded(None), Some(AgentKind::Claude));
+        assert_eq!(
+            AgentKind::of_recorded(Some("claude")),
+            Some(AgentKind::Claude)
+        );
+        assert_eq!(AgentKind::of_recorded(Some("generic")), None);
+        assert_eq!(AgentKind::of_recorded(Some("")), None);
+    }
 
     fn question(annotations: Option<Value>) -> Response {
         let mut response = json!({"answers": {"Which color?": format!("{CANARY} red")}});

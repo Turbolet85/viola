@@ -205,7 +205,7 @@ fn e5_the_replay_reads_the_launch_pair_the_wrapper_wrote(stamped_home: StampedHo
     let recorded = snapshot_data(&dir).expect("the snapshot")["launch"].clone();
     assert_eq!(
         recorded,
-        serde_json::json!({"model": "haiku", "effort": "low"})
+        serde_json::json!({"model": "haiku", "effort": "low", "agent": "claude"})
     );
     let stamped = wrapper.kill();
     let home = stamped.home.path().to_path_buf();

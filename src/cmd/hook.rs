@@ -14,7 +14,7 @@ use std::time::{Duration, Instant};
 use chrono::Utc;
 use serde_json::{Map, Value, json};
 use tracing::instrument;
-use viola_agent::{Dialog, Hook, HookTier, Normalised, Response};
+use viola_agent::{Agent, AgentKind, Dialog, Hook, HookTier, Normalised, Response};
 use viola_channel::{ChannelError, Client, peer_admitted};
 use viola_core::obs::{ObsEvent, ObsProcess};
 use viola_core::{DIALOG_HOLD_MAX, MAX_FRAME, UnreachableCause, obs_event};
@@ -24,7 +24,7 @@ use viola_state::replay::{Recovered, read_snapshot_or_replay};
 use viola_state::strict::{check_endpoint_dir, check_instance};
 
 use super::{Failure, Instance, instance_of};
-use crate::agent::adapter;
+use crate::agent::adapter_of;
 use crate::obs::{self, DetailSink};
 
 mod capture;
@@ -43,6 +43,9 @@ pub(crate) struct HookArgs {
     /// With --capture: file only the closed words of a tool event, never the payload
     #[arg(long, hide = true, requires = "capture")]
     names_only: bool,
+    /// The agent whose hook this is: claude
+    #[arg(long, value_name = "AGENT", value_parser = crate::agent::parse_agent, default_value = "claude")]
+    agent: AgentKind,
 }
 
 /// The hook's whole budget from its start, kept below `viola_core::SPINE_DEADLINE`, the bound the
@@ -81,7 +84,8 @@ pub(crate) fn hook(args: &HookArgs) -> Result<ExitCode, Failure> {
         capture::arm(&args.event, dir, args.answers.as_deref(), args.names_only);
         return Ok(ExitCode::SUCCESS);
     }
-    let Some(event) = adapter().hook(&args.event) else {
+    let agent = adapter_of(args.agent);
+    let Some(event) = agent.hook(&args.event) else {
         return Ok(ExitCode::SUCCESS);
     };
     let instance = instance_of(
@@ -110,7 +114,7 @@ pub(crate) fn hook(args: &HookArgs) -> Result<ExitCode, Failure> {
     if event.is_dialog() {
         let deadlines = (spine_deadline(started), dialog_deadline(started));
         let out = &mut std::io::stdout().lock();
-        return match handle_dialog(event, &instance, deadlines, stdin, out) {
+        return match handle_dialog(agent, event, &instance, deadlines, stdin, out) {
             Ok(()) => Ok(ExitCode::SUCCESS),
             Err(error) => Err(Failure {
                 error,
@@ -122,7 +126,7 @@ pub(crate) fn hook(args: &HookArgs) -> Result<ExitCode, Failure> {
             }),
         };
     }
-    match handle(event, &instance, spine_deadline(started), stdin) {
+    match handle(agent, event, &instance, spine_deadline(started), stdin) {
         Ok(detail) => {
             decided(event, detail, started);
             Ok(ExitCode::SUCCESS)
@@ -141,6 +145,7 @@ pub(crate) fn hook(args: &HookArgs) -> Result<ExitCode, Failure> {
 /// The hook's body; `Some(detail)` names the fail-open path it took.
 #[instrument(skip_all, name = "hook.handle", fields(hook_event = event.as_str()))]
 fn handle(
+    agent: &dyn Agent,
     event: Hook,
     instance: &Instance,
     deadline: Instant,
@@ -159,7 +164,7 @@ fn handle(
         reject_stdin("oversize");
         return Ok(Some("oversize-stdin"));
     }
-    let Ok(normalised) = adapter().normalise(event, &bytes) else {
+    let Ok(normalised) = agent.normalise(event, &bytes) else {
         reject_stdin("malformed");
         return Ok(Some("malformed-json"));
     };
@@ -243,6 +248,7 @@ enum Asked {
 /// reply with the true start instant (obs-plan D-07), then `hook-decision`.
 #[instrument(skip_all, name = "hook.handle", fields(hook_event = event.as_str()))]
 fn handle_dialog(
+    agent: &dyn Agent,
     event: Hook,
     instance: &Instance,
     (connect_by, reply_by): (Instant, Instant),
@@ -256,7 +262,7 @@ fn handle_dialog(
     let classified = if u64::try_from(bytes.len()).unwrap_or(u64::MAX) > MAX_FRAME {
         Err(("oversize", "oversize-stdin"))
     } else {
-        adapter()
+        agent
             .classify_dialog(event, &bytes)
             .map_err(|_| ("malformed", "malformed-json"))
     };
@@ -272,7 +278,7 @@ fn handle_dialog(
         }
     };
     let asked = ask(instance, &dialog, connect_by, reply_by);
-    let body = body_of(&dialog, &asked);
+    let body = body_of(agent, &dialog, &asked);
     let dialog_id = match &asked {
         Asked::Replied { dialog_id, .. } => Some(*dialog_id),
         Asked::Deadline | Asked::Unreachable | Asked::ServerUnverified | Asked::SocketDir => None,
@@ -334,7 +340,7 @@ fn replied(reply: &Value) -> Asked {
 }
 
 /// The decision body an answer maps to; `None` for no answer or a response of the wrong shape.
-fn body_of(dialog: &Dialog, asked: &Asked) -> Option<String> {
+fn body_of(agent: &dyn Agent, dialog: &Dialog, asked: &Asked) -> Option<String> {
     let Asked::Replied {
         response: Some(response),
         ..
@@ -343,7 +349,7 @@ fn body_of(dialog: &Dialog, asked: &Asked) -> Option<String> {
         return None;
     };
     let response = Response::parse(response).ok()?;
-    adapter().decision_body(dialog.hook, &dialog.input, &response)
+    agent.decision_body(dialog.hook, &dialog.input, &response)
 }
 
 fn invoked(event: Hook, invoked_at: &str, dialog_id: Option<u64>) {
@@ -474,6 +480,7 @@ fn decided(event: Hook, detail: Option<&'static str>, started: Instant) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::agent::adapter;
 
     fn hook_of(word: &str) -> Hook {
         adapter().hook(word).expect("a Claude hook word")
@@ -622,7 +629,7 @@ mod tests {
 
     fn handled(event: Hook, instance: &Instance, stdin: &[u8]) -> Option<&'static str> {
         let deadline = spine_deadline(Instant::now());
-        handle(event, instance, deadline, &mut &stdin[..]).expect("handled")
+        handle(adapter(), event, instance, deadline, &mut &stdin[..]).expect("handled")
     }
 
     #[test]
@@ -892,6 +899,7 @@ mod tests {
         let start = Instant::now();
         let mut out = Vec::new();
         handle_dialog(
+            adapter(),
             event,
             instance,
             (spine_deadline(start), start + reply_by),
@@ -1032,6 +1040,7 @@ mod tests {
         crate::test_support::with_scoped_default(subscriber, || {
             let started = Instant::now();
             let read = handle(
+                adapter(),
                 hook_of("stop"),
                 instance,
                 spine_deadline(started),
@@ -1138,6 +1147,7 @@ mod tests {
         let start = Instant::now();
         let mut out = Vec::new();
         handle_dialog(
+            adapter(),
             hook_of("pre-tool-use"),
             &instance,
             (spine_deadline(start), dialog_deadline(start)),
@@ -1157,6 +1167,7 @@ mod tests {
         let start = Instant::now();
         let mut out = Vec::new();
         handle_dialog(
+            adapter(),
             hook_of("permission-request"),
             &instance,
             (spine_deadline(start), dialog_deadline(start)),

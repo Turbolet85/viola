@@ -1,0 +1,96 @@
+[
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-12-01T07:10:13Z",
+"argv": [
+"implement",
+"--dir",
+"viola-0.3.0",
+"--chunk",
+"2026-12-01-agent-selection-and-kind",
+"--id",
+"v3-01",
+"--ref-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-12-01T06-47-47Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"implement v3-01 · status planned → implemented · ref tests/contract_agent_seam.rs::only_the_named_files_name_the_claude_adapter · tes… (168 chars)",
+"landed, rendered ./.andromeda/db/log/2026-12-01T04-32-45-2026-12-01-agent-selection-and-kind.ndjson · 1 entry changed"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T04-32-45-2026-12-01-agent-selection-and-kind.ndjson"
+],
+"before": {
+"id": "v3-01",
+"chunk": "2026-12-01-agent-selection-and-kind",
+"status": "planned",
+"method": "integration",
+"ref": "null",
+"acceptance": "On the operator's own reading of the capability (OF-1, the soft reading, 2026-12-01, chunks/2026-12-01-agent-selection-a… (1254 chars)",
+"notes_chars": 1127
+},
+"after": {
+"id": "v3-01",
+"chunk": "2026-12-01-agent-selection-and-kind",
+"status": "implemented",
+"method": "integration",
+"ref": "tests/contract_agent_seam.rs::only_the_named_files_name_the_claude_adapter · tests/contract_agent_seam.rs::the_mcp_serve… (168 chars)",
+"acceptance": "On the operator's own reading of the capability (OF-1, the soft reading, 2026-12-01, chunks/2026-12-01-agent-selection-a… (1254 chars)",
+"notes_chars": 1127
+}
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-12-01T07:10:13Z",
+"argv": [
+"implement",
+"--dir",
+"viola-0.3.0",
+"--chunk",
+"2026-12-01-agent-selection-and-kind",
+"--id",
+"v3-04",
+"--ref-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-12-01T06-47-47Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"implement v3-04 · status planned → implemented · ref tests/path1_run_start.rs::path1_run_start_hands_the_default_pair · tests/path1_r… (1005 chars)",
+"landed, rendered ./.andromeda/db/log/2026-12-01T04-32-45-2026-12-01-agent-selection-and-kind.ndjson · 1 entry changed"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T04-32-45-2026-12-01-agent-selection-and-kind.ndjson"
+],
+"before": {
+"id": "v3-04",
+"chunk": "2026-12-01-agent-selection-and-kind",
+"status": "planned",
+"method": "integration",
+"ref": "null",
+"acceptance": "Every start — `viola run` (with `--agent claude` or none), `viola revive` and `viola adopt` — writes `\"agent\":\"claude\"` … (1008 chars)",
+"notes_chars": 0
+},
+"after": {
+"id": "v3-04",
+"chunk": "2026-12-01-agent-selection-and-kind",
+"status": "implemented",
+"method": "integration",
+"ref": "tests/path1_run_start.rs::path1_run_start_hands_the_default_pair · tests/path1_run_start.rs::path1_run_start_hands_the_g… (1005 chars)",
+"acceptance": "Every start — `viola run` (with `--agent claude` or none), `viola revive` and `viola adopt` — writes `\"agent\":\"claude\"` … (1008 chars)",
+"notes_chars": 0
+}
+}
+]

@@ -228,6 +228,7 @@ fn state_replay_a_snapshot_cut_short_is_replayed_with_the_logged_launch() {
     let last = Launch {
         model: "claude-opus-5-5".to_owned(),
         effort: "xhigh".to_owned(),
+        agent: None,
     };
     let mirrored = InstanceSnapshot {
         launch: Some(last.clone()),
@@ -257,6 +258,72 @@ fn state_replay_a_snapshot_cut_short_is_replayed_with_the_logged_launch() {
                 window: None,
                 ..replayed()
             }),
+        }
+    );
+}
+
+/// Two starts' `launch` lines laid down by the crate's own writer, the first written before the
+/// kind was recorded and the second with it; cut short, the replay returns the last line's kind.
+#[test]
+fn state_replay_a_snapshot_cut_short_is_replayed_with_the_logged_agent() {
+    let tmp = written();
+    let name = ViolaName::try_new("builder".to_owned()).expect("valid");
+    for data in [
+        json!({"model": "haiku", "effort": "low"}),
+        json!({"model": "claude-opus-5-5", "effort": "xhigh", "agent": "claude"}),
+    ] {
+        let line = EventLine::new(&name, EventKind::Launch, Source::Wrapper, data, Utc::now());
+        append_event(tmp.path(), &line).expect("append");
+    }
+    let path = tmp.path().join("snapshot.json");
+    let whole = fs::metadata(&path).expect("the snapshot").len();
+    OpenOptions::new()
+        .write(true)
+        .open(&path)
+        .expect("the snapshot")
+        .set_len(whole / 2)
+        .expect("shorten");
+
+    assert_eq!(
+        read_snapshot_or_replay(tmp.path()).expect("recovered"),
+        Recovered::Replayed {
+            cause: ReplayCause::Unreadable,
+            state: Box::new(Replayed {
+                launch: Some(Launch {
+                    model: "claude-opus-5-5".to_owned(),
+                    effort: "xhigh".to_owned(),
+                    agent: Some("claude".to_owned()),
+                }),
+                ..replayed()
+            }),
+        }
+    );
+}
+
+/// A `launch` line written before the kind was recorded replays its pair as before, with no
+/// kind and no unknown field counted.
+#[test]
+fn state_replay_an_older_launch_line_replays_with_no_agent_and_its_pair() {
+    let tmp = written();
+    let name = ViolaName::try_new("builder".to_owned()).expect("valid");
+    let line = EventLine::new(
+        &name,
+        EventKind::Launch,
+        Source::Wrapper,
+        json!({"model": "haiku", "effort": "low"}),
+        Utc::now(),
+    );
+    append_event(tmp.path(), &line).expect("append");
+
+    assert_eq!(
+        replay(tmp.path()).expect("replayed"),
+        Replayed {
+            launch: Some(Launch {
+                model: "haiku".to_owned(),
+                effort: "low".to_owned(),
+                agent: None,
+            }),
+            ..replayed()
         }
     );
 }

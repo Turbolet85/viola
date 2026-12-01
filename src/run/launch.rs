@@ -23,6 +23,7 @@ pub(crate) fn compiled() -> Pair {
     Pair {
         model: adapter().default_pair().0.to_owned(),
         effort: adapter().default_pair().1.to_owned(),
+        agent: None,
     }
 }
 
@@ -62,7 +63,14 @@ fn parse_default(bytes: &[u8]) -> (Pair, Vec<ConfigRejection>) {
         adapter().default_pair().1,
         &mut rejections,
     );
-    (Pair { model, effort }, rejections)
+    (
+        Pair {
+            model,
+            effort,
+            agent: None,
+        },
+        rejections,
+    )
 }
 
 fn half(
@@ -89,6 +97,7 @@ pub(crate) fn resolve(model: Option<String>, effort: Option<String>, default: Pa
     Pair {
         model: model.unwrap_or(default.model),
         effort: effort.unwrap_or(default.effort),
+        agent: None,
     }
 }
 
@@ -127,6 +136,7 @@ mod tests {
         Pair {
             model: model.to_owned(),
             effort: effort.to_owned(),
+            agent: None,
         }
     }
 

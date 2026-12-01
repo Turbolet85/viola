@@ -126,5 +126,37 @@
 ],
 "before": null,
 "after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-12-01T04:08:52Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-12-01T03-27-47Z-wrap",
+"--marker",
+"2026-12-01-hook-and-readiness-seam"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 6164 · 2026-12-01T01-59-46-2026-12-01-hook-and-readiness-seam.ndjson",
+"ts 2026-12-01T04:08:44Z · clock 2026-12-01T04:08:52Z · the builders' bound 2026-12-01T04:01:56Z (line 4870)",
+"ids 2026-12-01T04:08:44Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T01-59-46-2026-12-01-hook-and-readiness-seam.ndjson"
+],
+"before": null,
+"after": null
 }
 ]

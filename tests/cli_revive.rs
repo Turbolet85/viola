@@ -884,7 +884,7 @@ fn revive_hands_the_recorded_pair(stamped_home: StampedHome) {
     assert_eq!(handed, (Value::from("haiku"), Value::from("low")));
     assert_eq!(
         recorded,
-        serde_json::json!({"model": "haiku", "effort": "low"})
+        serde_json::json!({"model": "haiku", "effort": "low", "agent": "claude"})
     );
     assert_eq!(second.stop().code(), Some(0));
 }
@@ -901,7 +901,7 @@ fn revive_override_is_handed_and_recorded(stamped_home: StampedHome) {
     assert_eq!(handed, (Value::from("haiku"), Value::from("high")));
     assert_eq!(
         recorded,
-        serde_json::json!({"model": "haiku", "effort": "high"})
+        serde_json::json!({"model": "haiku", "effort": "high", "agent": "claude"})
     );
     assert_eq!(second.stop().code(), Some(0));
 }
@@ -939,7 +939,7 @@ fn revive_a_recorded_word_that_no_longer_parses_takes_the_default_half(stamped_h
     assert_eq!(handed, (Value::from("haiku"), Value::from(effort)));
     assert_eq!(
         recorded,
-        serde_json::json!({"model": "haiku", "effort": effort})
+        serde_json::json!({"model": "haiku", "effort": effort, "agent": "claude"})
     );
     assert_eq!(second.stop().code(), Some(0));
 }

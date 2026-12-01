@@ -9,7 +9,7 @@ use anyhow::Context as _;
 use chrono::Utc;
 use serde_json::{Value, json};
 use tracing::instrument;
-use viola_agent::StripPlan;
+use viola_agent::{AgentKind, StripPlan};
 use viola_channel::{Call, ChannelError, Dispatch, ProtocolError, Server, Serving};
 use viola_core::obs::ObsProcess;
 use viola_core::{EventKind, SystemClock, TurnEndCause, ViolaName, WheelCause};
@@ -59,6 +59,9 @@ pub(crate) struct RunArgs {
     /// The effort the session starts on: low, medium, high, xhigh or max; else the configured default
     #[arg(long, value_name = "EFFORT", value_parser = parse_effort)]
     effort: Option<String>,
+    /// The agent the session runs: claude
+    #[arg(long, value_name = "AGENT", value_parser = crate::agent::parse_agent, default_value = "claude")]
+    agent: AgentKind,
     /// Who asked `viola open` for this start, self-reported: the window step runs only with it
     #[arg(long, hide = true, value_name = "WORD", value_parser = parse_origin)]
     origin: Option<String>,
@@ -268,6 +271,8 @@ pub(super) struct Launch {
     pub(super) lineage: Lineage,
     /// The `(model, effort)` halves the start was given; a missing half is the default's.
     pub(super) given: (Option<String>, Option<String>),
+    /// The agent kind the start records.
+    pub(super) agent: AgentKind,
     /// What `viola open` asked of this start's window; `None` runs no window step.
     pub(super) window: Option<WindowAsk>,
     /// The start's own window read when no window step runs: `run::window::start_window` for
@@ -307,6 +312,7 @@ pub(crate) fn run(home: &Path, args: RunArgs) -> anyhow::Result<ExitCode> {
         json: false,
         lineage,
         given: (args.model, args.effort),
+        agent: args.agent,
         window: args.origin.map(|origin| WindowAsk {
             origin,
             place: args.place,
@@ -592,6 +598,7 @@ pub(super) fn start(
             links: links.current(),
             lineage: launch.lineage.clone(),
             launch: pair.clone(),
+            agent: launch.agent,
             window,
             window_line,
         },
@@ -745,6 +752,8 @@ struct Recorded<'a> {
     links: Vec<Value>,
     lineage: Lineage,
     launch: Pair,
+    /// The kind the launch records beside its pair.
+    agent: AgentKind,
     window: Option<Window>,
     /// Whether the start's own step or read gave `window`, so its `window` line is written; a
     /// record carried from the recovered snapshot writes none.
@@ -785,6 +794,8 @@ fn start_state(
 ) -> anyhow::Result<(Heartbeat, InstanceSnapshot)> {
     create_private_dir(instance_dir)?;
     let pid = std::process::id();
+    let mut launch = recorded.launch;
+    launch.agent = Some(recorded.agent.as_str().to_owned());
     let snapshot = InstanceSnapshot {
         endpoint: Some(endpoint),
         pid,
@@ -799,7 +810,7 @@ fn start_state(
         cwd: recorded.spawn_dir.to_str().map(str::to_owned),
         agent_session_id: None,
         lineage: Some(recorded.lineage.clone()),
-        launch: Some(recorded.launch.clone()),
+        launch: Some(launch.clone()),
         window: recorded.window.clone(),
     };
     snapshots.init(snapshot.clone())?;
@@ -812,8 +823,12 @@ fn start_state(
     let data = json!({"parent": parent, "role": role});
     let line = EventLine::new(name, EventKind::Lineage, Source::Wrapper, data, Utc::now());
     append_event(instance_dir, &line)?;
-    let Pair { model, effort } = recorded.launch;
-    let data = json!({"model": model, "effort": effort});
+    let Pair {
+        model,
+        effort,
+        agent,
+    } = launch;
+    let data = json!({"model": model, "effort": effort, "agent": agent});
     let line = EventLine::new(name, EventKind::Launch, Source::Wrapper, data, Utc::now());
     append_event(instance_dir, &line)?;
     if let Some(Window {
