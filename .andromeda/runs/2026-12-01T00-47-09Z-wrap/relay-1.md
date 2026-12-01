@@ -1,3 +1,0 @@
-Answer to the wrap's question on light gate entry 18 (the preservation guard), option chosen: «Plan's wording (Recommended)».
-
-delegate viola-overseer, technical, 2026-12-01T01:29:09Z: the plan's wording. Re-run by the overseer the same minute with --name-status: A tests/contract_agent_seam.rs, A tests/contract_mcp_deadline.rs, M the two census files — two ADDED files the plan itself requires and the two planned modifications, nothing else; the guard's intent holds. Record the entry as a red of the plan's wording (a name-only diff reads an added file once the pre-CI commit tracks it; the entry wanted --diff-filter=M or to be keyed before the commit), and go on to commit and push.

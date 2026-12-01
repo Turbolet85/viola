@@ -8,6 +8,17 @@ _This file is entirely wrap-session's territory. `/setup-project` creates it if 
 
 ---
 
+## 2026-12-01 — In a pure move a plan signature that would change behaviour is widened, never narrowed
+A chunk planned as a pure move (no assertion edited, a test that cannot pass unchanged stops the run) can meet a
+planned contract signature that cannot carry today's behaviour: at «Hook parsing and readiness behind the seam» a
+`local_command` returning one optional post-condition would have lost the split between an unlisted text and a
+listed command with none, and a dialog tool named by its name alone would have dropped the kind re-check. The move
+outranks the signature's letter: the signature is widened to carry the behaviour (a nested option, a name-and-kind
+struct), recorded as a deviation with its reason, and the plan's own claim is listed as disproved for the wrap.
+Narrowing the code to the plan's letter would have changed behaviour under a green suite only where no case pins it.
+
+---
+
 ## 2026-11-30 — A frame-verb count in the masters names one of two sets
 The masters count «the frame verbs» over two different sets. The verbs that reach the endpoint connect (the
 socket-directory and server-verify refusals) are nine with `switch`; the frame verbs refused by the instance

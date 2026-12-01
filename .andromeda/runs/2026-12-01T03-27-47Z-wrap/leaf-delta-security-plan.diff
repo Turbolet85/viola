@@ -1,0 +1,7 @@
+--- a/.andromeda/security-plan.md
++++ b/.andromeda/security-plan.md
+@@ -225,3 +225,3 @@
+ decision/classified-snapshot-read-only · Classified snapshot read only — No product code calls the unclassified snapshot read; product reads go through the classified read or the log replay.
+-decision/claude-agents-read-fail-open · claude agents read bounded, fail open — The claude agents --json child is a direct spawn under the R8 strip, stdout capped and killed at 5 s, parsed tolerantly into rows or closed oversize or malformed; a failed read leaves list's board unchanged and passes revive.
++decision/claude-agents-read-fail-open · claude agents read bounded, fail open — The claude agents --json child is a direct spawn under the R8 strip, stdout capped and killed at 5 s, parsed tolerantly into rows or the closed failure words oversize or malformed, no upstream text crossing with a failure; a failed read leaves list's board unchanged and passes revive.
+ decision/claude-agents-resolved-from-path · claude agents resolved from the caller's PATH — list, revive's preflight, adopt's live-elsewhere check, the MCP list tool and viola console resolve claude for claude agents --json from the calling process's PATH and current directory; its output is untrusted and bounded by MAX_FRAME. · why: Same-user trust, an accepted risk; the MCP widening ratified.

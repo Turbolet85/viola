@@ -1,9 +1,0 @@
-@pack_count n=1 doc=layout-templates pack=1 draw=1 rows=100 yes=20 no=80 standing=0 file=layouts-pick-p1.md of=970d781a5d893772 rule=any
-@pack_count n=2 doc=layout-templates pack=1 draw=2 rows=100 yes=17 no=83 standing=0 file=layouts-pick-p1.d2.md of=f3756511a20415e0 rule=any
-@pack_count n=3 doc=layout-templates pack=1 draw=3 rows=100 yes=12 no=88 standing=0 file=layouts-pick-p1.d3.md of=8d95f68dae0fc68d rule=any
-@pack_count n=4 doc=layout-templates pack=2 draw=1 rows=97 yes=20 no=77 standing=0 file=layouts-pick-p2.md of=79add5830422a2d2 rule=any
-@pack_count n=5 doc=layout-templates pack=2 draw=2 rows=97 yes=14 no=83 standing=0 file=layouts-pick-p2.d2.md of=e29d5f02b018a73a rule=any
-@pack_count n=6 doc=layout-templates pack=2 draw=3 rows=97 yes=16 no=81 standing=0 file=layouts-pick-p2.d3.md of=ff5cdc3ef0393d20 rule=any
-@pack_count n=7 doc=layout-templates pack=3 draw=1 rows=51 yes=15 no=36 standing=0 file=layouts-pick-p3.md of=1b8eb5e544e9ef63 rule=any
-@pack_count n=8 doc=layout-templates pack=3 draw=2 rows=51 yes=14 no=37 standing=0 file=layouts-pick-p3.d2.md of=3de1c1e4778cf14f rule=any
-@pack_count n=9 doc=layout-templates pack=3 draw=3 rows=51 yes=14 no=37 standing=0 file=layouts-pick-p3.d3.md of=5632ea217e786771 rule=any

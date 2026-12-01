@@ -1,0 +1,180 @@
+[
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-01T03:28:32Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-01T03-27-47Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T03-27-47Z-wrap",
+"--marker",
+"2026-12-01-hook-and-readiness-seam"
+],
+"cwd": ".",
+"exit": 3,
+"stdout": [
+"baseline ea712c0b (pre-pass — HEAD)",
+"namers · control UNFIRED over the seven masters (bodies and sets) at ea712c0b",
+"live · control UNFIRED over the seven masters (bodies and sets) at ea712c0b",
+"screen · control UNFIRED over the seven masters (bodies and sets) at ea712c0b"
+],
+"stderr": "control: namers, live, screen never fired over the seven masters' pre-pass text, bodies and sets (ea712c0b) — no master holds them: re-fire with --pattern contract --pattern bounded --pattern echo --pattern capture; this refusal, the trail's record, is the basis of each named pattern's master zero",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-01T03:28:41Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-01T03-27-47Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T03-27-47Z-wrap",
+"--marker",
+"2026-12-01-hook-and-readiness-seam",
+"--pattern",
+"contract",
+"--pattern",
+"bounded",
+"--pattern",
+"echo",
+"--pattern",
+"capture"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"baseline ea712c0b (pre-pass — HEAD)",
+"architecture · 14 rows over 1 files · new 0 · standing 14 · 4 patterns",
+"security-plan · 3 rows over 1 files · new 0 · standing 3 · 3 patterns",
+"layout-templates · 1 rows over 1 files · new 0 · standing 1 · 1 pattern",
+"test-plan · 2 rows over 1 files · new 0 · standing 2 · 2 patterns",
+"obs-plan · 7 rows over 1 files · new 0 · standing 7 · 3 patterns",
+"by line · 0 lines · 0 offsets",
+"total (4 patterns) · 54 rows over 17 files",
+"per class · new 0/0 · standing 27/5 · leaf 25/11 · curation 2/2 · base 0/0",
+"rows 1/1 · .andromeda/runs/2026-12-01T03-27-47Z-wrap/sweep-pre-pass-1.1.txt · 64 lines · 7546 B"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-01T03-27-47Z-wrap/sweep-pre-pass-1.1.txt"
+],
+"before": null,
+"after": null,
+"extra": {
+"baseline": "ea712c0b95ecfed066bd96fd4385f635282daf8b",
+"how": "pre-pass — HEAD",
+"counts": {
+"contract": {
+"new": 0,
+"standing": 7,
+"leaf": 10,
+"curation": 0,
+"base": 0
+},
+"bounded": {
+"new": 0,
+"standing": 2,
+"leaf": 0,
+"curation": 2,
+"base": 0
+},
+"echo": {
+"new": 0,
+"standing": 4,
+"leaf": 5,
+"curation": 0,
+"base": 0
+},
+"capture": {
+"new": 0,
+"standing": 14,
+"leaf": 10,
+"curation": 0,
+"base": 0
+}
+},
+"bare": [],
+"masters": {
+"architecture": {
+"rows": 14,
+"files": 1,
+"new": 0,
+"standing": 14,
+"patterns": 4
+},
+"security-plan": {
+"rows": 3,
+"files": 1,
+"new": 0,
+"standing": 3,
+"patterns": 3
+},
+"layout-templates": {
+"rows": 1,
+"files": 1,
+"new": 0,
+"standing": 1,
+"patterns": 1
+},
+"test-plan": {
+"rows": 2,
+"files": 1,
+"new": 0,
+"standing": 2,
+"patterns": 2
+},
+"obs-plan": {
+"rows": 7,
+"files": 1,
+"new": 0,
+"standing": 7,
+"patterns": 3
+}
+},
+"per_master": {
+"contract": {
+"architecture": 5,
+"security-plan": 1,
+"obs-plan": 1
+},
+"bounded": {
+"architecture": 1,
+"test-plan": 1
+},
+"echo": {
+"architecture": 1,
+"security-plan": 1,
+"layout-templates": 1,
+"obs-plan": 1
+},
+"capture": {
+"architecture": 7,
+"security-plan": 1,
+"test-plan": 1,
+"obs-plan": 5
+}
+},
+"forms": {
+"echo": [
+{
+"form": "sixty-four",
+"from": "64"
+}
+]
+},
+"parts": [
+"sweep-pre-pass-1.1.txt"
+]
+}
+}
+]

@@ -1,0 +1,2 @@
+@none
+reason: The chunk moves the hook, dialog, readiness, send and live-listing surface behind the adapter contract as a pure move (fct-dlegj24y, fct-bnqp63bz: the listing's consumers untouched) and adds no cli output wording and no user-facing surface or region (fct-zgdxnhyk: no IPC method, event kind or log event changed); the console still reads the same agents list off its key loop at the same cadence, so decision/console-agents-read-off-loop stays true, and the sweep found no layout-templates row the live or screen moves touch (fct-xssp26ra).

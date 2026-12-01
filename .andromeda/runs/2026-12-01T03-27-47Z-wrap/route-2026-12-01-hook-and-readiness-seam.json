@@ -1,0 +1,71 @@
+[
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-12-01T04:08:19Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-12-01-hook-and-readiness-seam",
+"--date",
+"2026-12-01",
+"--run-dir",
+".andromeda/runs/2026-12-01T03-27-47Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin cry-ri2yyham strip CARRY: 285ch \"CARRY: placement PROVISIONAL — minted di\"",
+"pin cry-q23354ui strip CARRY: 577ch \"CARRY: the operator pass's pre-push red \"",
+"pin cry-gefgqk4y strip CARRY: 352ch \"CARRY: the operator's word owed on OF-1 \"",
+"pin next markerless chk-xio2n4bj holds CARRY:×4",
+"2026-12-01-hook-and-readiness-seam · strip 3 block(s) · spent in the spine",
+"dry-run · would flip 2026-12-01-hook-and-readiness-seam pending -> complete"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-12-01T04:08:24Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-12-01-hook-and-readiness-seam",
+"--date",
+"2026-12-01",
+"--run-dir",
+".andromeda/runs/2026-12-01T03-27-47Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin cry-ri2yyham strip CARRY: 285ch \"CARRY: placement PROVISIONAL — minted di\"",
+"pin cry-q23354ui strip CARRY: 577ch \"CARRY: the operator pass's pre-push red \"",
+"pin cry-gefgqk4y strip CARRY: 352ch \"CARRY: the operator's word owed on OF-1 \"",
+"pin next markerless chk-xio2n4bj holds CARRY:×4",
+"flip 2026-12-01-hook-and-readiness-seam pending -> complete · tx 6163",
+"compacted 1 complete line(s) — their freight spent in the spine, no archive (U61)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T01-59-46-2026-12-01-hook-and-readiness-seam.ndjson",
+"./.andromeda/master-route.md",
+"./viola-0.3.0/working-route.md"
+],
+"before": null,
+"after": null
+}
+]

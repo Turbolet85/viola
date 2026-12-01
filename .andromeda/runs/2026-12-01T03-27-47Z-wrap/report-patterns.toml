@@ -1,0 +1,27 @@
+[[pattern]]
+id = 'namers'
+regex = '''CLAUDE_ADAPTER_NAMERS|only_the_named_files_name_the_claude_adapter|contract_agent_seam|21 entries|11 entries'''
+
+[[pattern]]
+id = 'contract'
+regex = '''viola_agent::Agent|agent contract crate|adapter contract|crate/viola-agent\b|claude-first-behind-adapter-contract'''
+
+[[pattern]]
+id = 'bounded'
+regex = '''contract_bounded_readers'''
+
+[[pattern]]
+id = 'echo'
+regex = '''local-command-stdout|tags_since|count_echoes|64 KiB|transcript read'''
+
+[[pattern]]
+id = 'capture'
+regex = '''hook/capture\.rs|hook --capture|--capture'''
+
+[[pattern]]
+id = 'live'
+regex = '''LiveList|parse_live|read_here|AgentsRead|LiveStatus'''
+
+[[pattern]]
+id = 'screen'
+regex = '''ScreenModel|BoundScreen|gate::start|Signatures'''

@@ -1,0 +1,2 @@
+@none
+reason: the chunk is a pure move of hook, dialog, readiness, send and live-listing behaviour behind the agent contract with no assertion changed (fct-dlegj24y), no interactive UI element, no output, refusal, time bound or log schema changed (fct-zgdxnhyk, fct-xuhqicdb, fct-plzmqoxk a11y n/a), and the echo read's departure changes no promised behaviour (fct-xssp26ra), so every a11y-plan row it touches stays true as it reads.

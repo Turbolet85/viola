@@ -1,0 +1,99 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T03:28:10Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-hook-and-readiness-seam",
+"--source",
+"../additional/viola-overseer/wrap-hook-seam-directive.md",
+"--kind",
+"relay",
+"--why",
+"the operator-away wrap directive: the P5 card amendments, the echo.rs read against the masters, the carries and the residual, the last card",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-12-01T03-27-47Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I5 · copy no-repo · ../additional/viola-overseer/wrap-hook-seam-directive.md",
+"cite: inputs#I5"
+],
+"stderr": null,
+"wrote": [
+"inputs/I5-wrap-hook-seam-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I5",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/wrap-hook-seam-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "32d64b09771b796a02db4a10fa19d41bed62e73651e80ef6427971d2dc3aba59",
+"copy": "I5-wrap-hook-seam-directive.md.txt",
+"link": false,
+"read_at": "2026-12-01T03:28:10Z",
+"step": "wrap",
+"why": "the operator-away wrap directive: the P5 card amendments, the echo.rs read against the masters, the carries and the residual, the last card"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T03:28:15Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-12-01-hook-and-readiness-seam",
+"--run-dir",
+".andromeda/runs/2026-12-01T03-27-47Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-hook-seam-directive.md",
+"I1 cited scope.md:7 · research.md:5 · research.md:7 · plan.md:8 · plan.md:151 · plan.md:443 · report.md:53",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-hook-seam-p3.md",
+"I2 cited scope.md:64 · research.md:7 · research.md:89 · plan.md:9 · plan.md:28 · plan.md:82 · plan.md:111 · plan.md:160 · plan.md:233 (in fence) · plan.md:251 (in fence) · plan.md:336 (in fence) · plan.md:378 (in fence) · plan.md:402 (in fence) · plan.md:422 · plan.md:443 · plan.md:447 · plan.md:449 · plan.md:451 · plan.md:453 · plan.md:486 · report.md:54 · report.md:76",
+"I3 n/a — a message has no live source · copy message · message: the driving overseer (delegate viola-overseer), its review of p5-card-1.md",
+"I3 cited scope.md:85 · plan.md:11 · plan.md:411 · plan.md:480 · plan.md:483 · report.md:54 · report.md:59",
+"I4 n/a — a message has no live source · copy message · message: the driving overseer (delegate viola-overseer), in session",
+"I4 cited report.md:55",
+"I5 unchanged · copy no-repo · ../additional/viola-overseer/wrap-hook-seam-directive.md",
+"I5 UNCITED",
+"inputs: 5 entries — unchanged 3 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 2 · uncited 1 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 5,
+"counts": {
+"unchanged": 3,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 2
+},
+"uncited": 1,
+"unparsed": 0
+}
+}
+]
