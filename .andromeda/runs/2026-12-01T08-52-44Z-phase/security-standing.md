@@ -1,0 +1,18 @@
+# security · standing conventions
+
+- S1 · each new test runs in its own viola home and never touches the user's home or the e2e-home backing · secret-management
+  decision/e2e-home-removal-own-dirs-only · Test-side removal only of its own dirs — A test-side removal under target/e2e-home never takes anything but a dir the test side itself created.
+  decision/test-homes-gitignored · Test homes kept out of git — Local --home test directories are git-ignored so recorded state never lands in git.
+  decision/test-removal-own-dirs-only · Test-side removal only of test-created dirs — A test-side removal under the e2e home takes only a directory the test side itself created, by its owner record, its own temp dir or its session name prefix, or another build's stamp dir whose lock it takes with try_lock.
+  decision/tests-use-own-home · Tests use their own home — Development handles secrets as production does, and tests use their own --home directory.
+- S2 · each new test seam exists only under the fake-agent test feature and is compiled out of release · security-anti-patterns
+  decision/mcp-fixtures-via-test-only-tap · MCP fixtures recorded through a test-only tap — MCP exchange fixtures are recorded by a test-only tap, started live by the standing rig under its private CLI config, that spawns viola mcp directly with no shell, caps each line, keeps its raw capture 0600 in a private directory never committed, and applies the same scrub and closed refusal codes. · guard: schemas/claude-mcp-fixture.v1.json
+- S3 · each new log line or detail word holds closed code words and counts only, never user content, upstream text or paths · bootstrap-phases-derive-for-route-setup-project
+  contract/channel-response-line/release-from-driver · channel-response log line · release-from-driver — The server's and client's line is WARN with detail release-from-driver and no param name or value; a from of another type reads invalid-params; the line adds nothing to the wire body.
+  decision/console-diagnostics-closed-words · Console diagnostics lines hold closed words and counts — The console-action diagnostics line holds the verb word and exit code only, and a console-key line a closed key word and a key count only; no name, argument, typed text or child output reaches any line.
+  decision/cwd-only-in-snapshot · Recorded cwd kept to the snapshot — The snapshot's recorded cwd, which can carry the OS username, stands only in the 0600 snapshot, as the key of the start's trust record in the Claude config, and as the working directory on viola up's terminal argv, never on a log line, error body or stdout.
+  decision/refusals-hold-no-paths-pids-ids · Refusals hold no paths, pids or ids — No refusal line or hint holds the recorded directory, a pid or a logged id; revive --list prints only session-shaped ids.
+  decision/socket-dir-refusal-names-only-name · Socket-directory refusal discloses no path — The socket-directory refusal names only the parsed ViolaName, and its lines hold no path, pid or uid.
+  decision/spawn-cwd-snapshot-only · Spawn directory kept in the snapshot only — The start's spawn directory lives only in the 0600 snapshot, as the key of its trust record in the Claude config, and as the working directory on viola up's terminal argv, on no log line, error body or stdout, and is omitted from the snapshot when absent. · why: an absolute host path can carry the OS username
+- S4 · each new test runs in CI with no secrets and no real claude CLI · threat-model-summary
+  decision/no-repo-secret-scanner · No repository secret scanner in v1 — v1 runs no repository secret scanner; revisit when the v1.x release workflow adds signing credentials. · why: there are no secrets in the repo or CI

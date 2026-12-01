@@ -174,17 +174,40 @@ fn handle(
     if normalised.unknown_value {
         reject_stdin("unknown-value");
     }
-    let Err(not_sent) = deliver(instance, &normalised, deadline) else {
+    let Err(undelivered) = deliver(instance, &normalised, event.tier(), deadline) else {
         return Ok(None);
     };
-    if event.tier() == HookTier::SessionEnd {
+    // Once the frame went out the wrapper holds it and may still append it: a direct append
+    // would double the line.
+    if event.tier() == HookTier::SessionEnd && matches!(undelivered, Undelivered::NotSent(_)) {
         append_session_end(instance, normalised);
     }
-    Ok(Some(not_sent.detail()))
+    Ok(Some(undelivered.detail()))
 }
 
-/// Why a frame was not written: no snapshot, endpoint, connection or write (`channel-unreachable`),
-/// a server that is not the owning user's or the wrapper the snapshot records
+/// Why a `hook.event` was not acknowledged: no frame went out (`NotSent`), or it went out and no
+/// reply came by the deadline (`deadline`), or the reply was a fault, of another shape, or never
+/// read (`channel-unreachable`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Undelivered {
+    NotSent(NotSent),
+    Deadline,
+    Unanswered,
+}
+
+impl Undelivered {
+    /// The `hook-decision` fail-open `detail` (obs-plan §6).
+    fn detail(self) -> &'static str {
+        match self {
+            Self::NotSent(not_sent) => not_sent.detail(),
+            Self::Deadline => "deadline",
+            Self::Unanswered => NotSent::Unreachable.detail(),
+        }
+    }
+}
+
+/// Why a frame was not written: no snapshot, endpoint or connection (`channel-unreachable`), a
+/// server that is not the owning user's or the wrapper the snapshot records
 /// (`server-verify-failed`), or a socket directory that failed its check (`socket-dir-refused`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum NotSent {
@@ -424,11 +447,19 @@ fn write_drift(instance: &Instance, drift: &[Value]) {
     obs::write_detail(&instance.home, &instance.name, ObsProcess::Hook, &line);
 }
 
-/// The event to the recorded wrapper, connected and its server checked by `deadline`. A
-/// SessionStart's shape-checked transcript path rides beside the event as `transcript`, never
-/// inside it, and reaches no line.
-fn deliver(instance: &Instance, normalised: &Normalised, deadline: Instant) -> Result<(), NotSent> {
-    let mut client = connect(instance, deadline)?;
+/// The event to the recorded wrapper, connected and its server checked by `deadline`. An async-tier
+/// hook's frame is the id-less notification, written whole and never answered: the CLI does not
+/// await that tier, so a wait would buy no order. Every other tier's frame is one request whose
+/// reply is read by `deadline`: the wrapper answers only after its append, so the hook returns once
+/// the event is in the log. The reply is read only as closed values. A SessionStart's shape-checked
+/// transcript path rides beside the event as `transcript`, never inside it, and reaches no line.
+fn deliver(
+    instance: &Instance,
+    normalised: &Normalised,
+    tier: HookTier,
+    deadline: Instant,
+) -> Result<(), Undelivered> {
+    let mut client = connect(instance, deadline).map_err(Undelivered::NotSent)?;
     let mut params = Map::new();
     params.insert("ts".to_owned(), obs::timestamp(Utc::now()).into());
     params.insert(
@@ -438,9 +469,23 @@ fn deliver(instance: &Instance, normalised: &Normalised, deadline: Instant) -> R
     if let Some(transcript) = &normalised.transcript {
         params.insert("transcript".to_owned(), transcript.clone().into());
     }
-    client
-        .notify("hook.event", params)
-        .map_err(|_| NotSent::Unreachable)
+    if tier == HookTier::Activity {
+        return client
+            .notify("hook.event", params)
+            .map_err(|_| Undelivered::NotSent(NotSent::Unreachable));
+    }
+    let reply = match client.request_until("hook.event", params, deadline) {
+        Ok(reply) => reply,
+        Err(ChannelError::Deadline) => return Err(Undelivered::Deadline),
+        Err(_) => return Err(Undelivered::Unanswered),
+    };
+    if viola_channel::sanitised_fault(&reply["error"]).is_some() {
+        return Err(Undelivered::Unanswered);
+    }
+    match reply.get("result") {
+        Some(_) => Ok(()),
+        None => Err(Undelivered::Unanswered),
+    }
 }
 
 /// A SessionEnd the channel did not take is appended directly, unless another writer holds the
@@ -1281,5 +1326,157 @@ mod tests {
         assert_eq!(line["source"], "hook");
         assert_eq!(line["instance"], "builder");
         assert_eq!(line["data"], json!({}));
+    }
+
+    /// The wrapper's side of two `hook.event`s, its first append held open: the first dispatch
+    /// waits until a second has arrived or `HOLD` has passed, then records `first`; the second
+    /// records `second` and releases the hold. The window is forced, never sampled.
+    #[derive(Default)]
+    struct HeldFirst {
+        state: std::sync::Mutex<(usize, Vec<&'static str>)>,
+        changed: std::sync::Condvar,
+    }
+
+    impl HeldFirst {
+        const HOLD: Duration = Duration::from_millis(400);
+    }
+
+    impl viola_channel::Dispatch for HeldFirst {
+        fn dispatch(&self, method: &str, _: &Value) -> Result<Value, viola_channel::ProtocolError> {
+            assert_eq!(method, "hook.event");
+            let mut state = self.state.lock().expect("state");
+            state.0 += 1;
+            if state.0 == 1 {
+                let (mut state, _) = self
+                    .changed
+                    .wait_timeout_while(state, Self::HOLD, |s| s.0 < 2)
+                    .expect("held");
+                state.1.push("first");
+            } else {
+                state.1.push("second");
+            }
+            self.changed.notify_all();
+            Ok(Value::Null)
+        }
+    }
+
+    /// Two spine hooks the CLI runs one after another land in the order they ran: the first
+    /// returns only once the wrapper has appended its event (residual `res-wmwjrte7`).
+    #[test]
+    fn deliver_waits_for_the_append_so_two_spine_hooks_land_in_order() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let held = std::sync::Arc::new(HeldFirst::default());
+        let (instance, _serving) = served(tmp.path(), held.clone());
+        let body = br#"{"last_assistant_message": "x"}"#;
+        assert_eq!(handled(hook_of("stop"), &instance, body), None);
+        assert_eq!(handled(hook_of("stop"), &instance, body), None);
+        let state = held.state.lock().expect("state");
+        let (state, _) = held
+            .changed
+            .wait_timeout_while(state, Duration::from_secs(5), |s| s.1.len() < 2)
+            .expect("both recorded");
+        assert_eq!(state.1, ["first", "second"]);
+    }
+
+    /// The wrapper's side of `hook.event`, answered only after `HOLD`, past the hook's deadline.
+    struct Late;
+
+    impl Late {
+        const HOLD: Duration = Duration::from_secs(2);
+    }
+
+    impl viola_channel::Dispatch for Late {
+        fn dispatch(&self, _: &str, _: &Value) -> Result<Value, viola_channel::ProtocolError> {
+            std::thread::sleep(Self::HOLD);
+            Ok(Value::Null)
+        }
+    }
+
+    /// A frame that went out and got no reply by the deadline fails open as `deadline`, inside
+    /// the spine budget, and appends no SessionEnd itself: the wrapper still holds the frame.
+    #[test]
+    fn handle_past_its_deadline_fails_open_with_deadline_and_appends_no_session_end() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let (instance, _serving) = served(tmp.path(), std::sync::Arc::new(Late));
+        let started = Instant::now();
+        let got = handled(hook_of("session-end"), &instance, br#"{"reason": "exit"}"#);
+        let took = started.elapsed();
+        assert_eq!(got, Some("deadline"));
+        assert!(took < Duration::from_secs(1), "{took:?}");
+        assert!(!instance.dir.join("events.ndjson").exists());
+    }
+
+    /// The wrapper's side of `hook.event` when its append failed: `-32603`.
+    struct Faulted;
+
+    impl viola_channel::Dispatch for Faulted {
+        fn dispatch(&self, _: &str, _: &Value) -> Result<Value, viola_channel::ProtocolError> {
+            Err(viola_channel::ProtocolError::Internal)
+        }
+    }
+
+    /// A fault reply is no delivery: it fails open as `channel-unreachable`, and the frame that
+    /// went out is not appended a second time by the hook.
+    #[test]
+    fn handle_a_fault_reply_fails_open_unreachable_and_appends_no_session_end() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let (instance, _serving) = served(tmp.path(), std::sync::Arc::new(Faulted));
+        assert_eq!(
+            handled(hook_of("session-end"), &instance, br#"{"reason": "exit"}"#),
+            Some("channel-unreachable")
+        );
+        assert!(!instance.dir.join("events.ndjson").exists());
+    }
+
+    /// The wrapper's side of `hook.event`: each frame's id kept and signalled, the reply held
+    /// for `HOLD`, past the hook's deadline.
+    #[derive(Default)]
+    struct HeldIds {
+        ids: std::sync::Mutex<Vec<Option<u64>>>,
+        seen: std::sync::Condvar,
+    }
+
+    impl HeldIds {
+        const HOLD: Duration = Duration::from_secs(2);
+    }
+
+    impl viola_channel::Dispatch for HeldIds {
+        fn dispatch(&self, _: &str, _: &Value) -> Result<Value, viola_channel::ProtocolError> {
+            Ok(Value::Null)
+        }
+
+        fn dispatch_call(
+            &self,
+            call: &viola_channel::Call<'_>,
+        ) -> Result<Value, viola_channel::ProtocolError> {
+            self.ids.lock().expect("ids").push(call.id);
+            self.seen.notify_all();
+            std::thread::sleep(Self::HOLD);
+            Ok(Value::Null)
+        }
+    }
+
+    /// An async-tier hook, which the CLI does not await, sends the id-less notification and
+    /// waits for no reply: it never fails open on a wrapper slow to append.
+    #[test]
+    fn deliver_sends_an_activity_hook_as_one_id_less_frame_and_waits_for_no_reply() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let held = std::sync::Arc::new(HeldIds::default());
+        let (instance, _serving) = served(tmp.path(), held.clone());
+        let started = Instant::now();
+        let got = handled(
+            hook_of("notification"),
+            &instance,
+            br#"{"message": "m", "session_id": "s"}"#,
+        );
+        let took = started.elapsed();
+        assert_eq!(got, None);
+        assert!(took < Duration::from_secs(1), "{took:?}");
+        let ids = held.ids.lock().expect("ids");
+        let (ids, _) = held
+            .seen
+            .wait_timeout_while(ids, Duration::from_secs(2), |ids| ids.is_empty())
+            .expect("seen");
+        assert_eq!(*ids, [None]);
     }
 }

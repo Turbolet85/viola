@@ -52,6 +52,12 @@ fn hook_given_an_agent_word_outside_the_set_exits_silently_and_reads_nothing(
         .home()
         .join("diagnostics")
         .join("hook-builder.ndjson");
+    // The boot hook's last line lands after the session-start event `boot` waits on.
+    support::fake::wait_for(&role, "the boot hook's hook-decision", |lines| {
+        lines
+            .iter()
+            .any(|l| l["event"] == "hook-decision" && l["hook_event"] == "session-start")
+    });
     let (log_before, role_before) = (len(&log), len(&role));
 
     let out = hook(

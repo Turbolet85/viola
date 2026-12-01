@@ -1,0 +1,1 @@
+viola hook waits for the wrapper's append of hook.event inside its deadline; a fail-open detail past it

@@ -1,0 +1,347 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T08:53:37Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-hook-delivery-waits-for-the-append",
+"--source",
+"~/dev/projects/additional/viola-overseer/phase-hook-delivery-directive.md",
+"--kind",
+"relay",
+"--why",
+"the overseer phase directive: research measures (a)-(e), the P3 stop block, the P5 card demands",
+"--step",
+"phase:P1",
+"--run-dir",
+".andromeda/runs/2026-12-01T08-52-44Z-phase",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I1 · copy no-repo · ../additional/viola-overseer/phase-hook-delivery-directive.md",
+"cite: inputs#I1"
+],
+"stderr": null,
+"wrote": [
+"inputs/.gitattributes",
+"inputs/I1-phase-hook-delivery-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I1",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/phase-hook-delivery-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "9c6c967395ec3d96b033ae161c5836b602f96c5e7669cdc33b83c53c357a9e21",
+"copy": "I1-phase-hook-delivery-directive.md.txt",
+"link": false,
+"read_at": "2026-12-01T08:53:37Z",
+"step": "phase:P1",
+"why": "the overseer phase directive: research measures (a)-(e), the P3 stop block, the P5 card demands"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T09:26:51Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-hook-delivery-waits-for-the-append",
+"--source",
+"~/dev/projects/additional/viola-overseer/relay-hook-delivery-p3.md",
+"--kind",
+"relay",
+"--why",
+"the driving overseer's technical answers to the P3 block's forks 1-4 (delegate viola-overseer): reuse deadline, retire Client::notify, -32603 fails open channel-unreachable, residual stays open narrowed",
+"--step",
+"phase:P4",
+"--run-dir",
+".andromeda/runs/2026-12-01T08-52-44Z-phase",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I2 · copy no-repo · ../additional/viola-overseer/relay-hook-delivery-p3.md",
+"cite: inputs#I2"
+],
+"stderr": null,
+"wrote": [
+"inputs/I2-relay-hook-delivery-p3.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I2",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/relay-hook-delivery-p3.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "65f687da9efde8030e77f5818f308119aa8ca1c62c73af459707a964ade24182",
+"copy": "I2-relay-hook-delivery-p3.md.txt",
+"link": false,
+"read_at": "2026-12-01T09:26:50Z",
+"step": "phase:P4",
+"why": "the driving overseer's technical answers to the P3 block's forks 1-4 (delegate viola-overseer): reuse deadline, retire Client::notify, -32603 fails open channel-unreachable, residual stays open narrowed"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T09:36:33Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-12-01-hook-delivery-waits-for-the-append",
+"--run-dir",
+".andromeda/runs/2026-12-01T08-52-44Z-phase",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-hook-delivery-directive.md",
+"I1 cited scope.md:92 · research.md:7 · research.md:61 · plan.md:12 · plan.md:99 · plan.md:331",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-hook-delivery-p3.md",
+"I2 cited plan.md:11 · plan.md:12 · plan.md:28 · plan.md:30 · plan.md:33 · plan.md:76 · plan.md:109 · plan.md:331 · plan.md:340 · plan.md:344 · plan.md:346 · plan.md:388",
+"inputs: 2 entries — unchanged 2 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 0 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 2,
+"counts": {
+"unchanged": 2,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 0
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T09:38:18Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-12-01-hook-delivery-waits-for-the-append",
+"--run-dir",
+".andromeda/runs/2026-12-01T08-52-44Z-phase",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-hook-delivery-directive.md",
+"I1 cited scope.md:92 · research.md:7 · research.md:61 · plan.md:12 · plan.md:118 · plan.md:350",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-hook-delivery-p3.md",
+"I2 cited plan.md:11 · plan.md:12 · plan.md:28 · plan.md:30 · plan.md:33 · plan.md:95 · plan.md:128 · plan.md:350 · plan.md:359 · plan.md:363 · plan.md:365 · plan.md:407",
+"inputs: 2 entries — unchanged 2 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 0 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 2,
+"counts": {
+"unchanged": 2,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 0
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T09:40:03Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-hook-delivery-waits-for-the-append",
+"--message-file",
+".andromeda/runs/2026-12-01T08-52-44Z-phase/relay-1.md",
+"--origin",
+"the driving overseer (delegate viola-overseer), relayed in the session",
+"--kind",
+"relay",
+"--why",
+"the review of P5 card 1 (.andromeda/runs/2026-12-01T08-52-44Z-phase/p5-card-1.md): fold the baseline red into this chunk as one first measuring step ending in a mend or a carry",
+"--step",
+"phase:P5",
+"--run-dir",
+".andromeda/runs/2026-12-01T08-52-44Z-phase",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I3 · copy message · message: the driving overseer (delegate viola-overseer), relayed in the session",
+"cite: inputs#I3"
+],
+"stderr": null,
+"wrote": [
+"inputs/I3-relay-1.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I3",
+"kind": "relay",
+"repo": null,
+"path": "message: the driving overseer (delegate viola-overseer), relayed in the session",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "92150fee2b9dd822e2beef635a0a03dda32cd8ed50e14f0be4a3b7e1300827c6",
+"copy": "I3-relay-1.md.txt",
+"link": false,
+"read_at": "2026-12-01T09:40:02Z",
+"step": "phase:P5",
+"why": "the review of P5 card 1 (.andromeda/runs/2026-12-01T08-52-44Z-phase/p5-card-1.md): fold the baseline red into this chunk as one first measuring step ending in a mend or a carry"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T09:40:11Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-12-01-hook-delivery-waits-for-the-append",
+"--run-dir",
+".andromeda/runs/2026-12-01T08-52-44Z-phase",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-hook-delivery-directive.md",
+"I1 cited scope.md:92 · research.md:7 · research.md:61 · plan.md:12 · plan.md:118 · plan.md:350",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-hook-delivery-p3.md",
+"I2 cited plan.md:11 · plan.md:12 · plan.md:28 · plan.md:30 · plan.md:33 · plan.md:95 · plan.md:128 · plan.md:350 · plan.md:359 · plan.md:363 · plan.md:365 · plan.md:407",
+"I3 n/a — a message has no live source · copy message · message: the driving overseer (delegate viola-overseer), relayed in the session",
+"I3 cited plan.md:42",
+"inputs: 3 entries — unchanged 2 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 1 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 3,
+"counts": {
+"unchanged": 2,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 1
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T09:41:11Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-hook-delivery-waits-for-the-append",
+"--message-file",
+".andromeda/runs/2026-12-01T08-52-44Z-phase/relay-2.md",
+"--origin",
+"the driving overseer (delegate viola-overseer), relayed in the session",
+"--kind",
+"relay",
+"--why",
+"the word on P5 card 2 (.andromeda/runs/2026-12-01T08-52-44Z-phase/p5-card-2.md), the driving overseer's, delegate viola-overseer: yes, its Beyond-the-plan row (step 0's outcome-b carry) included",
+"--step",
+"phase:P5",
+"--run-dir",
+".andromeda/runs/2026-12-01T08-52-44Z-phase",
+"--marker",
+"2026-12-01-hook-delivery-waits-for-the-append"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I4 · copy message · message: the driving overseer (delegate viola-overseer), relayed in the session",
+"cite: inputs#I4"
+],
+"stderr": null,
+"wrote": [
+"inputs/I4-relay-2.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I4",
+"kind": "relay",
+"repo": null,
+"path": "message: the driving overseer (delegate viola-overseer), relayed in the session",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "5040625b1fb6fa4af07226683f6e6003b29e5e70b16f8cfb24be7a752393f0ee",
+"copy": "I4-relay-2.md.txt",
+"link": false,
+"read_at": "2026-12-01T09:41:10Z",
+"step": "phase:P5",
+"why": "the word on P5 card 2 (.andromeda/runs/2026-12-01T08-52-44Z-phase/p5-card-2.md), the driving overseer's, delegate viola-overseer: yes, its Beyond-the-plan row (step 0's outcome-b carry) included"
+}
+}
+]

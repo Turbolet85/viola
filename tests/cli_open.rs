@@ -15,6 +15,7 @@ use std::process::Stdio;
 
 use serde_json::{Value, json};
 use support::cli::{Running, viola};
+use support::events::wait_events;
 use support::fake::FAKE;
 use support::home::{
     SOCKET_ROOT_VAR, SocketRoot, TestHome, USER_HOME_VAR, private_dir, process_start,
@@ -133,8 +134,14 @@ impl Case {
         Some(serde_json::from_str(&text).expect("the argv receipt"))
     }
 
+    /// The instance's events log once the start's `window` line, its last record, has landed:
+    /// `viola open` returns once the endpoint reads live, before the start records.
     fn events(&self, name: &str) -> Vec<Value> {
-        read_lines(&self.instance_dir(name).join("events.ndjson"))
+        wait_events(
+            &self.instance_dir(name),
+            "the start's window line",
+            |lines| lines.iter().any(|line| line["kind"] == "window"),
+        )
     }
 
     /// Every line of every role file under the home's `diagnostics/`, each valid by the schema.

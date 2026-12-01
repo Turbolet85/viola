@@ -1,0 +1,37 @@
+[
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-12-01T08:53:33Z",
+"argv": [
+"route.py",
+"promote",
+"--root",
+".",
+"--chunk",
+"2026-12-01-hook-delivery-waits-for-the-append",
+"--id",
+"chk-6sl2opzi",
+"--desc-file",
+".andromeda/runs/2026-12-01T08-52-44Z-phase/master-desc.txt",
+"--scope-file",
+".andromeda/cache/docs/2026-12-01-hook-delivery-waits-for-the-append/scope.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T08-52-44Z-phase"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"promoted 2026-12-01-hook-delivery-waits-for-the-append · chk-6sl2opzi · Hook delivery waits for the append · tx 6247"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T08-53-32-2026-12-01-hook-delivery-waits-for-the-append.ndjson",
+"./.andromeda/master-route.md",
+"./viola-0.3.0/working-route.md"
+],
+"before": null,
+"after": null
+}
+]

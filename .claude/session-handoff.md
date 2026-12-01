@@ -33,3 +33,6 @@
 - **Deferred learnings:** carried from before — review with `/andromeda-wrap-session --review`.
 - **Last failed command:** none.
 - **Host:** no claude, window, `viola console` or timer started by this wrap.
+
+## Session End Status
+Completed normally at 2026-12-01 11:31:52
