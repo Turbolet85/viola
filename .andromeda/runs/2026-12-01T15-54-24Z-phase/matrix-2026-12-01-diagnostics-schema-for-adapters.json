@@ -1,0 +1,27 @@
+[
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-12-01T17:05:26Z",
+"argv": [
+"audit",
+"--dir",
+"viola-0.3.0",
+"--chunk",
+"2026-12-01-diagnostics-schema-for-adapters",
+"--run-dir",
+".andromeda/runs/2026-12-01T15-54-24Z-phase"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claimed by 2026-12-01-diagnostics-schema-for-adapters: 0 · ## Acceptance Criteria: line 375, 36 lines",
+"pool: unclaimed 14 [v3-02 v3-03 v3-05 v3-07 v3-08 v3-09 v3-10 v3-11 v3-12 v3-13 v3-14 v3-15 v3-16 v3-17]"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+}
+]

@@ -1,0 +1,897 @@
+[
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-12-01T16:37:39Z",
+"argv": [
+"check",
+"--chunk",
+"2026-12-01-diagnostics-schema-for-adapters",
+"--run-dir",
+".andromeda/runs/2026-12-01T15-54-24Z-phase",
+"--marker",
+"2026-12-01-diagnostics-schema-for-adapters"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 19 entries · plan: doc:2026-12-01-diagnostics-schema-for-adapters/plan · research: doc:2026-12-01-diagnostics-sc…",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — the folded runner-o…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 0 · Harness rules consulted: filled · ``.claude/rules/verification-harness.md` and…`",
+"check 4 (5) · leg entries with a content atom: 3 · note without `atom from`: 0",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 0",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 14 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 15",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 6 of 10 — listed, P5's read",
+"  line 70 · «unchanged» · src/cmd/hook.rs (step 5)",
+"  line 78 · «unchanged» · src/cmd/hook.rs (step 4) · request_until (step 1)",
+"  line 107 · «unchanged» · crates/viola-channel/src/client.rs (step 1) · request_until (step 1)",
+"  line 134 · «untouched» · contract_bounded_readers (Test Commands) · src/cmd/hook.rs (step 4)",
+"      crates/viola-channel/src/frame.rs (Test Commands)",
+"  line 135 · «untouched» · crates/viola-channel/src/frame.rs (Test Commands) · read_frame (step 1)",
+"      contract_diag_schema (step 7) · contract_error_bodies (Test Commands)",
+"  line 304 · «unchanged» · client_request_until_stops_waiting_at_the_deadline (step 3)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 0",
+"hits: 0 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "filled",
+"live": 0,
+"hit": false
+},
+"atom": {
+"atomed": 3,
+"bare": []
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 4,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 4,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 0,
+"hits": []
+},
+"wrap": {
+"asserting": 14,
+"listed": []
+},
+"check2": {
+"entries": 26,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 8,
+"refs": 15,
+"hits": []
+},
+"claims": {
+"read": 10,
+"listed": [
+70,
+78,
+107,
+134,
+135,
+304
+]
+},
+"c44": {
+"paths": 0,
+"hits": [],
+"skipped": []
+},
+"hits": 0
+}
+},
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-12-01T16:45:09Z",
+"argv": [
+"check",
+"--chunk",
+"2026-12-01-diagnostics-schema-for-adapters",
+"--run-dir",
+".andromeda/runs/2026-12-01T15-54-24Z-phase",
+"--marker",
+"2026-12-01-diagnostics-schema-for-adapters"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 19 entries · plan: doc:2026-12-01-diagnostics-schema-for-adapters/plan · research: doc:2026-12-01-diagnostics-sc…",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — the folded runner-o…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 0 · Harness rules consulted: filled · ``.claude/rules/verification-harness.md` and…`",
+"check 4 (5) · leg entries with a content atom: 3 · note without `atom from`: 0",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 0",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 14 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 15",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 6 of 10 — listed, P5's read",
+"  line 70 · «unchanged» · src/cmd/hook.rs (step 5)",
+"  line 78 · «unchanged» · src/cmd/hook.rs (step 4) · request_until (step 1)",
+"  line 107 · «unchanged» · crates/viola-channel/src/client.rs (step 1) · request_until (step 1)",
+"  line 134 · «untouched» · contract_bounded_readers (Test Commands) · src/cmd/hook.rs (step 4)",
+"      crates/viola-channel/src/frame.rs (Test Commands)",
+"  line 135 · «untouched» · crates/viola-channel/src/frame.rs (Test Commands) · read_frame (step 1)",
+"      contract_diag_schema (step 7) · contract_error_bodies (Test Commands)",
+"  line 313 · «unchanged» · client_request_until_stops_waiting_at_the_deadline (step 3)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 0",
+"hits: 0 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "filled",
+"live": 0,
+"hit": false
+},
+"atom": {
+"atomed": 3,
+"bare": []
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 4,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 4,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 0,
+"hits": []
+},
+"wrap": {
+"asserting": 14,
+"listed": []
+},
+"check2": {
+"entries": 26,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 8,
+"refs": 15,
+"hits": []
+},
+"claims": {
+"read": 10,
+"listed": [
+70,
+78,
+107,
+134,
+135,
+313
+]
+},
+"c44": {
+"paths": 0,
+"hits": [],
+"skipped": []
+},
+"hits": 0
+}
+},
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-12-01T16:45:31Z",
+"argv": [
+"check",
+"--chunk",
+"2026-12-01-diagnostics-schema-for-adapters",
+"--run-dir",
+".andromeda/runs/2026-12-01T15-54-24Z-phase",
+"--marker",
+"2026-12-01-diagnostics-schema-for-adapters"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 19 entries · plan: doc:2026-12-01-diagnostics-schema-for-adapters/plan · research: doc:2026-12-01-diagnostics-sc…",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — the folded runner-o…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 0 · Harness rules consulted: filled · ``.claude/rules/verification-harness.md` and…`",
+"check 4 (5) · leg entries with a content atom: 3 · note without `atom from`: 0",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 0",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 14 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 15",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 6 of 10 — listed, P5's read",
+"  line 70 · «unchanged» · src/cmd/hook.rs (step 5)",
+"  line 78 · «unchanged» · src/cmd/hook.rs (step 4) · request_until (step 1)",
+"  line 107 · «unchanged» · crates/viola-channel/src/client.rs (step 1) · request_until (step 1)",
+"  line 134 · «untouched» · contract_bounded_readers (Test Commands) · src/cmd/hook.rs (step 4)",
+"      crates/viola-channel/src/frame.rs (Test Commands)",
+"  line 135 · «untouched» · crates/viola-channel/src/frame.rs (Test Commands) · read_frame (step 1)",
+"      contract_diag_schema (step 7) · contract_error_bodies (Test Commands)",
+"  line 314 · «unchanged» · client_request_until_stops_waiting_at_the_deadline (step 3)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 0",
+"hits: 0 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "filled",
+"live": 0,
+"hit": false
+},
+"atom": {
+"atomed": 3,
+"bare": []
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 4,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 4,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 0,
+"hits": []
+},
+"wrap": {
+"asserting": 14,
+"listed": []
+},
+"check2": {
+"entries": 26,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 8,
+"refs": 15,
+"hits": []
+},
+"claims": {
+"read": 10,
+"listed": [
+70,
+78,
+107,
+134,
+135,
+314
+]
+},
+"c44": {
+"paths": 0,
+"hits": [],
+"skipped": []
+},
+"hits": 0
+}
+},
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-12-01T16:51:04Z",
+"argv": [
+"check",
+"--chunk",
+"2026-12-01-diagnostics-schema-for-adapters",
+"--run-dir",
+".andromeda/runs/2026-12-01T15-54-24Z-phase",
+"--marker",
+"2026-12-01-diagnostics-schema-for-adapters"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 19 entries · plan: doc:2026-12-01-diagnostics-schema-for-adapters/plan · research: doc:2026-12-01-diagnostics-sc…",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — the folded runner-o…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 0 · Harness rules consulted: filled · ``.claude/rules/verification-harness.md` and…`",
+"check 4 (5) · leg entries with a content atom: 3 · note without `atom from`: 0",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 0",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 14 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 24",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 6 of 10 — listed, P5's read",
+"  line 78 · «unchanged» · src/cmd/hook.rs (step 5)",
+"  line 86 · «unchanged» · src/cmd/hook.rs (step 4) · request_until (step 1)",
+"  line 134 · «unchanged» · crates/viola-channel/src/client.rs (step 1) · request_until (step 1) · SEND_DEADLINE (step 1)",
+"  line 161 · «untouched» · contract_bounded_readers (Test Commands) · src/cmd/hook.rs (step 4)",
+"      crates/viola-channel/src/frame.rs (step 1)",
+"  line 162 · «untouched» · crates/viola-channel/src/frame.rs (step 1) · read_frame (step 1)",
+"      contract_diag_schema (step 7) · contract_error_bodies (Test Commands)",
+"  line 347 · «unchanged» · client_request_until_stops_waiting_at_the_deadline (step 3)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 0",
+"hits: 0 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "filled",
+"live": 0,
+"hit": false
+},
+"atom": {
+"atomed": 3,
+"bare": []
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 4,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 4,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 0,
+"hits": []
+},
+"wrap": {
+"asserting": 14,
+"listed": []
+},
+"check2": {
+"entries": 37,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 10,
+"refs": 24,
+"hits": []
+},
+"claims": {
+"read": 10,
+"listed": [
+78,
+86,
+134,
+161,
+162,
+347
+]
+},
+"c44": {
+"paths": 0,
+"hits": [],
+"skipped": []
+},
+"hits": 0
+}
+},
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-12-01T16:57:07Z",
+"argv": [
+"check",
+"--chunk",
+"2026-12-01-diagnostics-schema-for-adapters",
+"--run-dir",
+".andromeda/runs/2026-12-01T15-54-24Z-phase",
+"--marker",
+"2026-12-01-diagnostics-schema-for-adapters"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 19 entries · plan: doc:2026-12-01-diagnostics-schema-for-adapters/plan · research: doc:2026-12-01-diagnostics-sc…",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — the folded runner-o…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 0 · Harness rules consulted: filled · ``.claude/rules/verification-harness.md` and…`",
+"check 4 (5) · leg entries with a content atom: 3 · note without `atom from`: 0",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 0",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 14 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 22",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 6 of 11 — listed, P5's read",
+"  line 87 · «unchanged» · src/cmd/hook.rs (step 1)",
+"  line 95 · «unchanged» · src/cmd/hook.rs (step 1) · ask (step 1) · request_until (step 1)",
+"  line 147 · «unchanged» · crates/viola-channel/src/client.rs (step 1) · request_until (step 1) · SEND_DEADLINE (step 1)",
+"  line 174 · «untouched» · contract_bounded_readers (Test Commands) · src/cmd/hook.rs (step 1)",
+"      crates/viola-channel/src/frame.rs (step 1)",
+"  line 175 · «untouched» · crates/viola-channel/src/frame.rs (step 1) · read_frame (step 1)",
+"      contract_diag_schema (step 7) · contract_error_bodies (Test Commands)",
+"  line 370 · «unchanged» · client_request_until_stops_waiting_at_the_deadline (step 3)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 0",
+"hits: 0 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "filled",
+"live": 0,
+"hit": false
+},
+"atom": {
+"atomed": 3,
+"bare": []
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 4,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 4,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 0,
+"hits": []
+},
+"wrap": {
+"asserting": 14,
+"listed": []
+},
+"check2": {
+"entries": 42,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 10,
+"refs": 22,
+"hits": []
+},
+"claims": {
+"read": 11,
+"listed": [
+87,
+95,
+147,
+174,
+175,
+370
+]
+},
+"c44": {
+"paths": 0,
+"hits": [],
+"skipped": []
+},
+"hits": 0
+}
+},
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-12-01T16:57:24Z",
+"argv": [
+"check",
+"--chunk",
+"2026-12-01-diagnostics-schema-for-adapters",
+"--run-dir",
+".andromeda/runs/2026-12-01T15-54-24Z-phase",
+"--marker",
+"2026-12-01-diagnostics-schema-for-adapters"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 19 entries · plan: doc:2026-12-01-diagnostics-schema-for-adapters/plan · research: doc:2026-12-01-diagnostics-sc…",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — the folded runner-o…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 0 · Harness rules consulted: filled · ``.claude/rules/verification-harness.md` and…`",
+"check 4 (5) · leg entries with a content atom: 3 · note without `atom from`: 0",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 0",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 14 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 24",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 4 of 8 — listed, P5's read",
+"  line 148 · «unchanged» · crates/viola-channel/src/client.rs (step 1) · request_until (step 1) · SEND_DEADLINE (step 1)",
+"  line 175 · «untouched» · contract_bounded_readers (Test Commands) · src/cmd/hook.rs (step 1)",
+"      crates/viola-channel/src/frame.rs (step 1)",
+"  line 176 · «untouched» · crates/viola-channel/src/frame.rs (step 1) · read_frame (step 1)",
+"      contract_diag_schema (step 7) · contract_error_bodies (Test Commands)",
+"  line 371 · «unchanged» · client_request_until_stops_waiting_at_the_deadline (step 3)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 0",
+"hits: 0 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "filled",
+"live": 0,
+"hit": false
+},
+"atom": {
+"atomed": 3,
+"bare": []
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 4,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 4,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 0,
+"hits": []
+},
+"wrap": {
+"asserting": 14,
+"listed": []
+},
+"check2": {
+"entries": 42,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 10,
+"refs": 24,
+"hits": []
+},
+"claims": {
+"read": 8,
+"listed": [
+148,
+175,
+176,
+371
+]
+},
+"c44": {
+"paths": 0,
+"hits": [],
+"skipped": []
+},
+"hits": 0
+}
+},
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-12-01T17:02:28Z",
+"argv": [
+"check",
+"--chunk",
+"2026-12-01-diagnostics-schema-for-adapters",
+"--run-dir",
+".andromeda/runs/2026-12-01T15-54-24Z-phase",
+"--marker",
+"2026-12-01-diagnostics-schema-for-adapters"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 19 entries · plan: doc:2026-12-01-diagnostics-schema-for-adapters/plan · research: doc:2026-12-01-diagnostics-sc…",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — the folded runner-o…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 0 · Harness rules consulted: filled · ``.claude/rules/verification-harness.md` and…`",
+"check 4 (5) · leg entries with a content atom: 3 · note without `atom from`: 0",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 0",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 14 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 25",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 4 of 8 — listed, P5's read",
+"  line 169 · «unchanged» · crates/viola-channel/src/client.rs (step 1) · request_until (step 1) · SEND_DEADLINE (step 1)",
+"  line 196 · «untouched» · contract_bounded_readers (Test Commands) · src/cmd/hook.rs (step 1)",
+"      crates/viola-channel/src/frame.rs (step 1)",
+"  line 197 · «untouched» · crates/viola-channel/src/frame.rs (step 1) · read_frame (step 1)",
+"      contract_diag_schema (step 7) · contract_error_bodies (Test Commands)",
+"  line 398 · «unchanged» · client_request_until_stops_waiting_at_the_deadline (step 3)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 0",
+"hits: 0 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "filled",
+"live": 0,
+"hit": false
+},
+"atom": {
+"atomed": 3,
+"bare": []
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 4,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 4,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 0,
+"hits": []
+},
+"wrap": {
+"asserting": 14,
+"listed": []
+},
+"check2": {
+"entries": 45,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 10,
+"refs": 25,
+"hits": []
+},
+"claims": {
+"read": 8,
+"listed": [
+169,
+196,
+197,
+398
+]
+},
+"c44": {
+"paths": 0,
+"hits": [],
+"skipped": []
+},
+"hits": 0
+}
+}
+]

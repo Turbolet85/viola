@@ -17,6 +17,11 @@ use crate::frame::{read_frame, write_frame};
 use crate::server::{Class, ResponseLine, method_label, wait_bounds, wait_outcome};
 use crate::{ChannelError, PROTOCOL_V, ProtocolError};
 
+/// How long [`Client::request_until`]'s frame write may block, from the write's start and
+/// whatever its reply deadline left: a wrapper that reads takes a frame far inside it, one that
+/// never reads costs the caller at most this.
+pub const SEND_DEADLINE: std::time::Duration = std::time::Duration::from_millis(500);
+
 /// This process's start instant in Unix-epoch milliseconds, taken once.
 static T0_MS: OnceLock<u128> = OnceLock::new();
 static CONNECTIONS: AtomicU64 = AtomicU64::new(0);
@@ -81,20 +86,40 @@ impl Client {
         reply_from(&mut logged, label, exchanged)
     }
 
-    /// [`Client::request`] bounded at `deadline`: the exchange runs on its own thread, and a reply
-    /// that has not arrived by then is `Deadline` (the thread is left to the process's exit). A
-    /// dialog hook's wait for the wrapper's answer stops here even if the wrapper never answers.
+    /// [`Client::request`] whose reply is waited for until `deadline`. The frame is always written,
+    /// on the calling thread, whatever the deadline left: only its write's own `SEND_DEADLINE`
+    /// bounds it (`SendDeadline`), so a wrapper that reads takes it. The reply is read on its own
+    /// thread, and one that has not arrived by `deadline` is `Deadline` (the thread is left to the
+    /// process's exit). A dialog hook's wait for the wrapper's answer stops here even if the
+    /// wrapper never answers.
+    #[instrument(skip_all, name = "channel.request", fields(method = method, conn = self.conn.as_str()))]
     pub fn request_until(
         mut self,
         method: &'static str,
         params: Map<String, Value>,
         deadline: Instant,
     ) -> Result<Value, ChannelError> {
+        use interprocess::local_socket::traits::Stream as _;
+        let started = Instant::now();
+        let mut writer = self.reader.get_ref();
+        writer
+            .set_send_timeout(Some(SEND_DEADLINE))
+            .map_err(ChannelError::Io)?;
+        let id = self.next_id;
+        self.next_id += 1;
+        let (frame, label) = request_frame(id, &self.conn, method, params);
+        if let Err(error) = write_frame(&mut writer, &frame) {
+            let mut logged = ResponseLine::client(started, id, &self.conn, label);
+            return reply_from(&mut logged, label, Err(send_error(error)));
+        }
+        let conn = self.conn;
+        let mut reader = self.reader;
         let (tx, rx) = std::sync::mpsc::channel();
         std::thread::Builder::new()
             .name("channel-request".to_owned())
             .spawn(move || {
-                let _ = tx.send(self.request(method, params));
+                let mut logged = ResponseLine::client(started, id, &conn, label);
+                let _ = tx.send(reply_from(&mut logged, label, read_frame(&mut reader)));
             })
             .map_err(ChannelError::Io)?;
         match rx.recv_timeout(deadline.saturating_duration_since(Instant::now())) {
@@ -125,6 +150,22 @@ impl Client {
         let frame = json!({"jsonrpc": "2.0", "method": method, "params": params});
         let mut writer = self.reader.get_ref();
         write_frame(&mut writer, &frame)
+    }
+}
+
+/// A write still blocked at its send timeout (`SO_SNDTIMEO` reads `WouldBlock` or `TimedOut`) is
+/// `SendDeadline`; any other failure stands.
+fn send_error(error: ChannelError) -> ChannelError {
+    match error {
+        ChannelError::Io(e)
+            if matches!(
+                e.kind(),
+                io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut
+            ) =>
+        {
+            ChannelError::SendDeadline
+        }
+        other => other,
     }
 }
 
@@ -348,6 +389,69 @@ mod tests {
             ChannelError::Deadline.to_string(),
             "channel reply did not arrive in time"
         );
+    }
+
+    /// The wrapper's side of a call: each dispatched method kept and signalled.
+    #[derive(Default)]
+    struct Signalled {
+        methods: std::sync::Mutex<Vec<String>>,
+        seen: std::sync::Condvar,
+    }
+
+    impl Dispatch for Signalled {
+        fn dispatch(&self, method: &str, _: &Value) -> Result<Value, ProtocolError> {
+            self.methods
+                .lock()
+                .expect("methods")
+                .push(method.to_owned());
+            self.seen.notify_all();
+            Ok(json!({"ok": {}}))
+        }
+    }
+
+    /// A deadline already past at the call still sends the frame: the request is logged and
+    /// written on the calling thread before any wait, so the wrapper receives it.
+    #[test]
+    fn client_request_until_writes_its_frame_before_it_returns_even_past_its_deadline() {
+        let dir = crate::test_capture::socket_dir();
+        let endpoint = test_endpoint(dir.path(), "until-past");
+        let recorder = Arc::new(Signalled::default());
+        let _serving = Server::bind(&endpoint)
+            .expect("bound")
+            .serve(recorder.clone());
+        let client = Client::connect(&endpoint, "hook").expect("connect");
+        let deadline = Instant::now();
+        let (_, got) = capture(|| client.request_until("last", Map::new(), deadline));
+        assert_eq!(got.events("channel-request").len(), 1, "{}", got.text());
+        let methods = recorder.methods.lock().expect("methods");
+        let (methods, _) = recorder
+            .seen
+            .wait_timeout_while(methods, std::time::Duration::from_secs(12), |m| {
+                m.is_empty()
+            })
+            .expect("seen");
+        assert_eq!(*methods, ["last"]);
+    }
+
+    /// A wrapper that never reads: the frame's write stops at `SEND_DEADLINE`, far before the
+    /// reply deadline, as `SendDeadline`.
+    #[test]
+    fn client_request_until_bounds_its_write_to_a_wrapper_that_never_reads() {
+        let dir = crate::test_capture::socket_dir();
+        let endpoint = test_endpoint(dir.path(), "never-read");
+        let _unserved = Server::bind(&endpoint).expect("bound");
+        let client = Client::connect(&endpoint, "hook").expect("connect");
+        let mut params = Map::new();
+        params.insert("text".to_owned(), "x".repeat(1 << 20).into());
+        let deadline = Instant::now() + std::time::Duration::from_secs(10);
+        let (tx, rx) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let _ = tx.send(client.request_until("send", params, deadline));
+        });
+        let got = rx
+            .recv_timeout(std::time::Duration::from_secs(3))
+            .expect("returned inside 3 s");
+        assert!(matches!(got, Err(ChannelError::SendDeadline)), "{got:?}");
     }
 
     #[test]

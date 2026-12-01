@@ -54,7 +54,7 @@
       "corr": { "$ref": "#/$defs/corr" }, "hook_event": { "$ref": "#/$defs/hook_event" },
       "stdin_bytes": { "$ref": "#/$defs/count" }, "invoked_at": { "type": "string" },
       "decision_emitted": { "type": "boolean" }, "deadline_hit": { "type": "boolean" },
-      "detail": { "enum": ["oversize-stdin", "malformed-json", "channel-unreachable", "server-verify-failed", "socket-dir-refused", "strict-modes-failed", "unverified-cli", "deadline"] },
+      "detail": { "enum": ["oversize-stdin", "malformed-json", "channel-unreachable", "server-verify-failed", "socket-dir-refused", "deadline", "send-deadline"] },
       "duration_ms": { "$ref": "#/$defs/count" } } } },
     { "if": { "properties": { "event": { "enum": ["send-issued", "send-confirmed", "send-refused"] } } }, "then": { "properties": {
       "corr": { "$ref": "#/$defs/corr" }, "from": { "type": "string" }, "from_trust": { "const": "self-reported" },
@@ -86,7 +86,7 @@
       "file": { "type": "string" }, "offset": { "$ref": "#/$defs/count" }, "v_seen": { "type": "integer" },
       "scanned": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,31}$" } } } },
     { "if": { "properties": { "event": { "const": "parse-rejected" } } }, "then": { "properties": {
-      "parser": { "enum": ["claude-agents-json", "vt100-feed", "config-json", "ledger-stamps", "hook-stdin", "channel-frame", "mcp-stdin", "prompt-submitted", "paste-text", "state-entry", "hyprctl-json"] },
+      "parser": { "enum": ["claude-agents-json", "vt100-feed", "config-json", "ledger-stamps", "hook-stdin", "channel-frame", "mcp-stdin", "state-entry", "hyprctl-json"] },
       "detail": { "enum": ["malformed", "unreadable", "oversize", "unknown-keys", "panicked", "control-character", "symlink-ignored", "strict-modes-failed", "unknown-value"] },
       "count": { "$ref": "#/$defs/count" } } } },
     { "if": { "properties": { "event": { "const": "trust-record" } } }, "then": { "properties": {

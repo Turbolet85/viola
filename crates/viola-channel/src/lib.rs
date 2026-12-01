@@ -17,7 +17,7 @@ use std::io;
 use serde_json::{Value, json};
 use viola_core::VERSION;
 
-pub use client::{Client, peer_admitted, peer_euid_admitted};
+pub use client::{Client, SEND_DEADLINE, peer_admitted, peer_euid_admitted};
 pub use endpoint::{ENDPOINT_KIND, endpoint_name, endpoint_path, socket_dir};
 pub use frame::{
     Params, Request, error_response, ok_response, parse_request, read_frame, write_frame,
@@ -47,6 +47,8 @@ pub enum ChannelError {
     Closed,
     #[error("channel reply did not arrive in time")]
     Deadline,
+    #[error("channel frame could not be written in time")]
+    SendDeadline,
     #[error("channel endpoint path is not UTF-8")]
     NonUtf8Path,
 }
@@ -445,6 +447,10 @@ mod tests {
     )]
     #[case::io(ChannelError::Io(io_error()), "channel i/o failed")]
     #[case::closed(ChannelError::Closed, "channel peer closed the connection")]
+    #[case::send_deadline(
+        ChannelError::SendDeadline,
+        "channel frame could not be written in time"
+    )]
     #[case::non_utf8(ChannelError::NonUtf8Path, "channel endpoint path is not UTF-8")]
     fn channel_error_display_is_a_fixed_literal(#[case] error: ChannelError, #[case] shown: &str) {
         assert_eq!(error.to_string(), shown);

@@ -186,12 +186,14 @@ fn handle(
 }
 
 /// Why a `hook.event` was not acknowledged: no frame went out (`NotSent`), or it went out and no
-/// reply came by the deadline (`deadline`), or the reply was a fault, of another shape, or never
+/// reply came by the deadline (`deadline`), or its write was cut at the send bound
+/// (`send-deadline`), or the reply was a fault, of another shape, or never
 /// read (`channel-unreachable`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Undelivered {
     NotSent(NotSent),
     Deadline,
+    SendDeadline,
     Unanswered,
 }
 
@@ -201,6 +203,7 @@ impl Undelivered {
         match self {
             Self::NotSent(not_sent) => not_sent.detail(),
             Self::Deadline => "deadline",
+            Self::SendDeadline => "send-deadline",
             Self::Unanswered => NotSent::Unreachable.detail(),
         }
     }
@@ -261,9 +264,24 @@ enum Asked {
         response: Option<Value>,
     },
     Deadline,
+    SendDeadline,
     Unreachable,
     ServerUnverified,
     SocketDir,
+}
+
+impl Asked {
+    /// The `hook-decision` fail-open `detail` (obs-plan §6); none for a reply.
+    fn detail(&self) -> Option<&'static str> {
+        match self {
+            Self::Replied { .. } => None,
+            Self::Deadline => Some("deadline"),
+            Self::SendDeadline => Some("send-deadline"),
+            Self::Unreachable => Some(NotSent::Unreachable.detail()),
+            Self::ServerUnverified => Some(NotSent::ServerUnverified.detail()),
+            Self::SocketDir => Some(NotSent::SocketDir.detail()),
+        }
+    }
 }
 
 /// The dialog tier's body: the payload classified, one `hook.dialog` bounded by the dialog
@@ -304,21 +322,18 @@ fn handle_dialog(
     let body = body_of(agent, &dialog, &asked);
     let dialog_id = match &asked {
         Asked::Replied { dialog_id, .. } => Some(*dialog_id),
-        Asked::Deadline | Asked::Unreachable | Asked::ServerUnverified | Asked::SocketDir => None,
+        Asked::Deadline
+        | Asked::SendDeadline
+        | Asked::Unreachable
+        | Asked::ServerUnverified
+        | Asked::SocketDir => None,
     };
     invoked(event, &invoked_at, dialog_id);
     if let Some(body) = &body {
         out.write_all(body.as_bytes())?;
         out.flush()?;
     }
-    let detail = match asked {
-        Asked::Replied { .. } => None,
-        Asked::Deadline => Some("deadline"),
-        Asked::Unreachable => Some(NotSent::Unreachable.detail()),
-        Asked::ServerUnverified => Some(NotSent::ServerUnverified.detail()),
-        Asked::SocketDir => Some(NotSent::SocketDir.detail()),
-    };
-    dialog_decided(event, &asked, body.is_some(), detail, started);
+    dialog_decided(event, &asked, body.is_some(), asked.detail(), started);
     Ok(())
 }
 
@@ -341,6 +356,7 @@ fn ask(instance: &Instance, dialog: &Dialog, connect_by: Instant, reply_by: Inst
     match client.request_until("hook.dialog", params, reply_by) {
         Ok(reply) => replied(&reply),
         Err(ChannelError::Deadline) => Asked::Deadline,
+        Err(ChannelError::SendDeadline) => Asked::SendDeadline,
         Err(_) => Asked::Unreachable,
     }
 }
@@ -394,7 +410,11 @@ fn dialog_decided(
 ) {
     let dialog_id = match asked {
         Asked::Replied { dialog_id, .. } => Some(*dialog_id),
-        Asked::Deadline | Asked::Unreachable | Asked::ServerUnverified | Asked::SocketDir => None,
+        Asked::Deadline
+        | Asked::SendDeadline
+        | Asked::Unreachable
+        | Asked::ServerUnverified
+        | Asked::SocketDir => None,
     };
     let deadline_hit = *asked == Asked::Deadline;
     let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
@@ -477,6 +497,7 @@ fn deliver(
     let reply = match client.request_until("hook.event", params, deadline) {
         Ok(reply) => reply,
         Err(ChannelError::Deadline) => return Err(Undelivered::Deadline),
+        Err(ChannelError::SendDeadline) => return Err(Undelivered::SendDeadline),
         Err(_) => return Err(Undelivered::Unanswered),
     };
     if viola_channel::sanitised_fault(&reply["error"]).is_some() {
@@ -1478,5 +1499,189 @@ mod tests {
             .wait_timeout_while(ids, Duration::from_secs(2), |ids| ids.is_empty())
             .expect("seen");
         assert_eq!(*ids, [None]);
+    }
+
+    /// `handled` with the hook's deadline given.
+    fn handled_by(
+        event: Hook,
+        instance: &Instance,
+        stdin: &[u8],
+        deadline: Instant,
+    ) -> Option<&'static str> {
+        handle(adapter(), event, instance, deadline, &mut &stdin[..]).expect("handled")
+    }
+
+    /// A spine hook whose whole budget was spent before its request still writes its one frame:
+    /// the wrapper receives it, the hook fails open as `deadline` (sent, no reply), and a SessionEnd
+    /// so failed makes no direct append.
+    #[rstest]
+    #[case::stop("stop", r#"{"last_assistant_message": "x"}"#)]
+    #[case::session_end("session-end", r#"{"reason": "exit"}"#)]
+    fn handle_whose_budget_ran_out_before_the_request_still_sends_its_frame_and_fails_open_with_deadline(
+        #[case] event: &str,
+        #[case] body: &str,
+    ) {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let held = std::sync::Arc::new(HeldIds::default());
+        let (instance, _serving) = served(tmp.path(), held.clone());
+        let past = Instant::now();
+        let got = handled_by(hook_of(event), &instance, body.as_bytes(), past);
+        assert_eq!(got, Some("deadline"));
+        let ids = held.ids.lock().expect("ids");
+        let (ids, _) = held
+            .seen
+            .wait_timeout_while(ids, Duration::from_secs(12), |ids| ids.is_empty())
+            .expect("seen");
+        assert_eq!(ids.len(), 1, "{ids:?}");
+        assert!(!instance.dir.join("events.ndjson").exists());
+    }
+
+    /// An instance whose recorded endpoint is bound but never served: a wrapper that never reads.
+    fn stalled(root: &Path) -> (Instance, viola_channel::Server) {
+        let instance = instance_in(root);
+        let endpoint = viola_channel::endpoint_path(&instance.name, &instance.home).expect("path");
+        if let Some(parent) = Path::new(&endpoint).parent() {
+            viola_state::fs::create_private_dir(parent).expect("socket dir");
+        }
+        let server = viola_channel::Server::bind(&endpoint).expect("bound");
+        let me = std::process::id();
+        let snapshot = viola_state::snapshot::InstanceSnapshot {
+            endpoint: Some(endpoint),
+            pid: me,
+            started_at: viola_state::liveness::own_start(me).expect("own start"),
+            pinned_bin: "b".to_owned(),
+            cli_verified: true,
+            cli_version: None,
+            wheel: viola_state::snapshot::Wheel::Driver,
+            links: Vec::new(),
+            child_pid: None,
+            pending_dialog: None,
+            cwd: None,
+            agent_session_id: None,
+            lineage: None,
+            launch: None,
+            window: None,
+        };
+        viola_state::snapshot::write_snapshot(&instance.dir, &snapshot).expect("snapshot");
+        (instance, server)
+    }
+
+    /// A frame past what a never-read connection takes is cut at the send bound: the hook fails
+    /// open as `send-deadline` inside 1.5 s and nothing is appended.
+    #[test]
+    fn handle_whose_wrapper_never_reads_fails_open_with_send_deadline() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let (instance, _server) = stalled(tmp.path());
+        let body = json!({"prompt": "x".repeat(1 << 20), "session_id": "s"}).to_string();
+        let started = Instant::now();
+        let got = handled(hook_of("user-prompt-submit"), &instance, body.as_bytes());
+        let took = started.elapsed();
+        assert_eq!(got, Some("send-deadline"));
+        assert!(took < Duration::from_millis(1500), "{took:?}");
+        assert!(!instance.dir.join("events.ndjson").exists());
+    }
+
+    /// A SessionEnd's frame carries empty data, so it fits what a never-read connection takes: it
+    /// goes out, no reply comes, and the hook makes no direct append for a frame the wrapper holds.
+    #[test]
+    fn handle_session_end_to_a_wrapper_that_never_reads_makes_no_direct_append() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let (instance, _server) = stalled(tmp.path());
+        let body = json!({"reason": "exit", "padding": "x".repeat(1 << 20)}).to_string();
+        let started = Instant::now();
+        let got = handled(hook_of("session-end"), &instance, body.as_bytes());
+        let took = started.elapsed();
+        assert_eq!(got, Some("deadline"));
+        assert!(took < Duration::from_millis(1500), "{took:?}");
+        assert!(!instance.dir.join("events.ndjson").exists());
+    }
+
+    /// A dialog whose `hook.dialog` frame is cut at the send bound reads `SendDeadline`.
+    #[test]
+    fn ask_reads_a_write_cut_at_the_send_bound_as_send_deadline() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let (instance, _server) = stalled(tmp.path());
+        let plan = json!({"hook_event_name": "PreToolUse", "tool_name": "ExitPlanMode",
+            "tool_input": {"plan": "p".repeat(1 << 20)}})
+        .to_string();
+        let dialog = adapter()
+            .classify_dialog(hook_of("pre-tool-use"), plan.as_bytes())
+            .expect("classified")
+            .expect("a dialog");
+        let start = Instant::now();
+        let got = ask(
+            &instance,
+            &dialog,
+            spine_deadline(start),
+            start + Duration::from_secs(10),
+        );
+        assert_eq!(got, Asked::SendDeadline);
+        assert!(start.elapsed() < Duration::from_millis(1500));
+    }
+
+    #[test]
+    fn send_deadline_is_below_the_spine_deadline() {
+        assert!(viola_channel::SEND_DEADLINE < viola_core::SPINE_DEADLINE);
+    }
+
+    /// Every `hook-decision` detail word a hook arm can write, from an explicit list of the
+    /// variants (a new one fails the matches below), equals the closed seven.
+    #[test]
+    fn hook_decision_details_are_the_closed_seven() {
+        let not_sent = |n: NotSent| match n {
+            NotSent::Unreachable | NotSent::ServerUnverified | NotSent::SocketDir => n.detail(),
+        };
+        let undelivered = |u: Undelivered| match u {
+            Undelivered::NotSent(_)
+            | Undelivered::Deadline
+            | Undelivered::SendDeadline
+            | Undelivered::Unanswered => u.detail(),
+        };
+        let mut words: Vec<&str> = vec!["oversize-stdin", "malformed-json"];
+        words.extend(
+            [
+                NotSent::Unreachable,
+                NotSent::ServerUnverified,
+                NotSent::SocketDir,
+            ]
+            .map(not_sent),
+        );
+        words.extend(
+            [
+                Undelivered::Deadline,
+                Undelivered::SendDeadline,
+                Undelivered::Unanswered,
+            ]
+            .map(undelivered),
+        );
+        for asked in [
+            Asked::Deadline,
+            Asked::SendDeadline,
+            Asked::Unreachable,
+            Asked::ServerUnverified,
+            Asked::SocketDir,
+        ] {
+            match asked {
+                Asked::Replied { .. } => {}
+                Asked::Deadline
+                | Asked::SendDeadline
+                | Asked::Unreachable
+                | Asked::ServerUnverified
+                | Asked::SocketDir => words.extend(asked.detail()),
+            }
+        }
+        words.sort_unstable();
+        words.dedup();
+        let mut want = vec![
+            "oversize-stdin",
+            "malformed-json",
+            "channel-unreachable",
+            "server-verify-failed",
+            "socket-dir-refused",
+            "deadline",
+            "send-deadline",
+        ];
+        want.sort_unstable();
+        assert_eq!(words, want);
     }
 }

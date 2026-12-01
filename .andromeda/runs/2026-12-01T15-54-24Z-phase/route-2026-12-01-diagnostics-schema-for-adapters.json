@@ -1,0 +1,37 @@
+[
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-12-01T15:55:25Z",
+"argv": [
+"route.py",
+"promote",
+"--root",
+".",
+"--chunk",
+"2026-12-01-diagnostics-schema-for-adapters",
+"--id",
+"chk-rnkurctx",
+"--desc-file",
+".andromeda/runs/2026-12-01T15-54-24Z-phase/master-desc.txt",
+"--scope-file",
+".andromeda/cache/docs/2026-12-01-diagnostics-schema-for-adapters/scope.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T15-54-24Z-phase"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"promoted 2026-12-01-diagnostics-schema-for-adapters · chk-rnkurctx · Diagnostics schema for adapters · tx 6407"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T15-55-25-2026-12-01-diagnostics-schema-for-adapters.ndjson",
+"./.andromeda/master-route.md",
+"./viola-0.3.0/working-route.md"
+],
+"before": null,
+"after": null
+}
+]

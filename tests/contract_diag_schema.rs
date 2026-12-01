@@ -1,6 +1,9 @@
 //! The two diagnostics line schemas (obs-plan §8): the `event` enum against the test-plan §3
 //! literals, null-as-absence, and conformance of every line a real `viola run` writes.
+//! andromeda:walks-tree — its parser census reads every `.rs` file under `src/` and `crates/*/src/`.
 
+#[path = "support/source_scan.rs"]
+mod source_scan;
 #[allow(dead_code)]
 mod support;
 
@@ -36,6 +39,34 @@ const LOG_FORMAT_EVENTS: [&str; 19] = [
     "console-frame",
     "console-key",
     "console-action",
+];
+
+/// The five process roles (obs-plan `contract/diag-line/process`).
+const PROCESS_ROLES: [&str; 5] = ["run", "hook", "mcp", "cli", "console"];
+
+/// The `parse-rejected` parsers a build emits (obs-plan `contract/diag-line-fields/parse-rejected`).
+const PARSER_WORDS: [&str; 9] = [
+    "claude-agents-json",
+    "vt100-feed",
+    "config-json",
+    "ledger-stamps",
+    "hook-stdin",
+    "channel-frame",
+    "mcp-stdin",
+    "state-entry",
+    "hyprctl-json",
+];
+
+/// The `hook-decision` fail-open details a hook arm writes (obs-plan
+/// `contract/hook-decision-detail/fail-open-codes`).
+const HOOK_DECISION_DETAILS: [&str; 7] = [
+    "oversize-stdin",
+    "malformed-json",
+    "channel-unreachable",
+    "server-verify-failed",
+    "socket-dir-refused",
+    "deadline",
+    "send-deadline",
 ];
 
 fn line_schema() -> Value {
@@ -89,6 +120,187 @@ fn diag_line_schema_event_enum_equals_the_log_format_literals() {
         enum_strings(&detail["properties"]["event"]["enum"]),
         LOG_FORMAT_EVENTS
     );
+}
+
+#[test]
+fn diag_schemas_process_enum_equals_the_role_literals() {
+    let line = line_schema();
+    assert_eq!(
+        enum_strings(&line["properties"]["process"]["enum"]),
+        PROCESS_ROLES
+    );
+    let detail = detail_schema();
+    assert_eq!(
+        enum_strings(&detail["properties"]["process"]["enum"]),
+        PROCESS_ROLES
+    );
+}
+
+/// The `then` properties of the `allOf` branch whose `if` names `event` and whose `then` closes
+/// `key`.
+fn branch_of<'a>(schema: &'a Value, event: &str, key: &str) -> &'a Value {
+    schema["allOf"]
+        .as_array()
+        .expect("allOf")
+        .iter()
+        .find(|branch| {
+            let cond = &branch["if"]["properties"]["event"];
+            branch["then"]["properties"].get(key).is_some()
+                && (cond["const"] == event
+                    || cond["enum"]
+                        .as_array()
+                        .is_some_and(|words| words.iter().any(|w| w == event)))
+        })
+        .map(|branch| &branch["then"]["properties"])
+        .unwrap_or_else(|| panic!("no branch for {event} {key}"))
+}
+
+#[test]
+fn diag_line_schema_parser_enum_equals_the_parser_literals() {
+    let line = line_schema();
+    assert_eq!(
+        enum_strings(&branch_of(&line, "parse-rejected", "parser")["parser"]["enum"]),
+        PARSER_WORDS
+    );
+}
+
+#[test]
+fn diag_line_schema_hook_decision_detail_enum_equals_the_detail_literals() {
+    let line = line_schema();
+    assert_eq!(
+        enum_strings(&branch_of(&line, "hook-decision", "detail")["detail"]["enum"]),
+        HOOK_DECISION_DETAILS
+    );
+}
+
+fn rs_files(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
+    for entry in std::fs::read_dir(dir).into_iter().flatten().flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            rs_files(&path, out);
+        } else if path.extension().is_some_and(|e| e == "rs") {
+            out.push(path);
+        }
+    }
+}
+
+/// Every `parser = "<word>"` (or `parser: "<word>"`) word in `code`, comments already masked.
+fn parser_words(code: &str) -> Vec<String> {
+    let bytes = code.as_bytes();
+    let mut words = Vec::new();
+    let mut from = 0;
+    while let Some(at) = code[from..].find("parser") {
+        let start = from + at;
+        from = start + "parser".len();
+        let ident = |b: u8| b.is_ascii_alphanumeric() || b == b'_';
+        if start > 0 && ident(bytes[start - 1]) {
+            continue;
+        }
+        let rest = code[from..].trim_start();
+        let Some(rest) = rest.strip_prefix(['=', ':']) else {
+            continue;
+        };
+        let Some(rest) = rest.trim_start().strip_prefix('"') else {
+            continue;
+        };
+        if let Some(end) = rest.find('"') {
+            words.push(rest[..end].to_owned());
+        }
+    }
+    words
+}
+
+/// The census of the schema's parser words: every product `parser = "<word>"` site (comments
+/// masked) names a listed word, and every listed word has a site. A red prints the file and the
+/// word only.
+#[test]
+fn every_parser_word_is_emitted_and_every_emitted_parser_is_listed() {
+    let root = workspace_path("");
+    let mut files = Vec::new();
+    rs_files(&root.join("src"), &mut files);
+    for entry in std::fs::read_dir(root.join("crates"))
+        .expect("crates")
+        .flatten()
+    {
+        rs_files(&entry.path().join("src"), &mut files);
+    }
+    let mut unlisted = Vec::new();
+    let mut emitted = std::collections::BTreeSet::new();
+    for file in &files {
+        let text = std::fs::read_to_string(file).expect("source");
+        let code = String::from_utf8(source_scan::masked(&text, source_scan::Mask::Comments))
+            .expect("utf-8");
+        for word in parser_words(&code) {
+            if !PARSER_WORDS.contains(&word.as_str()) {
+                let rel = file
+                    .strip_prefix(&root)
+                    .unwrap_or(file)
+                    .display()
+                    .to_string();
+                unlisted.push(format!("{rel}: {word}"));
+            }
+            emitted.insert(word);
+        }
+    }
+    assert_eq!(unlisted, Vec::<String>::new());
+    let unemitted: Vec<&str> = PARSER_WORDS
+        .iter()
+        .copied()
+        .filter(|w| !emitted.contains(*w))
+        .collect();
+    assert_eq!(unemitted, Vec::<&str>::new());
+    let schema = line_schema();
+    let listed = enum_strings(&branch_of(&schema, "parse-rejected", "parser")["parser"]["enum"]);
+    let schema_unemitted: Vec<&str> = listed
+        .into_iter()
+        .filter(|w| !emitted.contains(*w))
+        .collect();
+    assert_eq!(schema_unemitted, Vec::<&str>::new());
+}
+
+fn hook_decision(detail: &str) -> Value {
+    json!({
+        "timestamp": "2026-12-01T03:12:07.412Z", "level": "WARN", "target": "viola::cmd::hook",
+        "message": "hook-decision", "event": "hook-decision", "process": "hook",
+        "instance": "builder", "hook_event": "user-prompt-submit", "decision_emitted": false,
+        "duration_ms": 512, "detail": detail
+    })
+}
+
+#[rstest]
+#[case::send_deadline("send-deadline", true)]
+#[case::unknown("send-late", false)]
+fn diag_line_schema_takes_send_deadline_on_a_hook_decision(
+    #[case] detail: &str,
+    #[case] valid: bool,
+) {
+    let validator = jsonschema::validator_for(&line_schema()).expect("valid schema");
+    let line = hook_decision(detail);
+    assert_eq!(validator.is_valid(&line), valid, "{line}");
+}
+
+/// The pair no hook arm writes left the `hook-decision` enum only: each still validates on the
+/// event that writes it.
+#[rstest]
+#[case::strict_modes("strict-modes-failed")]
+#[case::unverified_cli("unverified-cli")]
+fn diag_line_schema_refuses_the_unwritten_pair_on_a_hook_decision_only(#[case] detail: &str) {
+    let validator = jsonschema::validator_for(&line_schema()).expect("valid schema");
+    let line = hook_decision(detail);
+    assert!(!validator.is_valid(&line), "{line}");
+    let elsewhere = match detail {
+        "strict-modes-failed" => json!({
+            "timestamp": "2026-12-01T03:12:07.412Z", "level": "ERROR", "target": "viola::run",
+            "message": "process-exit", "event": "process-exit", "process": "cli",
+            "instance": "child", "subject": "self", "exit_code": 1, "detail": detail
+        }),
+        _ => json!({
+            "timestamp": "2026-12-01T03:12:07.412Z", "level": "INFO", "target": "viola::run",
+            "message": "trust-record", "event": "trust-record", "process": "run",
+            "instance": "builder", "detail": detail
+        }),
+    };
+    assert!(validator.is_valid(&elsewhere), "{elsewhere}");
 }
 
 fn channel_request() -> Value {
