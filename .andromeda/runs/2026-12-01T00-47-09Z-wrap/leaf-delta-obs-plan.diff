@@ -1,0 +1,6 @@
+--- a/.andromeda/obs-plan.md
++++ b/.andromeda/obs-plan.md
+@@ -77,2 +77,3 @@
+ decision/typed-keys-never-logged · Typed keys never logged — Keys a human types never appear in a log line; the wheel product event in events.ndjson is the audit record.
++decision/viola-agent-emits-no-telemetry · viola-agent emits no telemetry — The viola-agent crate, the sync and Tokio-free agent adapter contract, emits no log line and no span and has no log target of its own. · why: A pure contract crate with no external input. · provisional
+ decision/viola-core-emits-no-telemetry · viola-core emits no telemetry — The viola-core crate supplies log-field values but emits nothing and is not instrumented. · why: A pure type crate with no I/O.

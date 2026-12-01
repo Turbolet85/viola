@@ -1,0 +1,11 @@
+[[pattern]]
+id = 'main-notrait'
+regex = '''claude-first-no-adapter-trait|no adapter trait|adapter trait|one agent crate'''
+
+[[pattern]]
+id = 'main-mcpedge'
+regex = '''mcp-dependencies|viola-mcp.{0,120}viola-agent-claude'''
+
+[[pattern]]
+id = 'main-syncs'
+regex = '''viola-core, viola-pty, viola-state and viola-agent-claude|viola-pty, viola-agent-claude and viola-state'''

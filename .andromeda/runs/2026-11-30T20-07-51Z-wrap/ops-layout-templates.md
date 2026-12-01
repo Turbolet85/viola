@@ -1,2 +1,0 @@
-@none
-reason: The chunk adds no user-facing surface and changes no CLI output wording (fct-ycbkk44y, fct-y6nkza4y: a narrowed switch busy read, a boot-reading argument, test seams and tests); its moved count, the frame verbs 8 -> 9 with switch (fct-uyzpvnfn), finds no stale layout-templates row by the sweep (fct-xdqflqo2: layout-templates' frame-verb list ctr-l7oek6er already holds switch), and the disproved plan-approve claim is a plan's wording with no master site (fct-qtbxvegf), so the picked PermissionRequest and exit-21 detail rows stand true.

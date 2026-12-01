@@ -1,0 +1,240 @@
+[
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-01T00:48:08Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-01T00-47-09Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T00-47-09Z-wrap",
+"--marker",
+"2026-11-30-agent-adapter-seam"
+],
+"cwd": ".",
+"exit": 3,
+"stdout": [
+"baseline 2612d8d4 (pre-pass — HEAD)",
+"product-roots · control UNFIRED over the seven masters (bodies and sets) at 2612d8d4",
+"verdict-permit · control UNFIRED over the seven masters (bodies and sets) at 2612d8d4",
+"ws-deps · control UNFIRED over the seven masters (bodies and sets) at 2612d8d4"
+],
+"stderr": "control: product-roots, verdict-permit, ws-deps never fired over the seven masters' pre-pass text, bodies and sets (2612d8d4) — no master holds them: re-fire with --pattern sync-crates --pattern crate-agent --pattern claude-tests --pattern mcp-deps --pattern namers --pattern adapter-trait --pattern fake-feature --pattern error-enum --pattern typed-text --pattern switch-order; this refusal, the trail's record, is the basis of each named pattern's master zero",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-01T00:48:20Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-01T00-47-09Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T00-47-09Z-wrap",
+"--marker",
+"2026-11-30-agent-adapter-seam",
+"--pattern",
+"sync-crates",
+"--pattern",
+"crate-agent",
+"--pattern",
+"claude-tests",
+"--pattern",
+"mcp-deps",
+"--pattern",
+"namers",
+"--pattern",
+"adapter-trait",
+"--pattern",
+"fake-feature",
+"--pattern",
+"error-enum",
+"--pattern",
+"typed-text",
+"--pattern",
+"switch-order"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"baseline 2612d8d4 (pre-pass — HEAD)",
+"architecture · 15 rows over 1 files · new 0 · standing 15 · 6 patterns",
+"security-plan · 6 rows over 1 files · new 0 · standing 6 · 4 patterns",
+"test-plan · 12 rows over 1 files · new 0 · standing 12 · 3 patterns",
+"obs-plan · 13 rows over 1 files · new 0 · standing 13 · 2 patterns",
+"by line · 0 lines · 0 offsets",
+"total (10 patterns) · 70 rows over 18 files",
+"per class · new 0/0 · standing 46/4 · leaf 23/13 · curation 1/1 · base 0/0",
+"rows 1/1 · .andromeda/runs/2026-12-01T00-47-09Z-wrap/sweep-pre-pass-1.1.txt · 93 lines · 10513 B"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-01T00-47-09Z-wrap/sweep-pre-pass-1.1.txt"
+],
+"before": null,
+"after": null,
+"extra": {
+"baseline": "2612d8d4d1acf8b7f90a1d694756e37e5f2fa4ed",
+"how": "pre-pass — HEAD",
+"counts": {
+"sync-crates": {
+"new": 0,
+"standing": 26,
+"leaf": 9,
+"curation": 0,
+"base": 0
+},
+"crate-agent": {
+"new": 0,
+"standing": 2,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"claude-tests": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+},
+"mcp-deps": {
+"new": 0,
+"standing": 1,
+"leaf": 1,
+"curation": 0,
+"base": 0
+},
+"namers": {
+"new": 0,
+"standing": 8,
+"leaf": 1,
+"curation": 0,
+"base": 0
+},
+"adapter-trait": {
+"new": 0,
+"standing": 2,
+"leaf": 1,
+"curation": 0,
+"base": 0
+},
+"fake-feature": {
+"new": 0,
+"standing": 1,
+"leaf": 3,
+"curation": 0,
+"base": 0
+},
+"error-enum": {
+"new": 0,
+"standing": 2,
+"leaf": 5,
+"curation": 1,
+"base": 0
+},
+"typed-text": {
+"new": 0,
+"standing": 2,
+"leaf": 3,
+"curation": 0,
+"base": 0
+},
+"switch-order": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+}
+},
+"bare": [],
+"masters": {
+"architecture": {
+"rows": 15,
+"files": 1,
+"new": 0,
+"standing": 15,
+"patterns": 6
+},
+"security-plan": {
+"rows": 6,
+"files": 1,
+"new": 0,
+"standing": 6,
+"patterns": 4
+},
+"test-plan": {
+"rows": 12,
+"files": 1,
+"new": 0,
+"standing": 12,
+"patterns": 3
+},
+"obs-plan": {
+"rows": 13,
+"files": 1,
+"new": 0,
+"standing": 13,
+"patterns": 2
+}
+},
+"per_master": {
+"sync-crates": {
+"architecture": 7,
+"security-plan": 3,
+"test-plan": 10,
+"obs-plan": 6
+},
+"crate-agent": {
+"architecture": 2
+},
+"claude-tests": {
+"test-plan": 1
+},
+"mcp-deps": {
+"architecture": 1
+},
+"namers": {
+"security-plan": 1,
+"obs-plan": 7
+},
+"adapter-trait": {
+"architecture": 2
+},
+"fake-feature": {
+"architecture": 1
+},
+"error-enum": {
+"architecture": 2
+},
+"typed-text": {
+"security-plan": 1,
+"test-plan": 1
+},
+"switch-order": {
+"security-plan": 1
+}
+},
+"forms": {
+"sync-crates": [
+{
+"form": "five sync crates",
+"from": "5"
+}
+]
+},
+"parts": [
+"sweep-pre-pass-1.1.txt"
+]
+}
+}
+]

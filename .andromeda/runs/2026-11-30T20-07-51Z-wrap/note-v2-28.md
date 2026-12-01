@@ -1,1 +1,0 @@
-2026-11-30 (2026-11-30-version-done-check, wrap P7.3): the directive the note above cites stands at chunks/2026-11-30-version-done-check/inputs/I5-wrap-done-check-0.2.0-directive.md.txt, not under the wrap's run dir as that note says.

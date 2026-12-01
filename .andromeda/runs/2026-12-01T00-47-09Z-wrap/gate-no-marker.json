@@ -1,0 +1,49 @@
+[
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T00:48:49Z",
+"argv": [
+"census",
+"--comm",
+"viola",
+"--comm",
+"viola-fake-agent",
+"--comm",
+"cargo-nextest",
+"--args",
+"projects/viola/target/debug/viola",
+"--run-dir",
+".andromeda/runs/2026-12-01T00-47-09Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"census · ps · comm viola, viola-fake-agent, cargo-nextest · args projects/viola/target/debug/viola · own tree excluded: 8",
+"  11460 · ppid 11089 · viola · ~/.viola/bin/0.1.0-fca8b516cd3f298c/viola mcp",
+"  2751409 · ppid 2751407 · viola · ~/.local/viola-product/bin/viola wait viola-builder --after 39340447 --timeout-ms 3000000 --json",
+"census: 2 running"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"census": {
+"comm": [
+"viola",
+"viola-fake-agent",
+"cargo-nextest"
+],
+"args": [
+"projects/viola/target/debug/viola"
+],
+"running": [
+11460,
+2751409
+]
+}
+}
+}
+]

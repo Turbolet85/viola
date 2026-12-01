@@ -1,0 +1,2 @@
+@none
+reason: The chunk moves the agent start side and the MCP server's dialog types behind a new adapter contract crate. It adds or changes no CLI output wording, refusal pair, exit code, colour or token (fct-yzmiiuaz: no IPC method, endpoint, event, CLI flag or output wording added or changed; fct-u2fxk2od: tokens n/a). The report leaves the two picked rows, decision/json-failure-documents-clean and contract/viola-revive-refusals/order, true as they read, and the task brings no fact for design-system.

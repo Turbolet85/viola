@@ -157,4 +157,4 @@
 
 ## viola-0.3.0
 
-2026-11-30-agent-adapter-seam · pending · Agent adapter seam: one adapter contract behind run, hook, revive, up and MCP, Claude the only adapter built · → chk:2026-11-30-agent-adapter-seam
+2026-11-30-agent-adapter-seam · complete · Agent adapter seam: one adapter contract behind run, hook, revive, up and MCP, Claude the only adapter built · → chk:2026-11-30-agent-adapter-seam

@@ -1,0 +1,51 @@
+[[pattern]]
+id = 'sync-crates'
+regex = '''sync-crates|sync[- ]crates?\b|sync-crates-tokio-free|5 sync crates'''
+
+[[pattern]]
+id = 'crate-agent'
+regex = '''viola-agent(?![-\w])|name/crate/viola-agent\b'''
+
+[[pattern]]
+id = 'product-roots'
+regex = '''PRODUCT_ROOTS|product roots'''
+
+[[pattern]]
+id = 'claude-tests'
+regex = '''806 (unit )?tests|viola-agent-claude unit tests'''
+
+[[pattern]]
+id = 'mcp-deps'
+regex = '''mcp-dependencies|viola-mcp.{0,120}viola-agent-claude'''
+
+[[pattern]]
+id = 'namers'
+regex = '''CLAUDE_ADAPTER_NAMERS|only_the_named_files_name_the_claude_adapter|allow-list'''
+
+[[pattern]]
+id = 'verdict-permit'
+regex = '''\bVerdict\b|\bPermit\b|\bResponse::'''
+
+[[pattern]]
+id = 'ws-deps'
+regex = '''workspace\.dependencies'''
+
+[[pattern]]
+id = 'adapter-trait'
+regex = '''claude-first-no-adapter-trait|adapter trait|no adapter trait|second-agent-sibling-crate|sibling crate'''
+
+[[pattern]]
+id = 'fake-feature'
+regex = '''fake-agent-feature-on-named-members|fake-agent = \[\]'''
+
+[[pattern]]
+id = 'error-enum'
+regex = '''one-error-enum-per-crate|thiserror-one-enum-per-crate|AgentError'''
+
+[[pattern]]
+id = 'typed-text'
+regex = '''typed-text-line-ending-normalisation|typed_text'''
+
+[[pattern]]
+id = 'switch-order'
+regex = '''switch-refusal-order'''
