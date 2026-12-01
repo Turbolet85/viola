@@ -1,0 +1,279 @@
+[
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-12-01T19:45:39Z",
+"argv": [
+"check",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-06-14Z-phase",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 21 entries · plan: doc:2026-12-01-harness-boot-per-adapter/plan · research: doc:2026-12-01-harness-boot-per-adap…",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — no runner-only bull…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 0 · Harness rules consulted: filled · ``.claude/rules/verification-harness.md` — r…`",
+"check 4 (5) · leg entries with a content atom: 3 · note without `atom from`: 0",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 0",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 16 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 7",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 11 of 12 — listed, P5's read",
+"  line 46 · «same bytes» · write (step 2)",
+"  line 71 · «unchanged» · notify (step 3) · Err(ChannelError::SendDeadline) (step 3) · request (step 1)",
+"      request_until (Files to modify) · SEND_DEADLINE (Test Commands)",
+"  line 139 · «byte-identical» · stand_in_programs(kind) (step 5)",
+"  line 149 · «unchanged» · match (step 5) · Claude (step 5) · readiness (Files to modify)",
+"  line 156 · «unchanged» · match (step 5) · Claude (step 5) · list (step 5)",
+"  line 194 · «untouched» · contract_hyprland_seam (step 8) · tests/support/home.rs (Test Commands)",
+"      session_path (step 8)",
+"  line 195 · «byte-identical» · session_path (step 8) · plant_compositor (step 8)",
+"  line 375 · «untouched» · handle_whose_wrapper_reads_slowly_but_steadily_fails_open_with_send_deadline (step 3)",
+"  line 386 · «untouched» · send-deadline (step 3) · client_notify_bounds_its_write_to_a_slow_steady_reader (step 2)",
+"      handle_of_an_async_tier_hook_cut_at_the_send_bound_reads_send_deadline (step 3)",
+"  line 399 · «unchanged» · readiness_reads_the_claude_arm_for_a_claude_boot (step 9)",
+"      derive_reads_the_claude_arm_for_a_claude_session (step 10) · claude (step 5) · ready (step 9)",
+"  line 437 · «no change» · viola-agent (step 5)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 0",
+"hits: 0 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "filled",
+"live": 0,
+"hit": false
+},
+"atom": {
+"atomed": 3,
+"bare": []
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 4,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 4,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 0,
+"hits": []
+},
+"wrap": {
+"asserting": 16,
+"listed": []
+},
+"check2": {
+"entries": 18,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 10,
+"refs": 7,
+"hits": []
+},
+"claims": {
+"read": 12,
+"listed": [
+46,
+71,
+139,
+149,
+156,
+194,
+195,
+375,
+386,
+399,
+437
+]
+},
+"c44": {
+"paths": 0,
+"hits": [],
+"skipped": []
+},
+"hits": 0
+}
+},
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-12-01T19:50:35Z",
+"argv": [
+"check",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-06-14Z-phase",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 21 entries · plan: doc:2026-12-01-harness-boot-per-adapter/plan · research: doc:2026-12-01-harness-boot-per-adap…",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — no runner-only bull…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 0 · Harness rules consulted: filled · ``.claude/rules/verification-harness.md` — r…`",
+"check 4 (5) · leg entries with a content atom: 3 · note without `atom from`: 0",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 0",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 16 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 7",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 9 of 10 — listed, P5's read",
+"  line 46 · «same bytes» · write (step 2)",
+"  line 71 · «unchanged» · notify (step 3) · Err(ChannelError::SendDeadline) (step 3) · request (step 1)",
+"      request_until (Files to modify) · SEND_DEADLINE (Test Commands)",
+"  line 139 · «byte-identical» · stand_in_programs(kind) (step 5)",
+"  line 149 · «unchanged» · match (step 5) · Claude (step 5) · readiness (Files to modify)",
+"  line 156 · «unchanged» · match (step 5) · Claude (step 5) · list (step 5)",
+"  line 194 · «untouched» · contract_hyprland_seam (step 8) · tests/support/home.rs (Test Commands)",
+"      session_path (step 8)",
+"  line 195 · «byte-identical» · session_path (step 8) · plant_compositor (step 8)",
+"  line 411 · «unchanged» · readiness_reads_the_claude_arm_for_a_claude_boot (step 9)",
+"      derive_reads_the_claude_arm_for_a_claude_session (step 10) · claude (step 5) · ready (step 9)",
+"  line 449 · «no change» · viola-agent (step 5)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 0",
+"hits: 0 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "filled",
+"live": 0,
+"hit": false
+},
+"atom": {
+"atomed": 3,
+"bare": []
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 4,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 4,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 0,
+"hits": []
+},
+"wrap": {
+"asserting": 16,
+"listed": []
+},
+"check2": {
+"entries": 18,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 10,
+"refs": 7,
+"hits": []
+},
+"claims": {
+"read": 10,
+"listed": [
+46,
+71,
+139,
+149,
+156,
+194,
+195,
+411,
+449
+]
+},
+"c44": {
+"paths": 0,
+"hits": [],
+"skipped": []
+},
+"hits": 0
+}
+}
+]

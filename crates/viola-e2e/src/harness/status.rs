@@ -7,6 +7,7 @@ use std::path::Path;
 use std::process::{Command, Stdio};
 
 use serde_json::{Value, json};
+use viola_agent::AgentKind;
 use viola_core::MAX_FRAME;
 
 use super::boot::{load_supervise_spec, session_path};
@@ -19,10 +20,23 @@ pub struct Derived {
     pub last_error: Option<String>,
 }
 
-/// `ready` when `list` exited 0 and names every booted instance `wrapped:true, liveness:"live"`;
-/// `degraded` when one is `stale` or absent (a gone instance is omitted from `list`); `down` when
-/// `list` exited non-zero, never ran, or printed no JSON object. Unwrapped items are ignored.
-pub fn derive(code: Option<i32>, list: Option<&Value>, booted: &[String]) -> Derived {
+/// The booted kind's status arm over one `list` read.
+pub fn derive(
+    kind: AgentKind,
+    code: Option<i32>,
+    list: Option<&Value>,
+    booted: &[String],
+) -> Derived {
+    match kind {
+        AgentKind::Claude => claude_derive(code, list, booted),
+    }
+}
+
+/// The `claude` arm: `ready` when `list` exited 0 and names every booted instance `wrapped:true,
+/// liveness:"live"`; `degraded` when one is `stale` or absent (a gone instance is omitted from
+/// `list`); `down` when `list` exited non-zero, never ran, or printed no JSON object. Unwrapped
+/// items are ignored.
+fn claude_derive(code: Option<i32>, list: Option<&Value>, booted: &[String]) -> Derived {
     let down = |code: &str| Derived {
         state: "down",
         last_error: Some(format!("list-exit-{code}")),
@@ -88,16 +102,19 @@ pub fn status(ws: &Workspace, session: &str) -> Outcome {
         Ok(r) => r,
         Err(out) => return out,
     };
-    let (code, list) = match load_supervise_spec(&ws.session_dir(session)) {
-        Ok(spec) => read_list(
-            &exe(&spec.bin_dir, "viola"),
-            &record.home,
-            &spec.session_bin,
-        ),
-        Err(_) => (None, None),
+    let (kind, code, list) = match load_supervise_spec(&ws.session_dir(session)) {
+        Ok(spec) => {
+            let (code, list) = read_list(
+                &exe(&spec.bin_dir, "viola"),
+                &record.home,
+                &spec.session_bin,
+            );
+            (spec.agent, code, list)
+        }
+        Err(_) => (record.agent, None, None),
     };
     let booted: Vec<String> = record.instances.iter().map(|i| i.name.clone()).collect();
-    let derived = derive(code, list.as_ref(), &booted);
+    let derived = derive(kind, code, list.as_ref(), &booted);
     let instances: Vec<Value> = record
         .instances
         .iter()
@@ -223,13 +240,46 @@ mod tests {
             ),
             ("exit 0 with no object", Some(0), None, down("list-exit-0")),
         ] {
-            assert_eq!(derive(code, list, &pair), want, "{label}");
+            assert_eq!(
+                derive(AgentKind::Claude, code, list, &pair),
+                want,
+                "{label}"
+            );
         }
     }
 
     #[test]
     fn status_derives_ready_for_no_booted_instance() {
-        assert_eq!(derive(Some(0), Some(&board(&[])), &[]), ready());
+        assert_eq!(
+            derive(AgentKind::Claude, Some(0), Some(&board(&[])), &[]),
+            ready()
+        );
+    }
+
+    /// A claude session reads the claude arm: ready only with every booted name wrapped and live.
+    #[test]
+    fn derive_reads_the_claude_arm_for_a_claude_session() {
+        let pair = ["overseer".to_owned(), "builder".to_owned()];
+        let live = board(&[
+            item("overseer", true, "live"),
+            item("builder", true, "live"),
+        ]);
+        let stale = board(&[
+            item("overseer", true, "live"),
+            item("builder", true, "stale"),
+        ]);
+        assert_eq!(
+            derive(AgentKind::Claude, Some(0), Some(&live), &pair),
+            claude_derive(Some(0), Some(&live), &pair)
+        );
+        assert_eq!(
+            derive(AgentKind::Claude, Some(0), Some(&live), &pair),
+            ready()
+        );
+        assert_eq!(
+            derive(AgentKind::Claude, Some(0), Some(&stale), &pair),
+            degraded()
+        );
     }
 
     #[test]

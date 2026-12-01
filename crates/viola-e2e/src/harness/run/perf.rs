@@ -180,6 +180,7 @@ pub(super) fn perf(
         // spine rows' hook path reads no stamps.
         stamp: false,
         agents_mode: AgentsMode::Recorded,
+        agent: viola_agent::AgentKind::Claude,
         tied: false,
         ready_deadline: INSTANCE_DEADLINE,
     });

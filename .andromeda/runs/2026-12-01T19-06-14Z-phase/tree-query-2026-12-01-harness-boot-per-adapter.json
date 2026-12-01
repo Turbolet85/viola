@@ -1,0 +1,274 @@
+[
+{
+"sql": "SELECT caller, callee_name, file, line FROM calls WHERE callee_name IN ('write_frame','request_until','notify','readiness','session_path','start_records','role_state') AND callee_kind = 'fn' ORDER BY callee_name, file, line",
+"rows": 44,
+"result": [
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 client/tests/client_notify_sends_one_unanswered_frame_and_keeps_the_connection().",
+"callee_name": "notify",
+"file": "crates/viola-channel/src/client.rs",
+"line": 584
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 cmd/hook/deliver().",
+"callee_name": "notify",
+"file": "src/cmd/hook.rs",
+"line": 493
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/wait_ready().",
+"callee_name": "readiness",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 571
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/readiness_names_missing_start_records().",
+"callee_name": "readiness",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 756
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/readiness_names_a_missing_endpoint().",
+"callee_name": "readiness",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 834
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/readiness_is_ready_when_both_processes_live().",
+"callee_name": "readiness",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 869
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/readiness_is_ready_when_both_processes_live().",
+"callee_name": "readiness",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 876
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/readiness_names_each_missing_check().",
+"callee_name": "readiness",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 891
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/readiness_names_each_missing_check().",
+"callee_name": "readiness",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 896
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/readiness_reports_a_wrapper_that_already_exited().",
+"callee_name": "readiness",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 911
+},
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 client/tests/client_request_until_returns_a_reply_that_arrives_in_time().",
+"callee_name": "request_until",
+"file": "crates/viola-channel/src/client.rs",
+"line": 371
+},
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 client/tests/client_request_until_stops_waiting_at_the_deadline().",
+"callee_name": "request_until",
+"file": "crates/viola-channel/src/client.rs",
+"line": 384
+},
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 client/tests/client_request_until_writes_its_frame_before_it_returns_even_past_its_deadline().",
+"callee_name": "request_until",
+"file": "crates/viola-channel/src/client.rs",
+"line": 423
+},
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 client/tests/client_request_until_bounds_its_write_to_a_wrapper_that_never_reads().",
+"callee_name": "request_until",
+"file": "crates/viola-channel/src/client.rs",
+"line": 448
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 cmd/hook/ask().",
+"callee_name": "request_until",
+"file": "src/cmd/hook.rs",
+"line": 355
+},
+{
+"caller": "rust-analyzer cargo viola 0.1.0 cmd/hook/deliver().",
+"callee_name": "request_until",
+"file": "src/cmd/hook.rs",
+"line": 496
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/readiness().",
+"callee_name": "role_state",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 525
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/role_state_reads_start_child_and_exit_lines().",
+"callee_name": "role_state",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 656
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/role_state_reads_start_child_and_exit_lines().",
+"callee_name": "role_state",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 660
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/role_state_reads_start_child_and_exit_lines().",
+"callee_name": "role_state",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 662
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/stamp().",
+"callee_name": "session_path",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 343
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/session_path_puts_the_session_bin_first().",
+"callee_name": "session_path",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 1007
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/status/",
+"callee_name": "session_path",
+"file": "crates/viola-e2e/src/harness/status.rs",
+"line": 11
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/status/read_list().",
+"callee_name": "session_path",
+"file": "crates/viola-e2e/src/harness/status.rs",
+"line": 57
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/supervise/",
+"callee_name": "session_path",
+"file": "crates/viola-e2e/src/harness/supervise.rs",
+"line": 14
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/supervise/spawn_wrapper().",
+"callee_name": "session_path",
+"file": "crates/viola-e2e/src/harness/supervise.rs",
+"line": 75
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 crate/",
+"callee_name": "session_path",
+"file": "crates/viola-e2e/tests/mcp_recorded_exchange.rs",
+"line": 16
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 impl#[Served]spawn().",
+"callee_name": "session_path",
+"file": "crates/viola-e2e/tests/mcp_recorded_exchange.rs",
+"line": 120
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 crate/",
+"callee_name": "session_path",
+"file": "crates/viola-e2e/tests/mcp_tools.rs",
+"line": 14
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 impl#[Mcp]spawn().",
+"callee_name": "session_path",
+"file": "crates/viola-e2e/tests/mcp_tools.rs",
+"line": 81
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 viola().",
+"callee_name": "session_path",
+"file": "crates/viola-e2e/tests/mcp_tools.rs",
+"line": 152
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/readiness().",
+"callee_name": "start_records",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 548
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/start_records_are_the_wheel_the_lineage_the_launch_then_the_hooks_session_start().",
+"callee_name": "start_records",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 709
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/start_records_are_the_wheel_the_lineage_the_launch_then_the_hooks_session_start().",
+"callee_name": "start_records",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 711
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/start_records_are_the_wheel_the_lineage_the_launch_then_the_hooks_session_start().",
+"callee_name": "start_records",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 733
+},
+{
+"caller": "rust-analyzer cargo viola-e2e 0.1.0 harness/boot/tests/start_records_are_the_wheel_the_lineage_the_launch_then_the_hooks_session_start().",
+"callee_name": "start_records",
+"file": "crates/viola-e2e/src/harness/boot.rs",
+"line": 738
+},
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 client/",
+"callee_name": "write_frame",
+"file": "crates/viola-channel/src/client.rs",
+"line": 15
+},
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 client/impl#[Client]request().",
+"callee_name": "write_frame",
+"file": "crates/viola-channel/src/client.rs",
+"line": 84
+},
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 client/impl#[Client]request_until().",
+"callee_name": "write_frame",
+"file": "crates/viola-channel/src/client.rs",
+"line": 110
+},
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 client/impl#[Client]notify().",
+"callee_name": "write_frame",
+"file": "crates/viola-channel/src/client.rs",
+"line": 151
+},
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 frame/tests/write_frame_writes_one_line_in_one_call().",
+"callee_name": "write_frame",
+"file": "crates/viola-channel/src/frame.rs",
+"line": 212
+},
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 crate/",
+"callee_name": "write_frame",
+"file": "crates/viola-channel/src/lib.rs",
+"line": 22
+},
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 server/",
+"callee_name": "write_frame",
+"file": "crates/viola-channel/src/server.rs",
+"line": 21
+},
+{
+"caller": "rust-analyzer cargo viola-channel 0.1.0 server/serve_conn().",
+"callee_name": "write_frame",
+"file": "crates/viola-channel/src/server.rs",
+"line": 167
+}
+],
+"db_state": "fresh",
+"plane": "rust"
+}
+]

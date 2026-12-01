@@ -6,17 +6,21 @@
 use std::env::VarError;
 use std::path::{Path, PathBuf};
 
+use viola_agent::AgentKind;
+
 use super::boot::{AgentsMode, BootOptions, InstanceSpec, boot, instance_dir};
 use super::cleanup::{Target, cleanup};
 use super::{Outcome, Workspace, bin_dir_from_exe, read_json, session_record_path};
 
-/// What a scenario boots: the instances (default `overseer` + `builder`), the agents mode, and
-/// whether the home goes unstamped (no `viola verify`: `cli_verified` false).
+/// What a scenario boots: the instances (default `overseer` + `builder`), the agents mode,
+/// whether the home goes unstamped (no `viola verify`: `cli_verified` false) and the agent kind
+/// (default `claude`).
 #[derive(Debug, Clone)]
 pub struct SessionOptions {
     pub instances: Vec<String>,
     pub agents_mode: AgentsMode,
     pub unstamped: bool,
+    pub agent: AgentKind,
 }
 
 impl Default for SessionOptions {
@@ -25,6 +29,7 @@ impl Default for SessionOptions {
             instances: vec!["overseer".to_owned(), "builder".to_owned()],
             agents_mode: AgentsMode::Recorded,
             unstamped: false,
+            agent: AgentKind::Claude,
         }
     }
 }
@@ -73,6 +78,7 @@ pub fn harness_session(test: &str, label: &str, opts: SessionOptions) -> Harness
         instances,
         !opts.unstamped,
         opts.agents_mode,
+        opts.agent,
     ));
     assert_eq!(booted.code, 0, "harness_session boot: {}", booted.doc);
     let record: super::SessionRecord =

@@ -354,6 +354,16 @@ fn security_negative_a_hook_fails_open_on_the_socket_directory(#[case] form: For
     let instance = wrapper.instance_dir();
     let dir = root.dir();
     let served_before = channel_requests(&role_file(&home, "run-builder.ndjson"));
+    // The boot hook's last line lands after the session-start event `boot` waits on.
+    support::fake::wait_for(
+        &home.join("diagnostics").join("hook-builder.ndjson"),
+        "the boot hook's hook-decision",
+        |lines| {
+            lines
+                .iter()
+                .any(|l| l["event"] == "hook-decision" && l["hook_event"] == "session-start")
+        },
+    );
     let hook_lines_before = role_file(&home, "hook-builder.ndjson").len();
     form.apply(&dir);
 

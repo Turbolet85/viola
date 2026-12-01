@@ -143,6 +143,23 @@ fn boot_with_an_invalid_instance_name_is_usage_before_any_build() {
     assert_eq!(document(&out)["detail"], "invalid-instance");
 }
 
+/// An agent word outside the closed set is usage before any build: the boot never reaches its
+/// session dir.
+#[test]
+fn boot_with_an_agent_word_outside_the_set_is_usage_before_any_build() {
+    let ws = Workspace::from_build();
+    for word in ["generic", "agy"] {
+        let session = format!("cli-agent-{word}");
+        let out = harness(&["boot", "--session", &session, "--agent", word]);
+        assert_eq!(out.status.code(), Some(2), "{word}");
+        let doc = document(&out);
+        assert_eq!(doc["cmd"], "boot", "{word}");
+        assert_eq!(doc["reason"], "usage", "{word}");
+        assert_eq!(doc["detail"], "arguments", "{word}");
+        assert!(!ws.session_dir(&session).exists(), "{word}");
+    }
+}
+
 #[test]
 fn supervise_without_a_spec_exits_2_and_prints_nothing() {
     let out = harness(&["supervise", "--session", "cli-no-such-session"]);
@@ -175,6 +192,7 @@ fn booted(label: &str) -> (Booted, SessionRecord) {
         build: false,
         stamp: true,
         agents_mode: AgentsMode::Recorded,
+        agent: viola_agent::AgentKind::Claude,
         tied: true,
         ready_deadline: INSTANCE_DEADLINE,
     };

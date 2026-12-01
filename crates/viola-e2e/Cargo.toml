@@ -36,6 +36,8 @@ viola-pty = { path = "../viola-pty" }
 # `cleanup` proves each recorded endpoint unconnectable with the viola client.
 viola-channel = { path = "../viola-channel" }
 viola-state = { path = "../viola-state" }
+# `boot --agent` parses the closed agent word, and the stand-in census walks every kind.
+viola-agent = { path = "../viola-agent" }
 # The recorded `Mcp.` fixture goes through the `--record` scrub and its closed refusal codes.
 viola-agent-claude = { path = "../viola-agent-claude" }
 # The recorder reads each reply through the seam it records for.

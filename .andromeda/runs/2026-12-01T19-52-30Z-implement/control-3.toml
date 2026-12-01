@@ -1,0 +1,13 @@
+[[control]]
+id = 'response-order'
+entry = 5
+guard = "request_until's reply thread writes its channel-response line before it sends the reply (the drop moved back after the send)"
+case = 'client_request_until_writes_its_response_line_before_it_returns_the_reply'
+[[control.edit]]
+path = 'crates/viola-channel/src/client.rs'
+old = '''                drop(logged);
+                let _ = tx.send(reply);
+'''
+new = '''                let _ = tx.send(reply);
+                drop(logged);
+'''

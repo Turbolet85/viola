@@ -4,6 +4,7 @@
 use std::path::Path;
 use std::time::{Duration, Instant};
 
+use viola_agent::AgentKind;
 use viola_e2e::harness::boot::{
     AgentsMode, BootOptions, DEFAULT_CLI_VERSION, INSTANCE_DEADLINE, InstanceSpec, boot,
 };
@@ -27,6 +28,7 @@ fn options(session: &str, names: &[&str], bin_dir: &Path) -> BootOptions {
         build: false,
         stamp: true,
         agents_mode: AgentsMode::Recorded,
+        agent: AgentKind::Claude,
         tied: true,
         ready_deadline: INSTANCE_DEADLINE,
     }
@@ -406,6 +408,48 @@ fn boot_unstamped_writes_no_stamps() {
     let home = record(&ws, &session).home;
     assert!(!home.join("ledger").join("stamps.json").exists());
     assert_eq!(cli_verified(&home, "builder"), false);
+    let st = status(&ws, &session);
+    assert_eq!(st.code, 0, "{}", st.doc);
+    assert_eq!(st.doc["state"], "ready");
+    let item = listed(&st.doc, "builder").expect("builder listed");
+    assert_eq!(item["cli_verified"], false, "{item}");
+    let out = cleanup(&ws, Target::Session(&session), true);
+    assert_eq!(out.code, 0, "{}", out.doc);
+}
+
+/// Each supervised wrapper is started with the booted kind's word: `--agent claude`, before the
+/// `--` that hands the rest to the child (read from the live wrapper's own `/proc` cmdline).
+#[test]
+fn harness_session_passes_the_agent_word_to_each_wrapper() {
+    let session = session_id("agent-word");
+    let opts = BootOptions {
+        stamp: false,
+        ..options(&session, &["overseer", "builder"], &bins())
+    };
+    let ws = opts.ws.clone();
+    let booted = boot(&opts);
+    assert_eq!(booted.code, 0, "{}", booted.doc);
+    let _guard = Booted::new(&ws, &session);
+    let rec = record(&ws, &session);
+    assert_eq!(rec.agent, AgentKind::Claude);
+    let spec: serde_json::Value =
+        read_json(&ws.session_dir(&session).join("supervise.json")).expect("spec");
+    assert_eq!(spec["agent"], "claude");
+    assert_eq!(rec.instances.len(), 2);
+    for inst in &rec.instances {
+        let raw = std::fs::read(format!("/proc/{}/cmdline", inst.wrapper_pid)).expect("cmdline");
+        let argv: Vec<String> = raw
+            .split(|b| *b == 0)
+            .filter(|a| !a.is_empty())
+            .map(|a| String::from_utf8_lossy(a).into_owned())
+            .collect();
+        let dashes = argv.iter().position(|a| a == "--").expect("the dashes");
+        let agent = argv.iter().position(|a| a == "--agent").expect("--agent");
+        assert!(agent < dashes, "{}: {argv:?}", inst.name);
+        assert_eq!(argv[agent + 1], "claude", "{}: {argv:?}", inst.name);
+        let child = std::path::Path::new(&argv[dashes + 1]);
+        assert_eq!(child.file_name().and_then(|n| n.to_str()), Some("claude"));
+    }
     let out = cleanup(&ws, Target::Session(&session), true);
     assert_eq!(out.code, 0, "{}", out.doc);
 }

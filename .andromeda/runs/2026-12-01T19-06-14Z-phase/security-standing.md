@@ -1,0 +1,23 @@
+# security · standing conventions
+
+- S1 · every new test runs under its own home, never the user's viola home or Claude home · secret-management
+  decision/nothing-written-under-claude-home · Nothing written under the Claude home — viola writes nothing under ~/.claude. · except: verify writes a trust record for its own temp folder and removes only it after, a SIGKILL leaving it; the start of run, revive and adopt sets the trust flag of an untrusted spawn folder, which stays.
+  decision/tests-use-own-home · Tests use their own home — Development handles secrets as production does, and tests use their own --home directory.
+- S2 · every new test-only program or seam stays out of the release build, behind the test-only feature · threat-model-summary · input-validation
+  decision/fake-agent-hook-panic-seam · Hook panic test seam — FAKE_AGENT_HOOK_PANIC exists only in test-feature builds and forces a fixed-payload hook panic only when exactly 1; the hook still fails open; it configures nothing, disables no control and widens no redaction. · why: Ratified.
+  decision/fake-agent-pump-delay-seam · Pump delay test seam — FAKE_AGENT_PUMP_DELAY_MS exists only in test-feature builds, a u64 of milliseconds capped at 5 000 that holds the run pump back after the child starts; it configures nothing, disables no control and widens no redaction. · why: Lets a test land a host resize in the spawn-to-pump window; ratified.
+- S3 · every new environment read, seam or channel endpoint needs a log entry · security-anti-patterns-never-do-these
+- S4 · every new log or diagnostics line holds closed words and counts only, no user content, no CLAUDE values, owner-only files · bootstrap-phases-derive-for-route-setup-project
+  decision/agents-probe-log-content-free · Agents probe log holds no content — An agents-probe spawn pair is logged only under an open log and holds no row text, id, cwd or path.
+  decision/agents-probe-log-redaction · Agents-probe logging redacted — Each agents-probe spawn pair is logged with no row text, id, cwd or path.
+  decision/diagnostics-owner-only · Diagnostics files owner-only — Files under the instance diagnostics are mode 0600.
+  decision/inherited-credentials-never-serialised · Inherited credentials never serialised — Inherited CLAUDE* credentials stay only in the wrapper's environment and are never serialised into events, snapshots, diagnostics or the ledger.
+  decision/logs-owner-only · Logs owner-only — The event log, heartbeat and diagnostics files are 0600 inside 0700 directories, and their owner-only append open never follows a symbolic link: a link at the path is a failed open, and the 0600 mode is set through the open handle.
+  decision/never-log-claude-values · CLAUDE values never logged — CLAUDE_CODE_MESSAGING_TOKEN, CLAUDE_CODE_MESSAGING_SOCKET and every other stripped CLAUDE* value are never written to any log, diagnostic, snapshot, events.ndjson or fixture.
+  decision/no-identity-values-in-refusals · No identity values in verification output — No line or output of a server-verification refusal holds a pid, start time, path or endpoint.
+  decision/private-diagnostics-files · Private diagnostics files — diagnostics/ files are never created readable by other users.
+- S5 · every new CI artifact a test leaves is gated by the artifact canary scan · bootstrap-phases
+  decision/artifact-canary-scan · CI artifact canary scan — CI always runs the artifact canary secret scan over every file under the agent-run artifact directory, and the test-home uploads run only when it succeeds. · except: The mutants chunk diff is skipped by exact path and excluded from the harness upload, so it is never uploaded.
+  decision/ci-artifact-canary-scan · CI artifact canary scan gates uploads — Every scan-gated CI upload waits for the artifact canary scan over test diagnostics, harness capture and test reports against the NEVER-log floor, which never prints or writes the matched bytes. · except: The harness capture's chunk.diff, repository source text by construction, is skipped by exact path and never uploaded.
+  decision/perf-uploads-scan-gated · perf job uploads gated by secret scan — The perf job's hyperfine exports and diagnostics are uploaded only when its own secret scan succeeds, the scan output only when it fails; every perf input is synthetic.
+  decision/scan-gated-ci-uploads · CI uploads gated by the artifact canary scan — The CI test job runs the artifact canary scan against the NEVER-log floor, never printing or writing the matched bytes, and every scan-gated upload waits for it to pass. · except: the nightly fuzz job's crash inputs, mutated from the committed synthetic corpus, leave CI unscanned; a non-synthetic seed must first be dropped

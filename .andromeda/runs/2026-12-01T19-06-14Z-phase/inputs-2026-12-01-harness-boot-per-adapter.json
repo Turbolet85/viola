@@ -1,0 +1,248 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T19:07:02Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--source",
+"~/dev/projects/additional/viola-overseer/phase-harness-boot-directive.md",
+"--kind",
+"relay",
+"--why",
+"the operator phase directive: the carry cry-upsirxev first with a slow steady reader witness, the entry clauses researched, masters searched by subject, STOP at P3 end with one block",
+"--step",
+"phase:P1",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-06-14Z-phase",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I1 · copy no-repo · ../additional/viola-overseer/phase-harness-boot-directive.md",
+"cite: inputs#I1"
+],
+"stderr": null,
+"wrote": [
+"inputs/.gitattributes",
+"inputs/I1-phase-harness-boot-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I1",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/phase-harness-boot-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "24779342b386213a5a087aa994dd43db3c9d286c4cd469f47c07c6fd88a16c4f",
+"copy": "I1-phase-harness-boot-directive.md.txt",
+"link": false,
+"read_at": "2026-12-01T19:07:02Z",
+"step": "phase:P1",
+"why": "the operator phase directive: the carry cry-upsirxev first with a slow steady reader witness, the entry clauses researched, masters searched by subject, STOP at P3 end with one block"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T19:39:45Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--source",
+"~/dev/projects/additional/viola-overseer/relay-harness-boot-p3.md",
+"--kind",
+"relay",
+"--why",
+"the overseer technical answers to the P3 forks: 1A with the always-attempt condition, notify bounded, session bin first plus a census over the closed agent set, no row-read re-run, rows read by search",
+"--step",
+"phase:P4",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-06-14Z-phase",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I2 · copy no-repo · ../additional/viola-overseer/relay-harness-boot-p3.md",
+"cite: inputs#I2"
+],
+"stderr": null,
+"wrote": [
+"inputs/I2-relay-harness-boot-p3.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I2",
+"kind": "relay",
+"repo": null,
+"path": "../additional/viola-overseer/relay-harness-boot-p3.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "024884aa6838977ac35627c2fc529b9ebec671e066c1d3795704bb4f00a7d344",
+"copy": "I2-relay-harness-boot-p3.md.txt",
+"link": false,
+"read_at": "2026-12-01T19:39:45Z",
+"step": "phase:P4",
+"why": "the overseer technical answers to the P3 forks: 1A with the always-attempt condition, notify bounded, session bin first plus a census over the closed agent set, no row-read re-run, rows read by search"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T19:45:39Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-06-14Z-phase",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-harness-boot-directive.md",
+"I1 cited scope.md:5 · scope.md:26 · scope.md:30 · scope.md:43 · scope.md:73 · research.md:7 · plan.md:8 · plan.md:187 · plan.md:192 · plan.md:376",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-harness-boot-p3.md",
+"I2 cited plan.md:8 · plan.md:20 · plan.md:22 · plan.md:24 · plan.md:36 · plan.md:85 · plan.md:384 · plan.md:387 · plan.md:396 · plan.md:432 · plan.md:433 · plan.md:435 · plan.md:453 · plan.md:462 · plan.md:467 · plan.md:475",
+"inputs: 2 entries — unchanged 2 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 0 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 2,
+"counts": {
+"unchanged": 2,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 0
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T19:50:36Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-06-14Z-phase",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-harness-boot-directive.md",
+"I1 cited scope.md:5 · scope.md:26 · scope.md:30 · scope.md:43 · scope.md:73 · research.md:7 · plan.md:8 · plan.md:187 · plan.md:192 · plan.md:388",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-harness-boot-p3.md",
+"I2 cited plan.md:8 · plan.md:20 · plan.md:22 · plan.md:24 · plan.md:36 · plan.md:85 · plan.md:396 · plan.md:399 · plan.md:408 · plan.md:444 · plan.md:445 · plan.md:447 · plan.md:465 · plan.md:474 · plan.md:479 · plan.md:487",
+"inputs: 2 entries — unchanged 2 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 0 · uncited 0 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 2,
+"counts": {
+"unchanged": 2,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 0
+},
+"uncited": 0,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T19:51:52Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--message-file",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/relay-1.md",
+"--origin",
+"the session operator seat, in chat",
+"--kind",
+"relay",
+"--why",
+"yes on .andromeda/runs/2026-12-01T19-06-14Z-phase/p5-card-1.md, its two Beyond-the-plan rows included; authority: the word typed at the operator seat of this session",
+"--step",
+"phase:P5",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-06-14Z-phase",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I3 · copy message · message: the session operator seat, in chat",
+"cite: inputs#I3"
+],
+"stderr": null,
+"wrote": [
+"inputs/I3-relay-1.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I3",
+"kind": "relay",
+"repo": null,
+"path": "message: the session operator seat, in chat",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "ee1f7b13859750fe3743994e7b9ee42fcde2c88a06cd78db5ffd78dba163b46c",
+"copy": "I3-relay-1.md.txt",
+"link": false,
+"read_at": "2026-12-01T19:51:52Z",
+"step": "phase:P5",
+"why": "yes on .andromeda/runs/2026-12-01T19-06-14Z-phase/p5-card-1.md, its two Beyond-the-plan rows included; authority: the word typed at the operator seat of this session"
+}
+}
+]

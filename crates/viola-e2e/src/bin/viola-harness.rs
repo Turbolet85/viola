@@ -6,6 +6,7 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::{Args, Parser, Subcommand};
+use viola_agent::AgentKind;
 use viola_e2e::harness::boot::{AgentsMode, BootOptions, DEFAULT_CLI_VERSION, InstanceSpec, boot};
 use viola_e2e::harness::cleanup::{Target, cleanup};
 use viola_e2e::harness::gate::{gate, parse_require};
@@ -40,6 +41,9 @@ enum Cmd {
         /// How the session's fake agent answers `claude agents --json`.
         #[arg(long, value_enum, default_value_t = AgentsMode::Recorded)]
         agents_mode: AgentsMode,
+        /// The agent the session boots: claude
+        #[arg(long, value_name = "AGENT", value_parser = parse_agent, default_value = "claude")]
+        agent: AgentKind,
     },
     Run(RunArgs),
     Status {
@@ -126,11 +130,17 @@ fn emit(outcome: Outcome) -> ExitCode {
     ExitCode::from(outcome.code)
 }
 
+/// The closed agent word; any other word is clap's usage error, before any build.
+fn parse_agent(word: &str) -> Result<AgentKind, String> {
+    AgentKind::from_word(word).ok_or_else(|| "not a closed agent word".to_owned())
+}
+
 /// The boot flags past the session and its instances.
 struct BootFlags {
     cli_version: String,
     unstamped: bool,
     agents_mode: AgentsMode,
+    agent: AgentKind,
 }
 
 /// No `--instance` boots the overseer + builder pair; `--unstamped` skips the stamp. `None` when an
@@ -157,6 +167,7 @@ fn boot_options(
         flags.cli_version,
         !flags.unstamped,
         flags.agents_mode,
+        flags.agent,
     ))
 }
 
@@ -242,11 +253,13 @@ fn main() -> ExitCode {
             cli_version,
             unstamped,
             agents_mode,
+            agent,
         } => {
             let flags = BootFlags {
                 cli_version,
                 unstamped,
                 agents_mode,
+                agent,
             };
             boot_cmd(ws, session, instances, flags)
         }
@@ -337,6 +350,7 @@ mod tests {
                 cli_version,
                 unstamped,
                 agents_mode,
+                agent,
             } => boot_options(
                 Workspace::from_build(),
                 session,
@@ -345,6 +359,7 @@ mod tests {
                     cli_version,
                     unstamped,
                     agents_mode,
+                    agent,
                 },
             ),
             _ => panic!("not boot"),
@@ -367,6 +382,17 @@ mod tests {
         }
         let argv = ["viola-harness", "boot", "--agents-mode", "loud"];
         assert!(Cli::try_parse_from(argv).is_err(), "an unknown mode");
+    }
+
+    #[test]
+    fn boot_takes_the_agent_word_and_defaults_to_claude() {
+        assert_eq!(boot_opts(&[]).expect("options").agent, AgentKind::Claude);
+        let named = boot_opts(&["--agent", "claude"]).expect("options");
+        assert_eq!(named.agent, AgentKind::Claude);
+        for word in ["generic", "agy", "Claude", ""] {
+            let argv = ["viola-harness", "boot", "--agent", word];
+            assert!(Cli::try_parse_from(argv).is_err(), "{word:?}");
+        }
     }
 
     #[test]

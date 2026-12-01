@@ -12,7 +12,9 @@ use std::time::{Duration, Instant};
 use serde_json::json;
 use viola_pty::{PortablePty, Pty as _, Size, SpawnSpec};
 
-use super::boot::{SuperviseSpec, load_supervise_spec, session_path, session_user_home};
+use super::boot::{
+    SuperviseSpec, load_supervise_spec, session_path, session_user_home, stand_in_programs,
+};
 use super::{Outcome, POLL, Workspace, exe, expired, valid_session_id, write_json};
 
 const STOP_DEADLINE: Duration = Duration::from_secs(10);
@@ -61,8 +63,12 @@ fn spawn_wrapper(
     fake_args: &[String],
 ) -> Result<Wrapper, viola_pty::PtyError> {
     let mut args: Vec<OsString> = vec!["--home".into(), spec.home.clone().into()];
-    args.extend(["run", name, "--"].map(OsString::from));
-    args.push(exe(&spec.session_bin, "claude").into());
+    args.extend(["run", name, "--agent", spec.agent.as_str(), "--"].map(OsString::from));
+    let program = stand_in_programs(spec.agent)
+        .first()
+        .copied()
+        .unwrap_or("claude");
+    args.push(exe(&spec.session_bin, program).into());
     args.extend(["--cli-version", &spec.cli_version].map(OsString::from));
     args.push("--fixtures".into());
     args.push(fixtures.into());

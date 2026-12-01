@@ -11,15 +11,15 @@ use interprocess::local_socket::traits::StreamCommon;
 use serde_json::{Map, Value, json};
 use tracing::instrument;
 use viola_core::obs::ObsEvent;
-use viola_core::{VERSION, obs_event};
+use viola_core::{SystemClock, VERSION, obs_event};
 
-use crate::frame::{read_frame, write_frame};
+use crate::frame::{read_frame, write_frame, write_frame_until};
 use crate::server::{Class, ResponseLine, method_label, wait_bounds, wait_outcome};
 use crate::{ChannelError, PROTOCOL_V, ProtocolError};
 
-/// How long [`Client::request_until`]'s frame write may block, from the write's start and
-/// whatever its reply deadline left: a wrapper that reads takes a frame far inside it, one that
-/// never reads costs the caller at most this.
+/// The whole bound on a hook's frame write ([`Client::request_until`], [`Client::notify`]), from
+/// the write's start and whatever its reply deadline left: written whole or cut by then, whatever
+/// the reader's pace, so a wrapper that reads slowly or never costs the caller at most this.
 pub const SEND_DEADLINE: std::time::Duration = std::time::Duration::from_millis(500);
 
 /// This process's start instant in Unix-epoch milliseconds, taken once.
@@ -30,6 +30,7 @@ pub struct Client {
     reader: BufReader<Stream>,
     conn: String,
     next_id: u64,
+    write_cap: Option<Instant>,
 }
 
 impl Client {
@@ -49,7 +50,23 @@ impl Client {
             reader: BufReader::new(stream),
             conn: next_conn(process),
             next_id: 1,
+            write_cap: None,
         })
+    }
+
+    /// A later bound on the bounded writes than `SEND_DEADLINE` alone: a write ends by
+    /// `min(its start + SEND_DEADLINE, cap)`, and one that starts past `cap` makes one attempt that
+    /// never waits.
+    #[must_use]
+    pub fn with_write_cap(mut self, cap: Instant) -> Self {
+        self.write_cap = Some(cap);
+        self
+    }
+
+    /// When a bounded write starting now ends.
+    fn cut_at(&self) -> Instant {
+        let by_send = Instant::now() + SEND_DEADLINE;
+        self.write_cap.map_or(by_send, |cap| cap.min(by_send))
     }
 
     /// `<process>-<pid>-<t0>-<n>`: correlation for the logs of both sides, never identity.
@@ -87,8 +104,9 @@ impl Client {
     }
 
     /// [`Client::request`] whose reply is waited for until `deadline`. The frame is always written,
-    /// on the calling thread, whatever the deadline left: only its write's own `SEND_DEADLINE`
-    /// bounds it (`SendDeadline`), so a wrapper that reads takes it. The reply is read on its own
+    /// on the calling thread, whatever the deadline left: only its write's own bound,
+    /// `SEND_DEADLINE` from the write's start or the write cap, whichever first, ends it in total
+    /// (`SendDeadline`), so a wrapper that reads takes it. The reply is read on its own
     /// thread, and one that has not arrived by `deadline` is `Deadline` (the thread is left to the
     /// process's exit). A dialog hook's wait for the wrapper's answer stops here even if the
     /// wrapper never answers.
@@ -99,18 +117,15 @@ impl Client {
         params: Map<String, Value>,
         deadline: Instant,
     ) -> Result<Value, ChannelError> {
-        use interprocess::local_socket::traits::Stream as _;
         let started = Instant::now();
-        let mut writer = self.reader.get_ref();
-        writer
-            .set_send_timeout(Some(SEND_DEADLINE))
-            .map_err(ChannelError::Io)?;
         let id = self.next_id;
         self.next_id += 1;
         let (frame, label) = request_frame(id, &self.conn, method, params);
-        if let Err(error) = write_frame(&mut writer, &frame) {
+        let cut_at = self.cut_at();
+        let mut writer = self.reader.get_ref();
+        if let Err(error) = write_frame_until(&mut writer, &frame, cut_at, &SystemClock) {
             let mut logged = ResponseLine::client(started, id, &self.conn, label);
-            return reply_from(&mut logged, label, Err(send_error(error)));
+            return reply_from(&mut logged, label, Err(error));
         }
         let conn = self.conn;
         let mut reader = self.reader;
@@ -119,7 +134,11 @@ impl Client {
             .name("channel-request".to_owned())
             .spawn(move || {
                 let mut logged = ResponseLine::client(started, id, &conn, label);
-                let _ = tx.send(reply_from(&mut logged, label, read_frame(&mut reader)));
+                let reply = reply_from(&mut logged, label, read_frame(&mut reader));
+                // The line is written as `logged` drops: before the reply goes back, so a caller's
+                // own later line (a hook's decision) never precedes it.
+                drop(logged);
+                let _ = tx.send(reply);
             })
             .map_err(ChannelError::Io)?;
         match rx.recv_timeout(deadline.saturating_duration_since(Instant::now())) {
@@ -129,7 +148,8 @@ impl Client {
         }
     }
 
-    /// One id-less frame (`hook.event`): written whole, never answered, so nothing is read back.
+    /// One id-less frame (`hook.event`): never answered, so nothing is read back. Its write is
+    /// bounded as [`Client::request_until`]'s is, a cut reading `SendDeadline`.
     #[instrument(skip_all, name = "channel.request", fields(method = method, conn = self.conn.as_str()))]
     pub fn notify(
         &mut self,
@@ -148,24 +168,9 @@ impl Client {
             v = PROTOCOL_V,
         );
         let frame = json!({"jsonrpc": "2.0", "method": method, "params": params});
+        let cut_at = self.cut_at();
         let mut writer = self.reader.get_ref();
-        write_frame(&mut writer, &frame)
-    }
-}
-
-/// A write still blocked at its send timeout (`SO_SNDTIMEO` reads `WouldBlock` or `TimedOut`) is
-/// `SendDeadline`; any other failure stands.
-fn send_error(error: ChannelError) -> ChannelError {
-    match error {
-        ChannelError::Io(e)
-            if matches!(
-                e.kind(),
-                io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut
-            ) =>
-        {
-            ChannelError::SendDeadline
-        }
-        other => other,
+        write_frame_until(&mut writer, &frame, cut_at, &SystemClock)
     }
 }
 
@@ -454,6 +459,86 @@ mod tests {
         assert!(matches!(got, Err(ChannelError::SendDeadline)), "{got:?}");
     }
 
+    /// A wrapper that reads slowly but steadily: one connection accepted, then reads of at most
+    /// 4096 bytes, each followed by a 20 ms pause, never a longer one. The pause is the reader's
+    /// pace, the subject of the cases below. The count is the bytes it has read.
+    fn steady_reader(label: &str) -> (tempfile::TempDir, String, Arc<AtomicU64>) {
+        use interprocess::local_socket::traits::ListenerExt as _;
+        use interprocess::local_socket::{GenericFilePath, ListenerOptions, ToFsName as _};
+        use std::io::Read as _;
+        let dir = crate::test_capture::socket_dir();
+        let endpoint = test_endpoint(dir.path(), label);
+        let listener = ListenerOptions::new()
+            .name(
+                endpoint
+                    .as_str()
+                    .to_fs_name::<GenericFilePath>()
+                    .expect("name"),
+            )
+            .create_sync()
+            .expect("bound");
+        let read = Arc::new(AtomicU64::new(0));
+        let counted = read.clone();
+        std::thread::spawn(move || {
+            let Some(Ok(mut stream)) = listener.incoming().next() else {
+                return;
+            };
+            let mut buf = [0u8; 4096];
+            while let Ok(n @ 1..) = stream.read(&mut buf) {
+                counted.fetch_add(u64::try_from(n).expect("fits"), Ordering::Relaxed);
+                std::thread::sleep(std::time::Duration::from_millis(20));
+            }
+        });
+        (dir, endpoint, read)
+    }
+
+    /// A 4 MiB `text` param: past what the socket buffers, so the write waits on the reader.
+    fn four_mib() -> Map<String, Value> {
+        let mut params = Map::new();
+        params.insert("text".to_owned(), "x".repeat(4 << 20).into());
+        params
+    }
+
+    /// The write's bound is its whole length, not each blocked send: a steady reader that never
+    /// pauses 500 ms still sees the write cut, within 1.5 s, before it has taken the frame.
+    #[test]
+    fn client_request_until_bounds_its_write_to_a_slow_steady_reader() {
+        let (_dir, endpoint, read) = steady_reader("steady-until");
+        let client = Client::connect(&endpoint, "hook").expect("connect");
+        let deadline = Instant::now() + std::time::Duration::from_secs(10);
+        let (tx, rx) = std::sync::mpsc::channel();
+        let called = Instant::now();
+        std::thread::spawn(move || {
+            let _ = tx.send(client.request_until("send", four_mib(), deadline));
+        });
+        let got = rx
+            .recv_timeout(std::time::Duration::from_secs(3))
+            .expect("returned inside 3 s");
+        let took = called.elapsed();
+        assert!(matches!(got, Err(ChannelError::SendDeadline)), "{got:?}");
+        assert!(took < std::time::Duration::from_millis(1500), "{took:?}");
+        assert!(read.load(Ordering::Relaxed) < 4 << 20);
+    }
+
+    /// The async tier's notification is bounded the same way.
+    #[test]
+    fn client_notify_bounds_its_write_to_a_slow_steady_reader() {
+        let (_dir, endpoint, read) = steady_reader("steady-notify");
+        let mut client = Client::connect(&endpoint, "hook").expect("connect");
+        let (tx, rx) = std::sync::mpsc::channel();
+        let called = Instant::now();
+        std::thread::spawn(move || {
+            let _ = tx.send(client.notify("hook.event", four_mib()));
+        });
+        let got = rx
+            .recv_timeout(std::time::Duration::from_secs(3))
+            .expect("returned inside 3 s");
+        let took = called.elapsed();
+        assert!(matches!(got, Err(ChannelError::SendDeadline)), "{got:?}");
+        assert!(took < std::time::Duration::from_millis(1500), "{took:?}");
+        assert!(read.load(Ordering::Relaxed) < 4 << 20);
+    }
+
     #[test]
     fn client_conn_has_the_documented_shape_and_counts_connections() {
         let (_dir, endpoint, _serving) = served("conn");
@@ -602,6 +687,90 @@ mod tests {
         assert_eq!(line["sender"], "0.1.0");
         assert_eq!(line["v"], 1);
         assert_eq!(got.span("channel.request")["method"], "hook.event");
+    }
+
+    /// A global layer holding each `channel-response` line of `request_until`'s reply thread (the
+    /// thread named `channel-request`; the server's line, written on its own worker, passes) until
+    /// the test releases it, at most 2 s, then counting it: the window between the reply and its
+    /// line held open, never sampled.
+    #[derive(Clone, Default)]
+    struct HeldResponses(Arc<(std::sync::Mutex<(bool, u32)>, std::sync::Condvar)>);
+
+    impl HeldResponses {
+        fn counted(&self) -> u32 {
+            self.0.0.lock().expect("held").1
+        }
+
+        fn release(&self) {
+            self.0.0.lock().expect("held").0 = true;
+            self.0.1.notify_all();
+        }
+    }
+
+    impl<S: tracing::Subscriber> tracing_subscriber::Layer<S> for HeldResponses {
+        fn on_event(
+            &self,
+            event: &tracing::Event<'_>,
+            _: tracing_subscriber::layer::Context<'_, S>,
+        ) {
+            let mut fields = crate::test_support::JsonFields::default();
+            event.record(&mut fields);
+            if fields.0.get("event") != Some(&json!("channel-response"))
+                || std::thread::current().name() != Some("channel-request")
+            {
+                return;
+            }
+            let (lock, released) = &*self.0;
+            let held = lock.lock().expect("held");
+            let (mut held, _) = released
+                .wait_timeout_while(held, std::time::Duration::from_secs(2), |h| !h.0)
+                .expect("held");
+            held.1 += 1;
+        }
+    }
+
+    /// The hook's own log reads request, response, then its decision: `request_until` writes its
+    /// `channel-response` line before it hands the reply back, so the line stands when it returns.
+    #[test]
+    fn client_request_until_writes_its_response_line_before_it_returns_the_reply() {
+        use tracing_subscriber::layer::SubscriberExt as _;
+        let held = HeldResponses::default();
+        tracing::subscriber::set_global_default(tracing_subscriber::registry().with(held.clone()))
+            .expect("first global subscriber");
+        let (_dir, endpoint, _serving) = served("response-order");
+        let client = Client::connect(&endpoint, "hook").expect("connect");
+        let deadline = Instant::now() + std::time::Duration::from_secs(10);
+        let reply = client.request_until("last", Map::new(), deadline);
+        let counted = held.counted();
+        held.release();
+        assert!(reply.is_ok(), "{reply:?}");
+        assert_eq!(
+            counted, 1,
+            "the response line was not written when the reply came back"
+        );
+    }
+
+    /// A write that starts past its cap still makes its one attempt: a frame the socket takes
+    /// whole reaches the wrapper.
+    #[test]
+    fn client_request_until_past_its_write_cap_still_sends_a_frame_the_socket_takes_whole() {
+        let dir = crate::test_capture::socket_dir();
+        let endpoint = test_endpoint(dir.path(), "past-cap");
+        let recorder = Arc::new(Recorder::default());
+        let _serving = Server::bind(&endpoint)
+            .expect("bound")
+            .serve(recorder.clone());
+        let client = Client::connect(&endpoint, "hook")
+            .expect("connect")
+            .with_write_cap(Instant::now());
+        let deadline = Instant::now() + std::time::Duration::from_secs(10);
+        let reply = client
+            .request_until("last", Map::new(), deadline)
+            .expect("reply");
+        assert_eq!(reply["result"]["ok"], json!({}));
+        let calls = recorder.0.lock().expect("calls");
+        assert_eq!(calls.len(), 1);
+        assert_eq!(calls[0].0, "last");
     }
 
     /// The test process serves the endpoint, so the connection reads its own pid as the server's.

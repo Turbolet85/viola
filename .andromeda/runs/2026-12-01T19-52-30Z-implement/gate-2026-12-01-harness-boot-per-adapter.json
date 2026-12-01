@@ -1,0 +1,3573 @@
+[
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:03:40Z",
+"argv": [
+"run",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"shell /usr/bin/bash (from $SHELL; -c, non-login)",
+"root . · marker 2026-12-01-harness-boot-per-adapter · entries 21",
+"logs $TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z · $TMPDIR = /tmp · bound: GNU timeout",
+"delta docs 228 · rust 16",
+"walk-class rust 12 (crates/viola-e2e/tests/harness_tied.rs, tests/cli_controls_not_disableable.rs, tests/contract_bounded_readers.rs, +9 in the trail) · uncommitted 244",
+"prose L180-184: The block runs, in order: the formatter and the linter; the sync crates' check; the supply… (476 chars)",
+"prose L186-190: **What is not run, and why:** no round, no live entry, no live start, no real `claude`, `a… (499 chars)",
+"prose L192-195: **The census sweep** (`inputs#I1` item 4): `grep -n -E 'request_until|notify\\(|write_frame… (594 chars)",
+"prose L197-198: **The preservation guard** is written «none outside this list»: `gate.py guard` over the t… (235 chars)",
+"prose L200-202: **The remove-the-guard controls** are implement's one-shot `gate.py control` runs, never e… (318 chars)",
+"prose L204-212: | id | File | The edit removes | Case | Entry | |---|---|---|---|---| | `cut-loop` | `crat… (1568 chars)",
+"  1 lint        green · exit 0 · 2.06s · 0 B → 1.log · cargo fmt --all --check",
+"  2 lint        green · exit 0 · 0.15s · 72 B → 2.log · cargo clippy --workspace --all-targets --features fake-age… (75 chars)",
+"  3 build       green · exit 0 · 0.1s · 72 B → 3.log · test -s scripts/sync-crates.txt && cargo check $(sed 's/^/… (88 chars)",
+"  4 probe       green · exit 0 · 0.69s · 11524 B → 4.log · cargo deny check",
+"  5 unit        green · exit 0 · 0.71s · 22367 B → 5.log · cargo nextest run -p viola-channel --no-fail-fast",
+"  6 unit        green · exit 0 · 5.6s · 220568 B → 6.log · cargo nextest run -p viola --features fake-agent --bins --… (70 chars)",
+"  7 integration green · exit 0 · 22.13s · 17326 B → 7.log · AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola --featu… (346 chars)",
+"  8 integration green · exit 0 · 1.75s · 13612 B → 8.log · cargo nextest run -p viola --features fake-agent --no-fail… (198 chars)",
+"  9 unit        green · exit 0 · 9.53s · 46743 B → 9.log · cargo nextest run -p viola-e2e --lib --bins --no-fail-fast",
+" 10 integration green · exit 0 · 13.81s · 3378 B → 10.log · AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola-e2e --n… (138 chars)",
+" 11 probe       green · exit 0 · 0.6s · 988 B → 11.log · python -X utf8 ~/.claude/skills/andromeda-tools/scripts/ga… (517 chars)",
+" 12 probe       green · exit 0 · 9.59s · 1540 B → 12.log · bash scripts/agent-run.sh run --perf",
+" 13 probe       green · exit 0 · 0.18s · 45 B → 13.log · bash scripts/agent-run.sh gate --require perf",
+" 14 probe       recorded · exit 0 · 0.05s · 676 B → 14.log · python3 ~/dev/projects/additional/andromedaV3/andromeda-ov… (103 chars)",
+" 15 unit        green · exit 0 · 23.39s · 478313 B → 15.log · bash scripts/agent-run.sh run --unit",
+" 16 integration green · exit 0 · 85.27s · 88305 B → 16.log · AGENT_RUN_KEEP_FAILED=1 bash scripts/agent-run.sh run --in… (67 chars)",
+" 17 e2e         green · exit 0 · 21.08s · 52394 B → 17.log · bash scripts/agent-run.sh run --e2e",
+" 18 probe       not run — leg operator (the letter drives it) · bash scripts/agent-run.sh pre-push",
+" 19 probe       not run — leg operator (the letter drives it) · python -X utf8 ~/.claude/skills/andromeda-tools/scripts/ga… (71 chars)",
+" 20 probe       not run — leg operator (the letter drives it) · git diff --quiet && git diff --cached --quiet && git push … (82 chars)",
+" 21 probe       not run — leg operator (the letter drives it) · python -X utf8 ~/.claude/skills/andromeda-tools/scripts/ci… (95 chars)",
+"entries 21 · green 16 · red 0 · recorded 1 · timeout 0 · not-run 4"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"marker": "2026-12-01-harness-boot-per-adapter",
+"plan": "doc:2026-12-01-harness-boot-per-adapter/plan",
+"root": ".",
+"shell": "/usr/bin/bash",
+"out_dir": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z",
+"delta": {
+"docs": [
+".andromeda/db/log/2026-12-01T01-58-31-session-2026-12-01.ndjson",
+".andromeda/db/log/2026-12-01T15-55-25-2026-12-01-diagnostics-schema-for-adapters.ndjson",
+".andromeda/master-route.md",
+".andromeda/runs/2026-12-01T17-41-54Z-wrap/evolve-2026-12-01-diagnostics-schema-for-adapters.json",
+".claude/session-handoff.md",
+"viola-0.3.0/working-route.md",
+".andromeda/db/log/2026-12-01T19-06-58-2026-12-01-harness-boot-per-adapter.ndjson",
+".andromeda/db/log/2026-12-01T19-52-08-2026-12-01T19-06-14Z-phase.ndjson",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/.raw-arch-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p10.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p10.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p10.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p11.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p11.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p11.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p5.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p5.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p6.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p6.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p6.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p7.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p7.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p7.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p8.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p8.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p8.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p9.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p9.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p9.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/cascade-tally.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/ci-no-marker.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/controls-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/evolve-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/fanout-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/gate-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/inputs-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/master-desc.txt",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/matrix-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p10.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p10.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p10.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p11.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p11.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p11.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p5.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p5.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p6.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p6.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p6.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p7.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p7.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p7.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p8.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p8.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p8.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p9.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p9.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p9.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/p5-card-1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/planlint-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/rec-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/rec-no-marker.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/rec-read-2026-12-01-harness-boot-per-adapter.ndjson",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/relay-1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/route-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/rows-packs.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/scope-cite-1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/scope-pin.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p5.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p5.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p6.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p6.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p6.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p7.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p7.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p7.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p10.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p10.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p10.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p11.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p11.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p11.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p12.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p12.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p12.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p13.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p13.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p13.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p14.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p14.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p14.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p15.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p15.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p15.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p5.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p5.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p6.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p6.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p6.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p7.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p7.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p7.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p8.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p8.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p8.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p9.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p9.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p9.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tree-query-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/evolve-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/rec-2026-12-01-harness-boot-per-adapter.json"
+],
+"rust": [
+"Cargo.lock",
+"crates/viola-channel/src/client.rs",
+"crates/viola-channel/src/frame.rs",
+"crates/viola-e2e/Cargo.toml",
+"crates/viola-e2e/src/bin/viola-harness.rs",
+"crates/viola-e2e/src/harness/boot.rs",
+"crates/viola-e2e/src/harness/cleanup.rs",
+"crates/viola-e2e/src/harness/mod.rs",
+"crates/viola-e2e/src/harness/run/perf.rs",
+"crates/viola-e2e/src/harness/session.rs",
+"crates/viola-e2e/src/harness/status.rs",
+"crates/viola-e2e/src/harness/supervise.rs",
+"crates/viola-e2e/tests/cli.rs",
+"crates/viola-e2e/tests/harness_lifecycle.rs",
+"crates/viola-e2e/tests/harness_tied.rs",
+"src/cmd/hook.rs"
+]
+},
+"unmapped": [],
+"walk_class": {
+"marked": {
+"rust": [
+"crates/viola-e2e/tests/harness_tied.rs",
+"tests/cli_controls_not_disableable.rs",
+"tests/contract_bounded_readers.rs",
+"tests/contract_diag_schema.rs",
+"tests/contract_error_bodies.rs",
+"tests/contract_fake_agent_drift.rs",
+"tests/contract_fixture_hygiene.rs",
+"tests/contract_hyprland_seam.rs",
+"tests/contract_ledger_probes.rs",
+"tests/contract_os_gated_tests.rs",
+"tests/contract_verify_home.rs",
+"tests/cross_killed_test.rs"
+]
+},
+"uncommitted": 244,
+"problem": null
+},
+"prose": [
+{
+"from": 180,
+"to": 184,
+"text": "The block runs, in order: the formatter and the linter; the sync crates' check; the supply-chain check (a manifest and the lockfile change); the channel crate's units (Part 1's red cases among them); the root binaries' units (the hook cases); the hook and channel integration binaries; the census suites; the harness crate's units and its booted binaries; the preservation guard; the perf rows and their gate; the host read; the three workspace layers; then the operator pass."
+},
+{
+"from": 186,
+"to": 190,
+"text": "**What is not run, and why:** no round, no live entry, no live start, no real `claude`, `agy`, `pi` or `hermes`, no window, no live arm of a `scripts/r*.sh`, no mutation run (`inputs#I1`). **Boot path:** neither declared member is touched (test-plan · decision/boot-paths-declared-once: the binary's entry point and the shared start of run, revive and adopt), so no boot smoke entry; the harness's own boot is exercised by the tied booted cases of `harness_lifecycle` and by every e2e-layer session."
+},
+{
+"from": 192,
+"to": 195,
+"text": "**The census sweep** (`inputs#I1` item 4): `grep -n -E 'request_until|notify\\(|write_frame|SEND_DEADLINE|session_path|plant_compositor|start_records|role_state|spawn_wrapper|\"--unstamped\"|AgentKind|claude-child|supervise\\.json|session\\.json' tests/contract_*.rs` over the 14 census suites — 3 hits, each read: `contract_hyprland_seam:314` (`tests/support/home.rs`'s plant line, untouched), `:319` (`function: \"session_path\"`, the reader kept in `session_path`, step 8), `:322` (the `plant_compositor` line, kept byte-identical, step 8). No census needle spells a call or literal a step changes."
+},
+{
+"from": 197,
+"to": 198,
+"text": "**The preservation guard** is written «none outside this list»: `gate.py guard` over the trees no step may touch, the thirteen touchpoints allowed by one whole-path pattern, any other changed, added or untracked file counted `outside`."
+},
+{
+"from": 200,
+"to": 202,
+"text": "**The remove-the-guard controls** are implement's one-shot `gate.py control` runs, never entries; each on its own entry filtered to its case, `--timeout 900`; each case fails on its own assertion (a `recv_timeout` of 3 s at most, or a count), never on the kill, so a `timeout` reading would NOT read the guard as held:"
+},
+{
+"from": 204,
+"to": 212,
+"text": "| id | File | The edit removes | Case | Entry | |---|---|---|---|---| | `cut-loop` | `crates/viola-channel/src/frame.rs` | arm (a)'s recheck of `clock.now()` against `cut_at` after an attempt (the loop writes to the end; still compiles) | `write_frame_until_cuts_a_steady_writer_at_its_cut` | the channel units entry | | `one-attempt` | `crates/viola-channel/src/frame.rs` | arm (b)'s non-waiting attempt (the arm returns `SendDeadline` with no attempt; still compiles) | `client_request_until_past_its_write_cap_still_sends_a_frame_the_socket_takes_whole` | the channel units entry | | `notify-bound` | `crates/viola-channel/src/client.rs` | `notify`'s call of `write_frame_until` (back to `write_frame`) | `client_notify_bounds_its_write_to_a_slow_steady_reader` | the channel units entry | | `spine-cap` | `src/cmd/hook.rs` | the `with_write_cap` call in `deliver` | `handle_whose_start_passed_the_spine_deadline_cuts_a_blocking_write_at_once` | the root units entry | | `async-word` | `src/cmd/hook.rs` | the Activity arm's `SendDeadline` mapping (it falls to `channel-unreachable`) | `handle_of_an_async_tier_hook_cut_at_the_send_bound_reads_send_deadline` | the root units entry | | `stand-in` | `crates/viola-e2e/src/harness/boot.rs` | the copy loop in `plant_stand_ins` | `every_kind_program_resolves_to_its_stand_in_before_the_inherited_path` | the harness units entry | | `agent-arg` | `crates/viola-e2e/src/harness/supervise.rs` | the `--agent` pair in `spawn_wrapper` | `harness_session_passes_the_agent_word_to_each_wrapper` | the harness binaries entry |"
+}
+],
+"entries": [
+{
+"n": 1,
+"role": "lint",
+"run": "cargo fmt --all --check",
+"run_sha8": "2d009b4c",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/1.log",
+"bytes": 0,
+"log_sha8": "e3b0c442",
+"exit": 0,
+"seconds": 2.06,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 2,
+"role": "lint",
+"run": "cargo clippy --workspace --all-targets --features fake-agent -- -D warnings",
+"run_sha8": "84426f9a",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/2.log",
+"bytes": 72,
+"log_sha8": "a5f4c585",
+"exit": 0,
+"seconds": 0.15,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 3,
+"role": "build",
+"run": "test -s scripts/sync-crates.txt && cargo check $(sed 's/^/-p /' scripts/sync-crates.txt)",
+"run_sha8": "d884b389",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/3.log",
+"bytes": 72,
+"log_sha8": "8c233a54",
+"exit": 0,
+"seconds": 0.1,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 4,
+"role": "probe",
+"run": "cargo deny check",
+"run_sha8": "2708b9d9",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/4.log",
+"bytes": 11524,
+"log_sha8": "bdef3c38",
+"exit": 0,
+"seconds": 0.69,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 5,
+"role": "unit",
+"run": "cargo nextest run -p viola-channel --no-fail-fast",
+"run_sha8": "fb014e2f",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/5.log",
+"bytes": 22367,
+"log_sha8": "6511639e",
+"exit": 0,
+"seconds": 0.71,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 6,
+"role": "unit",
+"run": "cargo nextest run -p viola --features fake-agent --bins --no-fail-fast",
+"run_sha8": "d56f9f61",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/6.log",
+"bytes": 220568,
+"log_sha8": "3005cc1d",
+"exit": 0,
+"seconds": 5.6,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 7,
+"role": "integration",
+"run": "AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola --features fake-agent --no-fail-fast -E 'binary(hook_events) | binary(hook_fail_open) | binary(hook_agent_kind) | binary(security_negatives_socket_dir) | binary(security_negatives_server_identity) | binary(channel_endpoint) | binary(channel_error_bodies) | binary(cli_answer) | binary(run_cli)' ",
+"run_sha8": "ae4d7a41",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/7.log",
+"bytes": 17326,
+"log_sha8": "6ca6ec19",
+"exit": 0,
+"seconds": 22.13,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 8,
+"role": "integration",
+"run": "cargo nextest run -p viola --features fake-agent --no-fail-fast -E 'binary(contract_hyprland_seam) | binary(contract_diag_schema) | binary(contract_error_bodies) | binary(contract_bounded_readers)' ",
+"run_sha8": "2ebaf934",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/8.log",
+"bytes": 13612,
+"log_sha8": "3c8c45be",
+"exit": 0,
+"seconds": 1.75,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 9,
+"role": "unit",
+"run": "cargo nextest run -p viola-e2e --lib --bins --no-fail-fast",
+"run_sha8": "9ee92a8b",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/9.log",
+"bytes": 46743,
+"log_sha8": "5f16d1d4",
+"exit": 0,
+"seconds": 9.53,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 10,
+"role": "integration",
+"run": "AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola-e2e --no-fail-fast -E 'binary(cli) | binary(harness_lifecycle) | binary(harness_tied)' ",
+"run_sha8": "421bea6e",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/10.log",
+"bytes": 3378,
+"log_sha8": "b31130d4",
+"exit": 0,
+"seconds": 13.81,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 11,
+"role": "probe",
+"run": "python -X utf8 ~/.claude/skills/andromeda-tools/scripts/gate.py guard --chunk 2026-12-01-harness-boot-per-adapter --base a1e980808d5c3113c2c9b0ca94b5f5ea70b05a3f --allow '(crates/viola-channel/src/(frame|client)\\.rs|src/cmd/hook\\.rs|crates/viola-e2e/Cargo\\.toml|Cargo\\.lock|crates/viola-e2e/src/bin/viola-harness\\.rs|crates/viola-e2e/src/harness/(boot|supervise|status|mod|session)\\.rs|crates/viola-e2e/tests/(cli|harness_lifecycle)\\.rs)' -- src crates schemas plugin fixtures scripts tests fuzz Cargo.toml Cargo.lock",
+"run_sha8": "8d8f8c52",
+"expect": [
+"exit 0",
+"last line guard: clean"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/11.log",
+"bytes": 988,
+"log_sha8": "9e1b1dd2",
+"exit": 0,
+"seconds": 0.6,
+"readings": [
+"exit 0 ✓",
+"last line 'guard: clean' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 12,
+"role": "probe",
+"run": "bash scripts/agent-run.sh run --perf",
+"run_sha8": "025b7250",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/12.log",
+"bytes": 1540,
+"log_sha8": "02dc75ca",
+"exit": 0,
+"seconds": 9.59,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 13,
+"role": "probe",
+"run": "bash scripts/agent-run.sh gate --require perf",
+"run_sha8": "1e75594a",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/13.log",
+"bytes": 45,
+"log_sha8": "916126be",
+"exit": 0,
+"seconds": 0.18,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 14,
+"role": "probe",
+"run": "python3 ~/dev/projects/additional/andromedaV3/andromeda-overseer/docs/tools/hostwatch.py read --last 15",
+"run_sha8": "0cfc05eb",
+"expect": [],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/14.log",
+"bytes": 676,
+"log_sha8": "b822119a",
+"exit": 0,
+"seconds": 0.05,
+"readings": [
+"report-only (expect = [])"
+],
+"survivors": [],
+"outcome": "recorded"
+},
+{
+"n": 15,
+"role": "unit",
+"run": "bash scripts/agent-run.sh run --unit",
+"run_sha8": "c5d2a008",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/15.log",
+"bytes": 478313,
+"log_sha8": "fce37698",
+"exit": 0,
+"seconds": 23.39,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 16,
+"role": "integration",
+"run": "AGENT_RUN_KEEP_FAILED=1 bash scripts/agent-run.sh run --integration",
+"run_sha8": "4ca80d3f",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/16.log",
+"bytes": 88305,
+"log_sha8": "8f94983a",
+"exit": 0,
+"seconds": 85.27,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 17,
+"role": "e2e",
+"run": "bash scripts/agent-run.sh run --e2e",
+"run_sha8": "55ff1d5e",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/17.log",
+"bytes": 52394,
+"log_sha8": "184db014",
+"exit": 0,
+"seconds": 21.08,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 18,
+"role": "probe",
+"run": "bash scripts/agent-run.sh pre-push",
+"run_sha8": "4da4c5c8",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": null,
+"bytes": null,
+"log_sha8": null,
+"exit": null,
+"seconds": null,
+"readings": [],
+"survivors": null,
+"outcome": "not run — leg operator (the letter drives it)"
+},
+{
+"n": 19,
+"role": "probe",
+"run": "python -X utf8 ~/.claude/skills/andromeda-tools/scripts/gate.py hygiene",
+"run_sha8": "3c62df70",
+"expect": [
+"exit 0",
+"contains hygiene: clean"
+],
+"log": null,
+"bytes": null,
+"log_sha8": null,
+"exit": null,
+"seconds": null,
+"readings": [],
+"survivors": null,
+"outcome": "not run — leg operator (the letter drives it)"
+},
+{
+"n": 20,
+"role": "probe",
+"run": "git diff --quiet && git diff --cached --quiet && git push origin build/viola-0.3.0",
+"run_sha8": "b1fd95fd",
+"expect": null,
+"log": null,
+"bytes": null,
+"log_sha8": null,
+"exit": null,
+"seconds": null,
+"readings": [],
+"survivors": null,
+"outcome": "not run — leg operator (the letter drives it)"
+},
+{
+"n": 21,
+"role": "probe",
+"run": "python -X utf8 ~/.claude/skills/andromeda-tools/scripts/ci.py conclusion --sha HEAD --wait 1800",
+"run_sha8": "20f114b9",
+"expect": [
+"exit 0",
+"contains verdict: green"
+],
+"log": null,
+"bytes": null,
+"log_sha8": null,
+"exit": null,
+"seconds": null,
+"readings": [],
+"survivors": null,
+"outcome": "not run — leg operator (the letter drives it)"
+}
+]
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:03:47Z",
+"argv": [
+"show",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter",
+"--n",
+"11"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"11 probe green",
+"run (8d8f8c52): python -X utf8 ~/.claude/skills/andromeda-tools/scripts/gate.py guard --chunk 2026-12-01-harness-boot-per-adapter --base a1e980808d5c3113c2c9b0ca94b5f5ea70b05a3f --allow '(crates/viola-channel/src/(frame|client)\\.rs|src/cmd/hook\\.rs|crates/viola-e2e/Cargo\\.toml|Cargo\\.lock|crates/viola-e2e/src/bin/viola-harness\\.rs|crates/viola-e2e/src/harness/(boot|supervise|status|mod|session)\\.rs|crates/viola-e2e/tests/(cli|harness_lifecycle)\\.rs)' -- src crates schemas plugin fixtures scripts tests fuzz Cargo.toml Cargo.lock",
+"  exit 0 ✓",
+"  last line 'guard: clean' ✓",
+"log $TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/11.log · 988 B · 9e1b1dd2 · $TMPDIR = /tmp",
+"--- no anchored failure; last 20 non-empty lines ---",
+"gate v1.41 · 29692f8a",
+"root . · base a1e98080 · allow set · record 3 · plan steps 10 · listed 13",
+"control: plan · serves · allow — each fired on its synthetic known positive",
+"guard: allowed 13 — Cargo.lock, crates/viola-channel/src/client.rs, crates/viola-channel/src/frame.rs, crates/viola-e2e/Cargo.toml, crates/viola-e2e/src/bin/viola-harness.rs, crates/viola-e2e/src/harness/boot.rs, crates/viola-e2e/src/harness/mod.rs, crates/viola-e2e/src/harness/session.rs, crates/viola-e2e/src/harness/status.rs, crates/viola-e2e/src/harness/supervise.rs, crates/viola-e2e/tests/cli.rs, crates/viola-e2e/tests/harness_lifecycle.rs, src/cmd/hook.rs · companions excluded 3 — crates/viola-e2e/src/harness/cleanup.rs (serves `crates/viola-e2e/src/harness/mod.rs`), crates/viola-e2e/src/harness/run/perf.rs (serves `crates/viola-e2e/src/harness/boot.rs`), crates/viola-e2e/tests/harness_tied.rs (serves `crates/viola-e2e/src/harness/session.rs`) · changed 16 · excluded 0",
+"guard: clean"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:03:47Z",
+"argv": [
+"show",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter",
+"--n",
+"12"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"12 probe green",
+"run (025b7250): bash scripts/agent-run.sh run --perf",
+"  exit 0 ✓",
+"  contains '\"ok\":true' ✓",
+"log $TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/12.log · 1540 B · 02dc75ca · $TMPDIR = /tmp",
+"--- no anchored failure; last 20 non-empty lines ---",
+"   Compiling viola-e2e v0.1.0 (./crates/viola-e2e)",
+"   Compiling viola-mcp v0.1.0 (./crates/viola-mcp)",
+"   Compiling viola v0.1.0 (.)",
+"    Finished `release` profile [optimized] target(s) in 8.32s",
+"Benchmark 1: target/perf/release/viola hook session-start",
+"  Time (mean ± σ):      12.2 ms ±   0.3 ms    [User: 0.6 ms, System: 1.6 ms]",
+"  Range (min … max):    11.6 ms …  12.7 ms    30 runs",
+"Benchmark 1: target/perf/release/viola hook user-prompt-submit",
+"  Time (mean ± σ):       2.2 ms ±   0.1 ms    [User: 0.4 ms, System: 1.8 ms]",
+"  Range (min … max):     2.0 ms …   2.5 ms    30 runs",
+"Benchmark 1: target/perf/release/viola hook stop",
+"  Time (mean ± σ):       2.2 ms ±   0.2 ms    [User: 0.2 ms, System: 1.9 ms]",
+"  Range (min … max):     2.0 ms …   2.5 ms    30 runs",
+"Benchmark 1: target/perf/release/viola hook session-end",
+"  Time (mean ± σ):       2.1 ms ±   0.1 ms    [User: 0.6 ms, System: 1.4 ms]",
+"  Range (min … max):     1.9 ms …   2.4 ms    30 runs",
+"Benchmark 1: target/perf/release/viola hook pre-tool-use",
+"  Time (mean ± σ):       2.2 ms ±   0.2 ms    [User: 0.5 ms, System: 1.6 ms]",
+"  Range (min … max):     2.0 ms …   2.6 ms    30 runs",
+"{\"v\":1,\"cmd\":\"run\",\"ok\":true,\"suites\":[{\"suite\":\"perf\",\"passed\":7,\"failed\":0,\"skipped\":0,\"survived\":0,\"artifact\":\"target/agent-run/artifacts\",\"failures\":[]}]}"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:03:47Z",
+"argv": [
+"show",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter",
+"--n",
+"14"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"14 probe recorded",
+"run (0cfc05eb): python3 ~/dev/projects/additional/andromedaV3/andromeda-overseer/docs/tools/hostwatch.py read --last 15",
+"  report-only (expect = [])",
+"log $TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/14.log · 676 B · b822119a · $TMPDIR = /tmp",
+"--- no anchored failure; last 20 non-empty lines ---",
+"host record  2026-12-01T19:46:31Z .. 2026-12-01T20:01:31Z  (900 s; 180 samples, 897 s covered)",
+"io some      peak  55%  mean   2%",
+"io full      peak  32%  mean   1%",
+"cpu some     peak  29%  mean   2%",
+"memory some  peak   0%  mean   0%",
+"dirty        peak 249 MB of a 256 MB cap; at or above 160 MB, where the kernel paces writers, for 20 s",
+"load         peak 31.3  mean 5.5",
+"builds       viola: alive 255 s, peak 99 processes (rustc 32, cc 22, collect2 22, rust-lld 21, cargo-nextest 1, cargo 1)",
+"built files  viola: running 180 s, peak 110 (viola 45, viola-fake-agen 25, cli_verify-ab0e 23, cli_send-66d122 5)",
+"verdict      QUIET - 5 s stalled on IO (rule: >= 8 s with io some >= 50%)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:05:07Z",
+"argv": [
+"control",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--controls-file",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/control-1.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--timeout",
+"900"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"root . · marker 2026-12-01-harness-boot-per-adapter · controls 7 · entries 4 (5,6,9,10)",
+"logs $TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z · $TMPDIR = /tmp · bound: GNU timeout",
+"clone ~/.cache/andromeda-control/7d3aa1d0 · HEAD a1e98080 · copied 246 · removed 0 · working folder 7 files · free 622.3 G",
+"entry 5 in place green · 6.3s → 5.2.log",
+"entry 6 in place green · 23.37s → 6.2.log",
+"entry 9 in place red · exit 0 ✗ (exit 100) · 17.56s → 9.2.log — its 1 control unmeasured, no removal fired",
+"entry 10 in place red · exit 0 ✗ (exit 100) · 3.41s → 10.2.log — its 1 control unmeasured, no removal fired",
+"control cut-loop · entry 5 · holds — in place green, removed red · exit 0 ✗ (exit 100) · 6.3s · 1.16s → 5.without-cut-loop.log",
+"control one-attempt · entry 5 · holds — in place green, removed red · exit 0 ✗ (exit 100) · 6.3s · 1.19s → 5.without-one-attempt.log",
+"control notify-bound · entry 5 · holds — in place green, removed red · exit 0 ✗ (exit 100) · 6.3s · 3.77s → 5.without-notify-bound.log",
+"control spine-cap · entry 6 · holds — in place green, removed red · exit 0 ✗ (exit 100) · 23.37s · 7.96s → 6.without-spine-cap.log",
+"control async-word · entry 6 · holds — in place green, removed red · exit 0 ✗ (exit 100) · 23.37s · 8.37s → 6.without-async-word.log",
+"control stand-in · entry 9 · UNREPRODUCED — in place red · exit 0 ✗ (exit 100), removed not run · 17.56s · - → 9.2.log",
+"control agent-arg · entry 10 · UNREPRODUCED — in place red · exit 0 ✗ (exit 100), removed not run · 3.41s · - → 10.2.log",
+"control: 5 holds · 0 timeout · 0 does not hold · 2 unreproduced · clone removed"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"marker": "2026-12-01-harness-boot-per-adapter",
+"plan": "doc:2026-12-01-harness-boot-per-adapter/plan",
+"root": ".",
+"out_dir": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z",
+"clone": "~/.cache/andromeda-control/7d3aa1d0",
+"head": "a1e980808d5c3113c2c9b0ca94b5f5ea70b05a3f",
+"copied": 246,
+"removed": 0,
+"skipped": 0,
+"in_place": [
+{
+"n": 5,
+"role": "unit",
+"run": "cargo nextest run -p viola-channel --no-fail-fast",
+"run_sha8": "fb014e2f",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/5.2.log",
+"bytes": 24691,
+"log_sha8": "23e24dbb",
+"exit": 0,
+"seconds": 6.3,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 6,
+"role": "unit",
+"run": "cargo nextest run -p viola --features fake-agent --bins --no-fail-fast",
+"run_sha8": "d56f9f61",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/6.2.log",
+"bytes": 225169,
+"log_sha8": "7ca42818",
+"exit": 0,
+"seconds": 23.37,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 9,
+"role": "unit",
+"run": "cargo nextest run -p viola-e2e --lib --bins --no-fail-fast",
+"run_sha8": "9ee92a8b",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/9.2.log",
+"bytes": 52623,
+"log_sha8": "9d9965a4",
+"exit": 100,
+"seconds": 17.56,
+"readings": [
+"exit 0 ✗ (exit 100)"
+],
+"survivors": [],
+"outcome": "red · exit 0 ✗ (exit 100)"
+},
+{
+"n": 10,
+"role": "integration",
+"run": "AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola-e2e --no-fail-fast -E 'binary(cli) | binary(harness_lifecycle) | binary(harness_tied)' ",
+"run_sha8": "421bea6e",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/10.2.log",
+"bytes": 13770,
+"log_sha8": "b1831c87",
+"exit": 100,
+"seconds": 3.41,
+"readings": [
+"exit 0 ✗ (exit 100)"
+],
+"survivors": [],
+"outcome": "red · exit 0 ✗ (exit 100)"
+}
+],
+"controls": [
+{
+"id": "cut-loop",
+"entry": 5,
+"guard": "arm (a)'s recheck of clock.now() against cut_at after an attempt removed: the loop writes to the end",
+"cases": [
+"write_frame_until_cuts_a_steady_writer_at_its_cut"
+],
+"edits": [
+{
+"path": "crates/viola-channel/src/frame.rs",
+"before": "406849a6",
+"after": "fa6dab22"
+}
+],
+"word": "holds",
+"removed": {
+"n": 5,
+"role": "unit",
+"run": "cargo nextest run -p viola-channel --no-fail-fast",
+"run_sha8": "fb014e2f",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/5.without-cut-loop.log",
+"bytes": 24828,
+"log_sha8": "252011fa",
+"exit": 100,
+"seconds": 1.16,
+"readings": [
+"exit 0 ✗ (exit 100)"
+],
+"survivors": [],
+"outcome": "red · exit 0 ✗ (exit 100)"
+}
+},
+{
+"id": "one-attempt",
+"entry": 5,
+"guard": "arm (b)'s non-waiting attempt removed: a write past its cut returns SendDeadline with no attempt",
+"cases": [
+"client_request_until_past_its_write_cap_still_sends_a_frame_the_socket_takes_whole"
+],
+"edits": [
+{
+"path": "crates/viola-channel/src/frame.rs",
+"before": "406849a6",
+"after": "84a6e268"
+}
+],
+"word": "holds",
+"removed": {
+"n": 5,
+"role": "unit",
+"run": "cargo nextest run -p viola-channel --no-fail-fast",
+"run_sha8": "fb014e2f",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/5.without-one-attempt.log",
+"bytes": 25536,
+"log_sha8": "8ccf2147",
+"exit": 100,
+"seconds": 1.19,
+"readings": [
+"exit 0 ✗ (exit 100)"
+],
+"survivors": [],
+"outcome": "red · exit 0 ✗ (exit 100)"
+}
+},
+{
+"id": "notify-bound",
+"entry": 5,
+"guard": "notify's call of write_frame_until removed: back to the unbounded write_frame",
+"cases": [
+"client_notify_bounds_its_write_to_a_slow_steady_reader"
+],
+"edits": [
+{
+"path": "crates/viola-channel/src/client.rs",
+"before": "10b16479",
+"after": "c32f92d8"
+}
+],
+"word": "holds",
+"removed": {
+"n": 5,
+"role": "unit",
+"run": "cargo nextest run -p viola-channel --no-fail-fast",
+"run_sha8": "fb014e2f",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/5.without-notify-bound.log",
+"bytes": 23252,
+"log_sha8": "de03f6b4",
+"exit": 100,
+"seconds": 3.77,
+"readings": [
+"exit 0 ✗ (exit 100)"
+],
+"survivors": [],
+"outcome": "red · exit 0 ✗ (exit 100)"
+}
+},
+{
+"id": "spine-cap",
+"entry": 6,
+"guard": "the with_write_cap call in deliver removed",
+"cases": [
+"handle_whose_start_passed_the_spine_deadline_cuts_a_blocking_write_at_once"
+],
+"edits": [
+{
+"path": "src/cmd/hook.rs",
+"before": "471b3cf6",
+"after": "fd4e28ff"
+}
+],
+"word": "holds",
+"removed": {
+"n": 6,
+"role": "unit",
+"run": "cargo nextest run -p viola --features fake-agent --bins --no-fail-fast",
+"run_sha8": "d56f9f61",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/6.without-spine-cap.log",
+"bytes": 221691,
+"log_sha8": "d814757a",
+"exit": 100,
+"seconds": 7.96,
+"readings": [
+"exit 0 ✗ (exit 100)"
+],
+"survivors": [],
+"outcome": "red · exit 0 ✗ (exit 100)"
+}
+},
+{
+"id": "async-word",
+"entry": 6,
+"guard": "the Activity arm's SendDeadline mapping removed: a cut falls to channel-unreachable",
+"cases": [
+"handle_of_an_async_tier_hook_cut_at_the_send_bound_reads_send_deadline"
+],
+"edits": [
+{
+"path": "src/cmd/hook.rs",
+"before": "471b3cf6",
+"after": "96ce326f"
+}
+],
+"word": "holds",
+"removed": {
+"n": 6,
+"role": "unit",
+"run": "cargo nextest run -p viola --features fake-agent --bins --no-fail-fast",
+"run_sha8": "d56f9f61",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/6.without-async-word.log",
+"bytes": 221565,
+"log_sha8": "af686406",
+"exit": 100,
+"seconds": 8.37,
+"readings": [
+"exit 0 ✗ (exit 100)"
+],
+"survivors": [],
+"outcome": "red · exit 0 ✗ (exit 100)"
+}
+},
+{
+"id": "stand-in",
+"entry": 9,
+"guard": "the copy loop in plant_stand_ins removed",
+"cases": [
+"every_kind_program_resolves_to_its_stand_in_before_the_inherited_path"
+],
+"edits": [],
+"word": "UNREPRODUCED",
+"removed": null
+},
+{
+"id": "agent-arg",
+"entry": 10,
+"guard": "the --agent pair in spawn_wrapper removed",
+"cases": [
+"harness_session_passes_the_agent_word_to_each_wrapper"
+],
+"edits": [],
+"word": "UNREPRODUCED",
+"removed": null
+}
+],
+"removal": "clone removed",
+"at": "async-word"
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:09:14Z",
+"argv": [
+"control",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--controls-file",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/control-2.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--timeout",
+"900"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"root . · marker 2026-12-01-harness-boot-per-adapter · controls 2 · entries 2 (15,16)",
+"logs $TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z · $TMPDIR = /tmp · bound: GNU timeout",
+"clone ~/.cache/andromeda-control/e586e44e · HEAD a1e98080 · copied 247 · removed 0 · working folder 8 files · free 622.4 G",
+"entry 15 in place green · 51.19s → 15.2.log",
+"entry 16 in place green · 83.62s → 16.2.log",
+"control stand-in · entry 15 · holds — in place green, removed red · exit 0 ✗ (exit 1) · 51.19s · 11.6s → 15.without-stand-in.log",
+"control agent-arg · entry 16 · holds — in place green, removed red · exit 0 ✗ (exit 1) · 83.62s · 81.63s → 16.without-agent-arg.log",
+"control: 2 holds · 0 timeout · 0 does not hold · 0 unreproduced · clone removed"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"marker": "2026-12-01-harness-boot-per-adapter",
+"plan": "doc:2026-12-01-harness-boot-per-adapter/plan",
+"root": ".",
+"out_dir": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z",
+"clone": "~/.cache/andromeda-control/e586e44e",
+"head": "a1e980808d5c3113c2c9b0ca94b5f5ea70b05a3f",
+"copied": 247,
+"removed": 0,
+"skipped": 0,
+"in_place": [
+{
+"n": 15,
+"role": "unit",
+"run": "bash scripts/agent-run.sh run --unit",
+"run_sha8": "c5d2a008",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/15.2.log",
+"bytes": 484491,
+"log_sha8": "80b67f01",
+"exit": 0,
+"seconds": 51.19,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 16,
+"role": "integration",
+"run": "AGENT_RUN_KEEP_FAILED=1 bash scripts/agent-run.sh run --integration",
+"run_sha8": "4ca80d3f",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/16.2.log",
+"bytes": 88585,
+"log_sha8": "896d8cec",
+"exit": 0,
+"seconds": 83.62,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+}
+],
+"controls": [
+{
+"id": "stand-in",
+"entry": 15,
+"guard": "the copy loop in plant_stand_ins removed (re-fired on the workspace-building unit layer: entry 9 read UNREPRODUCED in the clone, no root binary built)",
+"cases": [
+"every_kind_program_resolves_to_its_stand_in_before_the_inherited_path"
+],
+"edits": [
+{
+"path": "crates/viola-e2e/src/harness/boot.rs",
+"before": "02c3990f",
+"after": "9278bada"
+}
+],
+"word": "holds",
+"removed": {
+"n": 15,
+"role": "unit",
+"run": "bash scripts/agent-run.sh run --unit",
+"run_sha8": "c5d2a008",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/15.without-stand-in.log",
+"bytes": 479206,
+"log_sha8": "ce240e8e",
+"exit": 1,
+"seconds": 11.6,
+"readings": [
+"exit 0 ✗ (exit 1)",
+"contains '\"ok\":true' ✗"
+],
+"survivors": [],
+"outcome": "red · exit 0 ✗ (exit 1)"
+}
+},
+{
+"id": "agent-arg",
+"entry": 16,
+"guard": "the --agent pair in spawn_wrapper removed (re-fired on the workspace-building integration layer: entry 10 read UNREPRODUCED in the clone, no root binary built)",
+"cases": [
+"harness_session_passes_the_agent_word_to_each_wrapper"
+],
+"edits": [
+{
+"path": "crates/viola-e2e/src/harness/supervise.rs",
+"before": "936fbdd1",
+"after": "3972240c"
+}
+],
+"word": "holds",
+"removed": {
+"n": 16,
+"role": "integration",
+"run": "AGENT_RUN_KEEP_FAILED=1 bash scripts/agent-run.sh run --integration",
+"run_sha8": "4ca80d3f",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/16.without-agent-arg.log",
+"bytes": 89082,
+"log_sha8": "4397ee51",
+"exit": 1,
+"seconds": 81.63,
+"readings": [
+"exit 0 ✗ (exit 1)",
+"contains '\"ok\":true' ✗"
+],
+"survivors": [],
+"outcome": "red · exit 0 ✗ (exit 1)"
+}
+}
+],
+"removal": "clone removed",
+"at": "agent-arg"
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:10:00Z",
+"argv": [
+"scope",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"root . · base HEAD (no pre-CI commit) · lists new 0 · modify 13 · derived 0 · record 3",
+"control: lists · glob · record — each fired on its synthetic known positive; C1 · C2 held",
+"recorded companion crates/viola-e2e/src/harness/cleanup.rs",
+"recorded companion crates/viola-e2e/tests/harness_tied.rs",
+"recorded companion crates/viola-e2e/src/harness/run/perf.rs",
+"scope: clean — changed 16 · listed 13 · recorded 3 (companion 3 · mechanical 0 · in-intent 0 · widening 0) · absorbed 0 · excluded 231"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"root": ".",
+"base": "HEAD",
+"base_why": "no pre-CI commit",
+"counts": {
+"changed": 16,
+"listed": 13,
+"recorded": 3,
+"unrecorded": 0,
+"indet": 0,
+"absorbed": 0
+},
+"by_class": {
+"companion": 3,
+"mechanical": 0,
+"in-intent": 0,
+"widening": 0
+},
+"excluded": 231,
+"unparsed": 0,
+"widening_without_word": 0
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:10:00Z",
+"argv": [
+"census",
+"--comm",
+"viola",
+"--comm",
+"viola-fake-agen",
+"--comm",
+"viola-harness",
+"--comm",
+"claude",
+"--args",
+"projects/viola/target",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"census · ps · comm viola, viola-fake-agen, viola-harness, claude · args projects/viola/target · own tree excluded: 8",
+"  6692 · ppid 6658 · claude · ~/.local/share/mise/installs/claude/latest/claude -n viola-overseer --model claude-fable-5-2 --effort medium --continue The host restarted (a reboot, a Claude Code update or an account switch) and up.sh resumed this session with --continue. Before any other work: bring back what you drive — viola-builder, which runs under the Viola PRODUCT ($HOME/dev/projects/additional/viola-overseer/vb.sh --continue; confirm with $HOME/.local/viola-product/bin/viola list, not the prototype's list). A session viola still lists as running is left alone. Confirm with viola list (not on PATH: the prototype's ~/dev/projects/additional/viola-lab/prototype/target/debug/viola, and a product session by the product's ~/.local/viola-product/bin/viola), then tell the founder in 2-4 lines where each project stands. Start no new work without the founder's word. A host record runs here (started by up.sh): when a builder reports a gate red in which no assertion failed on a value, read its window before a re-run - python3 ~/dev/projects/additional/andromedaV3/andromeda-overseer/docs/tools/hostwatch.py read --trail <that gate trail>, or read --last 15.",
+"  1842991 · ppid 1842990 · viola · ~/.local/viola-product/bin/viola wait viola-builder --after 41904651 --timeout-ms 3000000 --json",
+"  3532158 · ppid 3531904 · viola · ~/.viola/bin/0.1.0-5db594a59ae712ac/viola mcp",
+"census: 3 running"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"census": {
+"comm": [
+"viola",
+"viola-fake-agen",
+"viola-harness",
+"claude"
+],
+"args": [
+"projects/viola/target"
+],
+"running": [
+6692,
+1842991,
+3532158
+]
+}
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:11:57Z",
+"argv": [
+"hygiene",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"root . · case exact · planes rust · base HEAD (no pre-CI commit)",
+"control: P1 drive · P1 device · P1 home · P1 users · P1 root · P1 msys · P1 wsl · P1 tmp · P1 in-root home · P1 in-root drive · P2 · P3 rust — each fired on its synthetic known positive",
+"P1 .andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-channel.log:1 ×1 · in-root",
+"P1 .andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-hook.log:1 ×3 · in-root",
+"in-root: a home path under the root in 2 files — respell: gate.py respell --file {path} (the root prefix dropped, never ~/)",
+"hygiene: refused 2 files — P1 2 · P2 0 · P3 0 · read 237 (runs 227 · evidence 5 · inputs 5) · trails 15 not read · copies 3 not read by P1 — 0 host paths kept · binary 0 not read by P1"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"root": ".",
+"case": "exact",
+"planes": [
+"rust"
+],
+"rows": [
+"P1 .andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-channel.log:1 ×1 · in-root",
+"P1 .andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-hook.log:1 ×3 · in-root"
+],
+"counts": {
+"P1": 2,
+"P2": 0,
+"P3": 0,
+"runs": 227,
+"evidence": 5,
+"inputs": 5,
+"trails": 15,
+"copies": 3,
+"kept": 0,
+"binary": 0,
+"in_root": 2
+},
+"indeterminate": 0
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:12:01Z",
+"argv": [
+"respell",
+"--file",
+".andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-channel.log",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"respelled .andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-channel.log ×1 · −34 B · c02c4ebc→76b89c18"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"path": ".andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-channel.log",
+"occurrences": 1,
+"bytes": 34,
+"before": "c02c4ebc",
+"after": "76b89c18"
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:12:01Z",
+"argv": [
+"respell",
+"--file",
+".andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-hook.log",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 3,
+"stdout": [],
+"stderr": ".andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-hook.log:3: an in-root path not spelled as git spells the root (or the bare root) — nothing written",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:12:02Z",
+"argv": [
+"hygiene",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"root . · case exact · planes rust · base HEAD (no pre-CI commit)",
+"control: P1 drive · P1 device · P1 home · P1 users · P1 root · P1 msys · P1 wsl · P1 tmp · P1 in-root home · P1 in-root drive · P2 · P3 rust — each fired on its synthetic known positive",
+"P1 .andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-hook.log:1 ×3 · in-root",
+"in-root: a home path under the root in 1 files — respell: gate.py respell --file {path} (the root prefix dropped, never ~/)",
+"hygiene: refused 1 files — P1 1 · P2 0 · P3 0 · read 237 (runs 227 · evidence 5 · inputs 5) · trails 15 not read · copies 3 not read by P1 — 0 host paths kept · binary 0 not read by P1"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"root": ".",
+"case": "exact",
+"planes": [
+"rust"
+],
+"rows": [
+"P1 .andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-hook.log:1 ×3 · in-root"
+],
+"counts": {
+"P1": 1,
+"P2": 0,
+"P3": 0,
+"runs": 227,
+"evidence": 5,
+"inputs": 5,
+"trails": 15,
+"copies": 3,
+"kept": 0,
+"binary": 0,
+"in_root": 1
+},
+"indeterminate": 0
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:12:12Z",
+"argv": [
+"hygiene",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"root . · case exact · planes rust · base HEAD (no pre-CI commit)",
+"control: P1 drive · P1 device · P1 home · P1 users · P1 root · P1 msys · P1 wsl · P1 tmp · P1 in-root home · P1 in-root drive · P2 · P3 rust — each fired on its synthetic known positive",
+"hygiene: clean — read 237 (runs 227 · evidence 5 · inputs 5) · trails 15 not read · copies 3 not read by P1 — 0 host paths kept · binary 0 not read by P1"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"root": ".",
+"case": "exact",
+"planes": [
+"rust"
+],
+"rows": [],
+"counts": {
+"P1": 0,
+"P2": 0,
+"P3": 0,
+"runs": 227,
+"evidence": 5,
+"inputs": 5,
+"trails": 15,
+"copies": 3,
+"kept": 0,
+"binary": 0,
+"in_root": 0
+},
+"indeterminate": 0
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:15:39Z",
+"argv": [
+"hygiene",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"root . · case exact · planes rust · base HEAD (no pre-CI commit)",
+"control: P1 drive · P1 device · P1 home · P1 users · P1 root · P1 msys · P1 wsl · P1 tmp · P1 in-root home · P1 in-root drive · P2 · P3 rust — each fired on its synthetic known positive",
+"hygiene: clean — read 239 (runs 227 · evidence 7 · inputs 5) · trails 15 not read · copies 3 not read by P1 — 0 host paths kept · binary 0 not read by P1"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"root": ".",
+"case": "exact",
+"planes": [
+"rust"
+],
+"rows": [],
+"counts": {
+"P1": 0,
+"P2": 0,
+"P3": 0,
+"runs": 227,
+"evidence": 7,
+"inputs": 5,
+"trails": 15,
+"copies": 3,
+"kept": 0,
+"binary": 0,
+"in_root": 0
+},
+"indeterminate": 0
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:18:47Z",
+"argv": [
+"scope",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"root . · base HEAD (no pre-CI commit) · lists new 0 · modify 13 · derived 0 · record 5",
+"control: lists · glob · record — each fired on its synthetic known positive; C1 · C2 held",
+"recorded companion crates/viola-e2e/src/harness/cleanup.rs",
+"recorded companion crates/viola-e2e/tests/harness_tied.rs",
+"recorded companion crates/viola-e2e/src/harness/run/perf.rs",
+"recorded companion tests/hook_fail_open.rs",
+"recorded companion tests/security_negatives_socket_dir.rs",
+"scope: clean — changed 18 · listed 13 · recorded 5 (companion 5 · mechanical 0 · in-intent 0 · widening 0) · absorbed 0 · excluded 235"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"root": ".",
+"base": "HEAD",
+"base_why": "no pre-CI commit",
+"counts": {
+"changed": 18,
+"listed": 13,
+"recorded": 5,
+"unrecorded": 0,
+"indet": 0,
+"absorbed": 0
+},
+"by_class": {
+"companion": 5,
+"mechanical": 0,
+"in-intent": 0,
+"widening": 0
+},
+"excluded": 235,
+"unparsed": 0,
+"widening_without_word": 0
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:22:16Z",
+"argv": [
+"run",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"shell /usr/bin/bash (from $SHELL; -c, non-login)",
+"root . · marker 2026-12-01-harness-boot-per-adapter · entries 21",
+"logs $TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z · $TMPDIR = /tmp · bound: GNU timeout",
+"delta docs 235 · rust 18",
+"walk-class rust 12 (crates/viola-e2e/tests/harness_tied.rs, tests/cli_controls_not_disableable.rs, tests/contract_bounded_readers.rs, +9 in the trail) · uncommitted 253",
+"prose L180-184: The block runs, in order: the formatter and the linter; the sync crates' check; the supply… (476 chars)",
+"prose L186-190: **What is not run, and why:** no round, no live entry, no live start, no real `claude`, `a… (499 chars)",
+"prose L192-195: **The census sweep** (`inputs#I1` item 4): `grep -n -E 'request_until|notify\\(|write_frame… (594 chars)",
+"prose L197-198: **The preservation guard** is written «none outside this list»: `gate.py guard` over the t… (235 chars)",
+"prose L200-202: **The remove-the-guard controls** are implement's one-shot `gate.py control` runs, never e… (318 chars)",
+"prose L204-212: | id | File | The edit removes | Case | Entry | |---|---|---|---|---| | `cut-loop` | `crat… (1568 chars)",
+"  1 lint        green · exit 0 · 2.04s · 0 B → 1.2.log · cargo fmt --all --check",
+"  2 lint        green · exit 0 · 3.61s · 391 B → 2.2.log · cargo clippy --workspace --all-targets --features fake-age… (75 chars)",
+"  3 build       green · exit 0 · 0.1s · 72 B → 3.2.log · test -s scripts/sync-crates.txt && cargo check $(sed 's/^/… (88 chars)",
+"  4 probe       green · exit 0 · 0.69s · 11524 B → 4.2.log · cargo deny check",
+"  5 unit        green · exit 0 · 2.21s · 22505 B → 5.3.log · cargo nextest run -p viola-channel --no-fail-fast",
+"  6 unit        green · exit 0 · 9.2s · 220804 B → 6.3.log · cargo nextest run -p viola --features fake-agent --bins --… (70 chars)",
+"  7 integration red · exit 0 ✗ (exit 100) · exit 100 · 25.49s · 21670 B → 7.2.log · AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola --featu… (346 chars)",
+"  8 integration green · exit 0 · 1.68s · 13560 B → 8.2.log · cargo nextest run -p viola --features fake-agent --no-fail… (198 chars)",
+"  9 unit        green · exit 0 · 6.9s · 46743 B → 9.3.log · cargo nextest run -p viola-e2e --lib --bins --no-fail-fast",
+" 10 integration green · exit 0 · 12.43s · 3378 B → 10.3.log · AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola-e2e --n… (138 chars)",
+" 11 probe       green · exit 0 · 0.6s · 1145 B → 11.2.log · python -X utf8 ~/.claude/skills/andromeda-tools/scripts/ga… (517 chars)",
+" 12 probe       green · exit 0 · 10.77s · 1749 B → 12.2.log · bash scripts/agent-run.sh run --perf",
+" 13 probe       green · exit 0 · 0.14s · 45 B → 13.2.log · bash scripts/agent-run.sh gate --require perf",
+" 14 probe       recorded · exit 0 · 0.07s · 667 B → 14.2.log · python3 ~/dev/projects/additional/andromedaV3/andromeda-ov… (103 chars)",
+" 15 unit        green · exit 0 · 21.42s · 478453 B → 15.3.log · bash scripts/agent-run.sh run --unit",
+" 16 integration red · exit 0 ✗ (exit 1) · exit 1 · 85.22s · 93749 B → 16.3.log · AGENT_RUN_KEEP_FAILED=1 bash scripts/agent-run.sh run --in… (67 chars)",
+" 17 e2e         green · exit 0 · 20.94s · 52273 B → 17.2.log · bash scripts/agent-run.sh run --e2e",
+" 18 probe       not run — leg operator (the letter drives it) · bash scripts/agent-run.sh pre-push",
+" 19 probe       not run — leg operator (the letter drives it) · python -X utf8 ~/.claude/skills/andromeda-tools/scripts/ga… (71 chars)",
+" 20 probe       not run — leg operator (the letter drives it) · git diff --quiet && git diff --cached --quiet && git push … (82 chars)",
+" 21 probe       not run — leg operator (the letter drives it) · python -X utf8 ~/.claude/skills/andromeda-tools/scripts/ci… (95 chars)",
+"entries 21 · green 14 · red 2 (7,16) · recorded 1 · timeout 0 · not-run 4"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"marker": "2026-12-01-harness-boot-per-adapter",
+"plan": "doc:2026-12-01-harness-boot-per-adapter/plan",
+"root": ".",
+"shell": "/usr/bin/bash",
+"out_dir": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z",
+"delta": {
+"docs": [
+".andromeda/db/log/2026-12-01T01-58-31-session-2026-12-01.ndjson",
+".andromeda/db/log/2026-12-01T15-55-25-2026-12-01-diagnostics-schema-for-adapters.ndjson",
+".andromeda/master-route.md",
+".andromeda/runs/2026-12-01T17-41-54Z-wrap/evolve-2026-12-01-diagnostics-schema-for-adapters.json",
+".claude/session-handoff.md",
+"viola-0.3.0/working-route.md",
+".andromeda/db/log/2026-12-01T19-06-58-2026-12-01-harness-boot-per-adapter.ndjson",
+".andromeda/db/log/2026-12-01T19-52-08-2026-12-01T19-06-14Z-phase.ndjson",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/.raw-arch-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p10.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p10.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p10.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p11.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p11.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p11.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p5.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p5.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p6.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p6.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p6.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p7.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p7.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p7.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p8.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p8.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p8.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p9.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p9.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p9.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/cascade-tally.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/ci-no-marker.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/controls-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/evolve-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/fanout-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/gate-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/inputs-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/master-desc.txt",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/matrix-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p10.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p10.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p10.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p11.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p11.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p11.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p5.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p5.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p6.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p6.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p6.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p7.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p7.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p7.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p8.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p8.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p8.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p9.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p9.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p9.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/p5-card-1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/planlint-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/rec-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/rec-no-marker.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/rec-read-2026-12-01-harness-boot-per-adapter.ndjson",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/relay-1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/route-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/rows-packs.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/scope-cite-1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/scope-pin.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p5.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p5.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p6.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p6.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p6.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p7.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p7.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p7.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p10.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p10.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p10.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p11.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p11.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p11.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p12.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p12.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p12.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p13.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p13.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p13.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p14.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p14.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p14.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p15.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p15.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p15.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p5.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p5.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p6.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p6.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p6.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p7.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p7.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p7.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p8.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p8.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p8.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p9.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p9.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p9.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tree-query-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/cites-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/control-1.toml",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/control-2.toml",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/evolve-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/gate-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/inputs-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/new-text.md",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/outcome-2026-12-01-harness-boot-per-adapter.md",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/rec-2026-12-01-harness-boot-per-adapter.json"
+],
+"rust": [
+"Cargo.lock",
+"crates/viola-channel/src/client.rs",
+"crates/viola-channel/src/frame.rs",
+"crates/viola-e2e/Cargo.toml",
+"crates/viola-e2e/src/bin/viola-harness.rs",
+"crates/viola-e2e/src/harness/boot.rs",
+"crates/viola-e2e/src/harness/cleanup.rs",
+"crates/viola-e2e/src/harness/mod.rs",
+"crates/viola-e2e/src/harness/run/perf.rs",
+"crates/viola-e2e/src/harness/session.rs",
+"crates/viola-e2e/src/harness/status.rs",
+"crates/viola-e2e/src/harness/supervise.rs",
+"crates/viola-e2e/tests/cli.rs",
+"crates/viola-e2e/tests/harness_lifecycle.rs",
+"crates/viola-e2e/tests/harness_tied.rs",
+"src/cmd/hook.rs",
+"tests/hook_fail_open.rs",
+"tests/security_negatives_socket_dir.rs"
+]
+},
+"unmapped": [],
+"walk_class": {
+"marked": {
+"rust": [
+"crates/viola-e2e/tests/harness_tied.rs",
+"tests/cli_controls_not_disableable.rs",
+"tests/contract_bounded_readers.rs",
+"tests/contract_diag_schema.rs",
+"tests/contract_error_bodies.rs",
+"tests/contract_fake_agent_drift.rs",
+"tests/contract_fixture_hygiene.rs",
+"tests/contract_hyprland_seam.rs",
+"tests/contract_ledger_probes.rs",
+"tests/contract_os_gated_tests.rs",
+"tests/contract_verify_home.rs",
+"tests/cross_killed_test.rs"
+]
+},
+"uncommitted": 253,
+"problem": null
+},
+"prose": [
+{
+"from": 180,
+"to": 184,
+"text": "The block runs, in order: the formatter and the linter; the sync crates' check; the supply-chain check (a manifest and the lockfile change); the channel crate's units (Part 1's red cases among them); the root binaries' units (the hook cases); the hook and channel integration binaries; the census suites; the harness crate's units and its booted binaries; the preservation guard; the perf rows and their gate; the host read; the three workspace layers; then the operator pass."
+},
+{
+"from": 186,
+"to": 190,
+"text": "**What is not run, and why:** no round, no live entry, no live start, no real `claude`, `agy`, `pi` or `hermes`, no window, no live arm of a `scripts/r*.sh`, no mutation run (`inputs#I1`). **Boot path:** neither declared member is touched (test-plan · decision/boot-paths-declared-once: the binary's entry point and the shared start of run, revive and adopt), so no boot smoke entry; the harness's own boot is exercised by the tied booted cases of `harness_lifecycle` and by every e2e-layer session."
+},
+{
+"from": 192,
+"to": 195,
+"text": "**The census sweep** (`inputs#I1` item 4): `grep -n -E 'request_until|notify\\(|write_frame|SEND_DEADLINE|session_path|plant_compositor|start_records|role_state|spawn_wrapper|\"--unstamped\"|AgentKind|claude-child|supervise\\.json|session\\.json' tests/contract_*.rs` over the 14 census suites — 3 hits, each read: `contract_hyprland_seam:314` (`tests/support/home.rs`'s plant line, untouched), `:319` (`function: \"session_path\"`, the reader kept in `session_path`, step 8), `:322` (the `plant_compositor` line, kept byte-identical, step 8). No census needle spells a call or literal a step changes."
+},
+{
+"from": 197,
+"to": 198,
+"text": "**The preservation guard** is written «none outside this list»: `gate.py guard` over the trees no step may touch, the thirteen touchpoints allowed by one whole-path pattern, any other changed, added or untracked file counted `outside`."
+},
+{
+"from": 200,
+"to": 202,
+"text": "**The remove-the-guard controls** are implement's one-shot `gate.py control` runs, never entries; each on its own entry filtered to its case, `--timeout 900`; each case fails on its own assertion (a `recv_timeout` of 3 s at most, or a count), never on the kill, so a `timeout` reading would NOT read the guard as held:"
+},
+{
+"from": 204,
+"to": 212,
+"text": "| id | File | The edit removes | Case | Entry | |---|---|---|---|---| | `cut-loop` | `crates/viola-channel/src/frame.rs` | arm (a)'s recheck of `clock.now()` against `cut_at` after an attempt (the loop writes to the end; still compiles) | `write_frame_until_cuts_a_steady_writer_at_its_cut` | the channel units entry | | `one-attempt` | `crates/viola-channel/src/frame.rs` | arm (b)'s non-waiting attempt (the arm returns `SendDeadline` with no attempt; still compiles) | `client_request_until_past_its_write_cap_still_sends_a_frame_the_socket_takes_whole` | the channel units entry | | `notify-bound` | `crates/viola-channel/src/client.rs` | `notify`'s call of `write_frame_until` (back to `write_frame`) | `client_notify_bounds_its_write_to_a_slow_steady_reader` | the channel units entry | | `spine-cap` | `src/cmd/hook.rs` | the `with_write_cap` call in `deliver` | `handle_whose_start_passed_the_spine_deadline_cuts_a_blocking_write_at_once` | the root units entry | | `async-word` | `src/cmd/hook.rs` | the Activity arm's `SendDeadline` mapping (it falls to `channel-unreachable`) | `handle_of_an_async_tier_hook_cut_at_the_send_bound_reads_send_deadline` | the root units entry | | `stand-in` | `crates/viola-e2e/src/harness/boot.rs` | the copy loop in `plant_stand_ins` | `every_kind_program_resolves_to_its_stand_in_before_the_inherited_path` | the harness units entry | | `agent-arg` | `crates/viola-e2e/src/harness/supervise.rs` | the `--agent` pair in `spawn_wrapper` | `harness_session_passes_the_agent_word_to_each_wrapper` | the harness binaries entry |"
+}
+],
+"entries": [
+{
+"n": 1,
+"role": "lint",
+"run": "cargo fmt --all --check",
+"run_sha8": "2d009b4c",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/1.2.log",
+"bytes": 0,
+"log_sha8": "e3b0c442",
+"exit": 0,
+"seconds": 2.04,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 2,
+"role": "lint",
+"run": "cargo clippy --workspace --all-targets --features fake-agent -- -D warnings",
+"run_sha8": "84426f9a",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/2.2.log",
+"bytes": 391,
+"log_sha8": "9669b132",
+"exit": 0,
+"seconds": 3.61,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 3,
+"role": "build",
+"run": "test -s scripts/sync-crates.txt && cargo check $(sed 's/^/-p /' scripts/sync-crates.txt)",
+"run_sha8": "d884b389",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/3.2.log",
+"bytes": 72,
+"log_sha8": "8c233a54",
+"exit": 0,
+"seconds": 0.1,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 4,
+"role": "probe",
+"run": "cargo deny check",
+"run_sha8": "2708b9d9",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/4.2.log",
+"bytes": 11524,
+"log_sha8": "bdef3c38",
+"exit": 0,
+"seconds": 0.69,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 5,
+"role": "unit",
+"run": "cargo nextest run -p viola-channel --no-fail-fast",
+"run_sha8": "fb014e2f",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/5.3.log",
+"bytes": 22505,
+"log_sha8": "02fbf735",
+"exit": 0,
+"seconds": 2.21,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 6,
+"role": "unit",
+"run": "cargo nextest run -p viola --features fake-agent --bins --no-fail-fast",
+"run_sha8": "d56f9f61",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/6.3.log",
+"bytes": 220804,
+"log_sha8": "22a95471",
+"exit": 0,
+"seconds": 9.2,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 7,
+"role": "integration",
+"run": "AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola --features fake-agent --no-fail-fast -E 'binary(hook_events) | binary(hook_fail_open) | binary(hook_agent_kind) | binary(security_negatives_socket_dir) | binary(security_negatives_server_identity) | binary(channel_endpoint) | binary(channel_error_bodies) | binary(cli_answer) | binary(run_cli)' ",
+"run_sha8": "ae4d7a41",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/7.2.log",
+"bytes": 21670,
+"log_sha8": "4ca6e2d6",
+"exit": 100,
+"seconds": 25.49,
+"readings": [
+"exit 0 ✗ (exit 100)"
+],
+"survivors": [],
+"outcome": "red · exit 0 ✗ (exit 100)"
+},
+{
+"n": 8,
+"role": "integration",
+"run": "cargo nextest run -p viola --features fake-agent --no-fail-fast -E 'binary(contract_hyprland_seam) | binary(contract_diag_schema) | binary(contract_error_bodies) | binary(contract_bounded_readers)' ",
+"run_sha8": "2ebaf934",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/8.2.log",
+"bytes": 13560,
+"log_sha8": "7412be60",
+"exit": 0,
+"seconds": 1.68,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 9,
+"role": "unit",
+"run": "cargo nextest run -p viola-e2e --lib --bins --no-fail-fast",
+"run_sha8": "9ee92a8b",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/9.3.log",
+"bytes": 46743,
+"log_sha8": "3ae46cd5",
+"exit": 0,
+"seconds": 6.9,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 10,
+"role": "integration",
+"run": "AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola-e2e --no-fail-fast -E 'binary(cli) | binary(harness_lifecycle) | binary(harness_tied)' ",
+"run_sha8": "421bea6e",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/10.3.log",
+"bytes": 3378,
+"log_sha8": "01c5dfdd",
+"exit": 0,
+"seconds": 12.43,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 11,
+"role": "probe",
+"run": "python -X utf8 ~/.claude/skills/andromeda-tools/scripts/gate.py guard --chunk 2026-12-01-harness-boot-per-adapter --base a1e980808d5c3113c2c9b0ca94b5f5ea70b05a3f --allow '(crates/viola-channel/src/(frame|client)\\.rs|src/cmd/hook\\.rs|crates/viola-e2e/Cargo\\.toml|Cargo\\.lock|crates/viola-e2e/src/bin/viola-harness\\.rs|crates/viola-e2e/src/harness/(boot|supervise|status|mod|session)\\.rs|crates/viola-e2e/tests/(cli|harness_lifecycle)\\.rs)' -- src crates schemas plugin fixtures scripts tests fuzz Cargo.toml Cargo.lock",
+"run_sha8": "8d8f8c52",
+"expect": [
+"exit 0",
+"last line guard: clean"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/11.2.log",
+"bytes": 1145,
+"log_sha8": "9e339b18",
+"exit": 0,
+"seconds": 0.6,
+"readings": [
+"exit 0 ✓",
+"last line 'guard: clean' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 12,
+"role": "probe",
+"run": "bash scripts/agent-run.sh run --perf",
+"run_sha8": "025b7250",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/12.2.log",
+"bytes": 1749,
+"log_sha8": "8174e492",
+"exit": 0,
+"seconds": 10.77,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 13,
+"role": "probe",
+"run": "bash scripts/agent-run.sh gate --require perf",
+"run_sha8": "1e75594a",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/13.2.log",
+"bytes": 45,
+"log_sha8": "916126be",
+"exit": 0,
+"seconds": 0.14,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 14,
+"role": "probe",
+"run": "python3 ~/dev/projects/additional/andromedaV3/andromeda-overseer/docs/tools/hostwatch.py read --last 15",
+"run_sha8": "0cfc05eb",
+"expect": [],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/14.2.log",
+"bytes": 667,
+"log_sha8": "8630872f",
+"exit": 0,
+"seconds": 0.07,
+"readings": [
+"report-only (expect = [])"
+],
+"survivors": [],
+"outcome": "recorded"
+},
+{
+"n": 15,
+"role": "unit",
+"run": "bash scripts/agent-run.sh run --unit",
+"run_sha8": "c5d2a008",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/15.3.log",
+"bytes": 478453,
+"log_sha8": "b7560f20",
+"exit": 0,
+"seconds": 21.42,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 16,
+"role": "integration",
+"run": "AGENT_RUN_KEEP_FAILED=1 bash scripts/agent-run.sh run --integration",
+"run_sha8": "4ca80d3f",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/16.3.log",
+"bytes": 93749,
+"log_sha8": "c6c76b6c",
+"exit": 1,
+"seconds": 85.22,
+"readings": [
+"exit 0 ✗ (exit 1)",
+"contains '\"ok\":true' ✗"
+],
+"survivors": [],
+"outcome": "red · exit 0 ✗ (exit 1)"
+},
+{
+"n": 17,
+"role": "e2e",
+"run": "bash scripts/agent-run.sh run --e2e",
+"run_sha8": "55ff1d5e",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/17.2.log",
+"bytes": 52273,
+"log_sha8": "d0d48ae5",
+"exit": 0,
+"seconds": 20.94,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 18,
+"role": "probe",
+"run": "bash scripts/agent-run.sh pre-push",
+"run_sha8": "4da4c5c8",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": null,
+"bytes": null,
+"log_sha8": null,
+"exit": null,
+"seconds": null,
+"readings": [],
+"survivors": null,
+"outcome": "not run — leg operator (the letter drives it)"
+},
+{
+"n": 19,
+"role": "probe",
+"run": "python -X utf8 ~/.claude/skills/andromeda-tools/scripts/gate.py hygiene",
+"run_sha8": "3c62df70",
+"expect": [
+"exit 0",
+"contains hygiene: clean"
+],
+"log": null,
+"bytes": null,
+"log_sha8": null,
+"exit": null,
+"seconds": null,
+"readings": [],
+"survivors": null,
+"outcome": "not run — leg operator (the letter drives it)"
+},
+{
+"n": 20,
+"role": "probe",
+"run": "git diff --quiet && git diff --cached --quiet && git push origin build/viola-0.3.0",
+"run_sha8": "b1fd95fd",
+"expect": null,
+"log": null,
+"bytes": null,
+"log_sha8": null,
+"exit": null,
+"seconds": null,
+"readings": [],
+"survivors": null,
+"outcome": "not run — leg operator (the letter drives it)"
+},
+{
+"n": 21,
+"role": "probe",
+"run": "python -X utf8 ~/.claude/skills/andromeda-tools/scripts/ci.py conclusion --sha HEAD --wait 1800",
+"run_sha8": "20f114b9",
+"expect": [
+"exit 0",
+"contains verdict: green"
+],
+"log": null,
+"bytes": null,
+"log_sha8": null,
+"exit": null,
+"seconds": null,
+"readings": [],
+"survivors": null,
+"outcome": "not run — leg operator (the letter drives it)"
+}
+]
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:22:20Z",
+"argv": [
+"show",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter",
+"--n",
+"7"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"7 integration red · exit 0 ✗ (exit 100)",
+"run (ae4d7a41): AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola --features fake-agent --no-fail-fast -E 'binary(hook_events) | binary(hook_fail_open) | binary(hook_agent_kind) | binary(security_negatives_socket_dir) | binary(security_negatives_server_identity) | binary(channel_endpoint) | binary(channel_error_bodies) | binary(cli_answer) | binary(run_cli)' ",
+"  exit 0 ✗ (exit 100)",
+"firings of entry 7 in this trail: 2 — 1 green · 2 red · shown: 2",
+"log $TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/7.2.log · 21670 B · 4ca6e2d6 · $TMPDIR = /tmp",
+"--- failing block from L137 ---",
+"        FAIL [  14.693s] (132/136) viola::hook_fail_open hook_refused_by_the_instance_check_fails_open_and_writes_nothing::case_2_stop_failure",
+"  stdout ───",
+"",
+"    running 1 test",
+"    test hook_refused_by_the_instance_check_fails_open_and_writes_nothing::case_2_stop_failure ... FAILED",
+"",
+"    failures:",
+"",
+"    failures:",
+"        hook_refused_by_the_instance_check_fails_open_and_writes_nothing::case_2_stop_failure",
+"",
+"    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 14.66s",
+"",
+"  stderr ───",
+"",
+"    thread 'hook_refused_by_the_instance_check_fails_open_and_writes_nothing::case_2_stop_failure' (2043868) panicked at tests/support/watch.rs:56:13:",
+"    timed out waiting for the boot hook's hook-decision",
+"    watch report:",
+"    receipt lines 0 kinds ",
+""
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:25:31Z",
+"argv": [
+"run",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"shell /usr/bin/bash (from $SHELL; -c, non-login)",
+"root . · marker 2026-12-01-harness-boot-per-adapter · entries 21",
+"logs $TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z · $TMPDIR = /tmp · bound: GNU timeout",
+"delta docs 236 · rust 17",
+"walk-class rust 12 (crates/viola-e2e/tests/harness_tied.rs, tests/cli_controls_not_disableable.rs, tests/contract_bounded_readers.rs, +9 in the trail) · uncommitted 253",
+"prose L180-184: The block runs, in order: the formatter and the linter; the sync crates' check; the supply… (476 chars)",
+"prose L186-190: **What is not run, and why:** no round, no live entry, no live start, no real `claude`, `a… (499 chars)",
+"prose L192-195: **The census sweep** (`inputs#I1` item 4): `grep -n -E 'request_until|notify\\(|write_frame… (594 chars)",
+"prose L197-198: **The preservation guard** is written «none outside this list»: `gate.py guard` over the t… (235 chars)",
+"prose L200-202: **The remove-the-guard controls** are implement's one-shot `gate.py control` runs, never e… (318 chars)",
+"prose L204-212: | id | File | The edit removes | Case | Entry | |---|---|---|---|---| | `cut-loop` | `crat… (1568 chars)",
+"  1 lint        green · exit 0 · 2.04s · 0 B → 1.3.log · cargo fmt --all --check",
+"  2 lint        green · exit 0 · 0.41s · 134 B → 2.3.log · cargo clippy --workspace --all-targets --features fake-age… (75 chars)",
+"  3 build       green · exit 0 · 0.1s · 72 B → 3.3.log · test -s scripts/sync-crates.txt && cargo check $(sed 's/^/… (88 chars)",
+"  4 probe       green · exit 0 · 0.67s · 11524 B → 4.3.log · cargo deny check",
+"  5 unit        green · exit 0 · 2.22s · 22505 B → 5.4.log · cargo nextest run -p viola-channel --no-fail-fast",
+"  6 unit        green · exit 0 · 5.61s · 220568 B → 6.4.log · cargo nextest run -p viola --features fake-agent --bins --… (70 chars)",
+"  7 integration green · exit 0 · 12.81s · 17326 B → 7.3.log · AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola --featu… (346 chars)",
+"  8 integration green · exit 0 · 1.61s · 13560 B → 8.3.log · cargo nextest run -p viola --features fake-agent --no-fail… (198 chars)",
+"  9 unit        green · exit 0 · 5.32s · 46569 B → 9.4.log · cargo nextest run -p viola-e2e --lib --bins --no-fail-fast",
+" 10 integration green · exit 0 · 10.63s · 3295 B → 10.4.log · AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola-e2e --n… (138 chars)",
+" 11 probe       green · exit 0 · 0.6s · 1074 B → 11.3.log · python -X utf8 ~/.claude/skills/andromeda-tools/scripts/ga… (517 chars)",
+" 12 probe       green · exit 0 · 1.35s · 1221 B → 12.3.log · bash scripts/agent-run.sh run --perf",
+" 13 probe       green · exit 0 · 0.1s · 45 B → 13.3.log · bash scripts/agent-run.sh gate --require perf",
+" 14 probe       recorded · exit 0 · 0.05s · 763 B → 14.3.log · python3 ~/dev/projects/additional/andromedaV3/andromeda-ov… (103 chars)",
+" 15 unit        green · exit 0 · 8.38s · 478195 B → 15.4.log · bash scripts/agent-run.sh run --unit",
+" 16 integration green · exit 0 · 85.54s · 88308 B → 16.4.log · AGENT_RUN_KEEP_FAILED=1 bash scripts/agent-run.sh run --in… (67 chars)",
+" 17 e2e         green · exit 0 · 21.19s · 52394 B → 17.3.log · bash scripts/agent-run.sh run --e2e",
+" 18 probe       not run — leg operator (the letter drives it) · bash scripts/agent-run.sh pre-push",
+" 19 probe       not run — leg operator (the letter drives it) · python -X utf8 ~/.claude/skills/andromeda-tools/scripts/ga… (71 chars)",
+" 20 probe       not run — leg operator (the letter drives it) · git diff --quiet && git diff --cached --quiet && git push … (82 chars)",
+" 21 probe       not run — leg operator (the letter drives it) · python -X utf8 ~/.claude/skills/andromeda-tools/scripts/ci… (95 chars)",
+"entries 21 · green 16 · red 0 · recorded 1 · timeout 0 · not-run 4"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"marker": "2026-12-01-harness-boot-per-adapter",
+"plan": "doc:2026-12-01-harness-boot-per-adapter/plan",
+"root": ".",
+"shell": "/usr/bin/bash",
+"out_dir": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z",
+"delta": {
+"docs": [
+".andromeda/db/log/2026-12-01T01-58-31-session-2026-12-01.ndjson",
+".andromeda/db/log/2026-12-01T15-55-25-2026-12-01-diagnostics-schema-for-adapters.ndjson",
+".andromeda/master-route.md",
+".andromeda/runs/2026-12-01T17-41-54Z-wrap/evolve-2026-12-01-diagnostics-schema-for-adapters.json",
+".claude/session-handoff.md",
+"viola-0.3.0/working-route.md",
+".andromeda/db/log/2026-12-01T19-06-58-2026-12-01-harness-boot-per-adapter.ndjson",
+".andromeda/db/log/2026-12-01T19-52-08-2026-12-01T19-06-14Z-phase.ndjson",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/.raw-arch-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/a11y-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p10.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p10.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p10.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p11.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p11.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p11.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p5.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p5.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p6.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p6.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p6.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p7.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p7.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p7.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p8.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p8.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p8.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p9.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p9.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-pick-p9.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/arch-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/cascade-tally.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/ci-no-marker.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/controls-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/design-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/evolve-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/fanout-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/gate-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/inputs-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/layouts-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/master-desc.txt",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/matrix-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p10.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p10.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p10.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p11.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p11.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p11.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p5.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p5.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p6.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p6.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p6.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p7.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p7.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p7.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p8.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p8.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p8.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p9.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p9.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-pick-p9.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/obs-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/p5-card-1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/planlint-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/rec-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/rec-no-marker.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/rec-read-2026-12-01-harness-boot-per-adapter.ndjson",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/relay-1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/route-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/rows-packs.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/scope-cite-1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/scope-pin.json",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p5.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p5.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p6.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p6.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p6.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p7.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p7.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-pick-p7.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/security-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-history.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-counts.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p1.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p1.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p1.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p10.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p10.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p10.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p11.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p11.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p11.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p12.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p12.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p12.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p13.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p13.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p13.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p14.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p14.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p14.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p15.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p15.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p15.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p2.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p2.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p3.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p3.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p4.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p4.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p4.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p5.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p5.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p5.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p6.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p6.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p6.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p7.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p7.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p7.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p8.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p8.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p8.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p9.d2.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p9.d3.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-pick-p9.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-rows.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-standing.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tests-task.md",
+".andromeda/runs/2026-12-01T19-06-14Z-phase/tree-query-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/cites-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/control-1.toml",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/control-2.toml",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/control-3.toml",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/evolve-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/gate-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/inputs-2026-12-01-harness-boot-per-adapter.json",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/new-text.md",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/outcome-2026-12-01-harness-boot-per-adapter.md",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/rec-2026-12-01-harness-boot-per-adapter.json"
+],
+"rust": [
+"Cargo.lock",
+"crates/viola-channel/src/client.rs",
+"crates/viola-channel/src/frame.rs",
+"crates/viola-e2e/Cargo.toml",
+"crates/viola-e2e/src/bin/viola-harness.rs",
+"crates/viola-e2e/src/harness/boot.rs",
+"crates/viola-e2e/src/harness/cleanup.rs",
+"crates/viola-e2e/src/harness/mod.rs",
+"crates/viola-e2e/src/harness/run/perf.rs",
+"crates/viola-e2e/src/harness/session.rs",
+"crates/viola-e2e/src/harness/status.rs",
+"crates/viola-e2e/src/harness/supervise.rs",
+"crates/viola-e2e/tests/cli.rs",
+"crates/viola-e2e/tests/harness_lifecycle.rs",
+"crates/viola-e2e/tests/harness_tied.rs",
+"src/cmd/hook.rs",
+"tests/security_negatives_socket_dir.rs"
+]
+},
+"unmapped": [],
+"walk_class": {
+"marked": {
+"rust": [
+"crates/viola-e2e/tests/harness_tied.rs",
+"tests/cli_controls_not_disableable.rs",
+"tests/contract_bounded_readers.rs",
+"tests/contract_diag_schema.rs",
+"tests/contract_error_bodies.rs",
+"tests/contract_fake_agent_drift.rs",
+"tests/contract_fixture_hygiene.rs",
+"tests/contract_hyprland_seam.rs",
+"tests/contract_ledger_probes.rs",
+"tests/contract_os_gated_tests.rs",
+"tests/contract_verify_home.rs",
+"tests/cross_killed_test.rs"
+]
+},
+"uncommitted": 253,
+"problem": null
+},
+"prose": [
+{
+"from": 180,
+"to": 184,
+"text": "The block runs, in order: the formatter and the linter; the sync crates' check; the supply-chain check (a manifest and the lockfile change); the channel crate's units (Part 1's red cases among them); the root binaries' units (the hook cases); the hook and channel integration binaries; the census suites; the harness crate's units and its booted binaries; the preservation guard; the perf rows and their gate; the host read; the three workspace layers; then the operator pass."
+},
+{
+"from": 186,
+"to": 190,
+"text": "**What is not run, and why:** no round, no live entry, no live start, no real `claude`, `agy`, `pi` or `hermes`, no window, no live arm of a `scripts/r*.sh`, no mutation run (`inputs#I1`). **Boot path:** neither declared member is touched (test-plan · decision/boot-paths-declared-once: the binary's entry point and the shared start of run, revive and adopt), so no boot smoke entry; the harness's own boot is exercised by the tied booted cases of `harness_lifecycle` and by every e2e-layer session."
+},
+{
+"from": 192,
+"to": 195,
+"text": "**The census sweep** (`inputs#I1` item 4): `grep -n -E 'request_until|notify\\(|write_frame|SEND_DEADLINE|session_path|plant_compositor|start_records|role_state|spawn_wrapper|\"--unstamped\"|AgentKind|claude-child|supervise\\.json|session\\.json' tests/contract_*.rs` over the 14 census suites — 3 hits, each read: `contract_hyprland_seam:314` (`tests/support/home.rs`'s plant line, untouched), `:319` (`function: \"session_path\"`, the reader kept in `session_path`, step 8), `:322` (the `plant_compositor` line, kept byte-identical, step 8). No census needle spells a call or literal a step changes."
+},
+{
+"from": 197,
+"to": 198,
+"text": "**The preservation guard** is written «none outside this list»: `gate.py guard` over the trees no step may touch, the thirteen touchpoints allowed by one whole-path pattern, any other changed, added or untracked file counted `outside`."
+},
+{
+"from": 200,
+"to": 202,
+"text": "**The remove-the-guard controls** are implement's one-shot `gate.py control` runs, never entries; each on its own entry filtered to its case, `--timeout 900`; each case fails on its own assertion (a `recv_timeout` of 3 s at most, or a count), never on the kill, so a `timeout` reading would NOT read the guard as held:"
+},
+{
+"from": 204,
+"to": 212,
+"text": "| id | File | The edit removes | Case | Entry | |---|---|---|---|---| | `cut-loop` | `crates/viola-channel/src/frame.rs` | arm (a)'s recheck of `clock.now()` against `cut_at` after an attempt (the loop writes to the end; still compiles) | `write_frame_until_cuts_a_steady_writer_at_its_cut` | the channel units entry | | `one-attempt` | `crates/viola-channel/src/frame.rs` | arm (b)'s non-waiting attempt (the arm returns `SendDeadline` with no attempt; still compiles) | `client_request_until_past_its_write_cap_still_sends_a_frame_the_socket_takes_whole` | the channel units entry | | `notify-bound` | `crates/viola-channel/src/client.rs` | `notify`'s call of `write_frame_until` (back to `write_frame`) | `client_notify_bounds_its_write_to_a_slow_steady_reader` | the channel units entry | | `spine-cap` | `src/cmd/hook.rs` | the `with_write_cap` call in `deliver` | `handle_whose_start_passed_the_spine_deadline_cuts_a_blocking_write_at_once` | the root units entry | | `async-word` | `src/cmd/hook.rs` | the Activity arm's `SendDeadline` mapping (it falls to `channel-unreachable`) | `handle_of_an_async_tier_hook_cut_at_the_send_bound_reads_send_deadline` | the root units entry | | `stand-in` | `crates/viola-e2e/src/harness/boot.rs` | the copy loop in `plant_stand_ins` | `every_kind_program_resolves_to_its_stand_in_before_the_inherited_path` | the harness units entry | | `agent-arg` | `crates/viola-e2e/src/harness/supervise.rs` | the `--agent` pair in `spawn_wrapper` | `harness_session_passes_the_agent_word_to_each_wrapper` | the harness binaries entry |"
+}
+],
+"entries": [
+{
+"n": 1,
+"role": "lint",
+"run": "cargo fmt --all --check",
+"run_sha8": "2d009b4c",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/1.3.log",
+"bytes": 0,
+"log_sha8": "e3b0c442",
+"exit": 0,
+"seconds": 2.04,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 2,
+"role": "lint",
+"run": "cargo clippy --workspace --all-targets --features fake-agent -- -D warnings",
+"run_sha8": "84426f9a",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/2.3.log",
+"bytes": 134,
+"log_sha8": "5b64e369",
+"exit": 0,
+"seconds": 0.41,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 3,
+"role": "build",
+"run": "test -s scripts/sync-crates.txt && cargo check $(sed 's/^/-p /' scripts/sync-crates.txt)",
+"run_sha8": "d884b389",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/3.3.log",
+"bytes": 72,
+"log_sha8": "99f71393",
+"exit": 0,
+"seconds": 0.1,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 4,
+"role": "probe",
+"run": "cargo deny check",
+"run_sha8": "2708b9d9",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/4.3.log",
+"bytes": 11524,
+"log_sha8": "bdef3c38",
+"exit": 0,
+"seconds": 0.67,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 5,
+"role": "unit",
+"run": "cargo nextest run -p viola-channel --no-fail-fast",
+"run_sha8": "fb014e2f",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/5.4.log",
+"bytes": 22505,
+"log_sha8": "0a421202",
+"exit": 0,
+"seconds": 2.22,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 6,
+"role": "unit",
+"run": "cargo nextest run -p viola --features fake-agent --bins --no-fail-fast",
+"run_sha8": "d56f9f61",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/6.4.log",
+"bytes": 220568,
+"log_sha8": "648f72b5",
+"exit": 0,
+"seconds": 5.61,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 7,
+"role": "integration",
+"run": "AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola --features fake-agent --no-fail-fast -E 'binary(hook_events) | binary(hook_fail_open) | binary(hook_agent_kind) | binary(security_negatives_socket_dir) | binary(security_negatives_server_identity) | binary(channel_endpoint) | binary(channel_error_bodies) | binary(cli_answer) | binary(run_cli)' ",
+"run_sha8": "ae4d7a41",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/7.3.log",
+"bytes": 17326,
+"log_sha8": "c5c3c647",
+"exit": 0,
+"seconds": 12.81,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 8,
+"role": "integration",
+"run": "cargo nextest run -p viola --features fake-agent --no-fail-fast -E 'binary(contract_hyprland_seam) | binary(contract_diag_schema) | binary(contract_error_bodies) | binary(contract_bounded_readers)' ",
+"run_sha8": "2ebaf934",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/8.3.log",
+"bytes": 13560,
+"log_sha8": "63274487",
+"exit": 0,
+"seconds": 1.61,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 9,
+"role": "unit",
+"run": "cargo nextest run -p viola-e2e --lib --bins --no-fail-fast",
+"run_sha8": "9ee92a8b",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/9.4.log",
+"bytes": 46569,
+"log_sha8": "9be906d5",
+"exit": 0,
+"seconds": 5.32,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 10,
+"role": "integration",
+"run": "AGENT_RUN_KEEP_FAILED=1 cargo nextest run -p viola-e2e --no-fail-fast -E 'binary(cli) | binary(harness_lifecycle) | binary(harness_tied)' ",
+"run_sha8": "421bea6e",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/10.4.log",
+"bytes": 3295,
+"log_sha8": "e796c0bb",
+"exit": 0,
+"seconds": 10.63,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 11,
+"role": "probe",
+"run": "python -X utf8 ~/.claude/skills/andromeda-tools/scripts/gate.py guard --chunk 2026-12-01-harness-boot-per-adapter --base a1e980808d5c3113c2c9b0ca94b5f5ea70b05a3f --allow '(crates/viola-channel/src/(frame|client)\\.rs|src/cmd/hook\\.rs|crates/viola-e2e/Cargo\\.toml|Cargo\\.lock|crates/viola-e2e/src/bin/viola-harness\\.rs|crates/viola-e2e/src/harness/(boot|supervise|status|mod|session)\\.rs|crates/viola-e2e/tests/(cli|harness_lifecycle)\\.rs)' -- src crates schemas plugin fixtures scripts tests fuzz Cargo.toml Cargo.lock",
+"run_sha8": "8d8f8c52",
+"expect": [
+"exit 0",
+"last line guard: clean"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/11.3.log",
+"bytes": 1074,
+"log_sha8": "11f47bbe",
+"exit": 0,
+"seconds": 0.6,
+"readings": [
+"exit 0 ✓",
+"last line 'guard: clean' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 12,
+"role": "probe",
+"run": "bash scripts/agent-run.sh run --perf",
+"run_sha8": "025b7250",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/12.3.log",
+"bytes": 1221,
+"log_sha8": "69ef1b3e",
+"exit": 0,
+"seconds": 1.35,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 13,
+"role": "probe",
+"run": "bash scripts/agent-run.sh gate --require perf",
+"run_sha8": "1e75594a",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/13.3.log",
+"bytes": 45,
+"log_sha8": "916126be",
+"exit": 0,
+"seconds": 0.1,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 14,
+"role": "probe",
+"run": "python3 ~/dev/projects/additional/andromedaV3/andromeda-overseer/docs/tools/hostwatch.py read --last 15",
+"run_sha8": "0cfc05eb",
+"expect": [],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/14.3.log",
+"bytes": 763,
+"log_sha8": "0a0d4497",
+"exit": 0,
+"seconds": 0.05,
+"readings": [
+"report-only (expect = [])"
+],
+"survivors": [],
+"outcome": "recorded"
+},
+{
+"n": 15,
+"role": "unit",
+"run": "bash scripts/agent-run.sh run --unit",
+"run_sha8": "c5d2a008",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/15.4.log",
+"bytes": 478195,
+"log_sha8": "7f6de08b",
+"exit": 0,
+"seconds": 8.38,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 16,
+"role": "integration",
+"run": "AGENT_RUN_KEEP_FAILED=1 bash scripts/agent-run.sh run --integration",
+"run_sha8": "4ca80d3f",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/16.4.log",
+"bytes": 88308,
+"log_sha8": "6210263b",
+"exit": 0,
+"seconds": 85.54,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 17,
+"role": "e2e",
+"run": "bash scripts/agent-run.sh run --e2e",
+"run_sha8": "55ff1d5e",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/17.3.log",
+"bytes": 52394,
+"log_sha8": "f1bac9ef",
+"exit": 0,
+"seconds": 21.19,
+"readings": [
+"exit 0 ✓",
+"contains '\"ok\":true' ✓"
+],
+"survivors": [],
+"outcome": "green"
+},
+{
+"n": 18,
+"role": "probe",
+"run": "bash scripts/agent-run.sh pre-push",
+"run_sha8": "4da4c5c8",
+"expect": [
+"exit 0",
+"contains \"ok\":true"
+],
+"log": null,
+"bytes": null,
+"log_sha8": null,
+"exit": null,
+"seconds": null,
+"readings": [],
+"survivors": null,
+"outcome": "not run — leg operator (the letter drives it)"
+},
+{
+"n": 19,
+"role": "probe",
+"run": "python -X utf8 ~/.claude/skills/andromeda-tools/scripts/gate.py hygiene",
+"run_sha8": "3c62df70",
+"expect": [
+"exit 0",
+"contains hygiene: clean"
+],
+"log": null,
+"bytes": null,
+"log_sha8": null,
+"exit": null,
+"seconds": null,
+"readings": [],
+"survivors": null,
+"outcome": "not run — leg operator (the letter drives it)"
+},
+{
+"n": 20,
+"role": "probe",
+"run": "git diff --quiet && git diff --cached --quiet && git push origin build/viola-0.3.0",
+"run_sha8": "b1fd95fd",
+"expect": null,
+"log": null,
+"bytes": null,
+"log_sha8": null,
+"exit": null,
+"seconds": null,
+"readings": [],
+"survivors": null,
+"outcome": "not run — leg operator (the letter drives it)"
+},
+{
+"n": 21,
+"role": "probe",
+"run": "python -X utf8 ~/.claude/skills/andromeda-tools/scripts/ci.py conclusion --sha HEAD --wait 1800",
+"run_sha8": "20f114b9",
+"expect": [
+"exit 0",
+"contains verdict: green"
+],
+"log": null,
+"bytes": null,
+"log_sha8": null,
+"exit": null,
+"seconds": null,
+"readings": [],
+"survivors": null,
+"outcome": "not run — leg operator (the letter drives it)"
+}
+]
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:25:37Z",
+"argv": [
+"show",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter",
+"--n",
+"11"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"11 probe green",
+"run (8d8f8c52): python -X utf8 ~/.claude/skills/andromeda-tools/scripts/gate.py guard --chunk 2026-12-01-harness-boot-per-adapter --base a1e980808d5c3113c2c9b0ca94b5f5ea70b05a3f --allow '(crates/viola-channel/src/(frame|client)\\.rs|src/cmd/hook\\.rs|crates/viola-e2e/Cargo\\.toml|Cargo\\.lock|crates/viola-e2e/src/bin/viola-harness\\.rs|crates/viola-e2e/src/harness/(boot|supervise|status|mod|session)\\.rs|crates/viola-e2e/tests/(cli|harness_lifecycle)\\.rs)' -- src crates schemas plugin fixtures scripts tests fuzz Cargo.toml Cargo.lock",
+"  exit 0 ✓",
+"  last line 'guard: clean' ✓",
+"firings of entry 11 in this trail: 3 — 1 green · 2 green · 3 green · shown: 3",
+"log $TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/11.3.log · 1074 B · 11f47bbe · $TMPDIR = /tmp",
+"--- no anchored failure; last 20 non-empty lines ---",
+"gate v1.41 · 29692f8a",
+"root . · base a1e98080 · allow set · record 4 · plan steps 10 · listed 13",
+"control: plan · serves · allow — each fired on its synthetic known positive",
+"guard: allowed 13 — Cargo.lock, crates/viola-channel/src/client.rs, crates/viola-channel/src/frame.rs, crates/viola-e2e/Cargo.toml, crates/viola-e2e/src/bin/viola-harness.rs, crates/viola-e2e/src/harness/boot.rs, crates/viola-e2e/src/harness/mod.rs, crates/viola-e2e/src/harness/session.rs, crates/viola-e2e/src/harness/status.rs, crates/viola-e2e/src/harness/supervise.rs, crates/viola-e2e/tests/cli.rs, crates/viola-e2e/tests/harness_lifecycle.rs, src/cmd/hook.rs · companions excluded 4 — crates/viola-e2e/src/harness/cleanup.rs (serves `crates/viola-e2e/src/harness/mod.rs`), crates/viola-e2e/src/harness/run/perf.rs (serves `crates/viola-e2e/src/harness/boot.rs`), crates/viola-e2e/tests/harness_tied.rs (serves `crates/viola-e2e/src/harness/session.rs`), tests/security_negatives_socket_dir.rs (serves `crates/viola-channel/src/client.rs`) · changed 17 · excluded 0",
+"guard: clean"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:25:47Z",
+"argv": [
+"control",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--controls-file",
+".andromeda/runs/2026-12-01T19-52-30Z-implement/control-3.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--timeout",
+"900"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"root . · marker 2026-12-01-harness-boot-per-adapter · controls 1 · entries 1 (5)",
+"logs $TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z · $TMPDIR = /tmp · bound: GNU timeout",
+"clone ~/.cache/andromeda-control/296922dc · HEAD a1e98080 · copied 253 · removed 0 · working folder 14 files · free 621.2 G",
+"entry 5 in place green · 7.76s → 5.5.log",
+"control response-order · entry 5 · holds — in place green, removed red · exit 0 ✗ (exit 100) · 7.76s · 1.13s → 5.without-response-order.log",
+"control: 1 holds · 0 timeout · 0 does not hold · 0 unreproduced · clone removed"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"marker": "2026-12-01-harness-boot-per-adapter",
+"plan": "doc:2026-12-01-harness-boot-per-adapter/plan",
+"root": ".",
+"out_dir": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z",
+"clone": "~/.cache/andromeda-control/296922dc",
+"head": "a1e980808d5c3113c2c9b0ca94b5f5ea70b05a3f",
+"copied": 253,
+"removed": 0,
+"skipped": 0,
+"in_place": [
+{
+"n": 5,
+"role": "unit",
+"run": "cargo nextest run -p viola-channel --no-fail-fast",
+"run_sha8": "fb014e2f",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/5.5.log",
+"bytes": 24829,
+"log_sha8": "5e4dc981",
+"exit": 0,
+"seconds": 7.76,
+"readings": [
+"exit 0 ✓"
+],
+"survivors": [],
+"outcome": "green"
+}
+],
+"controls": [
+{
+"id": "response-order",
+"entry": 5,
+"guard": "request_until's reply thread writes its channel-response line before it sends the reply (the drop moved back after the send)",
+"cases": [
+"client_request_until_writes_its_response_line_before_it_returns_the_reply"
+],
+"edits": [
+{
+"path": "crates/viola-channel/src/client.rs",
+"before": "4c5247f2",
+"after": "bbeb5890"
+}
+],
+"word": "holds",
+"removed": {
+"n": 5,
+"role": "unit",
+"run": "cargo nextest run -p viola-channel --no-fail-fast",
+"run_sha8": "fb014e2f",
+"expect": null,
+"log": "$TMPDIR/andromeda-gate/2026-12-01-harness-boot-per-adapter/implement-2026-12-01T19-52-30Z/5.without-response-order.log",
+"bytes": 23557,
+"log_sha8": "9a986129",
+"exit": 100,
+"seconds": 1.13,
+"readings": [
+"exit 0 ✗ (exit 100)"
+],
+"survivors": [],
+"outcome": "red · exit 0 ✗ (exit 100)"
+}
+}
+],
+"removal": "clone removed",
+"at": "response-order"
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:27:02Z",
+"argv": [
+"hygiene",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"root . · case exact · planes rust · base HEAD (no pre-CI commit)",
+"control: P1 drive · P1 device · P1 home · P1 users · P1 root · P1 msys · P1 wsl · P1 tmp · P1 in-root home · P1 in-root drive · P2 · P3 rust — each fired on its synthetic known positive",
+"P1 .andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-response-order.log:2 ×1 · in-root",
+"in-root: a home path under the root in 1 files — respell: gate.py respell --file {path} (the root prefix dropped, never ~/)",
+"hygiene: refused 1 files — P1 1 · P2 0 · P3 0 · read 246 (runs 230 · evidence 10 · inputs 6) · trails 16 not read · copies 4 not read by P1 — 0 host paths kept · binary 0 not read by P1"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"root": ".",
+"case": "exact",
+"planes": [
+"rust"
+],
+"rows": [
+"P1 .andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-response-order.log:2 ×1 · in-root"
+],
+"counts": {
+"P1": 1,
+"P2": 0,
+"P3": 0,
+"runs": 230,
+"evidence": 10,
+"inputs": 6,
+"trails": 16,
+"copies": 4,
+"kept": 0,
+"binary": 0,
+"in_root": 1
+},
+"indeterminate": 0
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:27:06Z",
+"argv": [
+"respell",
+"--file",
+".andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-response-order.log",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"respelled .andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-response-order.log ×1 · −34 B · 0dd4fb9c→2f166c12"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"path": ".andromeda/cache/chunks/2026-12-01-harness-boot-per-adapter/evidence/red-before-green-response-order.log",
+"occurrences": 1,
+"bytes": 34,
+"before": "0dd4fb9c",
+"after": "2f166c12"
+}
+},
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-01T20:27:06Z",
+"argv": [
+"hygiene",
+"--run-dir",
+".andromeda/runs/2026-12-01T19-52-30Z-implement",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"root . · case exact · planes rust · base HEAD (no pre-CI commit)",
+"control: P1 drive · P1 device · P1 home · P1 users · P1 root · P1 msys · P1 wsl · P1 tmp · P1 in-root home · P1 in-root drive · P2 · P3 rust — each fired on its synthetic known positive",
+"hygiene: clean — read 246 (runs 230 · evidence 10 · inputs 6) · trails 16 not read · copies 4 not read by P1 — 0 host paths kept · binary 0 not read by P1"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"root": ".",
+"case": "exact",
+"planes": [
+"rust"
+],
+"rows": [],
+"counts": {
+"P1": 0,
+"P2": 0,
+"P3": 0,
+"runs": 230,
+"evidence": 10,
+"inputs": 6,
+"trails": 16,
+"copies": 4,
+"kept": 0,
+"binary": 0,
+"in_root": 0
+},
+"indeterminate": 0
+}
+}
+]

@@ -3,11 +3,14 @@
 //! the line; a longer line is refused, never truncated and parsed (security-plan §Input Validation).
 
 use std::io::{self, BufRead, Write};
+use std::time::{Duration, Instant};
 
+use interprocess::local_socket::Stream;
+use interprocess::local_socket::traits::Stream as _;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use veil::Redact;
-use viola_core::MAX_FRAME;
+use viola_core::{Clock, MAX_FRAME};
 
 use crate::{ChannelError, ProtocolError};
 
@@ -44,6 +47,76 @@ pub fn write_frame(writer: &mut impl Write, frame: &Value) -> Result<(), Channel
     let mut line = frame.to_string();
     line.push('\n');
     writer.write_all(line.as_bytes()).map_err(ChannelError::Io)
+}
+
+/// The two attempts a deadline-bounded write makes of its writer: one that waits at most `wait`
+/// for the socket to take bytes, and one that never waits.
+pub(crate) trait Attempts {
+    fn write_waiting(&mut self, buf: &[u8], wait: Duration) -> io::Result<usize>;
+    fn write_now(&mut self, buf: &[u8]) -> io::Result<usize>;
+}
+
+/// The most one waiting attempt hands the socket: below one Unix stream buffer allocation. Linux
+/// arms the send timeout afresh for each allocation inside one `send`, so a larger attempt to a
+/// steady reader waits again and again and lasts as long as the reader reads.
+const ATTEMPT_MAX: usize = 16 * 1024;
+
+impl Attempts for &Stream {
+    fn write_waiting(&mut self, buf: &[u8], wait: Duration) -> io::Result<usize> {
+        self.set_send_timeout(Some(wait))?;
+        self.write(&buf[..buf.len().min(ATTEMPT_MAX)])
+    }
+
+    fn write_now(&mut self, buf: &[u8]) -> io::Result<usize> {
+        self.set_nonblocking(true)?;
+        let wrote = self.write(buf);
+        self.set_nonblocking(false)?;
+        wrote
+    }
+}
+
+/// The frame and its `\n`, the same bytes [`write_frame`] writes, ended by `cut_at` in total
+/// whatever the reader's pace: a socket timeout bounds only a send that moves no byte, so each
+/// attempt is armed with the time left to `cut_at`, and bytes still owed once it is reached are
+/// `SendDeadline`. A write that starts at or past `cut_at` still makes ONE attempt that never
+/// waits, so a frame the socket takes whole is sent.
+pub(crate) fn write_frame_until(
+    writer: &mut impl Attempts,
+    frame: &Value,
+    cut_at: Instant,
+    clock: &dyn Clock,
+) -> Result<(), ChannelError> {
+    let mut line = frame.to_string();
+    line.push('\n');
+    let mut left = line.as_bytes();
+    if cut_at <= clock.now() {
+        return match writer.write_now(left) {
+            Ok(n) if n == left.len() => Ok(()),
+            Ok(_) => Err(ChannelError::SendDeadline),
+            Err(e) => Err(cut_or_io(e)),
+        };
+    }
+    while !left.is_empty() {
+        let wait = cut_at.saturating_duration_since(clock.now());
+        if wait.is_zero() {
+            return Err(ChannelError::SendDeadline);
+        }
+        match writer.write_waiting(left, wait) {
+            Ok(0) => return Err(ChannelError::Io(io::ErrorKind::WriteZero.into())),
+            Ok(n) => left = &left[n..],
+            Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
+            Err(e) => return Err(cut_or_io(e)),
+        }
+    }
+    Ok(())
+}
+
+/// A blocked attempt (`WouldBlock`, `TimedOut`) is the cut; any other failure stands.
+fn cut_or_io(error: io::Error) -> ChannelError {
+    match error.kind() {
+        io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut => ChannelError::SendDeadline,
+        _ => ChannelError::Io(error),
+    }
 }
 
 /// A request (with an `id`) or a notification. `params` is content: its `Debug` is redacted, and
@@ -212,6 +285,123 @@ mod tests {
         let mut out = Calls(Vec::new());
         write_frame(&mut out, &json!({"a": "b\nc"})).expect("write");
         assert_eq!(out.0, [b"{\"a\":\"b\\nc\"}\n".to_vec()]);
+    }
+
+    /// A clock a test moves by hand.
+    struct Moved(std::sync::Mutex<Instant>);
+
+    impl Clock for Moved {
+        fn now(&self) -> Instant {
+            *self.0.lock().expect("clock")
+        }
+    }
+
+    /// One attempt a bounded write made: waiting (with its armed wait) or not.
+    #[derive(Debug, PartialEq)]
+    enum Attempt {
+        Waiting(Duration),
+        Now,
+    }
+
+    /// A writer taking at most `take` bytes per attempt, moving `clock` by `step` per attempt.
+    struct Paced<'a> {
+        take: usize,
+        step: Duration,
+        clock: &'a Moved,
+        attempts: Vec<Attempt>,
+        taken: Vec<u8>,
+    }
+
+    impl Paced<'_> {
+        fn attempt(&mut self, buf: &[u8], kind: Attempt) -> usize {
+            self.attempts.push(kind);
+            *self.clock.0.lock().expect("clock") += self.step;
+            let n = buf.len().min(self.take);
+            self.taken.extend_from_slice(&buf[..n]);
+            n
+        }
+    }
+
+    impl Attempts for Paced<'_> {
+        fn write_waiting(&mut self, buf: &[u8], wait: Duration) -> io::Result<usize> {
+            Ok(self.attempt(buf, Attempt::Waiting(wait)))
+        }
+
+        fn write_now(&mut self, buf: &[u8]) -> io::Result<usize> {
+            Ok(self.attempt(buf, Attempt::Now))
+        }
+    }
+
+    fn paced(take: usize, step: Duration, clock: &Moved) -> Paced<'_> {
+        Paced {
+            take,
+            step,
+            clock,
+            attempts: Vec::new(),
+            taken: Vec::new(),
+        }
+    }
+
+    fn big_frame() -> (Value, Vec<u8>) {
+        let frame = json!({"text": "x".repeat(64 * 1024)});
+        let mut line = frame.to_string().into_bytes();
+        line.push(b'\n');
+        (frame, line)
+    }
+
+    const CUT: Duration = Duration::from_millis(500);
+
+    /// A writer taking 64 bytes every 10 ms never blocks a send, yet the write ends at its cut.
+    #[test]
+    fn write_frame_until_cuts_a_steady_writer_at_its_cut() {
+        let start = Instant::now();
+        let clock = Moved(std::sync::Mutex::new(start));
+        let mut writer = paced(64, Duration::from_millis(10), &clock);
+        let (frame, line) = big_frame();
+        let got = write_frame_until(&mut writer, &frame, start + CUT, &clock);
+        assert!(matches!(got, Err(ChannelError::SendDeadline)), "{got:?}");
+        assert!(writer.attempts.len() <= 51, "{}", writer.attempts.len());
+        assert!(
+            writer
+                .attempts
+                .iter()
+                .all(|a| matches!(a, Attempt::Waiting(w) if *w <= CUT))
+        );
+        assert!(writer.taken.len() < line.len());
+    }
+
+    #[test]
+    fn write_frame_until_writes_a_frame_taken_before_its_cut() {
+        let start = Instant::now();
+        let clock = Moved(std::sync::Mutex::new(start));
+        let mut writer = paced(usize::MAX, Duration::from_millis(10), &clock);
+        let (frame, line) = big_frame();
+        write_frame_until(&mut writer, &frame, start + CUT, &clock).expect("written");
+        assert_eq!(writer.taken, line);
+        assert_eq!(writer.attempts, [Attempt::Waiting(CUT)]);
+    }
+
+    #[test]
+    fn write_frame_until_past_its_cut_makes_one_attempt_that_never_waits() {
+        let start = Instant::now();
+        let clock = Moved(std::sync::Mutex::new(start));
+        let mut writer = paced(usize::MAX, Duration::from_millis(10), &clock);
+        let (frame, line) = big_frame();
+        write_frame_until(&mut writer, &frame, start, &clock).expect("written");
+        assert_eq!(writer.taken, line);
+        assert_eq!(writer.attempts, [Attempt::Now]);
+    }
+
+    #[test]
+    fn write_frame_until_past_its_cut_cuts_a_frame_the_writer_cannot_take_whole() {
+        let start = Instant::now();
+        let clock = Moved(std::sync::Mutex::new(start + CUT));
+        let mut writer = paced(4096, Duration::from_millis(10), &clock);
+        let (frame, _) = big_frame();
+        let got = write_frame_until(&mut writer, &frame, start, &clock);
+        assert!(matches!(got, Err(ChannelError::SendDeadline)), "{got:?}");
+        assert_eq!(writer.attempts, [Attempt::Now]);
+        assert_eq!(writer.taken.len(), 4096);
     }
 
     fn parsed(line: &str) -> Result<(Request, Params), (Option<u64>, ProtocolError)> {

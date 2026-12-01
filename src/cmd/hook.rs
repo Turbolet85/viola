@@ -56,6 +56,12 @@ fn spine_deadline(started: Instant) -> Instant {
     started + CONNECT_DEADLINE
 }
 
+/// The spine deadline from the hook's start, read back from the `spine_deadline` `deliver` is
+/// handed: every hook frame write of the event path ends by it.
+fn spine_cap(deadline: Instant) -> Instant {
+    deadline + (viola_core::SPINE_DEADLINE - CONNECT_DEADLINE)
+}
+
 /// How long past `DIALOG_HOLD_MAX` a dialog hook still waits for the wrapper's reply.
 const REPLY_GRACE: Duration = Duration::from_secs(5);
 
@@ -479,7 +485,9 @@ fn deliver(
     tier: HookTier,
     deadline: Instant,
 ) -> Result<(), Undelivered> {
-    let mut client = connect(instance, deadline).map_err(Undelivered::NotSent)?;
+    let mut client = connect(instance, deadline)
+        .map_err(Undelivered::NotSent)?
+        .with_write_cap(spine_cap(deadline));
     let mut params = Map::new();
     params.insert("ts".to_owned(), obs::timestamp(Utc::now()).into());
     params.insert(
@@ -490,9 +498,10 @@ fn deliver(
         params.insert("transcript".to_owned(), transcript.clone().into());
     }
     if tier == HookTier::Activity {
-        return client
-            .notify("hook.event", params)
-            .map_err(|_| Undelivered::NotSent(NotSent::Unreachable));
+        return client.notify("hook.event", params).map_err(|e| match e {
+            ChannelError::SendDeadline => Undelivered::SendDeadline,
+            _ => Undelivered::NotSent(NotSent::Unreachable),
+        });
     }
     let reply = match client.request_until("hook.event", params, deadline) {
         Ok(reply) => reply,
@@ -1564,6 +1573,105 @@ mod tests {
         };
         viola_state::snapshot::write_snapshot(&instance.dir, &snapshot).expect("snapshot");
         (instance, server)
+    }
+
+    /// An instance whose recorded endpoint is served by a wrapper that reads slowly but steadily:
+    /// reads of at most 4096 bytes, each followed by a 20 ms pause, the reader's pace.
+    fn steady(root: &Path) -> Instance {
+        use interprocess::local_socket::traits::ListenerExt as _;
+        use interprocess::local_socket::{GenericFilePath, ListenerOptions, ToFsName as _};
+        use std::io::Read as _;
+        let (instance, server) = stalled(root);
+        drop(server);
+        let endpoint = viola_channel::endpoint_path(&instance.name, &instance.home).expect("path");
+        let listener = ListenerOptions::new()
+            .name(
+                endpoint
+                    .as_str()
+                    .to_fs_name::<GenericFilePath>()
+                    .expect("name"),
+            )
+            .create_sync()
+            .expect("bound");
+        std::thread::spawn(move || {
+            let Some(Ok(mut stream)) = listener.incoming().next() else {
+                return;
+            };
+            let mut buf = [0u8; 4096];
+            while let Ok(1..) = stream.read(&mut buf) {
+                std::thread::sleep(Duration::from_millis(20));
+            }
+        });
+        instance
+    }
+
+    /// A wrapper that reads slowly but steadily holds no hook past the send bound: its frame is
+    /// cut whole within 1.5 s, the hook fails open as `send-deadline`, and nothing is appended.
+    #[test]
+    fn handle_whose_wrapper_reads_slowly_but_steadily_fails_open_with_send_deadline() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let instance = steady(tmp.path());
+        let events = instance.dir.join("events.ndjson");
+        let body = json!({"prompt": "x".repeat(4 << 20), "session_id": "s"}).to_string();
+        let (tx, rx) = std::sync::mpsc::channel();
+        let called = Instant::now();
+        std::thread::spawn(move || {
+            let _ = tx.send(handled(
+                hook_of("user-prompt-submit"),
+                &instance,
+                body.as_bytes(),
+            ));
+        });
+        let got = rx
+            .recv_timeout(Duration::from_secs(3))
+            .expect("returned inside 3 s");
+        let took = called.elapsed();
+        assert_eq!(got, Some("send-deadline"));
+        assert!(took < Duration::from_millis(1500), "{took:?}");
+        assert!(!events.exists());
+    }
+
+    /// An async-tier hook's notification is cut at the send bound too, and reads `send-deadline`.
+    #[test]
+    fn handle_of_an_async_tier_hook_cut_at_the_send_bound_reads_send_deadline() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let (instance, server) = stalled(tmp.path());
+        let body = json!({"tool_name": "x".repeat(1 << 20), "session_id": "s"}).to_string();
+        let (tx, rx) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let _held = server;
+            let _ = tx.send(handled(
+                hook_of("post-tool-use"),
+                &instance,
+                body.as_bytes(),
+            ));
+        });
+        let got = rx
+            .recv_timeout(Duration::from_secs(3))
+            .expect("returned inside 3 s");
+        assert_eq!(got, Some("send-deadline"));
+    }
+
+    /// A hook whose spine deadline passed before its write still attempts its frame once, never
+    /// waiting: a frame the socket cannot take whole is cut at once, not 500 ms on.
+    #[test]
+    fn handle_whose_start_passed_the_spine_deadline_cuts_a_blocking_write_at_once() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let (instance, _server) = stalled(tmp.path());
+        let body = json!({"prompt": "x".repeat(1 << 20), "session_id": "s"}).to_string();
+        let started = Instant::now()
+            .checked_sub(Duration::from_secs(2))
+            .expect("two seconds back");
+        let called = Instant::now();
+        let got = handled_by(
+            hook_of("user-prompt-submit"),
+            &instance,
+            body.as_bytes(),
+            spine_deadline(started),
+        );
+        let took = called.elapsed();
+        assert_eq!(got, Some("send-deadline"));
+        assert!(took < Duration::from_millis(400), "{took:?}");
     }
 
     /// A frame past what a never-read connection takes is cut at the send bound: the hook fails

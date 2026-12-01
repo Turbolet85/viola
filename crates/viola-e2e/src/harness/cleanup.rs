@@ -269,6 +269,7 @@ mod tests {
             supervisor_pid: dead.pid,
             supervisor_started_at: dead.started_at,
             agents_mode: AgentsMode::Recorded,
+            agent: viola_agent::AgentKind::Claude,
         };
         fs::create_dir_all(ws.session_dir("s")).expect("mkdir");
         super::super::write_json(&session_record_path(&ws, "s"), &record).expect("write");
@@ -315,6 +316,7 @@ mod tests {
             supervisor_pid: dead.pid,
             supervisor_started_at: dead.started_at,
             agents_mode: AgentsMode::Recorded,
+            agent: viola_agent::AgentKind::Claude,
         };
         let begun = Instant::now();
         let report = cleanup_one(&ws, "s", &record, true);

@@ -310,6 +310,8 @@ pub struct SessionRecord {
     pub supervisor_started_at: u64,
     #[serde(default)]
     pub agents_mode: boot::AgentsMode,
+    #[serde(default = "boot::agent_word::claude", with = "boot::agent_word")]
+    pub agent: viola_agent::AgentKind,
 }
 
 impl SessionRecord {

@@ -13,6 +13,7 @@ use std::time::{Duration, Instant, SystemTime};
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+use viola_agent::AgentKind;
 use viola_core::ViolaName;
 use viola_state::fs::replace_private;
 
@@ -71,6 +72,53 @@ impl AgentsMode {
 /// The file beside the session `claude` the fake agent reads its agents mode from.
 pub const AGENTS_MODE_FILE: &str = "agents-mode";
 
+/// Every kind of the closed agent set, as the harness lists it: [`listed_at`]'s exhaustive match
+/// fails to compile on a kind added to the enum until it is listed here.
+pub const AGENT_KINDS: &[AgentKind] = &[AgentKind::Claude];
+
+/// A kind's place in [`AGENT_KINDS`].
+pub fn listed_at(kind: AgentKind) -> usize {
+    match kind {
+        AgentKind::Claude => 0,
+    }
+}
+
+/// The program names a booted kind's adapter resolves, each planted as the fake agent's stand-in
+/// in the session bin.
+pub fn stand_in_programs(kind: AgentKind) -> &'static [&'static str] {
+    match kind {
+        AgentKind::Claude => &["claude"],
+    }
+}
+
+/// Whether a kind's adapter holds a capability ledger for `viola verify` to stamp: a kind without
+/// one boots unstamped whatever `--unstamped` says.
+pub fn stamps(kind: AgentKind) -> bool {
+    match kind {
+        AgentKind::Claude => true,
+    }
+}
+
+/// The closed agent word in a harness record: written as its word, read back through
+/// `AgentKind::from_word`. An absent word reads `claude`; any other word fails the record's parse.
+pub mod agent_word {
+    use serde::{Deserialize as _, Deserializer, Serializer};
+    use viola_agent::AgentKind;
+
+    pub fn serialize<S: Serializer>(kind: &AgentKind, s: S) -> Result<S::Ok, S::Error> {
+        s.serialize_str(kind.as_str())
+    }
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<AgentKind, D::Error> {
+        let word = String::deserialize(d)?;
+        AgentKind::from_word(&word).ok_or_else(|| serde::de::Error::custom("unknown agent word"))
+    }
+
+    pub fn claude() -> AgentKind {
+        AgentKind::Claude
+    }
+}
+
 /// What `boot` hands the supervisor: `target/agent-run/<session>/supervise.json`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SuperviseSpec {
@@ -83,6 +131,8 @@ pub struct SuperviseSpec {
     pub instances: Vec<InstanceSpec>,
     #[serde(default)]
     pub agents_mode: AgentsMode,
+    #[serde(default = "agent_word::claude", with = "agent_word")]
+    pub agent: AgentKind,
 }
 
 #[derive(Debug, Clone)]
@@ -96,6 +146,8 @@ pub struct BootOptions {
     /// Boot step 4: stamp the home through `viola verify`; `--unstamped` clears it.
     pub stamp: bool,
     pub agents_mode: AgentsMode,
+    /// The booted kind: its stand-ins, its stamp step, its readiness and its wrappers' `--agent`.
+    pub agent: AgentKind,
     /// The supervisor and the stamping `viola verify` tied to the calling thread by the kernel's
     /// parent-death signal: an in-test session's die with the test, killed or not. The supervisor
     /// takes `SIGKILL`; the verify takes `SIGTERM`, so its own stop removes its own dirs. The CLI
@@ -115,6 +167,7 @@ impl BootOptions {
         instances: Vec<InstanceSpec>,
         stamp: bool,
         agents_mode: AgentsMode,
+        agent: AgentKind,
     ) -> Self {
         Self {
             ws,
@@ -125,6 +178,7 @@ impl BootOptions {
             build: false,
             stamp,
             agents_mode,
+            agent,
             tied: true,
             ready_deadline: INSTANCE_DEADLINE,
         }
@@ -138,6 +192,7 @@ impl BootOptions {
         cli_version: String,
         stamp: bool,
         agents_mode: AgentsMode,
+        agent: AgentKind,
     ) -> Self {
         Self {
             bin_dir: ws.harness_bins(),
@@ -148,6 +203,7 @@ impl BootOptions {
             build: true,
             stamp,
             agents_mode,
+            agent,
             tied: false,
             ready_deadline: INSTANCE_DEADLINE,
         }
@@ -232,10 +288,7 @@ fn start(opts: &BootOptions) -> Result<Outcome, HarnessError> {
     for stale in ["stop.request", "supervisor-exit.json"] {
         let _ = fs::remove_file(session_dir.join(stale));
     }
-    fs::copy(
-        exe(&opts.bin_dir, "viola-fake-agent"),
-        exe(&session_bin, "claude"),
-    )?;
+    plant_stand_ins(&session_bin, &opts.bin_dir, opts.agent)?;
     plant_compositor(&session_bin, &opts.bin_dir, &opts.ws.root)?;
     // The stamp reads `claude agents --json` through this copy (verify's Run B), so the mode is
     // written only once the home is stamped: until then the absent file answers `recorded`.
@@ -248,6 +301,7 @@ fn start(opts: &BootOptions) -> Result<Outcome, HarnessError> {
         .keep();
     let home = parent.join("home");
     if opts.stamp
+        && stamps(opts.agent)
         && let Err(code) = stamp(opts, &home, &session_bin)
     {
         return Ok(failure("verify-failed", None, code.map(i64::from), &[]));
@@ -268,13 +322,19 @@ fn start(opts: &BootOptions) -> Result<Outcome, HarnessError> {
         cli_version: opts.cli_version.clone(),
         instances: opts.instances.clone(),
         agents_mode: opts.agents_mode,
+        agent: opts.agent,
     };
     write_json(&session_dir.join("supervise.json"), &spec)?;
     let supervisor = spawn_supervisor(&opts.bin_dir, &opts.session, opts.tied)?;
 
     let mut instances = Vec::new();
     for inst in &opts.instances {
-        match wait_ready(&home, inst, Instant::now() + opts.ready_deadline) {
+        match wait_ready(
+            &home,
+            inst,
+            opts.agent,
+            Instant::now() + opts.ready_deadline,
+        ) {
             Ok(record) => instances.push(record),
             Err(failed) => {
                 let _ = fs::write(session_dir.join("stop.request"), b"");
@@ -291,6 +351,7 @@ fn start(opts: &BootOptions) -> Result<Outcome, HarnessError> {
         supervisor_pid: supervisor.pid,
         supervisor_started_at: supervisor.started_at,
         agents_mode: opts.agents_mode,
+        agent: opts.agent,
     };
     write_json(&session_record_path(&opts.ws, &opts.session), &record)?;
     let listed: Vec<Value> = record
@@ -519,9 +580,16 @@ pub fn start_records(instance_dir: &Path) -> bool {
     }
 }
 
-/// One readiness probe, staged: the wrapper's and the child's `process-start` lines with both
+/// One readiness probe, by the booted kind's arm.
+pub fn readiness(home: &Path, inst: &InstanceSpec, kind: AgentKind) -> Readiness {
+    match kind {
+        AgentKind::Claude => claude_readiness(home, inst),
+    }
+}
+
+/// The `claude` arm, staged: the wrapper's and the child's `process-start` lines with both
 /// processes alive; only then the snapshot and a fresh heartbeat, which the wrapper writes first.
-pub fn readiness(home: &Path, inst: &InstanceSpec) -> Readiness {
+fn claude_readiness(home: &Path, inst: &InstanceSpec) -> Readiness {
     let text = fs::read_to_string(role_file(home, &inst.name)).unwrap_or_default();
     let state = role_state(&text);
     if let Some(code) = state.exited {
@@ -566,10 +634,11 @@ pub fn readiness(home: &Path, inst: &InstanceSpec) -> Readiness {
 pub fn wait_ready(
     home: &Path,
     inst: &InstanceSpec,
+    kind: AgentKind,
     deadline: Instant,
 ) -> Result<InstanceRecord, Outcome> {
     loop {
-        match readiness(home, inst) {
+        match readiness(home, inst, kind) {
             Readiness::Ready(record) => return Ok(record),
             Readiness::Exited(code) => {
                 return Err(failure("run-exited", Some(&inst.name), Some(code), &[]));
@@ -585,6 +654,14 @@ pub fn wait_ready(
             Readiness::Pending(_) => std::thread::sleep(POLL),
         }
     }
+}
+
+/// The fake agent planted in the session bin under every program name `kind`'s adapter resolves.
+fn plant_stand_ins(session_bin: &Path, bin_dir: &Path, kind: AgentKind) -> std::io::Result<()> {
+    for program in stand_in_programs(kind) {
+        fs::copy(exe(bin_dir, "viola-fake-agent"), exe(session_bin, program))?;
+    }
+    Ok(())
 }
 
 /// The stand-in compositor in the session bin, beside its `claude`: the fake agent as `hyprctl`,
@@ -610,10 +687,15 @@ fn plant_compositor(session_bin: &Path, bin_dir: &Path, root: &Path) -> Result<(
     Ok(())
 }
 
-/// The per-child `PATH`: the session's `claude` copy and its stand-in compositor first (never
+/// The per-child `PATH`: the session's stand-ins and its stand-in compositor first (never
 /// `set_var`).
 pub fn session_path(session_bin: &Path) -> OsString {
     let inherited = std::env::var_os("PATH").unwrap_or_default();
+    path_over(session_bin, inherited)
+}
+
+/// `session_bin`, then every directory of `inherited`.
+pub fn path_over(session_bin: &Path, inherited: OsString) -> OsString {
     let dirs = std::iter::once(session_bin.to_path_buf()).chain(std::env::split_paths(&inherited));
     std::env::join_paths(dirs).unwrap_or(inherited)
 }
@@ -754,9 +836,113 @@ mod tests {
             &[WHEEL, LINEAGE, LAUNCH],
         );
         assert_eq!(
-            readiness(home.path(), &spec("builder")),
+            readiness(home.path(), &spec("builder"), AgentKind::Claude),
             Readiness::Pending(vec!["builder:events".to_owned()])
         );
+    }
+
+    /// A claude boot reads the claude arm: the start records and both processes, as before.
+    #[test]
+    fn readiness_reads_the_claude_arm_for_a_claude_boot() {
+        let me = std::process::id();
+        let home = home_with(&[
+            format!(r#"{{"event":"process-start","subject":"self","pid":{me}}}"#),
+            format!(r#"{{"event":"process-start","subject":"claude-child","child_pid":{me}}}"#),
+        ]);
+        plant_state(home.path());
+        let Readiness::Ready(rec) = readiness(home.path(), &spec("builder"), AgentKind::Claude)
+        else {
+            panic!("expected ready");
+        };
+        assert_eq!((rec.wrapper_pid, rec.child_pid), (me, me));
+    }
+
+    /// Each listed kind sits at its own place, so the list holds every kind the match names.
+    #[test]
+    fn agent_kinds_list_every_kind_once() {
+        for (at, kind) in AGENT_KINDS.iter().enumerate() {
+            assert_eq!(listed_at(*kind), at, "{}", kind.as_str());
+        }
+        assert_eq!(AGENT_KINDS.len(), 1);
+    }
+
+    /// The first directory of `path` holding an executable file named `program`.
+    fn resolve(path: &OsString, program: &str) -> Option<PathBuf> {
+        use std::os::unix::fs::PermissionsExt as _;
+        std::env::split_paths(path)
+            .map(|dir| dir.join(program))
+            .find(|f| {
+                fs::metadata(f).is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+            })
+    }
+
+    /// No booted kind reaches a real program past the session bin: every program name of every
+    /// kind resolves to the stand-in its boot planted, though an inherited dir holds one of each.
+    #[test]
+    fn every_kind_program_resolves_to_its_stand_in_before_the_inherited_path() {
+        use std::os::unix::fs::PermissionsExt as _;
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let built = tmp.path().join("built");
+        let inherited = tmp.path().join("inherited");
+        fs::create_dir_all(&built).expect("mkdir");
+        fs::create_dir_all(&inherited).expect("mkdir");
+        let stub = |path: &Path| {
+            fs::write(path, "#!/bin/sh\n").expect("stub");
+            fs::set_permissions(path, fs::Permissions::from_mode(0o700)).expect("chmod");
+        };
+        stub(&exe(&built, "viola-fake-agent"));
+        for kind in AGENT_KINDS {
+            for program in stand_in_programs(*kind) {
+                stub(&inherited.join(program));
+            }
+        }
+        for kind in AGENT_KINDS {
+            let bin = tmp.path().join(format!("session-{}", kind.as_str()));
+            fs::create_dir_all(&bin).expect("mkdir");
+            plant_stand_ins(&bin, &built, *kind).expect("planted");
+            let path = path_over(&bin, inherited.clone().into_os_string());
+            assert!(!stand_in_programs(*kind).is_empty(), "{}", kind.as_str());
+            for program in stand_in_programs(*kind) {
+                let found = resolve(&path, program);
+                assert_eq!(
+                    found,
+                    Some(bin.join(program)),
+                    "{} {program}",
+                    kind.as_str()
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn path_over_keeps_the_inherited_dirs_after_the_session_bin() {
+        let path = path_over(Path::new("/s"), OsString::from("/a:/b"));
+        let dirs: Vec<PathBuf> = std::env::split_paths(&path).collect();
+        assert_eq!(
+            dirs,
+            [
+                PathBuf::from("/s"),
+                PathBuf::from("/a"),
+                PathBuf::from("/b")
+            ]
+        );
+    }
+
+    #[test]
+    fn supervise_spec_reads_its_agent_word_and_refuses_one_outside_the_set() {
+        let older = json!({
+            "v": 1, "session": "s", "home": "h", "bin_dir": "b", "session_bin": "sb",
+            "cli_version": "2.1.287", "instances": [],
+        });
+        let spec: SuperviseSpec = serde_json::from_value(older.clone()).expect("parses");
+        assert_eq!(spec.agent, AgentKind::Claude);
+        assert_eq!(
+            serde_json::to_value(&spec).expect("written")["agent"],
+            "claude"
+        );
+        let mut agy = older;
+        agy["agent"] = json!("agy");
+        assert!(serde_json::from_value::<SuperviseSpec>(agy).is_err());
     }
 
     #[test]
@@ -832,7 +1018,7 @@ mod tests {
         let without = r#"{"v":1,"data":{"pid":1,"started_at":"s","child_pid":2}}"#;
         fs::write(dir.join("snapshot.json"), without).expect("snapshot");
         assert_eq!(
-            readiness(home.path(), &spec("builder")),
+            readiness(home.path(), &spec("builder"), AgentKind::Claude),
             Readiness::Pending(vec!["builder:endpoint".to_owned()])
         );
     }
@@ -867,14 +1053,15 @@ mod tests {
             format!(r#"{{"event":"process-start","subject":"claude-child","child_pid":{me}}}"#),
         ]);
         assert_eq!(
-            readiness(home.path(), &spec("builder")),
+            readiness(home.path(), &spec("builder"), AgentKind::Claude),
             Readiness::Pending(vec![
                 "builder:snapshot".to_owned(),
                 "builder:heartbeat".to_owned()
             ])
         );
         plant_state(home.path());
-        let Readiness::Ready(rec) = readiness(home.path(), &spec("builder:-x")) else {
+        let Readiness::Ready(rec) = readiness(home.path(), &spec("builder:-x"), AgentKind::Claude)
+        else {
             panic!("expected ready");
         };
         assert_eq!((rec.wrapper_pid, rec.child_pid), (me, me));
@@ -889,12 +1076,12 @@ mod tests {
             r#"{{"event":"process-start","subject":"self","pid":{me}}}"#
         )]);
         assert_eq!(
-            readiness(only_self.path(), &spec("builder")),
+            readiness(only_self.path(), &spec("builder"), AgentKind::Claude),
             Readiness::Pending(vec!["builder:child-process-start".to_owned()])
         );
         let empty = tempfile::tempdir().expect("tempdir");
         assert_eq!(
-            readiness(empty.path(), &spec("builder")),
+            readiness(empty.path(), &spec("builder"), AgentKind::Claude),
             Readiness::Pending(vec![
                 "builder:run-process-start".to_owned(),
                 "builder:child-process-start".to_owned()
@@ -909,10 +1096,16 @@ mod tests {
             r#"{"event":"process-exit","subject":"self","exit_code":1}"#.to_owned(),
         ]);
         assert_eq!(
-            readiness(home.path(), &spec("builder")),
+            readiness(home.path(), &spec("builder"), AgentKind::Claude),
             Readiness::Exited(1)
         );
-        let out = wait_ready(home.path(), &spec("builder"), Instant::now()).expect_err("exited");
+        let out = wait_ready(
+            home.path(),
+            &spec("builder"),
+            AgentKind::Claude,
+            Instant::now(),
+        )
+        .expect_err("exited");
         assert_eq!(out.doc["reason"], "run-exited");
         assert_eq!(out.doc["exit_code"], 1);
         assert_eq!(out.doc["instance"], "builder");
@@ -925,6 +1118,7 @@ mod tests {
         let out = wait_ready(
             empty.path(),
             &spec("builder"),
+            AgentKind::Claude,
             started + Duration::from_millis(300),
         )
         .expect_err("timeout");
@@ -942,7 +1136,13 @@ mod tests {
             format!(r#"{{"event":"process-start","subject":"claude-child","child_pid":{me}}}"#),
         ]);
         plant_state(home.path());
-        let rec = wait_ready(home.path(), &spec("builder"), Instant::now()).expect("ready");
+        let rec = wait_ready(
+            home.path(),
+            &spec("builder"),
+            AgentKind::Claude,
+            Instant::now(),
+        )
+        .expect("ready");
         assert_eq!(rec.name, "builder");
     }
 
@@ -975,6 +1175,7 @@ mod tests {
                 build: false,
                 stamp: true,
                 agents_mode: AgentsMode::Recorded,
+                agent: AgentKind::Claude,
                 tied: false,
                 ready_deadline: INSTANCE_DEADLINE,
             };
@@ -1021,6 +1222,7 @@ mod tests {
             vec![],
             true,
             AgentsMode::Recorded,
+            AgentKind::Claude,
         );
         assert!(session.tied, "an in-test session's supervisor is tied");
         assert!(!session.build, "an in-test session builds nothing");
@@ -1031,6 +1233,7 @@ mod tests {
             DEFAULT_CLI_VERSION.to_owned(),
             true,
             AgentsMode::Recorded,
+            AgentKind::Claude,
         );
         assert!(!cli.tied, "the CLI boot's supervisor outlives boot");
         assert!(cli.build, "the CLI boot builds first");
@@ -1047,6 +1250,7 @@ mod tests {
             stamp: false,
             build: false,
             agents_mode: AgentsMode::Recorded,
+            agent: AgentKind::Claude,
             tied: false,
             ready_deadline: INSTANCE_DEADLINE,
         };
@@ -1069,6 +1273,7 @@ mod tests {
             stamp: false,
             build: true,
             agents_mode: AgentsMode::Recorded,
+            agent: AgentKind::Claude,
             tied: false,
             ready_deadline: INSTANCE_DEADLINE,
         };

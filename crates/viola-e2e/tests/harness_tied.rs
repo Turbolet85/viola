@@ -52,6 +52,7 @@ fn harness_victim_entry() {
             instances: vec!["builder".to_owned()],
             agents_mode: AgentsMode::Recorded,
             unstamped: true,
+            agent: viola_agent::AgentKind::Claude,
         },
     );
     let record: SessionRecord =
@@ -92,6 +93,7 @@ fn harness_stamped_victim_entry() {
             instances: vec!["builder".to_owned()],
             agents_mode: AgentsMode::Recorded,
             unstamped: false,
+            agent: viola_agent::AgentKind::Claude,
         },
     );
     loop {
