@@ -1,2 +1,0 @@
-@none
-reason: The chunk changes only the hook's channel write bound, its diagnostics detail word `send-deadline` and the diag-line schema's closed lists (fct-vegii25s, fct-tarftir4, fct-rmrowrzk); `viola hook` stays silent and prints no output, no CLI wording or rendered UI is added or changed (Coverage tokens n/a, fct-iuh6widg), and no design-system row — the PermissionRequest hold and the prompt readback included — is made false or incomplete by it.

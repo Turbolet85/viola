@@ -1,0 +1,24 @@
+--- a/.andromeda/test-plan.md
++++ b/.andromeda/test-plan.md
+@@ -844,3 +844,3 @@
+ decision/fixtures-per-cli-version · Recorded fixtures per CLI version — Recorded verify, dialog, framing and MCP fixtures live in one directory per agent CLI version.
+-decision/harness-boot-creates-stamps-and-starts · Harness boot makes the home, stamps it and starts wrappers — The harness boot takes a fresh home under a new session folder, stamps it through viola verify unless asked to leave it unstamped, then starts one wrapper per instance under a supervisor and waits until each is ready. · why: E2e tests and agent sessions rely on a stamped, running home before they seed their own data.
++decision/harness-boot-creates-stamps-and-starts · Harness boot makes the home, stamps it and starts wrappers — The harness boot takes a fresh home under a new session folder, stamps it through viola verify where the booted adapter kind stamps, unless asked to leave it unstamped, then starts one wrapper per instance under a supervisor and waits until each is ready. · why: E2e tests and agent sessions rely on a stamped, running home before they seed their own data.
+ decision/hook-payloads-recorded-locally · Hook payloads recorded locally, replayed in CI — Hook payload fixtures are recorded locally by live viola verify, scrubbed, checked in and replayed in CI.
+@@ -1061,2 +1061,3 @@
+ decision/hook-deadlines-asserted-at-unit-speed · Hook deadlines asserted at unit speed — The hook deadlines are also asserted at unit speed inside the hook subprocess tests, with a monotonic `std::time::Instant` bound.
++decision/hook-frame-bound-asserted-two-ways · Hook frame write bound asserted two ways — The hook frame write's total bound is asserted against a slow steady reader on a real socket, for request and notify alike, ending send-deadline, and by unit cases over an injected clock: a cut inside the bound and one non-waiting attempt past the cap. · why: Linux arms the socket send timeout afresh for each buffer allocation inside one send, so a send timeout alone bounds no write against a steady reader. · guard: client_request_until_bounds_its_write_to_a_slow_steady_reader, write_frame_until_cuts_a_steady_writer_at_its_cut
+ decision/host-unreachable-mutants-excluded · Host-unreachable mutants recorded as host-excluded — A missed mutant the host never compiled is recorded host-excluded: kept out of the survivors and never counted as caught.
+@@ -1184,3 +1185,3 @@
+ decision/harness-never-reads-cargo-bin-exe · Harness never reads CARGO_BIN_EXE — The harness takes its binaries from a passed binary dir and never reads CARGO_BIN_EXE_*. · why: Cargo sets those only for the root package's own integration tests
+-decision/harness-scoped-path · Harness-scoped PATH — The fake agent is copied as the session's claude and its dir put first on a PATH passed per child, never set on the harness process.
++decision/harness-scoped-path · Harness-scoped PATH — The fake agent is copied into the session's bin dir under every program name of the booted adapter kind, and that dir put first on a PATH passed per child, never set on the harness process.
+ decision/host-excluded-mutants · Host-excluded missed mutants — A missed mutant whose whole span sits under a cfg proved false for the build host, by compile-time facts, leaves the missed count; anything the reader cannot read stays counted.
+@@ -1274,2 +1275,3 @@
+ contract/harness-boot-reason/verify-failed · harness boot refusal reason · verify-failed — One of the four boot refusal reasons.
++contract/harness-boot/agent · harness boot · --agent — --agent takes a word from the closed adapter set, default claude; only claude boots, and generic or agy is a usage error with detail arguments, exit 2, before any build and with no session dir.
+ contract/harness-boot/agents-mode · harness boot · --agents-mode — --agents-mode takes recorded, oversize or malformed, default recorded, an unknown value a usage error; it sets no env var and is recorded as agents_mode in the session records.
+@@ -1408,2 +1410,3 @@
+ decision/pid-start-time-verified-kill · Pid and start time verified before a kill — Every kill target is verified by pid and start time through sysinfo 0.39.6 before signalling. · why: A reused pid is never killed.
++contract/session-json/agent · harness session.json · agent — agent is the adapter kind's word, written in session.json and supervise.json alike; a missing agent reads claude, and a word outside the closed set fails the record's parse.
+ contract/session-json/lifecycle · harness session.json · lifecycle — Written by boot once readiness passes, read by status, logs and cleanup, removed by cleanup.

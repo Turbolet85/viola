@@ -1,0 +1,205 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T20:46:58Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--source",
+"~/dev/projects/additional/viola-overseer/wrap-harness-boot-directive.md",
+"--kind",
+"sibling",
+"--why",
+"the operator's wrap directive for this chunk: the carry met and its rows the operator's on one card, rows to say what is built, the folded pre-push red as measured and read, the departures closed by name, the route carries, the last card's contents",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I5 · copy no-repo · ../additional/viola-overseer/wrap-harness-boot-directive.md",
+"cite: inputs#I5"
+],
+"stderr": null,
+"wrote": [
+"inputs/I5-wrap-harness-boot-directive.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I5",
+"kind": "sibling",
+"repo": null,
+"path": "../additional/viola-overseer/wrap-harness-boot-directive.md",
+"form": "copy",
+"state": "no-repo",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "a526fe70463dc9d56ef55e3339a19b0325d10293bc1070978219e4fe9fc769d5",
+"copy": "I5-wrap-harness-boot-directive.md.txt",
+"link": false,
+"read_at": "2026-12-01T20:46:58Z",
+"step": "wrap",
+"why": "the operator's wrap directive for this chunk: the carry met and its rows the operator's on one card, rows to say what is built, the folded pre-push red as measured and read, the departures closed by name, the route carries, the last card's contents"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T20:47:01Z",
+"argv": [
+"verify",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--run-dir",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"I1 unchanged · copy no-repo · ../additional/viola-overseer/phase-harness-boot-directive.md",
+"I1 cited scope.md:5 · scope.md:26 · scope.md:30 · scope.md:43 · scope.md:73 · research.md:7 · plan.md:8 · plan.md:187 · plan.md:192 · plan.md:388 · report.md:68",
+"I2 unchanged · copy no-repo · ../additional/viola-overseer/relay-harness-boot-p3.md",
+"I2 cited plan.md:8 · plan.md:20 · plan.md:22 · plan.md:24 · plan.md:36 · plan.md:85 · plan.md:396 · plan.md:399 · plan.md:408 · plan.md:444 · plan.md:445 · plan.md:447 · plan.md:465 · plan.md:474 · plan.md:479 · plan.md:487 · report.md:68",
+"I3 n/a — a message has no live source · copy message · message: the session operator seat, in chat",
+"I3 cited report.md:72",
+"I4 unchanged · copy no-repo · ../additional/viola-overseer/relay-harness-boot-prepush-red.md",
+"I4 cited report.md:28 · report.md:69 · report.md:143 · report.md:162 · report.md:179 · report.md:244",
+"I5 unchanged · copy no-repo · ../additional/viola-overseer/wrap-harness-boot-directive.md",
+"I5 UNCITED",
+"inputs: 5 entries — unchanged 4 · drifted 0 · vanished 0 · broken 0 · altered 0 · unreachable 0 · n/a 1 · uncited 1 · unparsed 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"entries": 5,
+"counts": {
+"unchanged": 4,
+"drifted": 0,
+"vanished": 0,
+"broken": 0,
+"altered": 0,
+"unreachable": 0,
+"n/a": 1
+},
+"uncited": 1,
+"unparsed": 0
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T21:23:32Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--message-file",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap/relay-1.md",
+"--kind",
+"relay",
+"--origin",
+"the operator, relayed verbatim by the driving overseer through its question dialog, read back 2026-12-01T21:23:21Z",
+"--why",
+"the operator answer to the wrap answer card Q1: all 9 row changes confirmed",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I6 · copy message · message: the operator, relayed verbatim by the driving overseer through its question dialog, read back 2026-12-01T21:23:21Z",
+"cite: inputs#I6"
+],
+"stderr": null,
+"wrote": [
+"inputs/I6-relay-1.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I6",
+"kind": "relay",
+"repo": null,
+"path": "message: the operator, relayed verbatim by the driving overseer through its question dialog, read back 2026-12-01T21:23:21Z",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "e6d8fa5ad3548d3dc50dc004b2b47127ff1f880cde7793acdb6dad8b09601b32",
+"copy": "I6-relay-1.md.txt",
+"link": false,
+"read_at": "2026-12-01T21:23:31Z",
+"step": "wrap",
+"why": "the operator answer to the wrap answer card Q1: all 9 row changes confirmed"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-01T21:28:24Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--message-file",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap/relay-2.md",
+"--kind",
+"relay",
+"--origin",
+"the operator, relayed verbatim by the driving overseer through its question dialog, read back 2026-12-01T21:28:17Z",
+"--why",
+"the operator answer to Q2: both rows the card missed confirmed",
+"--step",
+"wrap",
+"--run-dir",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I7 · copy message · message: the operator, relayed verbatim by the driving overseer through its question dialog, read back 2026-12-01T21:28:17Z",
+"cite: inputs#I7"
+],
+"stderr": null,
+"wrote": [
+"inputs/I7-relay-2.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I7",
+"kind": "relay",
+"repo": null,
+"path": "message: the operator, relayed verbatim by the driving overseer through its question dialog, read back 2026-12-01T21:28:17Z",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "a5928c27785ba73d5ff0d78a1a3c9d3ab22c2ff4602108fa49deca719db49ecb",
+"copy": "I7-relay-2.md.txt",
+"link": false,
+"read_at": "2026-12-01T21:28:24Z",
+"step": "wrap",
+"why": "the operator answer to Q2: both rows the card missed confirmed"
+}
+}
+]

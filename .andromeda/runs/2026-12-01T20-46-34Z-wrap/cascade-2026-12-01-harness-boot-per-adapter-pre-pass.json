@@ -1,0 +1,246 @@
+[
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-01T20:47:38Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 3,
+"stdout": [
+"baseline 790be894 (pre-pass — HEAD)",
+"boot-agent · control UNFIRED over the seven masters (bodies and sets) at 790be894"
+],
+"stderr": "control: boot-agent never fired over the seven masters' pre-pass text, bodies and sets (790be894) — no master holds them: re-fire with --pattern frame-bound --pattern send-deadline --pattern spine-except --pattern attempt-cap --pattern resp-order --pattern stamp-boot --pattern stand-in --pattern session-rec --pattern hook-deadline; this refusal, the trail's record, is the basis of each named pattern's master zero",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-01T20:47:49Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap",
+"--marker",
+"2026-12-01-harness-boot-per-adapter",
+"--pattern",
+"frame-bound",
+"--pattern",
+"send-deadline",
+"--pattern",
+"spine-except",
+"--pattern",
+"attempt-cap",
+"--pattern",
+"resp-order",
+"--pattern",
+"stamp-boot",
+"--pattern",
+"stand-in",
+"--pattern",
+"session-rec",
+"--pattern",
+"hook-deadline"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"baseline 790be894 (pre-pass — HEAD)",
+"architecture · 22 rows over 1 files · new 0 · standing 22 · 5 patterns",
+"security-plan · 9 rows over 1 files · new 0 · standing 9 · 4 patterns",
+"design-system · 1 rows over 1 files · new 0 · standing 1 · 1 pattern",
+"test-plan · 35 rows over 1 files · new 0 · standing 35 · 7 patterns",
+"obs-plan · 32 rows over 1 files · new 0 · standing 32 · 5 patterns",
+"by line · 0 lines · 0 offsets",
+"total (9 patterns) · 152 rows over 18 files",
+"per class · new 0/0 · standing 99/5 · leaf 47/12 · curation 6/3 · base 0/0",
+"rows 1/1 · .andromeda/runs/2026-12-01T20-46-34Z-wrap/sweep-pre-pass-1.1.txt · 172 lines · 20735 B"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-01T20-46-34Z-wrap/sweep-pre-pass-1.1.txt"
+],
+"before": null,
+"after": null,
+"extra": {
+"baseline": "790be89499b3d4bac1842bc3d6625b037fd663bf",
+"how": "pre-pass — HEAD",
+"counts": {
+"frame-bound": {
+"new": 0,
+"standing": 5,
+"leaf": 2,
+"curation": 1,
+"base": 0
+},
+"send-deadline": {
+"new": 0,
+"standing": 13,
+"leaf": 5,
+"curation": 0,
+"base": 0
+},
+"spine-except": {
+"new": 0,
+"standing": 5,
+"leaf": 4,
+"curation": 1,
+"base": 0
+},
+"attempt-cap": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 1,
+"base": 0
+},
+"resp-order": {
+"new": 0,
+"standing": 45,
+"leaf": 9,
+"curation": 0,
+"base": 0
+},
+"stamp-boot": {
+"new": 0,
+"standing": 8,
+"leaf": 10,
+"curation": 3,
+"base": 0
+},
+"stand-in": {
+"new": 0,
+"standing": 14,
+"leaf": 9,
+"curation": 0,
+"base": 0
+},
+"session-rec": {
+"new": 0,
+"standing": 6,
+"leaf": 8,
+"curation": 0,
+"base": 0
+},
+"hook-deadline": {
+"new": 0,
+"standing": 2,
+"leaf": 0,
+"curation": 0,
+"base": 0
+}
+},
+"bare": [],
+"masters": {
+"architecture": {
+"rows": 22,
+"files": 1,
+"new": 0,
+"standing": 22,
+"patterns": 5
+},
+"security-plan": {
+"rows": 9,
+"files": 1,
+"new": 0,
+"standing": 9,
+"patterns": 4
+},
+"design-system": {
+"rows": 1,
+"files": 1,
+"new": 0,
+"standing": 1,
+"patterns": 1
+},
+"test-plan": {
+"rows": 35,
+"files": 1,
+"new": 0,
+"standing": 35,
+"patterns": 7
+},
+"obs-plan": {
+"rows": 32,
+"files": 1,
+"new": 0,
+"standing": 32,
+"patterns": 5
+}
+},
+"per_master": {
+"frame-bound": {
+"architecture": 3,
+"security-plan": 1,
+"obs-plan": 1
+},
+"send-deadline": {
+"architecture": 8,
+"security-plan": 1,
+"test-plan": 1,
+"obs-plan": 3
+},
+"spine-except": {
+"architecture": 2,
+"test-plan": 2,
+"obs-plan": 1
+},
+"attempt-cap": {
+"architecture": 1
+},
+"resp-order": {
+"architecture": 8,
+"security-plan": 5,
+"test-plan": 6,
+"obs-plan": 26
+},
+"stamp-boot": {
+"design-system": 1,
+"test-plan": 6,
+"obs-plan": 1
+},
+"stand-in": {
+"security-plan": 2,
+"test-plan": 12
+},
+"session-rec": {
+"test-plan": 6
+},
+"hook-deadline": {
+"test-plan": 2
+}
+},
+"forms": {
+"attempt-cap": [
+{
+"form": "sixteen KiB",
+"from": "16"
+},
+{
+"form": "1 attempt",
+"from": "one"
+}
+]
+},
+"parts": [
+"sweep-pre-pass-1.1.txt"
+]
+}
+}
+]

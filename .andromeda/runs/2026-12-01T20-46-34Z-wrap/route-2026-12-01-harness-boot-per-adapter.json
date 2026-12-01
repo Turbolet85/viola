@@ -1,0 +1,67 @@
+[
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-12-01T21:44:00Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--date",
+"2026-12-01",
+"--run-dir",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin cry-upsirxev strip CARRY: 898ch \"CARRY: the hook frame write bounded by 5\"",
+"pin next markerless chk-njuj27lx holds no freight",
+"2026-12-01-harness-boot-per-adapter · strip 1 block(s) · spent in the spine",
+"dry-run · would flip 2026-12-01-harness-boot-per-adapter pending -> complete"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "route",
+"v": "1.14",
+"sha8": "c76de2ab",
+"ts": "2026-12-01T21:44:04Z",
+"argv": [
+"route.py",
+"flip",
+"--root",
+".",
+"--chunk",
+"2026-12-01-harness-boot-per-adapter",
+"--date",
+"2026-12-01",
+"--run-dir",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"pin cry-upsirxev strip CARRY: 898ch \"CARRY: the hook frame write bounded by 5\"",
+"pin next markerless chk-njuj27lx holds no freight",
+"flip 2026-12-01-harness-boot-per-adapter pending -> complete · tx 6534",
+"compacted 1 complete line(s) — their freight spent in the spine, no archive (U61)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T19-06-58-2026-12-01-harness-boot-per-adapter.ndjson",
+"./.andromeda/master-route.md",
+"./viola-0.3.0/working-route.md"
+],
+"before": null,
+"after": null
+}
+]

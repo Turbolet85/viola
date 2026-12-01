@@ -1,40 +1,41 @@
 # Session Handoff
 
-**Last Updated:** 2026-12-01T18:25:05Z
+**Last Updated:** 2026-12-01T21:37:45Z
 **Branch:** build/viola-0.3.0 · 0 ahead of origin/build/viola-0.3.0 as read at this wrap's Setup (this wrap's push lands its commit)
 **Status:** clean
-**Last Commit:** 2026-12-01-diagnostics-schema-for-adapters — wrap of «Diagnostics schema for adapters» (this wrap's commit)
+**Last Commit:** 2026-12-01-harness-boot-per-adapter — wrap of «Harness boot per adapter» (this wrap's commit)
 
 ## Position
-- Done: «Diagnostics schema for adapters» (`2026-12-01-diagnostics-schema-for-adapters`) — once connected a spine hook
-  always writes its frame (`deadline` = sent, no reply); the frame write under a 500 ms send bound per blocked send
-  (`send-deadline`); the diag-line `process`, `parser` and `hook-decision` detail enums held equal to the emitted
-  literals. No capability claimed. Wrap run `.andromeda/runs/2026-12-01T17-41-54Z-wrap/`, directive inputs#I7.
-- The folded red of ci#46679644114 (`wait_human_lines_are_linear`, left folded into this chunk by the last wrap's card)
-  is MET by its measured cause (chunks/2026-12-01-diagnostics-schema-for-adapters/evidence/ci46679644114-test-job-excerpt.log,
-  `ci46679644114-gPatuD-hook-builder.ndjson`, `ci46679644114-gPatuD-run-builder.ndjson`; `control-1.txt`).
-- Next: «Harness boot per adapter» (`chk-nqr7frbc`), the first markerless entry — `/andromeda-phase` to promote it; it
-  carries `cry-upsirxev`, the total 500 ms send bound (a slow steady reader case red on today's tree).
+- Done: «Harness boot per adapter» (`2026-12-01-harness-boot-per-adapter`) — the hook frame write bounded as a whole
+  (500 ms from its start or, on the event path, the spine deadline from the hook's start, whichever first; past the cap
+  one attempt that does not wait; 16 KiB per waiting attempt as mechanism), the async tier writing `send-deadline`;
+  `request_until`'s `channel-response` line before its reply; `viola-harness boot --agent` with readiness, status and
+  stand-ins per kind. No capability claimed. Wrap run `.andromeda/runs/2026-12-01T20-46-34Z-wrap/`, directive inputs#I5.
+- The carry `cry-upsirxev` is MET (CI ci#46738315329 green 7/7 on 790be894). The folded pre-push red's cause is read
+  from the code, not replayed: chunks/2026-12-01-harness-boot-per-adapter/evidence/operator-18-pre-push-red-1.txt stays
+  its open reading.
+- Next: «Claude default proved unchanged» (`chk-njuj27lx`), the first markerless entry — `/andromeda-phase` to promote it.
 - Gated: none.
 
 ## Work done
-- Masters: architecture 9 · security-plan 2 · test-plan 1 · obs-plan 7 (tx 6445–6449); fourteen on one answer card, the
-  operator's own word relayed verbatim (inputs#I8). Leaves: 4 findings in 4 files. Curation: Tier 2 ×2 (api.md, testing.md).
-- Route: `cry-upsirxev` on «Harness boot per adapter», `cry-tok6vp3y` on «`viola emit` lifecycle kinds», `cry-lboyalwp`
-  on «Generic worker start»; `cry-m2xcrnxk` re-worded with this chunk's hypothesis, stays OPEN; `cry-4a26bi2q` not joined.
+- Masters: architecture 8 · security-plan 2 · obs-plan 3 · test-plan 5 (tx 6506–6516); 9 on the answer card Q1
+  (inputs#I6) and 2 on Q2 (inputs#I7), the operator's own word relayed verbatim. Leaves: 13 findings in 6 files.
+  Curation: Tier 2 ×2 (testing.md) and one correction in place (api.md 2026-12-01).
+- Route: `cry-tmd3izie` (the `generic` boot arms) on «Generic worker start», `cry-7yytebhk` (the `agy` boot arms) on
+  «`agy` declarative profile»; `cry-m2xcrnxk` and `cry-4a26bi2q` unchanged.
 
 ## Drift resolved
-- Fit `not_master`, not landed: obs `span-chain` (type 4, its shorter set landed), test-plan `session-end-direct-append`
-  (type 4, the row stays true); test-plan `contract/viola-hook/deadline` and `decision/hook-deadline-timing` stand false
-  for a slowly reading wrapper on the overseer's Q2 (A) — the exception lives in architecture `decision/spine-deadline`
-  and the carry `cry-upsirxev`. Seven cross-master duplicates rejected at check 2.
+- The spine-deadline exception withdrawn: architecture `decision/spine-deadline` and `contract/hook-tiers/sync-spine`
+  back byte-equal to their text before it; test-plan `contract/viola-hook/deadline` and `decision/hook-deadline-timing`
+  stand true again unchanged. Two rows the card missed (`decision/hook-connect-deadline`, obs-plan
+  `contract/hook-decision-detail/deadline`) caught by the claim sweep, confirmed on Q2. Fit: 1 `not_master`
+  (readiness and status per kind), 1 `stands` (the stand-in census, landed as `decision/harness-scoped-path`);
+  6 cross-master duplicates rejected at check 2.
 
 ## Notes
-- **Deferred learnings:** carried from before: `recurrence-despite-learning: testing.md 2026-11-22 «a census needle
-  spells a product call's arguments verbatim»` and `testing.md 2026-09-24 «Wait on the exact line a test asserts …»`.
-  Review with `/andromeda-wrap-session --review`.
+- **Deferred learnings:** `recurrence-despite-learning: testing.md 2026-11-13 «a package-scoped entry builds no
+  root-package binary» (controls stand-in and agent-arg re-fired on entries 15 and 16)`; carried from before:
+  `testing.md 2026-11-22 «a census needle spells a product call's arguments verbatim»` and `testing.md 2026-09-24
+  «Wait on the exact line a test asserts …»`. Review with `/andromeda-wrap-session --review`.
 - **Last failed command:** none.
 - **Host:** no claude, window, `viola console` or timer started by this wrap; no kept test home removed.
-
-## Session End Status
-Completed normally at 2026-12-01 20:52:22
