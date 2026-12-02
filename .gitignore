@@ -5,9 +5,6 @@
 # into a version (founder ruling 2026-10-01, after refs/session-memory-options.md).
 viola-0.2.0-incubator/
 
-# Claude Code (setup-project base)
-.claude/backup/
-.claude/settings.local.json
 scripts/__pycache__/
 __pycache__/
 .andromeda/runs/*/prompts/
@@ -44,3 +41,14 @@ fuzz/coverage/
 !.andromeda/db/moved
 !.andromeda/db/log/
 !.andromeda/db/sealed/
+
+# Andromeda v4 managed ignores
+.andromeda/approvals/
+.andromeda/db/records.duckdb
+.andromeda/db/records.duckdb.wal
+.andromeda/db/*.tmp
+.andromeda/runs/
+.andromeda/overseer/project-brief.md
+.andromeda/overseer/state.json
+.andromeda/overseer/journal.md
+.andromeda/overseer/inbox/

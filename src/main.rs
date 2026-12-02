@@ -290,7 +290,7 @@ pub(crate) mod test_support {
     /// Runs `f` with `subscriber` as this thread's default while a second, always-interested
     /// dispatcher stays registered for the process, so a callsite first hit on a thread with no
     /// subscriber is never cached as disabled while the capture is the only dispatcher
-    /// (`.claude/rules/testing.md` 2026-09-27).
+    /// (`.andromeda/harness/rules/testing.md` 2026-09-27).
     pub(crate) fn with_scoped_default<S, R>(subscriber: S, f: impl FnOnce() -> R) -> R
     where
         S: tracing::Subscriber + Send + Sync + 'static,
