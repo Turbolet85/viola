@@ -1,0 +1,108 @@
+[
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-02T00:09:01Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-claude-default-proved-unchanged",
+"--message-file",
+".andromeda/runs/2026-12-02T00-08-43Z-implement/relay-1.md",
+"--origin",
+"the session user (invocation arguments)",
+"--kind",
+"relay",
+"--why",
+"the re-entry at step 7 on plan rev 10: rig edit, red-before-green, control, rehearsals, non-live gates, no-start reads 27-35, stop before entry 36",
+"--step",
+"implement",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-08-43Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I17 · copy message · message: the session user (invocation arguments)",
+"cite: inputs#I17"
+],
+"stderr": null,
+"wrote": [
+"inputs/I17-relay-1.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I17",
+"kind": "relay",
+"repo": null,
+"path": "message: the session user (invocation arguments)",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "a75da7041b260c9e27e148ed94a4a32742aa2350183efde3785018897263004e",
+"copy": "I17-relay-1.md.txt",
+"link": false,
+"read_at": "2026-12-02T00:09:00Z",
+"step": "implement",
+"why": "the re-entry at step 7 on plan rev 10: rig edit, red-before-green, control, rehearsals, non-live gates, no-start reads 27-35, stop before entry 36"
+}
+},
+{
+"tool": "inputs",
+"v": "1.8",
+"sha8": "d4396464",
+"ts": "2026-12-02T00:19:47Z",
+"argv": [
+"snap",
+"--chunk",
+"2026-12-01-claude-default-proved-unchanged",
+"--message-file",
+".andromeda/runs/2026-12-02T00-08-43Z-implement/relay-2.md",
+"--origin",
+"the session user (driving overseer pane)",
+"--kind",
+"relay",
+"--why",
+"the go: fire the round at entry 36 (R3WB), the spare only on wake: unfired; a red ends the round; on green the after-reads and the operator pass through CI",
+"--step",
+"implement",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-08-43Z-implement"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"snapped I18 · copy message · message: the session user (driving overseer pane)",
+"cite: inputs#I18"
+],
+"stderr": null,
+"wrote": [
+"inputs/I18-relay-2.md.txt",
+"inputs/andromeda-inputs.json"
+],
+"before": null,
+"after": {
+"id": "I18",
+"kind": "relay",
+"repo": null,
+"path": "message: the session user (driving overseer pane)",
+"form": "copy",
+"state": "message",
+"commit": null,
+"ref": null,
+"upstream": null,
+"claimed": null,
+"sha256": "5d1c43395f602ced27ac6182810d188adf541b36de127d0c3fbf3539ef92a45a",
+"copy": "I18-relay-2.md.txt",
+"link": false,
+"read_at": "2026-12-02T00:19:47Z",
+"step": "implement",
+"why": "the go: fire the round at entry 36 (R3WB), the spare only on wake: unfired; a red ends the round; on green the after-reads and the operator pass through CI"
+}
+}
+]

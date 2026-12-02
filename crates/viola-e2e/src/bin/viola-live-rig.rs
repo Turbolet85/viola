@@ -21,15 +21,15 @@
 //!   `verify_new_cli` with no stamp, so the start runs its own verify before the session; `mb`
 //!   wraps the fake agent (`--fake`, else `--program`) with `viola run` and starts `--program` as
 //!   `viola mcp`'s print-mode MCP client, `mc` the same with the cut call's private `timeout`.
-//! - `live <R1|R2|R3B|R3|IM|S0|S0R|S0B|S0C|S1|S2|BP|BK|R4|R4M|L1|L2|SF|CS|CC|WS|HB|KR|KR8|R3W|AV|MB|MB8|MC|…-2|R3-326|R3D> --cli <version> [--fake <exe>] --cap <n> --spare <n> --ledger <file>`: one live start
+//! - `live <R1|R2|R3B|R3|IM|S0|S0R|S0B|S0C|S1|S2|BP|BK|R4|R4M|L1|L2|SF|CS|CC|WS|HB|KR|KR8|R3W|R3WB|AV|MB|MB8|MC|…-2|R3-326|R3D> --cli <version> [--fake <exe>] --cap <n> --spare <n> --ledger <file>`: one live start
 //!   of the stamped `claude`, refused under `CI`; `S0` / `S0R` / `S0B` run `viola verify` over it, `S0C`
 //!   reads its first frame at 80×24 and stops it with no key; `S1` runs `viola verify` in a trusted
 //!   git folder, then `viola run` in a fresh untrusted one, and `S2` a plain `claude` in one, each
 //!   first frame read; `SF` runs `viola run` inside the network-closed sandbox, refused
 //!   `sandbox` before its ledger line where the sandbox cannot be made; `CS` runs `viola verify`
 //!   and keeps its stamp, and `CC` runs `viola run` under that kept stamp, refused `stamp` before
-//!   its ledger line where none stands; `WS` runs `viola verify` and keeps its stamp, `R3W` runs
-//!   `viola run` under that kept stamp, refused `stamp` before its ledger line where none stands,
+//!   its ledger line where none stands; `WS` runs `viola verify` and keeps its stamp, `R3W` (and its
+//!   third base start `R3WB`) runs `viola run` under that kept stamp, refused `stamp` before its ledger line where none stands,
 //!   and `HB` a plain `claude` whose fresh box it reads, no send; `AV` runs `viola run` in a
 //!   scratch home keyed `verify_new_cli` with no stamp, reads the stamp its own verify left
 //!   against the snapshot's verdict, and stops it by TERM; `MB` and `MB8` (the long call) and `MC`
@@ -167,6 +167,7 @@ fn plan_of(label: String, arm: Arm, live: bool, common: Common) -> Option<Plan> 
         program: PathBuf::new(),
         child_args: Vec::new(),
         run_args: Vec::new(),
+        run_pair: arm.run_pair(),
         viola: None,
         tap: None,
         cli_dir: None,
@@ -314,8 +315,9 @@ fn main() -> ExitCode {
                 .join(&cli);
             plan.program = dir.join("claude");
             // Run F's argv for `VC`: the program and `--model haiku` alone; `S1`'s verify takes
-            // none and its `viola run` step that pair; `S2` the pair.
-            if (arm.wrapped().is_some() && arm != Arm::MB) || matches!(arm, Arm::VC | Arm::TC) {
+            // none and its `viola run` step that pair; `S2` the pair. A wrapped arm hands its pair
+            // to `viola run` before `--` (`plan.run_pair`), never among the child's words.
+            if matches!(arm, Arm::VC | Arm::TC) {
                 plan.child_args = vec!["--model".to_owned(), "haiku".to_owned()];
             }
             if arm == Arm::TS {

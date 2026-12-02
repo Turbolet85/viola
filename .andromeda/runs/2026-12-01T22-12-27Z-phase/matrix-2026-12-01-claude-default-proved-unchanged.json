@@ -1,0 +1,81 @@
+[
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-12-01T23:14:52Z",
+"argv": [
+"claim",
+"--dir",
+"viola-0.3.0",
+"--id",
+"v3-03",
+"--chunk",
+"2026-12-01-claude-default-proved-unchanged",
+"--acceptance-file",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/acceptance-v3-03.md",
+"--note-file",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/note-v3-03.md",
+"--run-dir",
+".andromeda/runs/2026-12-01T22-12-27Z-phase"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claim v3-03 → chunk 2026-12-01-claude-default-proved-unchanged (was null; status planned kept)",
+"acceptance: Under the default adapter the whole pre-existing claude test suite and… (227 chars)",
+"         → Under the default adapter, against the anchor `9cebcc926`: every test … (1055 chars)",
+"notes: +619 chars (total 619)",
+"landed, rendered ./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson · 1 entry changed",
+"pool: unclaimed 13 [v3-02 v3-05 v3-07 v3-08 v3-09 v3-10 v3-11 v3-12 v3-13 v3-14 v3-15 v3-16 v3-17]"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson"
+],
+"before": {
+"id": "v3-03",
+"chunk": null,
+"status": "planned",
+"method": "integration",
+"ref": "null",
+"acceptance": "Under the default adapter the whole pre-existing claude test suite and every relied ledger row read as before the versio… (227 chars)",
+"notes_chars": 0
+},
+"after": {
+"id": "v3-03",
+"chunk": "2026-12-01-claude-default-proved-unchanged",
+"status": "planned",
+"method": "integration",
+"ref": "null",
+"acceptance": "Under the default adapter, against the anchor `9cebcc926`: every test fn-name line of the anchor stands in the tree, dup… (1055 chars)",
+"notes_chars": 619
+}
+},
+{
+"tool": "matrix",
+"v": "1.14",
+"sha8": "95afc9a2",
+"ts": "2026-12-01T23:14:52Z",
+"argv": [
+"audit",
+"--dir",
+"viola-0.3.0",
+"--chunk",
+"2026-12-01-claude-default-proved-unchanged",
+"--run-dir",
+".andromeda/runs/2026-12-01T22-12-27Z-phase"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"claimed by 2026-12-01-claude-default-proved-unchanged: 1 · ## Acceptance Criteria: line 354, 8 lines",
+"v3-03: cited in ## Acceptance Criteria (line 361)",
+"pool: unclaimed 13 [v3-02 v3-05 v3-07 v3-08 v3-09 v3-10 v3-11 v3-12 v3-13 v3-14 v3-15 v3-16 v3-17]"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+}
+]

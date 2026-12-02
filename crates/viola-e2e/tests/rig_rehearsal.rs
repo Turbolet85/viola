@@ -1667,9 +1667,24 @@ fn rig_rehearsal_r3w_reads_the_wheel_kept_after_a_fired_wake() {
         ("wheel-after-fire", "kept"),
         ("send-2-reply", "ok"),
         ("keys", "none"),
+        ("handed-model", "haiku"),
+        ("handed-effort", "none"),
     ] {
         assert_eq!(word(&out, key).as_deref(), Some(want), "{key}: {summary}");
     }
+    // WS's verify children are handed a model and no effort; the one start handed an effort is
+    // r3w's wrapped child, given the whole pair by `viola run` from the words put before `--`.
+    let handed: Vec<(Value, Value)> = case
+        .receipt_lines()
+        .iter()
+        .filter(|l| l["kind"] == "start" && !l["effort"].is_null())
+        .map(|l| (l["model"].clone(), l["effort"].clone()))
+        .collect();
+    assert_eq!(
+        handed,
+        vec![(Value::from("haiku"), Value::from("medium"))],
+        "{summary}"
+    );
     assert_torn_down(&out, &case);
 }
 

@@ -9,7 +9,7 @@
 [2026-12-01-launch-profile-per-adapter] Launch profile per adapter — declared model and effort defaults; adapter strip plus the CLAUDE floor, names only; closed model grammar with `/` `:` (v3-05, v3-06)
 [2026-12-01-diagnostics-schema-for-adapters] Diagnostics schema for adapters — new process role, child subject, emitted-kind and parser words through Decisions Log entries; event enum and schema kept equal
 [2026-12-01-harness-boot-per-adapter] Harness boot per adapter — `--agent` on boot; readiness and status per adapter kind; unstamped sessions; a fake stand-in program on a test PATH
-Claude default proved unchanged — every claude test, ledger row and stamp green over the seam; one live drive at the operator's cap (v3-03)
+[2026-12-01-claude-default-proved-unchanged] Claude default proved unchanged — every claude test, ledger row and stamp green over the seam; one live drive at the operator's cap (v3-03)
 
 ### Epoch 2 — The generic worker bridge
 

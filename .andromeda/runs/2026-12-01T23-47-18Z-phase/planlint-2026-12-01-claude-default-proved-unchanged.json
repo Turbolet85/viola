@@ -1,0 +1,269 @@
+[
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-12-02T00:01:00Z",
+"argv": [
+"check",
+"--chunk",
+"2026-12-01-claude-default-proved-unchanged",
+"--run-dir",
+".andromeda/runs/2026-12-01T23-47-18Z-phase",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 45 entries · plan: doc:2026-12-01-claude-default-proved-unchanged/plan · research: doc:2026-12-01-claude-default…",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — no runner-only bull…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 4 · Harness rules consulted: filled · ``.claude/rules/verification-harness.md` — r…`",
+"check 4 (5) · leg entries with a content atom: 18 · note without `atom from`: 1 → HIT",
+"  gate 38 · leg live · contains cli: 2.1.333 · note: THE ONE SPARE (inputs#I3 Q1, standing by inputs#I14): fired ONLY w…",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 0",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 17 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 10",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 6 of 13 — listed, P5's read",
+"  line 55 · «unchanged» · ledger_rows_are_the_twenty_nine_measured_behaviours_in_order (Test Commands)",
+"  line 127 · «byte-equal» · 53a3db89… (Test Commands) · viola (step 7)",
+"  line 128 · «byte-equal» · target/live-rig/ (Test Commands) · /tmp (Test Commands)",
+"  line 524 · «byte-equal» · ledger_rows_are_the_twenty_nine_measured_behaviours_in_order (step 1)",
+"      fixtures/claude (Test Commands) · 9cebcc926 (Test Commands) · binary(cli_verify) (Test Commands)",
+"      binary(contract_ledger_probes) (Test Commands) · \"ok\":true (Test Commands)",
+"  line 529 · «byte-equal» · ~/.viola (Test Commands) · ~/.claude (step 9) · user-config (Test Commands)",
+"      changed-by-rig (Test Commands) · target/live-rig/ (step 11) · claude-default/ (step 11)",
+"      default-starts.ndjson (step 13)",
+"  line 586 · «unchanged» · R3 (step 7) · S1 (step 7) · TS (step 7) · run_ts (step 7) · -- (step 7) · VC (step 7)",
+"      TC (step 7) · claude (step 6)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 3",
+"hits: 1 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "filled",
+"live": 4,
+"hit": false
+},
+"atom": {
+"atomed": 18,
+"bare": [
+38
+]
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 7,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 7,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 0,
+"hits": []
+},
+"wrap": {
+"asserting": 17,
+"listed": []
+},
+"check2": {
+"entries": 5,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 13,
+"refs": 10,
+"hits": []
+},
+"claims": {
+"read": 13,
+"listed": [
+55,
+127,
+128,
+524,
+529,
+586
+]
+},
+"c44": {
+"paths": 3,
+"hits": [],
+"skipped": []
+},
+"hits": 1
+}
+},
+{
+"tool": "planlint",
+"v": "1.25",
+"sha8": "a61c2794",
+"ts": "2026-12-02T00:04:40Z",
+"argv": [
+"check",
+"--chunk",
+"2026-12-01-claude-default-proved-unchanged",
+"--run-dir",
+".andromeda/runs/2026-12-01T23-47-18Z-phase",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fence: 45 entries · plan: doc:2026-12-01-claude-default-proved-unchanged/plan · research: doc:2026-12-01-claude-default…",
+"check 9 · CI-outcome reads: 1 · leg operator exempt: 1 · Platform issues consulted: none · `none — no runner-only bull…`",
+"check 9 · runner-only scope bullet: not read — the letter's",
+"check 4 (5) · leg = 'live' entries: 4 · Harness rules consulted: filled · ``.claude/rules/verification-harness.md` — r…`",
+"check 4 (5) · leg entries with a content atom: 18 · note without `atom from`: 0",
+"check 4 (13) · operator CI-outcome reads: 1 · not ci.py conclusion: 0",
+"check 4 (13) · job-log reads by pattern: 0",
+"check 4 (14) · base-less git change reads outside the operator and round legs: 0",
+"check 4 (15) · grep → wc -l counts asserting exit 0 and last line 0: 0",
+"check 4 (16) · guards whose exclusions leave a new file in: 0 of 0 with an exclusion",
+"check 4 (18) · entries reading a master's or a base's path the store now holds: 0",
+"check 4 (19) · absence probes against the test names their own plan adds: 0 · probes read 0",
+"check 4 (17) · entries reading a path the wrap writes: 0 of 17 asserting — listed, P5's read",
+"check 4 (17) · a path the wrap writes, read from inside a program an entry runs (a suite, the ledger's tool): not read",
+"check 2 · ledger-note entries (matrix#): 0",
+"check 2 · entries naming no master and no matrix#: 0",
+"check 5 · placeholders outside code: 0",
+"check 12 (c) · step references the plan's steps lack: 0 of 10",
+"check 12 (d) · «unchanged» claims on a name another part of the plan names: 6 of 13 — listed, P5's read",
+"  line 55 · «unchanged» · ledger_rows_are_the_twenty_nine_measured_behaviours_in_order (Test Commands)",
+"  line 127 · «byte-equal» · 53a3db89… (Test Commands) · viola (step 7)",
+"  line 128 · «byte-equal» · target/live-rig/ (Test Commands) · /tmp (Test Commands)",
+"  line 526 · «byte-equal» · ledger_rows_are_the_twenty_nine_measured_behaviours_in_order (step 1)",
+"      fixtures/claude (Test Commands) · 9cebcc926 (Test Commands) · binary(cli_verify) (Test Commands)",
+"      binary(contract_ledger_probes) (Test Commands) · \"ok\":true (Test Commands)",
+"  line 531 · «byte-equal» · ~/.viola (Test Commands) · ~/.claude (step 9) · user-config (Test Commands)",
+"      changed-by-rig (Test Commands) · target/live-rig/ (step 11) · claude-default/ (step 11)",
+"      default-starts.ndjson (step 13)",
+"  line 588 · «unchanged» · R3 (step 7) · S1 (step 7) · TS (step 7) · run_ts (step 7) · -- (step 7) · VC (step 7)",
+"      TC (step 7) · claude (step 6)",
+"  a claim on a name no other step, Files to modify or Test Commands names is not listed — P5's read",
+"check 4 (4) · criterion evidence paths the plan names nowhere else: 0 of 3",
+"hits: 0 — resolved by its check (validation.md 2 · 5 · 9 · 4 (4), (5), (13)–(16), (18)–(19) · 12 (c)); 0 is not a pass"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"check9": {
+"slot": "none",
+"ci_reads": 1,
+"operator": 1,
+"hit": false
+},
+"harness": {
+"slot": "filled",
+"live": 4,
+"hit": false
+},
+"atom": {
+"atomed": 18,
+"bare": []
+},
+"tool": {
+"operator": 1,
+"hand": []
+},
+"log": [],
+"base": {
+"operator": 7,
+"reads": []
+},
+"count": {
+"hits": [],
+"unsplit": []
+},
+"newfiles": {
+"operator": 7,
+"guards": 0,
+"hits": [],
+"abstain": []
+},
+"retired": [],
+"absence": {
+"probes": 0,
+"hits": []
+},
+"wrap": {
+"asserting": 17,
+"listed": []
+},
+"check2": {
+"entries": 5,
+"tokens": 0,
+"hits": [],
+"targets": []
+},
+"check5": {
+"hits": []
+},
+"steps": {
+"steps": 13,
+"refs": 10,
+"hits": []
+},
+"claims": {
+"read": 13,
+"listed": [
+55,
+127,
+128,
+526,
+531,
+588
+]
+},
+"c44": {
+"paths": 3,
+"hits": [],
+"skipped": []
+},
+"hits": 0
+}
+}
+]

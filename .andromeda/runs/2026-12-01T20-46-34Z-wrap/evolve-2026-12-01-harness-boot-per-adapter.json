@@ -126,5 +126,37 @@
 ],
 "before": null,
 "after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-12-01T21:44:38Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"2",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-12-01T20-46-34Z-wrap",
+"--marker",
+"2026-12-01-harness-boot-per-adapter"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2 record(s) in the store · tx 6535 · 2026-12-01T19-06-58-2026-12-01-harness-boot-per-adapter.ndjson",
+"ts 2026-12-01T21:44:29Z · clock 2026-12-01T21:44:37Z · the builders' bound 2026-12-01T21:37:26Z (line 5014)",
+"ids 2026-12-01T21:44:29Z-a … 2026-12-01T21:44:29Z-b (2)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T19-06-58-2026-12-01-harness-boot-per-adapter.ndjson"
+],
+"before": null,
+"after": null
 }
 ]

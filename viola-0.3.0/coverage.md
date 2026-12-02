@@ -1,10 +1,12 @@
 # Coverage — viola-0.3.0
 
-verified 3/17 · deferred 0 · planned 14 · implemented 0 · unclaimed 14
+verified 3/17 · deferred 0 · planned 14 · implemented 0 · unclaimed 13
 
-## planned, unclaimed (14)
+## planned (1)
+- v3-03 · claude unchanged under the default · 2026-12-01-claude-default-proved-unchanged
+
+## planned, unclaimed (13)
 - v3-02 · The agent chosen at launch, claude by default
-- v3-03 · claude unchanged under the default
 - v3-05 · Launch defaults and environment hygiene per adapter
 - v3-07 · Any interactive CLI wrapped as a visible worker
 - v3-08 · A generic send typed and submitted separately

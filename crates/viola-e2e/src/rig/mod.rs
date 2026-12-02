@@ -206,7 +206,8 @@ impl Arm {
     /// `/context` reading `L2` alone, the contained StopFailure reading `SF` with its spare
     /// `SF-2`, the context stamp `CS` with its spare `CS-2` and the context send `CC` with its
     /// spare `CC-2`, the wake stamp `WS` alone, the fresh-box hint reading `HB` with its spare
-    /// `HB-2`, the fired wake under the kept stamp `R3W` with its spare `R3W-2`, and the
+    /// `HB-2`, the fired wake under the kept stamp `R3W`, its third base start `R3WB` and its spare
+    /// `R3W-2`, and the
     /// permission-question recording `PQ` with its spare `PQ-2`, the floor recording `HF` with its
     /// spare `HF-2` and its conditional second base start `HG`, the cross-session recording `XS`
     /// with its second base start `XS-2`, the start's own verify `AV` with its spare `AV-2`, and the
@@ -218,7 +219,7 @@ impl Arm {
             "R1" | "R1-2" => Some(Self::R1),
             "R2" | "R2-2" => Some(Self::R2),
             "R3B" | "R3B-2" => Some(Self::R3B),
-            "R3" | "R3-2" | "R3-326" | "R3D" | "R3W" | "R3W-2" => Some(Self::R3),
+            "R3" | "R3-2" | "R3-326" | "R3D" | "R3W" | "R3WB" | "R3W-2" => Some(Self::R3),
             "IM" | "IM-2" => Some(Self::IM),
             "S0" | "S0-2" | "S0R" | "S0R-2" | "S0R-3" | "S0B" | "S0B-2" | "CS" | "CS-2" | "WS" => {
                 Some(Self::V)
@@ -238,6 +239,17 @@ impl Arm {
             "AV" | "AV-2" => Some(Self::AV),
             "MB" | "MB-2" | "MB8" | "MB8-2" | "MC" | "MC-2" => Some(Self::MB),
             _ => None,
+        }
+    }
+
+    /// The words `viola run` takes before `--` for a start of this arm, the rehearsal's and the
+    /// live start's alike: the model pair for every arm `run_child` wraps, none for `MB` (its
+    /// wrapped child is the fake agent) and every unwrapped arm.
+    pub fn run_pair(self) -> Vec<String> {
+        if self.wrapped().is_some() && self != Self::MB {
+            vec!["--model".to_owned(), RUN_MODEL.to_owned()]
+        } else {
+            Vec::new()
         }
     }
 
@@ -374,8 +386,8 @@ impl Arm {
 
 /// The kept-stamp shape, by label, with the file under the out dir it carries: `CS`, `WS`, `PQ`,
 /// `HF` (its spare `HF-2` the same file), `HG`, `XS` and `XS-2` (each a file of its own) keep their verify's stamp (`CS` also reads its config's top level); `CC` seeds `CS`'s kept stamp and
-/// sends a prompt, then `/context`, then reads the hint; `R3W` seeds `WS`'s and reads its fired
-/// wake.
+/// sends a prompt, then `/context`, then reads the hint; `R3W` (and `R3WB`) seeds `WS`'s and reads
+/// its fired wake.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum StampShape {
     Keep(&'static str),
@@ -394,7 +406,7 @@ impl StampShape {
             "HG" => Some(Self::Keep(FLOOR_STAMP_2)),
             "XS" => Some(Self::Keep(CROSS_STAMP)),
             "XS-2" => Some(Self::Keep(CROSS_STAMP_2)),
-            "R3W" | "R3W-2" | REHEARSE_R3W => Some(Self::Seed(WAKE_STAMP)),
+            "R3W" | "R3WB" | "R3W-2" | REHEARSE_R3W => Some(Self::Seed(WAKE_STAMP)),
             _ => None,
         }
     }
@@ -416,10 +428,13 @@ impl StampShape {
     }
 }
 
-/// Whether a label's start seeds a kept stamp: `CC` and `R3W`.
+/// Whether a label's start seeds a kept stamp: `CC`, `R3W` and `R3WB`.
 pub(super) fn seeds_stamp(label: &str) -> bool {
     StampShape::seeds(label).is_some()
 }
+
+/// The model a wrapped arm's `viola run` is handed before `--`.
+const RUN_MODEL: &str = "haiku";
 
 /// The labels a `cs`, `cc`, `ws` and `r3w` rehearsal take.
 pub const REHEARSE_CS: &str = "rehearse-CS";
@@ -456,6 +471,8 @@ pub struct Plan {
     pub child_args: Vec<String>,
     /// `TS`'s step 2 only: arguments after `child_args` for the wrapped child.
     pub run_args: Vec<String>,
+    /// The words `viola run` takes before `--` (`Arm::run_pair`), for every arm `run_child` wraps.
+    pub run_pair: Vec<String>,
     pub viola: Option<PathBuf>,
     /// `MT`: the `viola-mcp-tap` its MCP server runs.
     pub tap: Option<PathBuf>,
@@ -1215,14 +1232,13 @@ fn run_child(
                 "viola-build",
                 fs::read(viola).map_or_else(|_| "unread".to_owned(), |b| content_key(&b)),
             );
-            let mut args: Vec<OsString> = vec![
-                "--home".into(),
-                vhome.into(),
-                "run".into(),
-                name.into(),
-                "--".into(),
-                plan.program.clone().into(),
-            ];
+            summary.put("handed-model", handed_model(&plan.run_pair));
+            summary.put("handed-effort", "none");
+            // The pair goes before `--`: `viola run` refuses a model or an effort among the
+            // program's words.
+            let mut args: Vec<OsString> = vec!["--home".into(), vhome.into(), "run".into()];
+            args.extend(plan.run_pair.iter().map(OsString::from));
+            args.extend([name.into(), "--".into(), plan.program.clone().into()]);
             args.extend(child_args);
             match sandbox {
                 Some(bwrap) => {
@@ -1304,6 +1320,15 @@ enum Stop {
     NoKey,
     /// TERM to the pty's child, the group killed past `STOP_KILL_AFTER`.
     Term,
+}
+
+/// The `handed-model` word: `haiku` when the pair hands the rig's own model, `none` when it hands
+/// nothing; what the rig built, never a read-back.
+fn handed_model(run_pair: &[String]) -> &'static str {
+    match run_pair {
+        [flag, model] if flag == "--model" && model == RUN_MODEL => RUN_MODEL,
+        _ => "none",
+    }
 }
 
 /// `args` with `{cwd}` and `{config}` standing for the scratch cwd and the private config dir.
@@ -4246,6 +4271,7 @@ mod tests {
             ("R4", Some(Arm::VR), None),
             ("R3W", Some(Arm::R3), seed("wake-stamp.json")),
             ("R3W-2", Some(Arm::R3), seed("wake-stamp.json")),
+            ("R3WB", Some(Arm::R3), seed("wake-stamp.json")),
             ("HB", Some(Arm::HB), None),
             ("HB-2", Some(Arm::HB), None),
             ("L2", Some(Arm::CX), None),
@@ -4278,6 +4304,32 @@ mod tests {
         assert_eq!(StampShape::keeps("R3W"), None);
         assert_eq!(StampShape::seeds("R3W"), Some("wake-stamp.json"));
         assert!(seeds_stamp("CC") && seeds_stamp("R3W") && !seeds_stamp("WS"));
+        assert!(seeds_stamp("R3WB"));
+    }
+
+    /// The pair `viola run` takes before `--`: `--model haiku` for exactly the arms `run_child`
+    /// wraps, nothing for `MB` (the fake agent wrapped) and every unwrapped arm.
+    #[test]
+    fn the_wrapped_arms_hand_viola_run_the_pair_and_no_other_arm_does() {
+        let pair = vec!["--model".to_owned(), "haiku".to_owned()];
+        let words = [
+            "r1", "r2", "hold", "r3b", "r3", "im", "v", "vp", "vk", "vc", "ts", "tc", "vr", "mt",
+            "vh", "cx", "sf", "hb", "kr", "av", "mb",
+        ];
+        for word in words {
+            let arm = Arm::parse(word).expect("an arm word");
+            let want = if matches!(
+                arm,
+                Arm::R2 | Arm::R3B | Arm::R3 | Arm::CX | Arm::SF | Arm::AV
+            ) {
+                pair.clone()
+            } else {
+                Vec::new()
+            };
+            assert_eq!(arm.run_pair(), want, "{word}");
+        }
+        assert_eq!(handed_model(&Arm::R3.run_pair()), "haiku");
+        assert_eq!(handed_model(&Arm::MB.run_pair()), "none");
     }
 
     /// `AV` and its spare `AV-2` start the start's-own-verify arm: wrapped, trusted, seeded as

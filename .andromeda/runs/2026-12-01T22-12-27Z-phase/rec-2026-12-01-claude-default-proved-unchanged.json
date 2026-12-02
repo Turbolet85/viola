@@ -1,0 +1,119 @@
+[
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-01T22:15:00Z",
+"argv": [
+"rows-packs",
+"--root",
+".",
+"--run-dir",
+".andromeda/runs/2026-12-01T22-12-27Z-phase",
+"--side",
+"phase",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"architecture: rows 1060 · packs 11 · pack 100 · 309951 B",
+"security-plan: rows 686 · packs 7 · pack 100 · 216774 B",
+"design-system: rows 382 · packs 4 · pack 100 · 97363 B",
+"layout-templates: rows 248 · packs 3 · pack 100 · 63403 B",
+"test-plan: rows 1406 · packs 15 · pack 100 · 392413 B",
+"obs-plan: rows 1071 · packs 11 · pack 100 · 301466 B",
+"a11y-plan: rows 248 · packs 3 · pack 100 · 73846 B",
+"rows-packs: 7 master(s) · 5101 row(s) · 54 pack(s) · 3 draw(s) a pack · pin 6516"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-01T22-12-27Z-phase/rows-packs.json"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-01T22:40:18Z",
+"argv": [
+"rows-union",
+"--root",
+".",
+"--run-dir",
+".andromeda/runs/2026-12-01T22-12-27Z-phase",
+"--side",
+"phase",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"architecture: rows 1060 · packs 11 · picked 622 (350 by every draw) · standing 31 · 168404 B",
+"security-plan: rows 686 · packs 7 · picked 385 (207 by every draw) · standing 26 · 109845 B",
+"design-system: rows 382 · packs 4 · picked 238 (178 by every draw) · standing 0 · 55747 B",
+"layout-templates: rows 248 · packs 3 · picked 177 (156 by every draw) · standing 1 · 39724 B",
+"test-plan: rows 1406 · packs 15 · picked 475 (215 by every draw) · standing 52 · 121875 B",
+"obs-plan: rows 1071 · packs 11 · picked 581 (422 by every draw) · standing 16 · 141227 B",
+"a11y-plan: rows 248 · packs 3 · picked 161 (121 by every draw) · standing 12 · 43366 B",
+"rows-union: 7 master(s) · picked 2639 of 5101 · rule any"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-01T22-12-27Z-phase/arch-rows.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/arch-standing.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/arch-pick-counts.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/security-rows.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/security-standing.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/security-pick-counts.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/design-rows.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/design-standing.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/design-pick-counts.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/layouts-rows.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/layouts-standing.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/layouts-pick-counts.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/tests-rows.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/tests-standing.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/tests-pick-counts.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/obs-rows.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/obs-standing.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/obs-pick-counts.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/a11y-rows.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/a11y-standing.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/a11y-pick-counts.md",
+".andromeda/runs/2026-12-01T22-12-27Z-phase/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-01T23:14:41Z",
+"argv": [
+"query",
+"--root",
+".",
+"--run-dir",
+".andromeda/runs/2026-12-01T22-12-27Z-phase",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged",
+"select line from coverage_line where version = 'viola-0.3.0'"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"verified 3/17 · deferred 0 · planned 14 · implemented 0 · unclaimed 14",
+"1 row(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+}
+]

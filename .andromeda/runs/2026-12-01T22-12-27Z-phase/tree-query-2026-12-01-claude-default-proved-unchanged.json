@@ -1,0 +1,26 @@
+[
+{
+"sql": "SELECT from_crate, to_crate FROM crate_edges WHERE to_crate = 'viola-agent-claude' OR from_crate = 'viola-agent-claude'",
+"rows": 4,
+"result": [
+{
+"from_crate": "viola-agent-claude",
+"to_crate": "viola-agent"
+},
+{
+"from_crate": "viola",
+"to_crate": "viola-agent-claude"
+},
+{
+"from_crate": "viola-agent-claude",
+"to_crate": "viola-core"
+},
+{
+"from_crate": "viola-e2e",
+"to_crate": "viola-agent-claude"
+}
+],
+"db_state": "fresh",
+"plane": "rust"
+}
+]
