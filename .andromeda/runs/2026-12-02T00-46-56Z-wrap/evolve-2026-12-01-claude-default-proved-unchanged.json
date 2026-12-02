@@ -1,0 +1,130 @@
+[
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-12-02T00:49:55Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"1",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) in the store · tx 6608 · 2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"ts 2026-12-02T00:49:49Z · clock 2026-12-02T00:49:55Z · the builders' bound 2026-12-02T00:45:31Z (line 5049)",
+"ids 2026-12-02T00:49:49Z-a"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-12-02T01:14:32Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"3",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 3 record(s) in the store · tx 6629 · 2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"ts 2026-12-02T01:14:12Z · clock 2026-12-02T01:14:32Z · the builders' bound 2026-12-02T00:49:49Z (line 5050)",
+"ids 2026-12-02T01:14:12Z-a … 2026-12-02T01:14:12Z-c (3)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-12-02T01:17:18Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"2",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2 record(s) in the store · tx 6630 · 2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"ts 2026-12-02T01:17:11Z · clock 2026-12-02T01:17:18Z · the builders' bound 2026-12-02T01:14:12Z (line 5053)",
+"ids 2026-12-02T01:17:11Z-a … 2026-12-02T01:17:11Z-b (2)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "evolve",
+"v": "1.5",
+"sha8": "4d0b5024",
+"ts": "2026-12-02T01:19:06Z",
+"argv": [
+"append",
+"--root",
+".",
+"--count",
+"3",
+"--records-file",
+"-",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 3 record(s) in the store · tx 6634 · 2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"ts 2026-12-02T01:18:56Z · clock 2026-12-02T01:19:06Z · the builders' bound 2026-12-02T01:17:11Z (line 5055)",
+"ids 2026-12-02T01:18:56Z-a … 2026-12-02T01:18:56Z-c (3)"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson"
+],
+"before": null,
+"after": null
+}
+]

@@ -1,0 +1,2 @@
+@none
+reason: The chunk changed three test-only rig files of viola-e2e (fct-ze2gstgx), adding no dependency (fct-xribsyq6), no schema, config or log line (fct-xqryp4tr), and its one new surface is test-only with instrumentation and PII n/a (fct-sdhq6qvg); the rig's added R3WB seeding label is owned by security-plan's stamps exception (fct-x4fhtwcm), so no obs-plan row is made false or incomplete and D-obs-instrumentation, D-obs-stack and D-obs-pii find no drift.

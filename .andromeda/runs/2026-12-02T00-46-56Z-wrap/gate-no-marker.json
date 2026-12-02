@@ -1,0 +1,56 @@
+[
+{
+"tool": "gate",
+"v": "1.41",
+"sha8": "29692f8a",
+"ts": "2026-12-02T00:48:42Z",
+"argv": [
+"census",
+"--comm",
+"viola",
+"--comm",
+"claude",
+"--comm",
+"viola-live-rig",
+"--comm",
+"viola-fake-agent",
+"--args",
+"projects/viola/target",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"census · ps · comm viola, claude, viola-live-rig, viola-fake-agent · args projects/viola/target · own tree excluded: 8",
+"  1240223 · ppid 1170711 · claude · ~/.local/share/mise/installs/claude/latest/claude",
+"  2195498 · ppid 2195497 · viola · ~/.local/viola-product/bin/viola wait viola-builder --after 42454598 --timeout-ms 3000000 --json",
+"  2930646 · ppid 2930604 · claude · ~/.local/share/mise/installs/claude/latest/claude -n viola-overseer --model claude-fable-5-2 --effort medium --continue The host restarted (a reboot, a Claude Code update or an account switch) and up.sh resumed this session with --continue. Before any other work: bring back what you drive — viola-builder, which runs under the Viola PRODUCT ($HOME/dev/projects/additional/viola-overseer/vb.sh --continue; confirm with $HOME/.local/viola-product/bin/viola list, not the prototype's list). A session viola still lists as running is left alone. Confirm with viola list (not on PATH: the prototype's ~/dev/projects/additional/viola-lab/prototype/target/debug/viola, and a product session by the product's ~/.local/viola-product/bin/viola), then tell the founder in 2-4 lines where each project stands. Start no new work without the founder's word. A host record runs here (started by up.sh): when a builder reports a gate red in which no assertion failed on a value, read its window before a re-run - python3 ~/dev/projects/additional/andromedaV3/andromeda-overseer/docs/tools/hostwatch.py read --trail <that gate trail>, or read --last 15.",
+"  2933351 · ppid 2933127 · viola · ~/.viola/bin/0.1.0-5db594a59ae712ac/viola mcp",
+"census: 4 running"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"census": {
+"comm": [
+"viola",
+"claude",
+"viola-live-rig",
+"viola-fake-agent"
+],
+"args": [
+"projects/viola/target"
+],
+"running": [
+1240223,
+2195498,
+2930646,
+2933351
+]
+}
+}
+}
+]

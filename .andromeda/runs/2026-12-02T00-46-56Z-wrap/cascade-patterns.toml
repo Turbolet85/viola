@@ -1,0 +1,16 @@
+# Cascade step 2 — main's own patterns: the OLD wording and mechanism of each amended row, over all seven masters
+
+# security-plan decision/stamps-written-only-by-verify, test-plan decision/stamps-only-from-verify: the seeding labels
+[[pattern]]
+id = 'm-seed-labels'
+regex = 'CC or R3W|R3W scratch|seeds a stamp kept|kept stamp into'
+
+# test-plan decision/child-argv-read-from-proc: the receipt said to record no argv
+[[pattern]]
+id = 'm-receipt-argv'
+regex = '''records no argv|receipt records|never from the fake agent's receipt|start receipt'''
+
+# test-plan decision/rig-wrapped-arms-share-launch-pair: the pair the live branch alone set after the dashes
+[[pattern]]
+id = 'm-rig-pair'
+regex = '--model haiku|run_pair|wrapped arm'

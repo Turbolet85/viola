@@ -1,0 +1,261 @@
+[
+{
+"tool": "sidecar",
+"v": "1.12",
+"sha8": "44bb5890",
+"ts": "2026-12-02T01:19:49Z",
+"argv": [
+"summary",
+"--file",
+".andromeda/architecture-amendments.md",
+"--archive",
+".andromeda/architecture-amendments-archive.md",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"bytes 892809 · whole-read bound 120000 · OVER",
+"entries 637 · off-form 0 · over-cap (3000 B, not yet archived) 0 · consolidation set 0",
+"supersedes: prunable 0 · UNRESOLVED 2 · AMBIGUOUS 0",
+"UNPARSED: 0 block(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"bytes": 892809,
+"entries": 637,
+"off_form": 0,
+"set": 0,
+"prunable": 0,
+"unparsed": []
+}
+},
+{
+"tool": "sidecar",
+"v": "1.12",
+"sha8": "44bb5890",
+"ts": "2026-12-02T01:19:50Z",
+"argv": [
+"summary",
+"--file",
+".andromeda/security-plan-amendments.md",
+"--archive",
+".andromeda/security-plan-amendments-archive.md",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"bytes 639246 · whole-read bound 120000 · OVER",
+"entries 520 · off-form 0 · over-cap (3000 B, not yet archived) 0 · consolidation set 0",
+"supersedes: prunable 0 · UNRESOLVED 3 · AMBIGUOUS 0",
+"UNPARSED: 0 block(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"bytes": 639246,
+"entries": 520,
+"off_form": 0,
+"set": 0,
+"prunable": 0,
+"unparsed": []
+}
+},
+{
+"tool": "sidecar",
+"v": "1.12",
+"sha8": "44bb5890",
+"ts": "2026-12-02T01:19:51Z",
+"argv": [
+"summary",
+"--file",
+".andromeda/design-system-amendments.md",
+"--archive",
+".andromeda/design-system-amendments-archive.md",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"bytes 235873 · whole-read bound 120000 · OVER",
+"entries 187 · off-form 0 · over-cap (3000 B, not yet archived) 0 · consolidation set 0",
+"supersedes: prunable 0 · UNRESOLVED 0 · AMBIGUOUS 0",
+"UNPARSED: 0 block(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"bytes": 235873,
+"entries": 187,
+"off_form": 0,
+"set": 0,
+"prunable": 0,
+"unparsed": []
+}
+},
+{
+"tool": "sidecar",
+"v": "1.12",
+"sha8": "44bb5890",
+"ts": "2026-12-02T01:19:52Z",
+"argv": [
+"summary",
+"--file",
+".andromeda/layout-templates-amendments.md",
+"--archive",
+".andromeda/layout-templates-amendments-archive.md",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"bytes 150963 · whole-read bound 120000 · OVER",
+"entries 127 · off-form 0 · over-cap (3000 B, not yet archived) 0 · consolidation set 0",
+"supersedes: prunable 0 · UNRESOLVED 0 · AMBIGUOUS 0",
+"UNPARSED: 0 block(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"bytes": 150963,
+"entries": 127,
+"off_form": 0,
+"set": 0,
+"prunable": 0,
+"unparsed": []
+}
+},
+{
+"tool": "sidecar",
+"v": "1.12",
+"sha8": "44bb5890",
+"ts": "2026-12-02T01:19:53Z",
+"argv": [
+"summary",
+"--file",
+".andromeda/test-plan-amendments.md",
+"--archive",
+".andromeda/test-plan-amendments-archive.md",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"bytes 745160 · whole-read bound 120000 · OVER",
+"entries 613 · off-form 0 · over-cap (3000 B, not yet archived) 0 · consolidation set 0",
+"supersedes: prunable 0 · UNRESOLVED 1 · AMBIGUOUS 0",
+"UNPARSED: 0 block(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"bytes": 745160,
+"entries": 613,
+"off_form": 0,
+"set": 0,
+"prunable": 0,
+"unparsed": []
+}
+},
+{
+"tool": "sidecar",
+"v": "1.12",
+"sha8": "44bb5890",
+"ts": "2026-12-02T01:19:54Z",
+"argv": [
+"summary",
+"--file",
+".andromeda/obs-plan-amendments.md",
+"--archive",
+".andromeda/obs-plan-amendments-archive.md",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"bytes 484962 · whole-read bound 120000 · OVER",
+"entries 416 · off-form 0 · over-cap (3000 B, not yet archived) 0 · consolidation set 0",
+"supersedes: prunable 0 · UNRESOLVED 0 · AMBIGUOUS 0",
+"UNPARSED: 0 block(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"bytes": 484962,
+"entries": 416,
+"off_form": 0,
+"set": 0,
+"prunable": 0,
+"unparsed": []
+}
+},
+{
+"tool": "sidecar",
+"v": "1.12",
+"sha8": "44bb5890",
+"ts": "2026-12-02T01:19:55Z",
+"argv": [
+"summary",
+"--file",
+".andromeda/a11y-plan-amendments.md",
+"--archive",
+".andromeda/a11y-plan-amendments-archive.md",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"bytes 228683 · whole-read bound 120000 · OVER",
+"entries 198 · off-form 0 · over-cap (3000 B, not yet archived) 0 · consolidation set 0",
+"supersedes: prunable 0 · UNRESOLVED 0 · AMBIGUOUS 0",
+"UNPARSED: 0 block(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null,
+"extra": {
+"bytes": 228683,
+"entries": 198,
+"off_form": 0,
+"set": 0,
+"prunable": 0,
+"unparsed": []
+}
+}
+]

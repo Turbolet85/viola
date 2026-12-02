@@ -1,0 +1,147 @@
+[
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-02T00:48:15Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 3,
+"stdout": [
+"baseline da2edb33 (pre-pass — HEAD)",
+"seam-census · control UNFIRED over the seven masters (bodies and sets) at da2edb33",
+"ws-29 · control UNFIRED over the seven masters (bodies and sets) at da2edb33"
+],
+"stderr": "control: seam-census, ws-29 never fired over the seven masters' pre-pass text, bodies and sets (da2edb33) — no master holds them: re-fire with --pattern r3wb-seed --pattern verify-model --pattern receipt-argv --pattern run-pair; this refusal, the trail's record, is the basis of each named pattern's master zero",
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "cascade",
+"v": "1.37",
+"sha8": "bfc2ec06",
+"ts": "2026-12-02T00:48:24Z",
+"argv": [
+"sweep",
+"--pre-pass",
+"--patterns-file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/report-patterns.toml",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged",
+"--pattern",
+"r3wb-seed",
+"--pattern",
+"verify-model",
+"--pattern",
+"receipt-argv",
+"--pattern",
+"run-pair"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"baseline da2edb33 (pre-pass — HEAD)",
+"security-plan · 2 rows over 1 files · new 0 · standing 2 · 2 patterns",
+"layout-templates · 1 rows over 1 files · new 0 · standing 1 · 1 pattern",
+"test-plan · 1 rows over 1 files · new 0 · standing 1 · 1 pattern",
+"by line · 0 lines · 0 offsets",
+"total (4 patterns) · 15 rows over 10 files",
+"per class · new 0/0 · standing 4/3 · leaf 10/7 · curation 1/1 · base 0/0",
+"rows 1/1 · .andromeda/runs/2026-12-02T00-46-56Z-wrap/sweep-pre-pass-1.1.txt · 24 lines · 2573 B"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/sweep-pre-pass-1.1.txt"
+],
+"before": null,
+"after": null,
+"extra": {
+"baseline": "da2edb3367af7ab1f755554c57609614879a5ff0",
+"how": "pre-pass — HEAD",
+"counts": {
+"r3wb-seed": {
+"new": 0,
+"standing": 1,
+"leaf": 2,
+"curation": 0,
+"base": 0
+},
+"verify-model": {
+"new": 0,
+"standing": 1,
+"leaf": 3,
+"curation": 0,
+"base": 0
+},
+"receipt-argv": {
+"new": 0,
+"standing": 1,
+"leaf": 5,
+"curation": 1,
+"base": 0
+},
+"run-pair": {
+"new": 0,
+"standing": 1,
+"leaf": 0,
+"curation": 0,
+"base": 0
+}
+},
+"bare": [],
+"masters": {
+"security-plan": {
+"rows": 2,
+"files": 1,
+"new": 0,
+"standing": 2,
+"patterns": 2
+},
+"layout-templates": {
+"rows": 1,
+"files": 1,
+"new": 0,
+"standing": 1,
+"patterns": 1
+},
+"test-plan": {
+"rows": 1,
+"files": 1,
+"new": 0,
+"standing": 1,
+"patterns": 1
+}
+},
+"per_master": {
+"r3wb-seed": {
+"security-plan": 1
+},
+"verify-model": {
+"security-plan": 1
+},
+"receipt-argv": {
+"test-plan": 1
+},
+"run-pair": {
+"layout-templates": 1
+}
+},
+"forms": {},
+"parts": [
+"sweep-pre-pass-1.1.txt"
+]
+}
+}
+]

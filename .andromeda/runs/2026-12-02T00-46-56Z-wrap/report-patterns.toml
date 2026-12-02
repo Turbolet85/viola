@@ -1,0 +1,32 @@
+# Phase 1 site sweep — one pattern per moved fact of the report (implement's and the close's)
+
+# Counts / qualifiers moved + Expected amendment security-plan decision/stamps-written-only-by-verify:
+# the rig's kept-stamp seeding labels grow by R3WB (name token R3WB)
+[[pattern]]
+id = 'r3wb-seed'
+regex = 'R3WB|CC or R3W scratch|R3W scratch home|seeds a stamp kept'
+
+# Counts / qualifiers moved: the seam census tree 2473 -> 2474, gone 0 (name token: seam census)
+[[pattern]]
+id = 'seam-census'
+regex = 'seam census|seam-census|tree 2473|tree 2474|gone 0'
+
+# Spec claims disproved (plan step 7d): verify's typed children hand --model haiku, no effort (name token typed.rs)
+[[pattern]]
+id = 'verify-model'
+regex = '''typed\.rs|verify children|verify's children|--model haiku'''
+
+# Spec claims disproved (testing.md rule): the fake agent's receipt records the parsed --model/--effort words
+[[pattern]]
+id = 'receipt-argv'
+regex = '''records no argv|fake agent's receipt|start receipt'''
+
+# Close (directive item 1/4): WS green read as 28 pass + 1 absent, counted 29 of 29; the 29 ledger ids
+[[pattern]]
+id = 'ws-29'
+regex = '29 of 29|29/29|28 pass|at_26_rows|29 ledger ids|29 relied'
+
+# Close (directive item 4): the rig's wrapped arm hands the launch pair before the dashes (name token run_pair)
+[[pattern]]
+id = 'run-pair'
+regex = 'run_pair|pair_after_dashes|pair after the dashes|pair before the dashes'

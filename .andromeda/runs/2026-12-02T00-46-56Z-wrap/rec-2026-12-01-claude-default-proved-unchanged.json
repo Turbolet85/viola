@@ -1,0 +1,1185 @@
+[
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T00:49:40Z",
+"argv": [
+"put",
+"--root",
+".",
+"--doc",
+"report",
+"--owner",
+"chk:2026-12-01-claude-default-proved-unchanged",
+"--section-file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/after-implement.md",
+"--heading",
+"## After implement",
+"--before",
+"## New text, by line",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-12-01-claude-default-proved-unchanged/report rev 2 · 10 new · 0 revised · 0 retired · 67 kept · tx 6606"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T00:49:43Z",
+"argv": [
+"put",
+"--root",
+".",
+"--doc",
+"report",
+"--owner",
+"chk:2026-12-01-claude-default-proved-unchanged",
+"--section-file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/new-text.md",
+"--heading",
+"## New text, by line",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2026-12-01-claude-default-proved-unchanged/report rev 3 · 5 new · 0 revised · 0 retired · 77 kept · tx 6607"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T00:50:06Z",
+"argv": [
+"cites-land",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/cites-land-2026-12-01-claude-default-proved-unchanged.ndjson",
+"--base",
+"06421039b84b35d4bbec0aaffe63930afbccffb8",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dry-run · would land 0 fact(s) · 0 edge(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T00:50:10Z",
+"argv": [
+"cites-land",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/cites-land-2026-12-01-claude-default-proved-unchanged.ndjson",
+"--base",
+"06421039b84b35d4bbec0aaffe63930afbccffb8",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 0 fact(s) · 0 edge(s) · tx 6609"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T00:51:39Z",
+"argv": [
+"rows-packs",
+"--root",
+".",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--side",
+"wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"architecture: rows 1060 · packs 11 · pack 100 · 309951 B",
+"security-plan: rows 686 · packs 7 · pack 100 · 216774 B",
+"design-system: rows 382 · packs 4 · pack 100 · 97363 B",
+"layout-templates: rows 248 · packs 3 · pack 100 · 63403 B",
+"test-plan: rows 1406 · packs 15 · pack 100 · 392413 B",
+"obs-plan: rows 1071 · packs 11 · pack 100 · 301466 B",
+"a11y-plan: rows 248 · packs 3 · pack 100 · 73846 B",
+"rows-packs: 7 master(s) · 5101 row(s) · 54 pack(s) · 2 draw(s) a pack · pin 6609"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/rows-packs.json"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:02:19Z",
+"argv": [
+"rows-union",
+"--root",
+".",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--side",
+"wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"architecture: rows 1060 · packs 11 · picked 17 (10 by every draw) · standing 0 · 196265 B · Established Decisions: by boundary, the rest under `also here:`",
+"security-plan: rows 686 · packs 7 · picked 6 (5 by every draw) · standing 0 · 44228 B",
+"design-system: rows 382 · packs 4 · picked 1 (0 by every draw) · standing 0 · 7702 B",
+"layout-templates: rows 248 · packs 3 · picked 0 (0 by every draw) · standing 0 · no proposer",
+"test-plan: rows 1406 · packs 15 · picked 27 (13 by every draw) · standing 0 · 267382 B",
+"obs-plan: rows 1071 · packs 11 · picked 3 (1 by every draw) · standing 0 · 75517 B",
+"a11y-plan: rows 248 · packs 3 · picked 1 (0 by every draw) · standing 0 · 16599 B",
+"rows-union: 7 master(s) · picked 55 of 5101 · rule any"
+],
+"stderr": null,
+"wrote": [
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/arch-rows.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/arch-standing.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/arch-pick-counts.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/security-rows.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/security-standing.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/security-pick-counts.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/design-rows.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/design-standing.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/design-pick-counts.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/layouts-standing.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/layouts-pick-counts.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/tests-rows.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/tests-standing.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/tests-pick-counts.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/obs-rows.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/obs-standing.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/obs-pick-counts.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/a11y-rows.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/a11y-standing.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/a11y-pick-counts.md",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:07:29Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"security-plan",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/ops-security-plan.md",
+"--results",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/live-rig-summary-handed-pair-closed-words · rejected",
+"fit: fits 1 · not_master 0 · stands 0",
+"## 2026-12-01-claude-default-proved-unchanged — Security Anti-Patterns (NEVER do these): 1 row(s)\n**Section:** Security Anti-Patterns (NEVER do these)\n**Change:** ~ decision/stamps-written-only-by-verify · except: was «The test-only live rig seeds a stamp kept from its own verify scratch home into its own CC or R3W scratch home only.»; now «The test-only live rig seeds a stamp kept from its own verify scratch home into its own CC, R3W or R3WB scratch home only.»\n**Why:** decision/stamps-written-only-by-verify: The rig's new base label R3WB seeds the same kept wake stamp into its own scratch home, so the exception that names the seeding labels must name it beside R3W. — resolved (Q1), PROVISIONAL: delegate the driving overseer, 2026-12-02: «Confirm all three (Recommended)» — PROVISIONAL, not the operator's own words; his word owed in the boundary's batch\n**Ref:** .andromeda/runs/2026-12-02T00-46-56Z-wrap/",
+"patterns: none: 1 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:07:32Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"security-plan",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/ops-security-plan.md",
+"--results",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/live-rig-summary-handed-pair-closed-words · rejected",
+"fit: fits 1 · not_master 0 · stands 0",
+"landed tx 6610 · 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:07:33Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/ops-test-plan.md",
+"--results",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/child-argv-read-from-proc · rejected",
+"decision/rig-handed-words-not-read-back · rejected",
+"fit: fits 2 · not_master 0 · stands 0",
+"## 2026-12-01-claude-default-proved-unchanged — 7. Test Data & Fixtures: 1 row(s)\n**Section:** 7. Test Data & Fixtures\n**Change:** ~ decision/stamps-only-from-verify · except: was «»; now «The live rig's CC, R3W and R3WB starts seed the kept stamp into their own scratch home, R3WB a base start of the R3 arm seeding the kept wake stamp.»\n**Why:** decision/stamps-only-from-verify: R3WB, a new base label of the R3 arm, seeds the kept wake stamp into its own scratch home beside CC and R3W, an exception the row names nowhere. — resolved (Q1), PROVISIONAL: delegate the driving overseer, 2026-12-02: «Confirm all three (Recommended)» — PROVISIONAL, not the operator's own words; his word owed in the boundary's batch\n**Ref:** .andromeda/runs/2026-12-02T00-46-56Z-wrap/",
+"## 2026-12-01-claude-default-proved-unchanged — 6. E2E Test Strategy: 1 row(s)\n**Section:** 6. E2E Test Strategy\n**Change:** + decision/rig-wrapped-arms-share-launch-pair — Live rig wrapped arms share one launch pair\n**Why:** decision/rig-wrapped-arms-share-launch-pair: The chunk moved the rig's pair before the dashes into one shared place after the live R3W read red on the live branch's own argv, a rule later rig arms must follow. — resolved (Q1), PROVISIONAL: delegate the driving overseer, 2026-12-02: «Confirm all three (Recommended)» — PROVISIONAL, not the operator's own words; his word owed in the boundary's batch\n**Ref:** .andromeda/runs/2026-12-02T00-46-56Z-wrap/",
+"patterns: none: 1 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 2 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:07:37Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/ops-test-plan.md",
+"--results",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"decision/child-argv-read-from-proc · rejected",
+"decision/rig-handed-words-not-read-back · rejected",
+"fit: fits 2 · not_master 0 · stands 0",
+"landed tx 6611 · 2 operation(s) · 2 entries · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:07:37Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/ops-main-test-plan.md",
+"--results",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 1 · not_master 0 · stands 0",
+"## 2026-12-01-claude-default-proved-unchanged — 7. Test Data & Fixtures: 1 row(s)\n**Section:** 7. Test Data & Fixtures\n**Change:** ~ decision/child-argv-read-from-proc · why: was «The fake agent's start receipt records no argv.»; now «The fake agent's start receipt records no argv but the parsed model and effort words.»\n**Why:** decision/child-argv-read-from-proc: The receipt's start line records the parsed --model and --effort words, so a reason saying it records no argv reads false for those two words. — resolved (Q2), PROVISIONAL: delegate the driving overseer, 2026-12-02: «Apply why + except (Recommended)» — PROVISIONAL, the operator's own word owed in the boundary's batch\n**Ref:** .andromeda/runs/2026-12-02T00-46-56Z-wrap/",
+"patterns: none: 1 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:07:40Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/ops-main-test-plan.md",
+"--results",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 1 · not_master 0 · stands 0",
+"landed tx 6612 · 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:07:41Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/ops-main-test-plan.2.md",
+"--results",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 1 · not_master 0 · stands 0",
+"## 2026-12-01-claude-default-proved-unchanged — 7. Test Data & Fixtures: 1 row(s)\n**Section:** 7. Test Data & Fixtures\n**Change:** ~ decision/child-argv-read-from-proc · except: was «»; now «A test may assert the parsed model and effort words from the fake agent's start receipt.»\n**Why:** decision/child-argv-read-from-proc: This chunk's rig witness asserts the handed launch pair from the receipt's start line, an exception to reading argv from the live child's cmdline that the row names nowhere. — resolved (Q2), PROVISIONAL: delegate the driving overseer, 2026-12-02: «Apply why + except (Recommended)» — PROVISIONAL, the operator's own word owed in the boundary's batch\n**Ref:** .andromeda/runs/2026-12-02T00-46-56Z-wrap/",
+"patterns: none: 1 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:07:44Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/ops-main-test-plan.2.md",
+"--results",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 1 · not_master 0 · stands 0",
+"landed tx 6613 · 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:09:51Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/ops-main-test-plan.3.md",
+"--results",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 0 · not_master 0 · stands 0",
+"## 2026-12-01-claude-default-proved-unchanged — 6. E2E Test Strategy: 1 row(s)\n**Section:** 6. E2E Test Strategy\n**Change:** ~ decision/rig-wrapped-arms-share-launch-pair · state: was «»; now «provisional»\n**Why:** decision/rig-wrapped-arms-share-launch-pair: The row was added on the driving overseer's delegate confirm of the answer card (Q1), not the operator's own word, so it stands provisional until his word in the epoch boundary's batch. — on delegate the driving overseer, 2026-12-02, PROVISIONAL\n**Ref:** .andromeda/runs/2026-12-02T00-46-56Z-wrap/",
+"patterns: none: 1 set(s) and retire(s) changed prose alone — no file; step 3's leaves read each changed row's delta",
+"dry-run · would land 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:09:55Z",
+"argv": [
+"rows-land",
+"--root",
+".",
+"--doc",
+"test-plan",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/ops-main-test-plan.3.md",
+"--results",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/fanout-results.md",
+"--fit",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"fit: fits 0 · not_master 0 · stands 0",
+"landed tx 6614 · 1 operation(s) · 1 entry · landed before: 0"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/cascade-tally.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:34Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/a11y-summary.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__docs__a11y-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/a11y-summary.md rev 32 · 0 new · 2 revised · 0 retired · tx 6615"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/docs/a11y-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:35Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/conventions.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__docs__conventions.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/conventions.md rev 42 · 0 new · 1 revised · 0 retired · tx 6616"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/docs/conventions.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:35Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/services/viola-channel.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__docs__services__viola-channel.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/services/viola-channel.md rev 13 · 0 new · 1 revised · 0 retired · tx 6617"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/docs/services/viola-channel.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:36Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/services/viola-state.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__docs__services__viola-state.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/services/viola-state.md rev 21 · 0 new · 2 revised · 0 retired · tx 6618"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/docs/services/viola-state.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:36Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/services/viola.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__docs__services__viola.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/services/viola.md rev 46 · 0 new · 1 revised · 0 retired · tx 6619"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/docs/services/viola.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:37Z",
+"argv": [
+"harness",
+"land",
+".claude/rules/api.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__rules__api.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/api.md rev 36 · 0 new · 1 revised · 0 retired · tx 6620"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/rules/api.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:37Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/commands.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__docs__commands.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/commands.md rev 48 · 0 new · 1 revised · 0 retired · tx 6621"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/docs/commands.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:38Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/design-summary.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__docs__design-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/design-summary.md rev 38 · 0 new · 1 revised · 0 retired · tx 6622"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/docs/design-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:38Z",
+"argv": [
+"harness",
+"land",
+"CLAUDE.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-CLAUDE.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed CLAUDE.md rev 42 · 0 new · 1 revised · 0 retired · tx 6623"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./CLAUDE.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:39Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/obs-summary.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__docs__obs-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/obs-summary.md rev 36 · 0 new · 1 revised · 0 retired · tx 6624"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/docs/obs-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:39Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/security-summary.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__docs__security-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/security-summary.md rev 66 · 0 new · 1 revised · 0 retired · tx 6625"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/docs/security-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:40Z",
+"argv": [
+"harness",
+"land",
+".claude/docs/tests-summary.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__docs__tests-summary.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/docs/tests-summary.md rev 59 · 0 new · 1 revised · 0 retired · tx 6626"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/docs/tests-summary.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:41Z",
+"argv": [
+"harness",
+"land",
+".claude/rules/testing.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__rules__testing.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/testing.md rev 76 · 0 new · 1 revised · 0 retired · tx 6627"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/rules/testing.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:13:41Z",
+"argv": [
+"harness",
+"land",
+".claude/rules/verification-harness.md",
+"--file",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap/staged-leaf-.claude__rules__verification-harness.md",
+"--root",
+".",
+"--run-dir",
+"./.andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed .claude/rules/verification-harness.md rev 56 · 0 new · 1 revised · 0 retired · tx 6628"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./.claude/rules/verification-harness.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:18:35Z",
+"argv": [
+"put",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/route-batch.txt",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dry-run · would land 2 record(s) · 2 edge(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:18:39Z",
+"argv": [
+"put",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/route-batch.txt",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 2 record(s) · 2 edge(s) · tx 6632 · cry-xij6oqeo … cry-kpjdnrjg"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson",
+"./viola-0.3.0/working-route.md"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:18:47Z",
+"argv": [
+"put",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/residuals-batch.txt",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged",
+"--dry-run"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"dry-run · would land 1 record(s) · 0 edge(s)"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:18:51Z",
+"argv": [
+"put",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/residuals-batch.txt",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) · 0 edge(s) · tx 6633 · res-tes5atre … res-tes5atre"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:19:12Z",
+"argv": [
+"put",
+"--root",
+".",
+"--file",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap/run-node.txt",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap",
+"--marker",
+"2026-12-01-claude-default-proved-unchanged"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"landed 1 record(s) · 0 edge(s) · tx 6635 · run-kfert3u3 … run-kfert3u3"
+],
+"stderr": null,
+"wrote": [
+"./.andromeda/db/log/2026-12-01T22-13-15-2026-12-01-claude-default-proved-unchanged.ndjson"
+],
+"before": null,
+"after": null
+},
+{
+"tool": "rec",
+"v": "1.57",
+"sha8": "47332ba4",
+"ts": "2026-12-02T01:24:04Z",
+"argv": [
+"land",
+"--root",
+".",
+"--chunk",
+"2026-12-01-claude-default-proved-unchanged",
+"--run-dir",
+".andromeda/runs/2026-12-02T00-46-56Z-wrap"
+],
+"cwd": ".",
+"exit": 0,
+"stdout": [
+"unchanged · 38 file(s) of 2026-12-01-claude-default-proved-unchanged"
+],
+"stderr": null,
+"wrote": [],
+"before": null,
+"after": null
+}
+]
