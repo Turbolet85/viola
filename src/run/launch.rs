@@ -21,8 +21,8 @@ const EFFORT_KEY: &str = "default_effort";
 /// The adapter's declared default pair.
 pub(crate) fn compiled(flags: &LaunchFlags) -> Pair {
     Pair {
-        model: flags.default_model.to_owned(),
-        effort: flags.default_effort.to_owned(),
+        model: Some(flags.default_model.to_owned()),
+        effort: Some(flags.default_effort.to_owned()),
         agent: None,
     }
 }
@@ -73,8 +73,8 @@ fn parse_default(
     );
     (
         Pair {
-            model,
-            effort,
+            model: Some(model),
+            effort: Some(effort),
             agent: None,
         },
         rejections,
@@ -103,8 +103,8 @@ fn half(
 /// The pair handed: each half given wins, a missing half is the default's.
 pub(crate) fn resolve(model: Option<String>, effort: Option<String>, default: Pair) -> Pair {
     Pair {
-        model: model.unwrap_or(default.model),
-        effort: effort.unwrap_or(default.effort),
+        model: model.or(default.model),
+        effort: effort.or(default.effort),
         agent: None,
     }
 }
@@ -154,8 +154,8 @@ mod tests {
 
     fn pair(model: &str, effort: &str) -> Pair {
         Pair {
-            model: model.to_owned(),
-            effort: effort.to_owned(),
+            model: Some(model.to_owned()),
+            effort: Some(effort.to_owned()),
             agent: None,
         }
     }

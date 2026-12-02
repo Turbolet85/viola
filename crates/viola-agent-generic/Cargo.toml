@@ -1,0 +1,19 @@
+[package]
+name = "viola-agent-generic"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# No code behind it: it exists so that a `--features fake-agent` build scoped to this package
+# (cargo-mutants) resolves.
+fake-agent = []
+
+[dependencies]
+viola-agent = { path = "../viola-agent" }
+serde_json.workspace = true
+
+[lints]
+workspace = true

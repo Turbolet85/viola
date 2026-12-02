@@ -411,6 +411,7 @@ fn diag_line_schema_confines_corr_to_its_events() {
 /// `viola verify`'s print-mode probe and its two interactive PTY runs are spawn subjects of their
 /// own; a subject outside the catalog is still refused.
 #[rstest]
+#[case::generic_child("generic-child", true)]
 #[case::verify_probe("verify-probe", true)]
 #[case::verify_sender("verify-sender", true)]
 #[case::verify_pty_probe("verify-pty-probe", true)]
@@ -602,4 +603,65 @@ fn diag_lines_from_real_runs_validate(
     // trust-record line, and each start's window read of its stand-in compositor, one
     // `hyprctl-probe` start and exit (the missing program fails at its spawn, after the read).
     assert_eq!(seen, 9 + 7 + 10);
+}
+
+#[rstest]
+fn diag_lines_from_generic_run_validate_without_claude_probes(#[from(home)] generic: TestHome) {
+    let schema = line_schema();
+    let canary_arg = "generic-canary-arg-7f4e";
+    let mut cmd = support::tied::viola();
+    cmd.arg("--home")
+        .arg(generic.path())
+        .args([
+            "run", "worker", "--agent", "generic", "--", "/bin/sh", "-c", "exit 0", "sh",
+            canary_arg,
+        ])
+        .env(
+            support::home::USER_HOME_VAR,
+            support::home::unmade_user_home(generic.path()),
+        );
+    let mut piped = Piped::spawn(&mut cmd);
+    let watch = Watch::start("generic-exit");
+    let deadline = Instant::now() + WITHIN;
+    loop {
+        let exited = piped.exited();
+        if exited {
+            break;
+        }
+        watch.note(&format!("exited {exited}"));
+        watch.deadline_check(deadline, "generic viola run never exited");
+        std::thread::yield_now();
+    }
+
+    let role_file = generic.path().join("diagnostics").join("run-worker.ndjson");
+    let raw = std::fs::read_to_string(&role_file).expect("run-worker diagnostics");
+    assert!(
+        !raw.contains("/bin/sh") && !raw.contains(canary_arg),
+        "program path or argv leaked into diagnostics: {raw}"
+    );
+    let lines = support::ndjson::read_lines(&role_file);
+    assert!(!lines.is_empty());
+    assert_eq!(
+        violations(&schema, "generic-run", &lines),
+        Vec::<String>::new()
+    );
+
+    let child_start = lines
+        .iter()
+        .find(|line| line["event"] == "process-start" && line["subject"] == "generic-child")
+        .expect("generic-child process-start");
+    assert_eq!(child_start["cli_verified"], json!(false));
+    assert!(child_start.get("cli_version").is_none());
+    assert!(
+        lines
+            .iter()
+            .any(|line| line["event"] == "process-exit" && line["subject"] == "generic-child"),
+        "missing generic-child process-exit: {lines:?}"
+    );
+    assert!(
+        !lines
+            .iter()
+            .any(|line| line["subject"] == "version-probe" || line["event"] == "trust-record"),
+        "unexpected Claude probe/trust lines: {lines:?}"
+    );
 }

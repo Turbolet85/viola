@@ -1,6 +1,5 @@
 //! The one place the root bin chooses an agent: every decision about the agent a session runs goes
-//! through the adapter of its kind, [`adapter_of`]; [`adapter`] is the default kind's. Claude is
-//! the only adapter built.
+//! through the adapter of its kind, [`adapter_of`]; [`adapter`] is the default kind's.
 
 use std::ffi::OsString;
 
@@ -15,12 +14,13 @@ pub(crate) fn adapter() -> &'static dyn Agent {
 pub(crate) fn adapter_of(kind: AgentKind) -> &'static dyn Agent {
     match kind {
         AgentKind::Claude => &viola_agent_claude::Claude,
+        AgentKind::Generic => &viola_agent_generic::Generic,
     }
 }
 
 /// `--agent`'s value parser: a word of the closed set, else clap's usage refusal.
 pub(crate) fn parse_agent(word: &str) -> Result<AgentKind, String> {
-    AgentKind::from_word(word).ok_or_else(|| "an agent is one of claude".to_owned())
+    AgentKind::from_word(word).ok_or_else(|| "an agent is one of claude, generic".to_owned())
 }
 
 /// What a child of `kind` loses from its environment, by name: its adapter's own strip joined with
@@ -162,6 +162,21 @@ mod tests {
                 "CLAUDE_X",
             ])
         );
+        assert!(plan.kept.is_empty(), "{:?}", plan.kept);
+    }
+
+    #[test]
+    fn child_strip_of_generic_removes_every_claude_name_ignoring_keep_list() {
+        let mut inherited = names(&["PATH", "CLAUDE_KEPT", "CLAUDE_X", "HOME"]);
+        inherited.extend(names(&FLOOR));
+        let plan = child_strip(
+            AgentKind::Generic,
+            &inherited,
+            &owned(&["CLAUDE_KEPT", "CLAUDE_X", "CLAUDE_PID"]),
+        );
+        let mut removed = names(&["CLAUDE_KEPT", "CLAUDE_X"]);
+        removed.extend(names(&FLOOR));
+        assert_eq!(plan.remove, removed);
         assert!(plan.kept.is_empty(), "{:?}", plan.kept);
     }
 }

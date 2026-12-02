@@ -10,6 +10,7 @@ use std::path::Path;
 use std::time::{Duration, Instant};
 
 use serde_json::json;
+use viola_agent::AgentKind;
 use viola_pty::{PortablePty, Pty as _, Size, SpawnSpec};
 
 use super::boot::{
@@ -69,15 +70,17 @@ fn spawn_wrapper(
         .copied()
         .unwrap_or("claude");
     args.push(exe(&spec.session_bin, program).into());
-    args.extend(["--cli-version", &spec.cli_version].map(OsString::from));
-    args.push("--fixtures".into());
-    args.push(fixtures.into());
-    args.extend(["--screens", "--trusted-root"].map(OsString::from));
-    args.push(
-        std::env::current_dir()
-            .unwrap_or_else(|_| std::env::temp_dir())
-            .into(),
-    );
+    if spec.agent == AgentKind::Claude {
+        args.extend(["--cli-version", &spec.cli_version].map(OsString::from));
+        args.push("--fixtures".into());
+        args.push(fixtures.into());
+        args.extend(["--screens", "--trusted-root"].map(OsString::from));
+        args.push(
+            std::env::current_dir()
+                .unwrap_or_else(|_| std::env::temp_dir())
+                .into(),
+        );
+    }
     args.extend(fake_args.iter().map(OsString::from));
     let mut env = vec![("PATH".into(), session_path(&spec.session_bin))];
     if let Some(user) = session_user_home(&spec.home) {

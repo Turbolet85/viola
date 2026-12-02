@@ -61,25 +61,41 @@ pub(crate) struct OpenArgs {
     /// The effort the session starts on: low, medium, high, xhigh or max; else the configured default
     #[arg(long, value_name = "EFFORT", value_parser = super::run::parse_effort)]
     effort: Option<String>,
-    /// The agent the session runs: claude
+    /// The agent the session runs: claude, generic
     #[arg(long, value_name = "AGENT", value_parser = crate::agent::parse_agent)]
     agent: Option<AgentKind>,
     /// Print one JSON document on stdout instead of the result line
     #[arg(long)]
     json: bool,
-    /// claude, after `--`
+    /// claude (or `<program> [args...]` with `--agent generic`), after `--`
     #[arg(last = true, required = true)]
     program: Vec<OsString>,
 }
 
-/// The arguments clap cannot check alone: a word after `--` other than `claude` alone, and a
-/// `--parent` naming the session itself, are usage errors.
+/// The arguments clap cannot check alone: a word after `--` other than `claude` alone for Claude,
+/// `--model`/`--effort` or an empty program word for generic, and a `--parent` naming the session
+/// itself, are usage errors.
 fn checked(args: OpenArgs) -> Result<OpenArgs, clap::Error> {
-    if args.program != [OsStr::new(PROGRAM)] {
-        return Err(clap::Error::raw(
-            clap::error::ErrorKind::ArgumentConflict,
-            OPEN_PROGRAM,
-        ));
+    match args.agent.unwrap_or(AgentKind::Claude) {
+        AgentKind::Claude => {
+            if args.program != [OsStr::new(PROGRAM)] {
+                return Err(clap::Error::raw(
+                    clap::error::ErrorKind::ArgumentConflict,
+                    OPEN_PROGRAM,
+                ));
+            }
+        }
+        AgentKind::Generic => {
+            if args.model.is_some() || args.effort.is_some() {
+                return Err(super::run::no_launch_flags());
+            }
+            if args.program.first().is_none_or(|word| word.is_empty()) {
+                return Err(clap::Error::raw(
+                    clap::error::ErrorKind::InvalidValue,
+                    "the program after '--' cannot be empty\n",
+                ));
+            }
+        }
     }
     if args.parent.as_ref() == Some(&args.name) {
         return Err(clap::Error::raw(
@@ -135,8 +151,12 @@ fn opened(home: &Path, args: &OpenArgs, exe: &[u8]) -> anyhow::Result<ExitCode> 
         .or_else(|| caller.filter(|own| own != &args.name));
     let here = std::env::current_dir()?;
     let (persistent, _) = run::persistent_names(home);
-    let strip =
-        crate::agent::adapter().strip(&mut std::env::vars_os().map(|(k, _)| k), &persistent);
+    let inherited: Vec<OsString> = std::env::vars_os().map(|(k, _)| k).collect();
+    let strip = crate::agent::child_strip(
+        args.agent.unwrap_or(AgentKind::Claude),
+        &inherited,
+        &persistent,
+    );
     let target = args.workspace.or_else(|| {
         let parent = parent.as_ref()?;
         let hyprctl = run::resolve_program(OsStr::new(viola_hyprland::PROGRAM), &here).ok();
@@ -167,6 +187,7 @@ fn opened(home: &Path, args: &OpenArgs, exe: &[u8]) -> anyhow::Result<ExitCode> 
         agent: args.agent,
         origin,
         place: target,
+        program: &args.program,
     });
     let terminal = spawn_terminal(&foot, &argv)?;
     if !came_up(&instance_dir, terminal) {
@@ -276,10 +297,11 @@ struct Opened<'a> {
     agent: Option<AgentKind>,
     origin: &'a str,
     place: Option<i32>,
+    program: &'a [OsString],
 }
 
 /// `foot`'s argv, closed: its three options, then the pinned `viola run` with only the open's own
-/// checked values, each one element whatever characters it holds, and `-- claude`.
+/// checked values, each one element whatever characters it holds, and `-- <program> [args...]`.
 fn open_argv(opened: &Opened<'_>) -> Vec<OsString> {
     let name: &str = opened.name.as_ref();
     let mut working = OsString::from("--working-directory=");
@@ -309,7 +331,7 @@ fn open_argv(opened: &Opened<'_>) -> Vec<OsString> {
     let place = opened.place.map(|n| n.to_string());
     pair("--place", place.as_deref());
     argv.push("--".into());
-    argv.push(PROGRAM.into());
+    argv.extend(opened.program.iter().cloned());
     argv
 }
 
@@ -535,6 +557,7 @@ mod tests {
     fn open_argv_is_the_closed_argv_one_element_each() {
         let name = ViolaName::try_new("child".to_owned()).expect("valid");
         let parent = ViolaName::try_new("overseer".to_owned()).expect("valid");
+        let claude = [OsString::from(PROGRAM)];
         let argv = open_argv(&Opened {
             name: &name,
             cwd: Path::new("/w/a dir 'q' \"d\""),
@@ -547,6 +570,7 @@ mod tests {
             agent: None,
             origin: "agent",
             place: Some(2),
+            program: &claude,
         });
         let want: Vec<OsString> = [
             "--app-id=viola.child",
@@ -585,6 +609,7 @@ mod tests {
             agent: None,
             origin: "cli",
             place: None,
+            program: &claude,
         });
         assert_eq!(
             bare[8..],
@@ -595,6 +620,7 @@ mod tests {
     #[test]
     fn open_argv_passes_a_given_agent_and_none_by_default() {
         let name = ViolaName::try_new("child".to_owned()).expect("valid");
+        let claude = [OsString::from(PROGRAM)];
         let opened = |agent| {
             open_argv(&Opened {
                 name: &name,
@@ -608,6 +634,7 @@ mod tests {
                 agent,
                 origin: "cli",
                 place: None,
+                program: &claude,
             })
         };
         assert_eq!(
@@ -620,6 +647,88 @@ mod tests {
         assert_eq!(
             opened(None)[8..],
             ["--effort", "high", "--origin", "cli", "--", "claude"].map(OsString::from)
+        );
+    }
+
+    #[test]
+    fn open_generic_forwards_agent_and_verbatim_program_args_and_refuses_pair_or_empty() {
+        let args = parse(&[
+            "worker",
+            "--agent",
+            "generic",
+            "--",
+            "/usr/bin/my tool",
+            "--model",
+            "custom; $(id)",
+            "a b",
+        ])
+        .expect("generic open args");
+        assert_eq!(args.agent, Some(AgentKind::Generic));
+        let argv = open_argv(&Opened {
+            name: &args.name,
+            cwd: Path::new("/w"),
+            pinned: Path::new("/p/viola"),
+            home: Path::new("/h"),
+            parent: None,
+            role: None,
+            model: None,
+            effort: None,
+            agent: args.agent,
+            origin: "cli",
+            place: Some(3),
+            program: &args.program,
+        });
+        assert_eq!(
+            argv[8..],
+            [
+                "--agent",
+                "generic",
+                "--origin",
+                "cli",
+                "--place",
+                "3",
+                "--",
+                "/usr/bin/my tool",
+                "--model",
+                "custom; $(id)",
+                "a b",
+            ]
+            .map(OsString::from)
+        );
+
+        assert_eq!(
+            parse(&[
+                "worker",
+                "--agent",
+                "generic",
+                "--model",
+                "opus",
+                "--",
+                "/bin/true"
+            ])
+            .err(),
+            Some(clap::error::ErrorKind::ArgumentConflict)
+        );
+        assert_eq!(
+            parse(&[
+                "worker",
+                "--agent",
+                "generic",
+                "--effort",
+                "high",
+                "--",
+                "/bin/true"
+            ])
+            .err(),
+            Some(clap::error::ErrorKind::ArgumentConflict)
+        );
+        assert_eq!(
+            parse(&["worker", "--agent", "generic", "--", ""]).err(),
+            Some(clap::error::ErrorKind::InvalidValue)
+        );
+        assert_eq!(
+            parse(&["worker", "--agent", "claude", "--", "sh"]).err(),
+            Some(clap::error::ErrorKind::ArgumentConflict)
         );
     }
 

@@ -27,7 +27,6 @@ use viola_state::snapshot::{InstanceSnapshot, Lineage, Wheel, Window};
 use viola_state::strict::{TreeRefused, check_home_tree};
 use viola_state::strict::{check_endpoint_dir, check_instance};
 
-use crate::agent::adapter;
 use crate::run::ChildLaunch;
 use crate::run::auto_verify::{self, Attempt, Outcome, auto_verify};
 use crate::run::dialog::DialogSlot;
@@ -59,7 +58,7 @@ pub(crate) struct RunArgs {
     /// The effort the session starts on: low, medium, high, xhigh or max; else the configured default
     #[arg(long, value_name = "EFFORT", value_parser = parse_effort)]
     effort: Option<String>,
-    /// The agent the session runs: claude
+    /// The agent the session runs: claude, generic
     #[arg(long, value_name = "AGENT", value_parser = crate::agent::parse_agent, default_value = "claude")]
     agent: AgentKind,
     /// Who asked `viola open` for this start, self-reported: the window step runs only with it
@@ -113,8 +112,17 @@ pub(super) fn pair_after_dashes() -> clap::Error {
     )
 }
 
+/// The usage error of `--model` or `--effort` given before `--` for an agent that declares no
+/// launch flags: one fixed line, echoing none of the caller's words.
+pub(super) const NO_LAUNCH_FLAGS: &str = "this agent takes no '--model' or '--effort' flags\n";
+
+pub(super) fn no_launch_flags() -> clap::Error {
+    clap::Error::raw(clap::error::ErrorKind::ArgumentConflict, NO_LAUNCH_FLAGS)
+}
+
 /// The arguments clap cannot check alone: a `--parent` naming the session itself, a place with no
-/// origin, and a model or an effort among the program's words, are usage errors.
+/// origin, `--model`/`--effort` on a no-flags adapter, and a model or an effort among the
+/// program's words, are usage errors.
 fn checked(args: RunArgs) -> Result<RunArgs, clap::Error> {
     if args.parent.as_ref() == Some(&args.name) {
         return Err(clap::Error::raw(
@@ -129,6 +137,9 @@ fn checked(args: RunArgs) -> Result<RunArgs, clap::Error> {
         ));
     }
     let flags = crate::agent::adapter_of(args.agent).launch_flags();
+    if flags.is_none() && (args.model.is_some() || args.effort.is_some()) {
+        return Err(no_launch_flags());
+    }
     if run::launch::names_pair(&args.program, flags.as_ref()) {
         return Err(pair_after_dashes());
     }
@@ -172,6 +183,7 @@ fn hold_pump_start() {
 pub(crate) struct Methods {
     name: ViolaName,
     instance_dir: PathBuf,
+    agent: &'static dyn Agent,
     send: Arc<SendSlot>,
     wait: Arc<WaitFeed>,
     dialogs: Arc<DialogSlot>,
@@ -218,7 +230,7 @@ impl Methods {
                 kind == EventKind::SessionStart
                     && data["agent_session_id"]
                         .as_str()
-                        .is_some_and(|id| adapter().transcript_path_ok(path, id))
+                        .is_some_and(|id| self.agent.transcript_path_ok(path, id))
             })
             .map(PathBuf::from);
         let line = EventLine::new(&self.name, kind, Source::Hook, data.clone(), Utc::now());
@@ -419,6 +431,7 @@ pub(super) fn open_wrapper_log(home: &Path, name: &ViolaName) -> anyhow::Result<
 pub(super) struct Launched {
     name: ViolaName,
     instance_dir: PathBuf,
+    agent: &'static dyn Agent,
     pty: PortablePty,
     terminal: Option<HostTerminal>,
     size: Size,
@@ -449,15 +462,12 @@ pub(super) fn start(
 ) -> anyhow::Result<Started> {
     let name = &launch.name;
     let cwd = std::env::current_dir()?;
-    let program = match run::resolve_program(&launch.program, &cwd) {
+    let agent = crate::agent::adapter_of(launch.agent);
+    let program = match run::resolve_program_for(agent, &launch.program, &cwd) {
         Ok(program) => program,
         Err(_) => return Ok(refused_with(launch.json, "internal-error", || {})),
     };
-    // No kind of the closed set declares no flags: its start is «Generic worker start»'s.
-    let agent = crate::agent::adapter_of(launch.agent);
-    let Some(flags) = agent.launch_flags() else {
-        return Ok(refused_with(launch.json, "internal-error", || {}));
-    };
+    let flags = agent.launch_flags();
 
     // The log's open created the home, so this is its one canonical spelling: the endpoint, the
     // child's `VIOLA_DIR` and every path below are built over it.
@@ -476,7 +486,11 @@ pub(super) fn start(
     };
     let inherited: Vec<OsString> = std::env::vars_os().map(|(k, _)| k).collect();
     let strip = crate::agent::child_strip(launch.agent, &inherited, persistent);
-    let gate = version_gate(&home, &program, &cwd, &strip);
+    let gate = if agent.verifies_cli() {
+        version_gate(&home, &program, &cwd, &strip)
+    } else {
+        Gate::default()
+    };
     let (endpoint, server) = match bind_endpoint(name, &home)? {
         Bound::Serving(endpoint, server) => (endpoint, server),
         Bound::Taken => {
@@ -492,24 +506,30 @@ pub(super) fn start(
     };
     // After the bind, so a refused socket directory still refuses before any child; the endpoint
     // is not served and no snapshot names it while the verify runs.
-    let attempt = Attempt {
-        home: &home,
-        pinned: &pinned.path,
-        program: &program,
-        cwd: &cwd,
-        strip: &strip,
-        json: launch.json,
-    };
-    let gate = match auto_verify(&attempt, gate) {
-        Outcome::Gate(gate) => gate,
-        Outcome::Stopped(signal) => {
-            drop(server);
-            auto_verify::end_by(signal);
-            return Ok(Started::Refused(ExitCode::from(1)));
+    let gate = if agent.verifies_cli() {
+        let attempt = Attempt {
+            home: &home,
+            pinned: &pinned.path,
+            program: &program,
+            cwd: &cwd,
+            strip: &strip,
+            json: launch.json,
+        };
+        match auto_verify(&attempt, gate) {
+            Outcome::Gate(gate) => gate,
+            Outcome::Stopped(signal) => {
+                drop(server);
+                auto_verify::end_by(signal);
+                return Ok(Started::Refused(ExitCode::from(1)));
+            }
         }
+    } else {
+        gate
     };
     let cli_verified = gate.cli_verified;
-    trust_record::trust_folder(cli_verified, &strip, &launch.spawn_dir);
+    if agent.verifies_cli() {
+        trust_record::trust_folder(cli_verified, &strip, &launch.spawn_dir);
+    }
     let (window, window_line) = match launch.window.as_ref() {
         Some(ask) => (Some(run::window::open_window(ask, &cwd, &strip)), true),
         None => {
@@ -528,11 +548,22 @@ pub(super) fn start(
     for rejection in rejections {
         obs::log_config_rejection(rejection);
     }
-    let (default, rejections) = run::launch::read_default(&home, agent, &flags);
-    for rejection in rejections {
-        obs::log_config_rejection(rejection);
-    }
-    let pair = run::launch::resolve(launch.given.0.clone(), launch.given.1.clone(), default);
+    let pair = if let Some(flags) = flags.as_ref() {
+        let (default, rejections) = run::launch::read_default(&home, agent, flags);
+        for rejection in rejections {
+            obs::log_config_rejection(rejection);
+        }
+        let mut pair =
+            run::launch::resolve(launch.given.0.clone(), launch.given.1.clone(), default);
+        pair.agent = Some(launch.agent.as_str().to_owned());
+        pair
+    } else {
+        Pair {
+            model: None,
+            effort: None,
+            agent: Some(launch.agent.as_str().to_owned()),
+        }
+    };
     let send = Arc::new(SendSlot::new(SystemClock, cli_verified, Arc::clone(&wheel)));
     // Rebuilt before the endpoint serves: the first `last` already sees the newest logged turn, the
     // first dialog takes an id past every logged one, and a pair the log holds is not linked again.
@@ -573,6 +604,7 @@ pub(super) fn start(
         Arc::clone(&wheel),
         Arc::clone(&snapshots),
         ChildPlan {
+            agent,
             program: program.clone(),
             cwd: launch.spawn_dir.clone(),
             pinned: pinned.clone(),
@@ -586,6 +618,7 @@ pub(super) fn start(
     let serving = server.serve(Arc::new(Methods {
         name: name.clone(),
         instance_dir: instance_dir.clone(),
+        agent,
         send: Arc::clone(&send),
         wait,
         dialogs,
@@ -616,10 +649,11 @@ pub(super) fn start(
         &pinned,
         agent.plugin_args(&plugin_dir),
         std::env::var_os("PATH"),
-        Some((&flags, &pair)),
+        flags.as_ref().map(|flags| (flags, &pair)),
         &launch.args,
     );
     let spawned = spawn_child(
+        agent.child_subject(),
         program,
         launch.spawn_dir.clone(),
         child,
@@ -631,6 +665,7 @@ pub(super) fn start(
     Ok(Started::Launched(Box::new(Launched {
         name: name.clone(),
         instance_dir,
+        agent,
         pty,
         terminal,
         size,
@@ -834,12 +869,7 @@ fn start_state(
     let data = json!({"parent": parent, "role": role});
     let line = EventLine::new(name, EventKind::Lineage, Source::Wrapper, data, Utc::now());
     append_event(instance_dir, &line)?;
-    let Pair {
-        model,
-        effort,
-        agent,
-    } = launch;
-    let data = json!({"model": model, "effort": effort, "agent": agent});
+    let data = serde_json::to_value(&launch)?;
     let line = EventLine::new(name, EventKind::Launch, Source::Wrapper, data, Utc::now());
     append_event(instance_dir, &line)?;
     if let Some(Window {
@@ -859,6 +889,7 @@ fn start_state(
 
 /// The child under a PTY, the host terminal raw first, then its pid in the snapshot.
 fn spawn_child(
+    child_subject: &'static str,
     program: PathBuf,
     cwd: PathBuf,
     launch: ChildLaunch,
@@ -881,6 +912,7 @@ fn spawn_child(
     snapshot.child_pid = child_pid;
     snapshots.update(|s| s.child_pid = child_pid)?;
     run::log_child_start(
+        child_subject,
         snapshot.child_pid,
         strip,
         snapshot.cli_version.as_deref(),
@@ -908,6 +940,7 @@ pub(super) fn pump_end(launched: Launched) -> anyhow::Result<PumpEnd> {
     let Launched {
         name,
         instance_dir,
+        agent,
         mut pty,
         terminal,
         size,
@@ -920,10 +953,10 @@ pub(super) fn pump_end(launched: Launched) -> anyhow::Result<PumpEnd> {
     } = launched;
     #[cfg(feature = "fake-agent")]
     hold_pump_start();
-    let (feed, gate, _feed_thread) = gate::start(SystemClock, size, cli_verified);
+    let (feed, gate, _feed_thread) = gate::start_for(agent, SystemClock, size, cli_verified);
     let paste = PasteHandle::default();
     let typed = paste.clone();
-    let bound = adapter().paste_bound();
+    let bound = agent.paste_bound();
     send.attach(Box::new(move |text| typed.paste(text, bound)), gate);
     let respawn = RespawnHandle::default();
     let respawning = respawn.clone();
@@ -953,7 +986,7 @@ pub(super) fn pump_end(launched: Launched) -> anyhow::Result<PumpEnd> {
     drop(terminal);
     let end = end?;
     let (PumpEnd::Exited(exit) | PumpEnd::WorkerPanicked(exit)) = &end;
-    run::log_child_exit(*exit);
+    run::log_child_exit(agent.child_subject(), *exit);
     if child_exited_by_itself(&end) {
         let line = EventLine::new(
             &name,

@@ -92,8 +92,10 @@ pub struct Window {
 /// recorded (absent in state written before the kind was recorded, which reads as `claude`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Launch {
-    pub model: String,
-    pub effort: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub effort: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub agent: Option<String>,
 }
@@ -535,5 +537,39 @@ mod tests {
         assert_eq!(read_snapshot(tmp.path()), None);
         fs::write(&path, " ".repeat(CAP - doc.len()) + &doc).expect("seed");
         assert_eq!(read_snapshot(tmp.path()), Some(snapshot(1, None)));
+    }
+
+    #[test]
+    fn snapshot_launch_serialises_claude_and_generic_under_v_1() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let mut claude = snapshot(5, Some(6));
+        claude.launch = Some(Launch {
+            model: Some("opus".to_owned()),
+            effort: Some("medium".to_owned()),
+            agent: Some("claude".to_owned()),
+        });
+        write_snapshot(tmp.path(), &claude).expect("claude");
+        let claude_disk = on_disk(tmp.path());
+        assert_eq!(claude_disk["v"], 1);
+        assert_eq!(
+            serde_json::to_string(&claude_disk["data"]["launch"]).expect("json"),
+            r#"{"model":"opus","effort":"medium","agent":"claude"}"#
+        );
+        assert_eq!(read_snapshot(tmp.path()), Some(claude));
+
+        let mut generic = snapshot(5, Some(6));
+        generic.launch = Some(Launch {
+            model: None,
+            effort: None,
+            agent: Some("generic".to_owned()),
+        });
+        write_snapshot(tmp.path(), &generic).expect("generic");
+        let generic_disk = on_disk(tmp.path());
+        assert_eq!(generic_disk["v"], 1);
+        assert_eq!(
+            serde_json::to_string(&generic_disk["data"]["launch"]).expect("json"),
+            r#"{"agent":"generic"}"#
+        );
+        assert_eq!(read_snapshot(tmp.path()), Some(generic));
     }
 }

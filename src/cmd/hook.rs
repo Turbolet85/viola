@@ -43,7 +43,7 @@ pub(crate) struct HookArgs {
     /// With --capture: file only the closed words of a tool event, never the payload
     #[arg(long, hide = true, requires = "capture")]
     names_only: bool,
-    /// The agent whose hook this is: claude
+    /// The agent whose hook this is: claude, generic
     #[arg(long, value_name = "AGENT", value_parser = crate::agent::parse_agent, default_value = "claude")]
     agent: AgentKind,
 }

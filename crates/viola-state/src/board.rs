@@ -312,10 +312,14 @@ fn shown_launch(launch: Option<&Launch>) -> (Option<String>, Option<String>) {
     let Some(launch) = launch else {
         return (None, None);
     };
-    let model = Some(&launch.model)
+    let model = launch
+        .model
+        .as_ref()
         .filter(|model| is_model_word(model))
         .cloned();
-    let effort = Some(&launch.effort)
+    let effort = launch
+        .effort
+        .as_ref()
         .filter(|effort| is_code_word(effort))
         .cloned();
     (model, effort)
@@ -1296,8 +1300,8 @@ mod tests {
     fn with_launch(model: &str, effort: &str) -> InstanceSnapshot {
         InstanceSnapshot {
             launch: Some(Launch {
-                model: model.to_owned(),
-                effort: effort.to_owned(),
+                model: Some(model.to_owned()),
+                effort: Some(effort.to_owned()),
                 agent: None,
             }),
             ..with_lineage(None, Some("builder"))
@@ -1313,6 +1317,28 @@ mod tests {
         assert_eq!(
             serde_json::to_string(&board.items[0]).expect("serialise"),
             r#"{"name":"builder","wrapped":true,"liveness":"live","status":"unknown","wheel":"driver","dialog_pending":false,"cli_version":"2.1.287","cli_verified":true,"role":"builder","model":"claude-haiku-4.5","effort":"low"}"#
+        );
+    }
+
+    #[test]
+    fn board_read_item_with_a_generic_launch_omits_model_and_effort() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let home = home(&tmp);
+        let generic = InstanceSnapshot {
+            cli_verified: false,
+            cli_version: None,
+            launch: Some(Launch {
+                model: None,
+                effort: None,
+                agent: Some("generic".to_owned()),
+            }),
+            ..own_snapshot()
+        };
+        let dir = booted(&home, "worker", &generic);
+        let board = read(&scanned(&home), beat_time(&dir));
+        assert_eq!(
+            serde_json::to_string(&board.items[0]).expect("serialise"),
+            r#"{"name":"worker","wrapped":true,"liveness":"live","status":"unknown","wheel":"driver","dialog_pending":false,"cli_verified":false}"#
         );
     }
 

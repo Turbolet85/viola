@@ -119,25 +119,35 @@ pub fn apply_lineage_line(lineage: &mut Option<Lineage>, line: &Value) {
     });
 }
 
-/// One logged line applied to the held pair: a `launch` line replaces it whole when both its
-/// members are strings, its agent kept only when a string, and clears it otherwise; a line of any
-/// other kind changes nothing. It writes nothing.
+/// One logged line applied to the held launch: a `launch` line replaces it whole when both
+/// `model` and `effort` are strings (its `agent` kept when a string) or when both are absent/null
+/// and `agent` is a string, and clears it otherwise; a line of any other kind changes nothing. It
+/// writes nothing.
 pub fn apply_launch_line(launch: &mut Option<Launch>, line: &Value) {
     if line["kind"].as_str().and_then(EventKind::from_name) != Some(EventKind::Launch) {
         return;
     }
     let data = &line["data"];
+    let agent = data["agent"].as_str().map(str::to_owned);
     *launch = match (data["model"].as_str(), data["effort"].as_str()) {
         (Some(model), Some(effort)) => Some(Launch {
-            model: model.to_owned(),
-            effort: effort.to_owned(),
-            agent: None,
+            model: Some(model.to_owned()),
+            effort: Some(effort.to_owned()),
+            agent,
         }),
+        (None, None)
+            if data.get("model").is_none_or(Value::is_null)
+                && data.get("effort").is_none_or(Value::is_null)
+                && agent.is_some() =>
+        {
+            Some(Launch {
+                model: None,
+                effort: None,
+                agent,
+            })
+        }
         _ => None,
     };
-    if let Some(held) = launch.as_mut() {
-        held.agent = data["agent"].as_str().map(str::to_owned);
-    }
 }
 
 /// One logged line applied to the held window: a `launch` line clears it, since a start that
@@ -833,8 +843,8 @@ mod tests {
 
     fn launch(model: &str, effort: &str) -> Option<Launch> {
         Some(Launch {
-            model: model.to_owned(),
-            effort: effort.to_owned(),
+            model: Some(model.to_owned()),
+            effort: Some(effort.to_owned()),
             agent: None,
         })
     }
@@ -870,11 +880,41 @@ mod tests {
         assert_eq!(held, launch("haiku", "low"));
     }
 
+    #[test]
+    fn launch_rule_replays_generic_agent_without_model_or_effort() {
+        let mut held = launch("haiku", "low");
+        let generic = json!({"v": 1, "ts": FIRST, "instance": "builder", "kind": "launch",
+            "source": "wrapper", "data": {"agent": "generic"}});
+        apply_launch_line(&mut held, &generic);
+        assert_eq!(
+            held,
+            Some(Launch {
+                model: None,
+                effort: None,
+                agent: Some("generic".to_owned()),
+            })
+        );
+        let nulls = json!({"v": 1, "ts": LATER, "instance": "builder", "kind": "launch",
+            "source": "wrapper", "data": {"model": null, "effort": null, "agent": "generic"}});
+        apply_launch_line(&mut held, &nulls);
+        assert_eq!(
+            held,
+            Some(Launch {
+                model: None,
+                effort: None,
+                agent: Some("generic".to_owned()),
+            })
+        );
+    }
+
     #[rstest]
     #[case::numbers(json!({"model": 7, "effort": "low"}))]
     #[case::an_object(json!({"model": "haiku", "effort": {"level": "low"}}))]
     #[case::nulls(json!({"model": null, "effort": null}))]
     #[case::absent(json!({}))]
+    #[case::partial_with_agent(json!({"model": "haiku", "agent": "generic"}))]
+    #[case::bad_model_with_agent(json!({"model": 7, "agent": "generic"}))]
+    #[case::non_string_agent(json!({"agent": 7}))]
     fn launch_rule_a_line_with_a_non_string_member_reads_none(#[case] data: Value) {
         let mut held = launch("haiku", "low");
         let line = json!({"v": 1, "ts": FIRST, "instance": "builder", "kind": "launch",

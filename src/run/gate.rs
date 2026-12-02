@@ -13,12 +13,10 @@ use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
 use tracing::instrument;
-use viola_agent::{GateStep, Readiness, ScreenModel};
+use viola_agent::{Agent, GateStep, Readiness, ScreenModel};
 use viola_core::obs::ObsEvent;
 use viola_core::{Clock, obs_event};
 use viola_pty::Size;
-
-use crate::agent::adapter;
 
 /// The feed queue's bound, in messages: the pump copies at most 8192 bytes per write, so at most
 /// 2 MiB of output waits for the model.
@@ -178,10 +176,22 @@ impl Gate {
     }
 }
 
-/// Spawns the feed thread at the child's spawned size; it ends when every `Feeder` is dropped.
-/// `verified` binds the agent's compiled signatures (the full gate); without them the gate is
-/// partial.
+/// Spawns the feed thread at the child's spawned size using the default adapter; it ends when
+/// every `Feeder` is dropped.
+#[cfg(test)]
 pub(crate) fn start<C: Clock + 'static>(
+    clock: C,
+    size: Size,
+    verified: bool,
+) -> (Feeder, Gate, JoinHandle<()>) {
+    start_for(crate::agent::adapter(), clock, size, verified)
+}
+
+/// Spawns the feed thread at the child's spawned size for `agent`; it ends when every `Feeder` is
+/// dropped. `verified` binds the agent's compiled signatures (the full gate); without them the
+/// gate is partial.
+pub(crate) fn start_for<C: Clock + 'static>(
+    agent: &'static dyn Agent,
     clock: C,
     size: Size,
     verified: bool,
@@ -189,7 +199,7 @@ pub(crate) fn start<C: Clock + 'static>(
     let (tx, rx) = mpsc::sync_channel(FEED_CAPACITY);
     let shared = Arc::new(Shared {
         model: Mutex::new(Model {
-            screen: adapter().screen(size.rows, size.cols, clock.now(), verified),
+            screen: agent.screen(size.rows, size.cols, clock.now(), verified),
             panicked: false,
             overflowed: false,
             seen: 0,
@@ -220,6 +230,7 @@ pub(crate) fn start<C: Clock + 'static>(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::agent::adapter;
 
     use serde_json::Value;
     use tracing_subscriber::layer::SubscriberExt as _;
@@ -719,6 +730,28 @@ mod tests {
         let base = Instant::now();
         let gate = gate_at(base, b"thinking");
         gate.shared.drops.fetch_add(1, Ordering::SeqCst);
+        let clock = FixedClock(base + Duration::from_secs(1));
+        assert_eq!(
+            gate.wait_ready(&clock, base),
+            (Readiness::InputNotReady, false)
+        );
+    }
+
+    #[test]
+    fn wait_ready_generic_adapter_returns_input_not_ready() {
+        let base = Instant::now();
+        let (feeder, gate, thread) = start_for(
+            &viola_agent_generic::Generic,
+            FixedClock(base),
+            Size::DEFAULT,
+            false,
+        );
+        feeder
+            .tx
+            .send(Feed::Bytes(b"prompt> ".to_vec()))
+            .expect("feed thread alive");
+        drop(feeder);
+        thread.join().expect("the feed thread never panics");
         let clock = FixedClock(base + Duration::from_secs(1));
         assert_eq!(
             gate.wait_ready(&clock, base),

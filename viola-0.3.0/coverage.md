@@ -1,11 +1,13 @@
 # Coverage — viola-0.3.0
 
-verified 4/17 · deferred 0 · planned 13 · implemented 0 · unclaimed 13
+verified 4/17 · deferred 0 · planned 12 · implemented 1 · unclaimed 12
 
-## planned, unclaimed (13)
+## implemented (1)
+- v3-07 · Any interactive CLI wrapped as a visible worker · 2026-12-02-generic-worker-start
+
+## planned, unclaimed (12)
 - v3-02 · The agent chosen at launch, claude by default
 - v3-05 · Launch defaults and environment hygiene per adapter
-- v3-07 · Any interactive CLI wrapped as a visible worker
 - v3-08 · A generic send typed and submitted separately
 - v3-09 · A generic worker's last output read back
 - v3-10 · viola emit lifecycle events

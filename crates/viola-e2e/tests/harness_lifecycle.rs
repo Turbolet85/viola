@@ -453,3 +453,85 @@ fn harness_session_passes_the_agent_word_to_each_wrapper() {
     let out = cleanup(&ws, Target::Session(&session), true);
     assert_eq!(out.code, 0, "{}", out.doc);
 }
+
+#[test]
+fn harness_boot_generic_starts_stamp_free_and_reports_ready() {
+    let session = session_id("generic");
+    let opts = BootOptions {
+        agent: AgentKind::Generic,
+        stamp: true,
+        ..options(&session, &["worker"], &bins())
+    };
+    let ws = opts.ws.clone();
+    let booted = boot(&opts);
+    assert_eq!(booted.code, 0, "{}", booted.doc);
+    let _guard = Booted::new(&ws, &session);
+
+    let rec = record(&ws, &session);
+    assert_eq!(rec.agent, AgentKind::Generic);
+    assert!(
+        !rec.home.join("ledger").join("stamps.json").exists(),
+        "generic boots stamp-free even when stamp is true"
+    );
+    assert_eq!(cli_verified(&rec.home, "worker"), false);
+
+    let inst = &rec.instances[0];
+    let raw = std::fs::read(format!("/proc/{}/cmdline", inst.wrapper_pid)).expect("cmdline");
+    let argv: Vec<String> = raw
+        .split(|b| *b == 0)
+        .filter(|a| !a.is_empty())
+        .map(|a| String::from_utf8_lossy(a).into_owned())
+        .collect();
+    let dashes = argv.iter().position(|a| a == "--").expect("the dashes");
+    let agent = argv.iter().position(|a| a == "--agent").expect("--agent");
+    assert!(agent < dashes, "{argv:?}");
+    assert_eq!(argv[agent + 1], "generic", "{argv:?}");
+    let child = std::path::Path::new(&argv[dashes + 1]);
+    assert_eq!(
+        child.file_name().and_then(|n| n.to_str()),
+        Some("viola-generic-stand-in")
+    );
+    let child_args = &argv[dashes + 2..];
+    for claude_flag in ["--cli-version", "--fixtures", "--screens", "--trusted-root"] {
+        assert!(
+            !child_args.iter().any(|a| a == claude_flag),
+            "unexpected Claude flag {claude_flag} in {child_args:?}"
+        );
+    }
+
+    let st = status(&ws, &session);
+    assert_eq!(st.code, 0, "{}", st.doc);
+    assert_eq!(st.doc["state"], "ready");
+    let item = listed(&st.doc, "worker").expect("worker listed");
+    assert_eq!(item["wrapped"], true);
+    assert_eq!(item["liveness"], "live");
+    assert_eq!(item["cli_verified"], false);
+    assert!(item.get("cli_version").is_none());
+    assert!(item.get("model").is_none());
+    assert!(item.get("effort").is_none());
+
+    let only_worker = Filter {
+        instance: Some("worker"),
+        process: Some("run"),
+    };
+    let lines = logs(&ws, &session, &only_worker).expect("known session");
+    assert!(
+        lines.iter().any(|l| l["record"]["event"] == "process-start"
+            && l["record"]["subject"] == "generic-child"),
+        "expected generic-child process-start: {lines:?}"
+    );
+    assert!(
+        !lines
+            .iter()
+            .any(|l| l["record"]["subject"] == "version-probe"
+                || l["record"]["event"] == "trust-record"),
+        "unexpected Claude probe/trust lines: {lines:?}"
+    );
+
+    let first = cleanup(&ws, Target::Session(&session), true);
+    assert_eq!(first.code, 0, "{}", first.doc);
+    assert_eq!(first.doc["processes_gone"], true);
+    let second = cleanup(&ws, Target::Session(&session), true);
+    assert_eq!(second.code, 0, "{}", second.doc);
+    assert_eq!(second.doc["cleaned"], serde_json::json!([]));
+}

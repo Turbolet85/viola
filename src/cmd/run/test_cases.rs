@@ -78,6 +78,7 @@ fn methods(instance_dir: &Path) -> Methods {
         Arc::clone(&wheel),
         snapshots,
         ChildPlan {
+            agent: crate::agent::adapter(),
             program: PathBuf::from("/bin/true"),
             cwd: instance_dir.to_path_buf(),
             pinned: viola_state::pin::Pinned {
@@ -95,6 +96,7 @@ fn methods(instance_dir: &Path) -> Methods {
     Methods {
         name,
         instance_dir: instance_dir.to_path_buf(),
+        agent: crate::agent::adapter(),
         send,
         wait,
         dialogs: Arc::new(dialogs),

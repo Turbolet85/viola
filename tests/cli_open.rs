@@ -487,3 +487,115 @@ fn open_refuses_a_home_another_user_may_read() {
     );
     unwiden(case.home());
 }
+
+#[test]
+fn open_generic_forwards_agent_and_verbatim_program_args_and_places_window() {
+    use std::os::unix::fs::PermissionsExt as _;
+
+    let case = Case::new(Hyprctl::Mode("terminal"), true);
+    let argv_dump = case.home.scratch().join("generic-argv.txt");
+    let worker_bin = case.bin.join("my-worker");
+    let script = format!(
+        "#!/bin/sh\n{{ for a in \"$@\"; do printf '%s\\n' \"$a\"; done; printf '__END__\\n'; }} > \"{}\"\nwhile IFS= read -r _line; do :; done\n",
+        argv_dump.display()
+    );
+    fs::write(&worker_bin, script).expect("write stand-in worker");
+    fs::set_permissions(&worker_bin, fs::Permissions::from_mode(0o700)).expect("chmod worker");
+
+    let (ran, _terminal) = case.open(
+        &[
+            "worker",
+            "--agent",
+            "generic",
+            "--workspace",
+            "1",
+            "--",
+            "my-worker",
+            "--model",
+            "custom",
+            "two words",
+            "--effort=max",
+        ],
+        &[],
+    );
+    assert_eq!(ran.code, Some(0), "stderr {}", ran.stderr);
+    assert_eq!(ran.stdout, "worker  live  placed\n");
+    assert_eq!(ran.stderr, "");
+
+    let foot_argv = case.foot_argv().expect("foot argv");
+    let dashes = foot_argv
+        .iter()
+        .position(|a| a == "--")
+        .expect("dashes in foot argv");
+    assert!(
+        foot_argv[..dashes]
+            .windows(2)
+            .any(|pair| pair == ["--agent", "generic"]),
+        "missing --agent generic: {foot_argv:?}"
+    );
+    assert_eq!(
+        &foot_argv[dashes + 1..],
+        [
+            "my-worker",
+            "--model",
+            "custom",
+            "two words",
+            "--effort=max"
+        ]
+    );
+
+    let deadline = std::time::Instant::now() + support::watch::WITHIN;
+    let body = loop {
+        if let Ok(text) = fs::read_to_string(&argv_dump)
+            && text.ends_with("__END__\n")
+        {
+            break text;
+        }
+        assert!(
+            std::time::Instant::now() < deadline,
+            "generic worker never finished writing argv dump"
+        );
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    };
+    let received: Vec<String> = body
+        .lines()
+        .take_while(|line| *line != "__END__")
+        .map(str::to_owned)
+        .collect();
+    assert_eq!(received, ["--model", "custom", "two words", "--effort=max"]);
+
+    let listed = support::cli::viola_on(&case.bin, case.home(), &["list", "--json"], None, None);
+    assert_eq!(listed.code, Some(0), "{}", listed.stderr);
+    let doc: Value = serde_json::from_str(&listed.stdout).expect("list json");
+    let item = &doc["ok"]["items"][0];
+    assert_eq!(item["name"], "worker");
+    assert_eq!(item["wrapped"], true);
+    assert_eq!(item["liveness"], "live");
+    assert_eq!(item["cli_verified"], false);
+    assert!(item.get("cli_version").is_none());
+    assert!(item.get("model").is_none());
+    assert!(item.get("effort").is_none());
+    assert_eq!(item["window"], json!({"address": ADDRESS, "workspace": 1}));
+    assert_eq!(item["origin"], "cli");
+
+    let focused = support::cli::viola_on(&case.bin, case.home(), &["focus", "worker"], None, None);
+    assert_eq!(focused.code, Some(0), "{}", focused.stderr);
+    case.assert_lines_schema_valid();
+}
+
+#[test]
+fn open_claude_explicit_still_refuses_non_claude_program() {
+    let case = Case::new(Hyprctl::Mode("terminal"), true);
+    let (ran, _terminal) = case.open(&["child", "--agent", "claude", "--", "sh"], &[]);
+    assert_eq!(ran.code, Some(2));
+    assert_eq!(ran.stdout, "");
+    assert!(
+        ran.stderr.contains(
+            "viola open starts claude alone: put 'claude' after '--' and give viola's own flags before it"
+        ),
+        "{}",
+        ran.stderr
+    );
+    assert!(case.foot_argv().is_none());
+    assert!(!case.home().exists(), "the home was touched");
+}

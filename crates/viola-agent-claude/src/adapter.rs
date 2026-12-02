@@ -203,6 +203,14 @@ impl Agent for Claude {
             tolerated: list.tolerated,
         })
     }
+
+    fn child_subject(&self) -> &'static str {
+        "claude-child"
+    }
+
+    fn verifies_cli(&self) -> bool {
+        true
+    }
 }
 
 #[cfg(test)]
@@ -290,6 +298,8 @@ mod tests {
             Duration::from_secs(40)
         );
         assert_eq!(agent.confirm_window(None), Duration::from_secs(10));
+        assert_eq!(agent.child_subject(), "claude-child");
+        assert!(agent.verifies_cli());
     }
 
     #[rstest::rstest]

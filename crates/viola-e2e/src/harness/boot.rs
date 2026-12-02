@@ -74,12 +74,13 @@ pub const AGENTS_MODE_FILE: &str = "agents-mode";
 
 /// Every kind of the closed agent set, as the harness lists it: [`listed_at`]'s exhaustive match
 /// fails to compile on a kind added to the enum until it is listed here.
-pub const AGENT_KINDS: &[AgentKind] = &[AgentKind::Claude];
+pub const AGENT_KINDS: &[AgentKind] = &[AgentKind::Claude, AgentKind::Generic];
 
 /// A kind's place in [`AGENT_KINDS`].
 pub fn listed_at(kind: AgentKind) -> usize {
     match kind {
         AgentKind::Claude => 0,
+        AgentKind::Generic => 1,
     }
 }
 
@@ -88,6 +89,7 @@ pub fn listed_at(kind: AgentKind) -> usize {
 pub fn stand_in_programs(kind: AgentKind) -> &'static [&'static str] {
     match kind {
         AgentKind::Claude => &["claude"],
+        AgentKind::Generic => &["viola-generic-stand-in"],
     }
 }
 
@@ -96,6 +98,7 @@ pub fn stand_in_programs(kind: AgentKind) -> &'static [&'static str] {
 pub fn stamps(kind: AgentKind) -> bool {
     match kind {
         AgentKind::Claude => true,
+        AgentKind::Generic => false,
     }
 }
 
@@ -492,7 +495,9 @@ pub fn role_state(text: &str) -> RoleState {
         let pid = |key: &str| v[key].as_u64().and_then(|p| u32::try_from(p).ok());
         match (v["event"].as_str(), v["subject"].as_str()) {
             (Some("process-start"), Some("self")) => state.wrapper_pid = pid("pid"),
-            (Some("process-start"), Some("claude-child")) => state.child_pid = pid("child_pid"),
+            (Some("process-start"), Some("claude-child" | "generic-child")) => {
+                state.child_pid = pid("child_pid")
+            }
             (Some("process-exit"), Some("self")) => state.exited = v["exit_code"].as_i64(),
             _ => {}
         }
@@ -580,16 +585,54 @@ pub fn start_records(instance_dir: &Path) -> bool {
     }
 }
 
+/// `events.ndjson`'s first three complete lines for a generic worker: `wheel{cause:"start"}`,
+/// the wrapper's `lineage`, and the wrapper's `launch` (no `session-start` hook).
+pub fn generic_start_records(instance_dir: &Path) -> bool {
+    let text = fs::read_to_string(instance_dir.join("events.ndjson")).unwrap_or_default();
+    let records: Option<Vec<Value>> = text
+        .split_inclusive('\n')
+        .filter(|l| l.ends_with('\n'))
+        .take(3)
+        .map(|l| serde_json::from_str(l).ok())
+        .collect();
+    match records.as_deref() {
+        Some([wheel, lineage, launch]) => {
+            wheel["kind"] == "wheel"
+                && wheel["data"]["cause"] == "start"
+                && lineage["kind"] == "lineage"
+                && lineage["source"] == "wrapper"
+                && launch["kind"] == "launch"
+                && launch["source"] == "wrapper"
+        }
+        _ => false,
+    }
+}
+
 /// One readiness probe, by the booted kind's arm.
 pub fn readiness(home: &Path, inst: &InstanceSpec, kind: AgentKind) -> Readiness {
     match kind {
         AgentKind::Claude => claude_readiness(home, inst),
+        AgentKind::Generic => generic_readiness(home, inst),
     }
 }
 
-/// The `claude` arm, staged: the wrapper's and the child's `process-start` lines with both
-/// processes alive; only then the snapshot and a fresh heartbeat, which the wrapper writes first.
+/// The `claude` arm: requires the 4 start records including the hook's `session-start`.
 fn claude_readiness(home: &Path, inst: &InstanceSpec) -> Readiness {
+    staged_readiness(home, inst, start_records)
+}
+
+/// The `generic` arm: requires the 3 wrapper start records (`wheel`, `lineage`, `launch`).
+fn generic_readiness(home: &Path, inst: &InstanceSpec) -> Readiness {
+    staged_readiness(home, inst, generic_start_records)
+}
+
+/// Staged readiness check: the wrapper's and the child's `process-start` lines with both
+/// processes alive; only then the snapshot and a fresh heartbeat, then the kind's start records.
+fn staged_readiness(
+    home: &Path,
+    inst: &InstanceSpec,
+    has_start_records: fn(&Path) -> bool,
+) -> Readiness {
     let text = fs::read_to_string(role_file(home, &inst.name)).unwrap_or_default();
     let state = role_state(&text);
     if let Some(code) = state.exited {
@@ -614,7 +657,7 @@ fn claude_readiness(home: &Path, inst: &InstanceSpec) -> Readiness {
         if !beat_fresh(&dir) {
             missing.push(format!("{}:heartbeat", inst.name));
         }
-        if missing.is_empty() && !start_records(&dir) {
+        if missing.is_empty() && !has_start_records(&dir) {
             missing.push(format!("{}:events", inst.name));
         }
     }
@@ -656,10 +699,15 @@ pub fn wait_ready(
     }
 }
 
-/// The fake agent planted in the session bin under every program name `kind`'s adapter resolves.
+/// The fake agent planted in the session bin under every program name `kind`'s adapter resolves,
+/// plus `claude` so `viola list --json` during `status` never reaches any host `claude`.
 fn plant_stand_ins(session_bin: &Path, bin_dir: &Path, kind: AgentKind) -> std::io::Result<()> {
-    for program in stand_in_programs(kind) {
+    let programs = stand_in_programs(kind);
+    for program in programs {
         fs::copy(exe(bin_dir, "viola-fake-agent"), exe(session_bin, program))?;
+    }
+    if !programs.contains(&"claude") {
+        fs::copy(exe(bin_dir, "viola-fake-agent"), exe(session_bin, "claude"))?;
     }
     Ok(())
 }
@@ -740,6 +788,15 @@ mod tests {
         assert_eq!(state.wrapper_pid, Some(11));
         assert_eq!(state.child_pid, Some(12));
         assert_eq!(state.exited, None);
+        let generic = role_state(
+            &[
+                r#"{"event":"process-start","subject":"self","pid":21}"#,
+                r#"{"event":"process-start","subject":"generic-child","child_pid":22}"#,
+            ]
+            .join("\n"),
+        );
+        assert_eq!(generic.wrapper_pid, Some(21));
+        assert_eq!(generic.child_pid, Some(22));
         let exited = role_state(r#"{"event":"process-exit","subject":"self","exit_code":1}"#);
         assert_eq!(exited.exited, Some(1));
         assert_eq!(role_state(""), RoleState::default());
@@ -863,7 +920,42 @@ mod tests {
         for (at, kind) in AGENT_KINDS.iter().enumerate() {
             assert_eq!(listed_at(*kind), at, "{}", kind.as_str());
         }
-        assert_eq!(AGENT_KINDS.len(), 1);
+        assert_eq!(AGENT_KINDS.len(), 2);
+        assert!(stamps(AgentKind::Claude));
+        assert!(!stamps(AgentKind::Generic));
+    }
+
+    #[test]
+    fn generic_start_records_and_readiness_need_three_wrapper_records() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let generic_launch =
+            r#"{"v":1,"kind":"launch","source":"wrapper","data":{"agent":"generic"}}"#;
+        assert!(!generic_start_records(tmp.path()));
+        write_events(tmp.path(), &[WHEEL, LINEAGE]);
+        assert!(!generic_start_records(tmp.path()));
+        write_events(tmp.path(), &[WHEEL, LINEAGE, generic_launch]);
+        assert!(generic_start_records(tmp.path()));
+
+        let me = std::process::id();
+        let home = home_with(&[
+            format!(r#"{{"event":"process-start","subject":"self","pid":{me}}}"#),
+            format!(r#"{{"event":"process-start","subject":"generic-child","child_pid":{me}}}"#),
+        ]);
+        let dir = instance_dir(home.path(), "builder");
+        fs::create_dir_all(&dir).expect("mkdir");
+        fs::write(dir.join("snapshot.json"), SNAPSHOT).expect("snapshot");
+        fs::write(dir.join("heartbeat"), b"").expect("heartbeat");
+        write_events(&dir, &[WHEEL, LINEAGE]);
+        assert_eq!(
+            readiness(home.path(), &spec("builder"), AgentKind::Generic),
+            Readiness::Pending(vec!["builder:events".to_owned()])
+        );
+        write_events(&dir, &[WHEEL, LINEAGE, generic_launch]);
+        let Readiness::Ready(rec) = readiness(home.path(), &spec("builder"), AgentKind::Generic)
+        else {
+            panic!("expected generic ready");
+        };
+        assert_eq!((rec.wrapper_pid, rec.child_pid), (me, me));
     }
 
     /// The first directory of `path` holding an executable file named `program`.
@@ -939,6 +1031,14 @@ mod tests {
         assert_eq!(
             serde_json::to_value(&spec).expect("written")["agent"],
             "claude"
+        );
+        let mut generic = older.clone();
+        generic["agent"] = json!("generic");
+        let generic_spec: SuperviseSpec = serde_json::from_value(generic).expect("generic parses");
+        assert_eq!(generic_spec.agent, AgentKind::Generic);
+        assert_eq!(
+            serde_json::to_value(&generic_spec).expect("written")["agent"],
+            "generic"
         );
         let mut agy = older;
         agy["agent"] = json!("agy");

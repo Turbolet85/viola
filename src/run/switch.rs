@@ -30,9 +30,10 @@ use crate::run::wheel::WheelSlot;
 pub(crate) type Respawner =
     Box<dyn Fn(SpawnSpec, Box<dyn FnOnce() + Send>) -> Result<Respawn, PtyError> + Send + Sync>;
 
-/// What a switch's child is started from: the start's own program, directory, pinned copy, plugin
-/// folder, inherited `PATH`, strip plan and version gate reading.
+/// What a switch's child is started from: the start's own agent, program, directory, pinned copy,
+/// plugin folder, inherited `PATH`, strip plan and version gate reading.
 pub(crate) struct ChildPlan {
+    pub(crate) agent: &'static dyn Agent,
     pub(crate) program: PathBuf,
     pub(crate) cwd: PathBuf,
     pub(crate) pinned: Pinned,
@@ -93,7 +94,7 @@ struct Reads<'a> {
 }
 
 /// The session id to resume, or the first rung that refuses, in the documented order.
-fn first_refusal(reads: &Reads<'_>) -> Result<String, Rung> {
+fn first_refusal(reads: &Reads<'_>, agent: &dyn Agent) -> Result<String, Rung> {
     if let Some(detail) = reads.human {
         return Err(Rung::HumanTyping(detail));
     }
@@ -108,21 +109,24 @@ fn first_refusal(reads: &Reads<'_>) -> Result<String, Rung> {
     }
     reads
         .session
-        .filter(|id| is_session_id(id))
+        .filter(|id| agent.is_session_id(id))
         .map(str::to_owned)
         .ok_or(Rung::NoSession)
 }
 
 /// The given halves, each checked again here: neither given, a half of another type or one
 /// failing its check is invalid params.
-fn halves(params: &Value) -> Result<(Option<String>, Option<String>), ProtocolError> {
-    let half = |key: &str, ok: fn(&str) -> bool| match params.get(key) {
+fn halves(
+    params: &Value,
+    agent: &dyn Agent,
+) -> Result<(Option<String>, Option<String>), ProtocolError> {
+    let half = |key: &str, ok: &dyn Fn(&str) -> bool| match params.get(key) {
         None => Ok(None),
         Some(Value::String(word)) if ok(word) => Ok(Some(word.clone())),
         Some(_) => Err(ProtocolError::InvalidParams),
     };
-    let model = half("model", is_model_word)?;
-    let effort = half("effort", is_effort_level)?;
+    let model = half("model", &is_model_word)?;
+    let effort = half("effort", &|word| agent.is_effort_level(word))?;
     if model.is_none() && effort.is_none() {
         return Err(ProtocolError::InvalidParams);
     }
@@ -135,19 +139,20 @@ fn pair_of(
     recorded: Option<Pair>,
     flags: &LaunchFlags,
 ) -> Pair {
-    let recorded = recorded.unwrap_or_else(|| launch::compiled(flags));
+    let default = launch::compiled(flags);
+    let recorded = recorded.unwrap_or_else(|| default.clone());
     Pair {
-        model: given.0.unwrap_or(recorded.model),
-        effort: given.1.unwrap_or(recorded.effort),
+        model: given.0.or(recorded.model).or(default.model),
+        effort: given.1.or(recorded.effort).or(default.effort),
         agent: None,
     }
 }
 
-/// The adapter of the recorded kind, an absent one as `claude`; a word outside the set keeps the
-/// default adapter, as the start that recorded it ran.
-fn adapter_of_recorded(recorded: Option<&Pair>) -> &'static dyn Agent {
+/// The adapter of the recorded kind, an absent one as `claude`; a word outside the closed set
+/// resolves to `None` (no fallback to Claude).
+fn adapter_of_recorded(recorded: Option<&Pair>) -> Option<&'static dyn Agent> {
     let word = recorded.and_then(|pair| pair.agent.as_deref());
-    AgentKind::of_recorded(word).map_or_else(crate::agent::adapter, crate::agent::adapter_of)
+    AgentKind::of_recorded(word).map(crate::agent::adapter_of)
 }
 
 /// The kind a switch keeps: the recorded one, an absent one as `claude`, a word outside the set
@@ -182,29 +187,39 @@ impl SwitchSlot {
         let _ = self.respawner.set(respawner);
     }
 
-    /// The `switch` method: the params, the refusal rungs under the flight guard, then the
-    /// respawn, its `launch` line appended between the old child's exit and the new spawn.
+    /// The `switch` method: the recorded agent check, the params, the refusal rungs under the
+    /// flight guard, then the respawn, its `launch` line appended between the old child's exit and
+    /// the new spawn.
     pub(crate) fn switch(&self, call: &Call<'_>) -> Result<Value, ProtocolError> {
-        let given = halves(call.params)?;
-        let snapshot = match read_snapshot_or_replay(&self.instance_dir) {
-            Ok(Recovered::Snapshot(snapshot)) => Some(*snapshot),
-            _ => None,
+        let (snapshot, recorded) = match read_snapshot_or_replay(&self.instance_dir) {
+            Ok(Recovered::Snapshot(snapshot)) => {
+                let recorded = snapshot.launch.clone();
+                (Some(*snapshot), recorded)
+            }
+            Ok(Recovered::Replayed { state, .. }) => (None, state.launch),
+            _ => (None, None),
         };
-        let recorded = snapshot.as_ref().and_then(|s| s.launch.clone());
-        let agent = adapter_of_recorded(recorded.as_ref());
+        let agent = match recorded.as_ref() {
+            Some(pair) => adapter_of_recorded(Some(pair)).ok_or(ProtocolError::Internal)?,
+            None => self.child.agent,
+        };
         let flags = agent.launch_flags().ok_or(ProtocolError::Internal)?;
+        let given = halves(call.params, agent)?;
         let id = self.send.begin_switch(|busy| {
-            first_refusal(&Reads {
-                human: self.wheel.human_typing(),
-                busy: busy || self.wheel.turn_running(),
-                dialog_pending: snapshot
-                    .as_ref()
-                    .is_some_and(|s| s.pending_dialog.is_some()),
-                cli_verified: self.child.cli_verified,
-                session: snapshot
-                    .as_ref()
-                    .and_then(|s| s.agent_session_id.as_deref()),
-            })
+            first_refusal(
+                &Reads {
+                    human: self.wheel.human_typing(),
+                    busy: busy || self.wheel.turn_running(),
+                    dialog_pending: snapshot
+                        .as_ref()
+                        .is_some_and(|s| s.pending_dialog.is_some()),
+                    cli_verified: self.child.cli_verified,
+                    session: snapshot
+                        .as_ref()
+                        .and_then(|s| s.agent_session_id.as_deref()),
+                },
+                agent,
+            )
         });
         let id = match id {
             Ok(id) => id,
@@ -216,8 +231,9 @@ impl SwitchSlot {
         match outcome {
             Ok((Respawn::Respawned { exit, child_pid }, appended)) => {
                 self.send.switched_to(child_pid);
-                crate::run::log_child_exit(exit);
+                crate::run::log_child_exit(agent.child_subject(), exit);
                 crate::run::log_child_start(
+                    agent.child_subject(),
                     child_pid,
                     &self.child.strip,
                     self.child.cli_version.as_deref(),
@@ -332,14 +348,6 @@ impl SwitchSlot {
     }
 }
 
-fn is_effort_level(word: &str) -> bool {
-    crate::agent::adapter().is_effort_level(word)
-}
-
-fn is_session_id(id: &str) -> bool {
-    crate::agent::adapter().is_session_id(id)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -398,7 +406,7 @@ mod tests {
         #[case] reads: Reads<'static>,
         #[case] want: Result<String, Rung>,
     ) {
-        assert_eq!(first_refusal(&reads), want);
+        assert_eq!(first_refusal(&reads, crate::agent::adapter()), want);
     }
 
     #[test]
@@ -406,7 +414,7 @@ mod tests {
         let mut paused = reads(false, false, false, true, true);
         paused.human = Some(Some(HumanTyping::ManualPause));
         assert_eq!(
-            first_refusal(&paused).map_err(Rung::reply),
+            first_refusal(&paused, crate::agent::adapter()).map_err(Rung::reply),
             Err(json!({"refusal": "human-typing", "detail": "manual-pause"}))
         );
     }
@@ -415,13 +423,16 @@ mod tests {
     fn switch_refuses_a_session_id_of_another_shape_as_no_session() {
         let mut odd = reads(false, false, false, true, false);
         odd.session = Some("s-1");
-        assert_eq!(first_refusal(&odd), Err(Rung::NoSession));
+        assert_eq!(
+            first_refusal(&odd, crate::agent::adapter()),
+            Err(Rung::NoSession)
+        );
     }
 
     fn pair(model: &str, effort: &str) -> Pair {
         Pair {
-            model: model.to_owned(),
-            effort: effort.to_owned(),
+            model: Some(model.to_owned()),
+            effort: Some(effort.to_owned()),
             agent: None,
         }
     }
@@ -451,13 +462,16 @@ mod tests {
     #[case::bad_effort(json!({"v": 1, "effort": "huge"}))]
     #[case::bad_half_beside_a_good_one(json!({"v": 1, "model": "opus", "effort": "huge"}))]
     fn switch_params_refused_as_invalid(#[case] params: Value) {
-        assert_eq!(halves(&params), Err(ProtocolError::InvalidParams));
+        assert_eq!(
+            halves(&params, crate::agent::adapter()),
+            Err(ProtocolError::InvalidParams)
+        );
     }
 
     #[test]
     fn switch_params_take_either_half() {
         assert_eq!(
-            halves(&json!({"v": 1, "effort": "xhigh"})),
+            halves(&json!({"v": 1, "effort": "xhigh"}), crate::agent::adapter()),
             Ok((None, Some("xhigh".to_owned())))
         );
     }
@@ -496,6 +510,7 @@ mod tests {
             path_fwd: "b".to_owned(),
         };
         let child = ChildPlan {
+            agent: crate::agent::adapter(),
             program: PathBuf::from("/bin/true"),
             cwd: tmp.path().to_path_buf(),
             pinned,
@@ -715,5 +730,76 @@ mod tests {
         assert!(!begins_busy(&rig.send));
         rig.send.switched_to(Some(std::process::id()));
         assert!(begins_busy(&rig.send));
+    }
+
+    #[test]
+    fn adapter_of_recorded_resolves_closed_set_with_no_claude_fallback_on_unknown() {
+        assert_eq!(
+            adapter_of_recorded(None).map(Agent::child_subject),
+            Some("claude-child")
+        );
+        let claude = Pair {
+            model: Some("opus".to_owned()),
+            effort: Some("medium".to_owned()),
+            agent: Some("claude".to_owned()),
+        };
+        assert_eq!(
+            adapter_of_recorded(Some(&claude)).map(Agent::child_subject),
+            Some("claude-child")
+        );
+        let generic = Pair {
+            model: None,
+            effort: None,
+            agent: Some("generic".to_owned()),
+        };
+        assert_eq!(
+            adapter_of_recorded(Some(&generic)).map(Agent::child_subject),
+            Some("generic-child")
+        );
+        for unknown in ["agy", "bogus", ""] {
+            let recorded = Pair {
+                model: None,
+                effort: None,
+                agent: Some(unknown.to_owned()),
+            };
+            assert!(
+                adapter_of_recorded(Some(&recorded)).is_none(),
+                "{unknown} must not fall back to claude"
+            );
+        }
+    }
+
+    #[rstest]
+    #[case::generic_model("generic", json!({"v": 1, "model": "opus"}))]
+    #[case::generic_effort("generic", json!({"v": 1, "effort": "high"}))]
+    #[case::unknown_agy("agy", json!({"v": 1, "model": "opus"}))]
+    #[case::unknown_bogus("bogus", json!({"v": 1, "effort": "low"}))]
+    fn switch_on_generic_or_unknown_recorded_agent_returns_internal_without_respawn(
+        #[case] agent_word: &str,
+        #[case] params: Value,
+    ) {
+        let rig = rig(false, false);
+        rig.slot
+            .snapshots
+            .update(|s| {
+                s.launch = Some(Pair {
+                    model: None,
+                    effort: None,
+                    agent: Some(agent_word.to_owned()),
+                });
+            })
+            .expect("update launch");
+        let asked = Arc::new(AtomicBool::new(false));
+        let flag = Arc::clone(&asked);
+        rig.slot.respawn_with(Box::new(move |_, _| {
+            flag.store(true, Ordering::SeqCst);
+            Ok(Respawn::NotEnded)
+        }));
+        assert_eq!(
+            rig.slot.switch(&call(&params)),
+            Err(ProtocolError::Internal)
+        );
+        assert!(!asked.load(Ordering::SeqCst));
+        assert!(kinds(&rig.dir).is_empty());
     }
 }

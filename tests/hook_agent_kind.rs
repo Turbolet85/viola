@@ -62,6 +62,39 @@ fn hook_given_an_agent_word_outside_the_set_exits_silently_and_reads_nothing(
 
     let out = hook(
         &dir,
+        &["stop", "--agent", "agy"],
+        br#"{"last_assistant_message":"x"}"#,
+    );
+    assert_eq!(out.status.code(), Some(0));
+    assert!(out.stdout.is_empty(), "{:?}", out.stdout);
+    assert!(out.stderr.is_empty(), "{:?}", out.stderr);
+    assert_eq!(len(&log), log_before, "a line reached the events log");
+    assert_eq!(
+        len(&role),
+        role_before,
+        "a line reached the hook's role file"
+    );
+    assert_eq!(wrapper.stop().code(), Some(0));
+}
+
+#[rstest]
+fn hook_given_agent_generic_exits_silently_without_writes(stamped_home: StampedHome) {
+    let wrapper = boot(stamped_home, None, &[]);
+    let dir = wrapper.instance_dir();
+    let log = dir.join("events.ndjson");
+    let role = wrapper
+        .home()
+        .join("diagnostics")
+        .join("hook-builder.ndjson");
+    support::fake::wait_for(&role, "the boot hook's hook-decision", |lines| {
+        lines
+            .iter()
+            .any(|l| l["event"] == "hook-decision" && l["hook_event"] == "session-start")
+    });
+    let (log_before, role_before) = (len(&log), len(&role));
+
+    let out = hook(
+        &dir,
         &["stop", "--agent", "generic"],
         br#"{"last_assistant_message":"x"}"#,
     );

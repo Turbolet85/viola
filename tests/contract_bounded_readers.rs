@@ -406,13 +406,14 @@ const READ_CALLS: [&str; 7] = [
     "fs::read_to_string(",
 ];
 
-const PRODUCT_ROOTS: [&str; 9] = [
+const PRODUCT_ROOTS: [&str; 10] = [
     "src",
     "crates/viola-core/src",
     "crates/viola-pty/src",
     "crates/viola-channel/src",
     "crates/viola-state/src",
     "crates/viola-agent-claude/src",
+    "crates/viola-agent-generic/src",
     "crates/viola-agent/src",
     "crates/viola-mcp/src",
     "crates/viola-hyprland/src",

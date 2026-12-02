@@ -19,7 +19,7 @@ pub(crate) mod window;
 use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
 
-use viola_agent::{AgentError, LaunchFlags, Search, StripPlan};
+use viola_agent::{Agent, AgentError, LaunchFlags, Search, StripPlan};
 use viola_core::obs::ObsEvent;
 use viola_core::{SERVICE_NAME, VERSION, ViolaName, obs_event};
 use viola_pty::Exit;
@@ -65,6 +65,7 @@ pub(crate) fn log_self_start() {
 /// Names only: the stripped and kept `CLAUDE*` names, never a value (obs-plan D-14); the version
 /// gate's reading beside them.
 pub(crate) fn log_child_start(
+    subject: &'static str,
     child_pid: Option<u32>,
     strip: &StripPlan,
     cli_version: Option<&str>,
@@ -75,7 +76,7 @@ pub(crate) fn log_child_start(
     obs_event!(
         INFO,
         ObsEvent::ProcessStart,
-        subject = "claude-child",
+        subject = subject,
         child_pid = child_pid,
         pty_backend = viola_pty::pty_backend(),
         env_stripped_count = strip.count(),
@@ -86,11 +87,11 @@ pub(crate) fn log_child_start(
     );
 }
 
-pub(crate) fn log_child_exit(exit: Exit) {
+pub(crate) fn log_child_exit(subject: &'static str, exit: Exit) {
     obs_event!(
         INFO,
         ObsEvent::ProcessExit,
-        subject = "claude-child",
+        subject = subject,
         child_exit_status = exit.code,
         exit_source = exit.source.as_str(),
     );
@@ -152,21 +153,32 @@ pub(crate) fn child_launch(
         ("PATH".into(), path),
     ];
     let mut args = plugin_args;
-    if let Some((flags, pair)) = pair {
-        args.extend(flags.args(&pair.model, &pair.effort));
+    if let Some((flags, pair)) = pair
+        && let (Some(model), Some(effort)) = (pair.model.as_deref(), pair.effort.as_deref())
+    {
+        args.extend(flags.args(model, effort));
     }
     args.extend_from_slice(user_args);
     ChildLaunch { env_set, args }
 }
 
 /// The program after `--`, looked up by viola itself (never by portable-pty's own search) against
-/// this process's `PATH`.
-pub(crate) fn resolve_program(program: &OsStr, cwd: &Path) -> Result<PathBuf, AgentError> {
+/// this process's `PATH`, using `agent`'s resolution rule.
+pub(crate) fn resolve_program_for(
+    agent: &dyn Agent,
+    program: &OsStr,
+    cwd: &Path,
+) -> Result<PathBuf, AgentError> {
     let path = std::env::var_os("PATH");
     let search = Search {
         path: path.as_deref(),
     };
-    crate::agent::adapter().resolve_program(program, cwd, search, &|p: &Path| p.is_file())
+    agent.resolve_program(program, cwd, search, &|p: &Path| p.is_file())
+}
+
+/// The program after `--`, looked up through the default adapter against this process's `PATH`.
+pub(crate) fn resolve_program(program: &OsStr, cwd: &Path) -> Result<PathBuf, AgentError> {
+    resolve_program_for(crate::agent::adapter(), program, cwd)
 }
 
 #[cfg(test)]
@@ -183,8 +195,8 @@ mod tests {
 
     fn pair() -> launch::Pair {
         launch::Pair {
-            model: "haiku".to_owned(),
-            effort: "low".to_owned(),
+            model: Some("haiku".to_owned()),
+            effort: Some("low".to_owned()),
             agent: None,
         }
     }
@@ -327,8 +339,8 @@ mod tests {
             Some((
                 &flags(),
                 &launch::Pair {
-                    model: "claude-opus-5-5".to_owned(),
-                    effort: "xhigh".to_owned(),
+                    model: Some("claude-opus-5-5".to_owned()),
+                    effort: Some("xhigh".to_owned()),
                     agent: None,
                 },
             )),
@@ -371,6 +383,31 @@ mod tests {
         assert_eq!(
             args,
             ["--plugin-dir", "p", "--model", "x"].map(OsString::from)
+        );
+    }
+
+    #[test]
+    fn child_launch_for_generic_passes_zero_plugin_or_pair_flags() {
+        let name = ViolaName::try_new("worker".to_owned()).expect("valid");
+        let exe = std::env::temp_dir().join("bin").join("k").join("viola");
+        let args = child_launch(
+            &name,
+            Path::new("d"),
+            &pinned(&exe),
+            viola_agent_generic::Generic.plugin_args(Path::new("p")),
+            None,
+            None,
+            &[
+                OsString::from("--model"),
+                OsString::from("x"),
+                OsString::from("--effort"),
+                OsString::from("high"),
+            ],
+        )
+        .args;
+        assert_eq!(
+            args,
+            ["--model", "x", "--effort", "high"].map(OsString::from)
         );
     }
 }

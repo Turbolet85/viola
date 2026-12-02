@@ -126,6 +126,13 @@ pub trait Agent: Send + Sync {
 
     /// The live-session list from the agent's output.
     fn parse_live(&self, bytes: &[u8]) -> Result<LiveList, LiveFailure>;
+
+    /// The diagnostics `subject` word logged for this adapter's child process.
+    fn child_subject(&self) -> &'static str;
+
+    /// Whether this adapter probes the child CLI's version, verifies stamps, and records folder
+    /// trust before spawning.
+    fn verifies_cli(&self) -> bool;
 }
 
 /// An agent's launch profile: the flag words that name the model and the effort on the child's
@@ -235,12 +242,14 @@ impl DialogKind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AgentKind {
     Claude,
+    Generic,
 }
 
 impl AgentKind {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Claude => "claude",
+            Self::Generic => "generic",
         }
     }
 
@@ -248,6 +257,7 @@ impl AgentKind {
     pub fn from_word(word: &str) -> Option<Self> {
         match word {
             "claude" => Some(Self::Claude),
+            "generic" => Some(Self::Generic),
             _ => None,
         }
     }
@@ -500,10 +510,12 @@ mod tests {
     }
 
     #[test]
-    fn agent_kind_word_parses_claude_alone() {
+    fn agent_kind_word_parses_closed_set() {
         assert_eq!(AgentKind::from_word("claude"), Some(AgentKind::Claude));
         assert_eq!(AgentKind::Claude.as_str(), "claude");
-        for word in ["generic", "agy", "Claude", ""] {
+        assert_eq!(AgentKind::from_word("generic"), Some(AgentKind::Generic));
+        assert_eq!(AgentKind::Generic.as_str(), "generic");
+        for word in ["agy", "Claude", "Generic", ""] {
             assert_eq!(AgentKind::from_word(word), None, "{word}");
         }
     }
@@ -515,7 +527,11 @@ mod tests {
             AgentKind::of_recorded(Some("claude")),
             Some(AgentKind::Claude)
         );
-        assert_eq!(AgentKind::of_recorded(Some("generic")), None);
+        assert_eq!(
+            AgentKind::of_recorded(Some("generic")),
+            Some(AgentKind::Generic)
+        );
+        assert_eq!(AgentKind::of_recorded(Some("agy")), None);
         assert_eq!(AgentKind::of_recorded(Some("")), None);
     }
 

@@ -41,7 +41,7 @@ enum Cmd {
         /// How the session's fake agent answers `claude agents --json`.
         #[arg(long, value_enum, default_value_t = AgentsMode::Recorded)]
         agents_mode: AgentsMode,
-        /// The agent the session boots: claude
+        /// The agent the session boots: claude, generic
         #[arg(long, value_name = "AGENT", value_parser = parse_agent, default_value = "claude")]
         agent: AgentKind,
     },
@@ -389,7 +389,9 @@ mod tests {
         assert_eq!(boot_opts(&[]).expect("options").agent, AgentKind::Claude);
         let named = boot_opts(&["--agent", "claude"]).expect("options");
         assert_eq!(named.agent, AgentKind::Claude);
-        for word in ["generic", "agy", "Claude", ""] {
+        let generic = boot_opts(&["--agent", "generic"]).expect("options");
+        assert_eq!(generic.agent, AgentKind::Generic);
+        for word in ["agy", "Claude", "Generic", ""] {
             let argv = ["viola-harness", "boot", "--agent", word];
             assert!(Cli::try_parse_from(argv).is_err(), "{word:?}");
         }

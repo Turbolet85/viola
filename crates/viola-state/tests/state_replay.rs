@@ -15,7 +15,7 @@ use viola_state::replay::{
     session_chain,
 };
 use viola_state::snapshot::{
-    InstanceSnapshot, Launch, Lineage, SnapshotRead, Wheel, read_snapshot_classified,
+    InstanceSnapshot, Launch, Lineage, SnapshotRead, Wheel, Window, read_snapshot_classified,
     write_snapshot,
 };
 
@@ -226,8 +226,8 @@ fn state_replay_a_snapshot_cut_short_is_replayed_with_the_logged_launch() {
         append_event(tmp.path(), &line).expect("append");
     }
     let last = Launch {
-        model: "claude-opus-5-5".to_owned(),
-        effort: "xhigh".to_owned(),
+        model: Some("claude-opus-5-5".to_owned()),
+        effort: Some("xhigh".to_owned()),
         agent: None,
     };
     let mirrored = InstanceSnapshot {
@@ -290,8 +290,8 @@ fn state_replay_a_snapshot_cut_short_is_replayed_with_the_logged_agent() {
             cause: ReplayCause::Unreadable,
             state: Box::new(Replayed {
                 launch: Some(Launch {
-                    model: "claude-opus-5-5".to_owned(),
-                    effort: "xhigh".to_owned(),
+                    model: Some("claude-opus-5-5".to_owned()),
+                    effort: Some("xhigh".to_owned()),
                     agent: Some("claude".to_owned()),
                 }),
                 ..replayed()
@@ -319,11 +319,85 @@ fn state_replay_an_older_launch_line_replays_with_no_agent_and_its_pair() {
         replay(tmp.path()).expect("replayed"),
         Replayed {
             launch: Some(Launch {
-                model: "haiku".to_owned(),
-                effort: "low".to_owned(),
+                model: Some("haiku".to_owned()),
+                effort: Some("low".to_owned()),
                 agent: None,
             }),
             ..replayed()
+        }
+    );
+}
+
+#[test]
+fn state_replay_a_snapshot_cut_short_is_replayed_with_generic_launch_without_defaults() {
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let name = ViolaName::try_new("worker".to_owned()).expect("valid");
+    let lines: [(EventKind, Value); 4] = [
+        (
+            EventKind::Wheel,
+            json!({"holder": "driver", "cause": "start"}),
+        ),
+        (
+            EventKind::Lineage,
+            json!({"parent": "overseer", "role": "worker"}),
+        ),
+        (EventKind::Launch, json!({"agent": "generic"})),
+        (
+            EventKind::Window,
+            json!({"address": "0x555aa16bde50", "workspace": 2, "placement": "placed", "origin": "cli"}),
+        ),
+    ];
+    for (kind, data) in lines {
+        let line = EventLine::new(&name, kind, Source::Wrapper, data, Utc::now());
+        append_event(tmp.path(), &line).expect("append");
+    }
+    let generic_launch = Launch {
+        model: None,
+        effort: None,
+        agent: Some("generic".to_owned()),
+    };
+    let generic_lineage = Lineage {
+        parent: Some("overseer".to_owned()),
+        role: Some("worker".to_owned()),
+    };
+    let generic_window = Window {
+        address: Some("0x555aa16bde50".to_owned()),
+        workspace: Some(2),
+        placement: "placed".to_owned(),
+        origin: "cli".to_owned(),
+    };
+    let snap = InstanceSnapshot {
+        cli_verified: false,
+        cli_version: None,
+        lineage: Some(generic_lineage.clone()),
+        launch: Some(generic_launch.clone()),
+        window: Some(generic_window.clone()),
+        ..snapshot()
+    };
+    write_snapshot(tmp.path(), &snap).expect("snapshot");
+    let path = tmp.path().join("snapshot.json");
+    let whole = fs::metadata(&path).expect("the snapshot").len();
+    OpenOptions::new()
+        .write(true)
+        .open(&path)
+        .expect("the snapshot")
+        .set_len(whole / 2)
+        .expect("shorten");
+
+    assert_eq!(
+        read_snapshot_or_replay(tmp.path()).expect("recovered"),
+        Recovered::Replayed {
+            cause: ReplayCause::Unreadable,
+            state: Box::new(Replayed {
+                wheel: Some(Wheel::Driver),
+                agent_session_id: None,
+                links: Vec::new(),
+                dialog_pending: false,
+                skipped: NONE_SKIPPED,
+                lineage: Some(generic_lineage),
+                launch: Some(generic_launch),
+                window: Some(generic_window),
+            }),
         }
     );
 }

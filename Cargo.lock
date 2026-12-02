@@ -1793,6 +1793,7 @@ dependencies = [
  "unicode-width",
  "viola-agent",
  "viola-agent-claude",
+ "viola-agent-generic",
  "viola-channel",
  "viola-core",
  "viola-hyprland",
@@ -1829,6 +1830,14 @@ dependencies = [
  "viola-agent",
  "viola-core",
  "vt100",
+]
+
+[[package]]
+name = "viola-agent-generic"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "viola-agent",
 ]
 
 [[package]]

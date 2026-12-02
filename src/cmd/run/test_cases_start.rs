@@ -101,8 +101,8 @@ fn start_state_writes_the_launch_line_after_the_lineage_line() {
     let tmp = tempfile::tempdir().expect("tempdir");
     let instance_dir = tmp.path().join("instance");
     let pair = Pair {
-        model: "haiku".to_owned(),
-        effort: "low".to_owned(),
+        model: Some("haiku".to_owned()),
+        effort: Some("low".to_owned()),
         agent: None,
     };
     let snapshot = first_snapshot_with(&instance_dir, tmp.path(), Lineage::default(), pair.clone());
@@ -127,6 +127,56 @@ fn start_state_writes_the_launch_line_after_the_lineage_line() {
         events[2]["data"],
         json!({"model": "haiku", "effort": "low", "agent": "claude"})
     );
+}
+
+#[test]
+fn start_state_for_generic_records_agent_without_model_or_effort() {
+    let tmp = tempfile::tempdir().expect("tempdir");
+    let instance_dir = tmp.path().join("instance");
+    let name = ViolaName::try_new("worker".to_owned()).expect("valid");
+    let pinned = Pinned {
+        key: "k".to_owned(),
+        path: PathBuf::from("bin").join("k").join("viola"),
+        path_fwd: "bin/k/viola".to_owned(),
+    };
+    let snapshots = Arc::new(Snapshots::new(instance_dir.clone()));
+    let (_beat, snapshot) = start_state(
+        &name,
+        &instance_dir,
+        &snapshots,
+        &pinned,
+        "endpoint".to_owned(),
+        Gate::default(),
+        Recorded {
+            spawn_dir: tmp.path(),
+            links: Vec::new(),
+            lineage: Lineage::default(),
+            launch: Pair {
+                model: None,
+                effort: None,
+                agent: Some("generic".to_owned()),
+            },
+            agent: AgentKind::Generic,
+            window: None,
+            window_line: false,
+        },
+    )
+    .expect("start state");
+    assert_eq!(
+        snapshot.launch,
+        Some(Pair {
+            model: None,
+            effort: None,
+            agent: Some("generic".to_owned()),
+        })
+    );
+    let events = events_in(&instance_dir);
+    assert_eq!(events.len(), 3);
+    assert_eq!(events[2]["kind"], "launch");
+    assert_eq!(events[2]["source"], "wrapper");
+    assert_eq!(events[2]["data"], json!({"agent": "generic"}));
+    assert!(events[2]["data"].get("model").is_none());
+    assert!(events[2]["data"].get("effort").is_none());
 }
 
 /// An opened start: the snapshot holds the window before the start's lines, and the `window`
@@ -270,6 +320,67 @@ fn run_args_refuse_a_pair_in_the_callers_words(#[case] words: &[&str], #[case] p
             "{line}"
         );
     }
+}
+
+#[test]
+fn run_args_for_generic_refuse_flags_before_dashes_and_pass_child_flags_after() {
+    for bad in [
+        &[
+            "worker",
+            "--agent",
+            "generic",
+            "--model",
+            "opus",
+            "--",
+            "/bin/true",
+        ][..],
+        &[
+            "worker",
+            "--agent",
+            "generic",
+            "--effort",
+            "high",
+            "--",
+            "/bin/true",
+        ],
+        &[
+            "worker",
+            "--agent",
+            "generic",
+            "--model",
+            "haiku",
+            "--effort",
+            "low",
+            "--",
+            "/bin/true",
+        ],
+    ] {
+        assert_eq!(
+            parse(bad).err(),
+            Some(clap::error::ErrorKind::ArgumentConflict),
+            "{bad:?}"
+        );
+    }
+    let line = no_launch_flags().to_string();
+    assert!(line.contains(NO_LAUNCH_FLAGS), "{line}");
+    assert!(!line.contains("opus") && !line.contains("/bin/true"));
+
+    let args = parse(&[
+        "worker",
+        "--agent",
+        "generic",
+        "--",
+        "/bin/echo",
+        "--model",
+        "custom",
+        "--effort=max",
+    ])
+    .expect("generic child flags pass through");
+    assert_eq!(args.agent, AgentKind::Generic);
+    assert_eq!(
+        args.program,
+        ["/bin/echo", "--model", "custom", "--effort=max"].map(OsString::from)
+    );
 }
 
 #[test]

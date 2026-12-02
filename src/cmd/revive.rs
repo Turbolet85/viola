@@ -221,6 +221,9 @@ fn preflight(home: &Path, args: ReviveArgs) -> anyhow::Result<Result<Launch, Sta
                 Ok(recovered) => recovered.clone(),
                 Err(_) => anyhow::bail!("the snapshot could not be read"),
             };
+            if !recorded_agent_is_claude(&recovered) {
+                return Ok(Err(refuse(Refusal::NoSession)));
+            }
             let chain = session_chain(&instance_dir)?;
             Ok(pick_session(&chain.links, args.id.as_deref())
                 .map(|id| (id, recovered))
@@ -260,6 +263,22 @@ fn window_ask(origin: Option<String>, recovered: &Recovered) -> Option<WindowAsk
     origin.map(|origin| WindowAsk { origin, place })
 }
 
+/// Whether the recovered state's recorded agent is `claude` (or absent, which reads as `claude`).
+/// A non-Claude or unknown recorded agent cannot be resumed by `revive`.
+fn recorded_agent_is_claude(recovered: &Recovered) -> bool {
+    let word = match recovered {
+        Recovered::Snapshot(snapshot) => snapshot
+            .launch
+            .as_ref()
+            .and_then(|pair| pair.agent.as_deref()),
+        Recovered::Replayed { state, .. } => {
+            state.launch.as_ref().and_then(|pair| pair.agent.as_deref())
+        }
+        Recovered::Absent => None,
+    };
+    AgentKind::of_recorded(word) == Some(AgentKind::Claude)
+}
+
 /// The halves a revive hands its start: each override given, else the recorded half while it still
 /// parses; a half left missing is the current default's at the start.
 fn given_pair(
@@ -273,12 +292,12 @@ fn given_pair(
     };
     let model = overrides.0.or_else(|| {
         recorded
-            .map(|pair| pair.model.clone())
+            .and_then(|pair| pair.model.clone())
             .filter(|model| is_model_word(model))
     });
     let effort = overrides.1.or_else(|| {
         recorded
-            .map(|pair| pair.effort.clone())
+            .and_then(|pair| pair.effort.clone())
             .filter(|effort| is_effort_level(effort))
     });
     (model, effort)
@@ -783,8 +802,8 @@ mod tests {
             unreachable!("a snapshot");
         };
         snapshot.launch = Some(Pair {
-            model: model.to_owned(),
-            effort: effort.to_owned(),
+            model: Some(model.to_owned()),
+            effort: Some(effort.to_owned()),
             agent: None,
         });
         Recovered::Snapshot(snapshot)
@@ -892,5 +911,104 @@ mod tests {
         );
         assert_eq!(given_pair((None, None), &snapshot(None)), (None, None));
         assert_eq!(given_pair((None, None), &Recovered::Absent), (None, None));
+    }
+
+    #[test]
+    fn revive_recorded_agent_guard_accepts_only_claude_or_absent() {
+        assert!(recorded_agent_is_claude(&Recovered::Absent));
+        assert!(recorded_agent_is_claude(&snapshot(None)));
+
+        let with_agent = |agent: Option<&str>| {
+            let Recovered::Snapshot(mut snap) = snapshot(None) else {
+                unreachable!("a snapshot");
+            };
+            snap.launch = Some(Pair {
+                model: None,
+                effort: None,
+                agent: agent.map(str::to_owned),
+            });
+            Recovered::Snapshot(snap)
+        };
+        assert!(recorded_agent_is_claude(&with_agent(None)));
+        assert!(recorded_agent_is_claude(&with_agent(Some("claude"))));
+        assert!(!recorded_agent_is_claude(&with_agent(Some("generic"))));
+        assert!(!recorded_agent_is_claude(&with_agent(Some("agy"))));
+        assert!(!recorded_agent_is_claude(&with_agent(Some(""))));
+
+        let replayed = |agent: Option<&str>| Recovered::Replayed {
+            cause: ReplayCause::Unreadable,
+            state: Box::new(Replayed {
+                launch: Some(Pair {
+                    model: None,
+                    effort: None,
+                    agent: agent.map(str::to_owned),
+                }),
+                ..Replayed::default()
+            }),
+        };
+        assert!(recorded_agent_is_claude(&replayed(Some("claude"))));
+        assert!(!recorded_agent_is_claude(&replayed(Some("generic"))));
+        assert!(!recorded_agent_is_claude(&replayed(Some("unknown"))));
+    }
+
+    #[test]
+    fn revive_preflight_refuses_dead_generic_session_even_with_prior_claude_session_start() {
+        use chrono::Utc;
+        use viola_core::EventKind;
+        use viola_state::events::{EventLine, Source, append_event};
+        use viola_state::fs::create_private_dir;
+        use viola_state::snapshot::write_snapshot;
+
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let home = tmp.path().join("home");
+        let work = tmp.path().join("work");
+        let instance_dir = home.join("instances").join("builder");
+        create_private_dir(&instance_dir).expect("instance dir");
+        std::fs::create_dir(&work).expect("work dir");
+
+        let name = builder();
+        // Prior Claude life left a resumable session-start, then a generic life reused the name.
+        for (kind, data) in [
+            (
+                EventKind::SessionStart,
+                json!({"cause": "startup", "agent_session_id": FIRST}),
+            ),
+            (EventKind::Launch, json!({"agent": "generic"})),
+        ] {
+            let line = EventLine::new(&name, kind, Source::Wrapper, data, Utc::now());
+            append_event(&instance_dir, &line).expect("append");
+        }
+        let snap = InstanceSnapshot {
+            endpoint: None,
+            pid: 1,
+            started_at: "2001-01-01T00:00:00.000Z".to_owned(),
+            pinned_bin: "b".to_owned(),
+            cli_verified: false,
+            cli_version: None,
+            wheel: Wheel::Driver,
+            links: Vec::new(),
+            child_pid: None,
+            pending_dialog: None,
+            cwd: Some(work.to_str().expect("utf-8").to_owned()),
+            agent_session_id: None,
+            lineage: None,
+            launch: Some(Pair {
+                model: None,
+                effort: None,
+                agent: Some("generic".to_owned()),
+            }),
+            window: None,
+        };
+        write_snapshot(&instance_dir, &snap).expect("snapshot");
+
+        let args = parse(&["builder", "--json"]).expect("args");
+        let outcome = preflight(&home, args).expect("preflight");
+        assert!(matches!(outcome, Err(Started::Refused(code)) if code == ExitCode::from(1)));
+
+        // Corrupt the snapshot so preflight recovers via replay: still refused cleanly.
+        std::fs::write(instance_dir.join("snapshot.json"), "{\"v\":1").expect("corrupt");
+        let args = parse(&["builder", "--json"]).expect("args");
+        let outcome = preflight(&home, args).expect("preflight replayed");
+        assert!(matches!(outcome, Err(Started::Refused(code)) if code == ExitCode::from(1)));
     }
 }

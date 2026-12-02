@@ -29,7 +29,13 @@ pub fn derive(
 ) -> Derived {
     match kind {
         AgentKind::Claude => claude_derive(code, list, booted),
+        AgentKind::Generic => generic_derive(code, list, booted),
     }
+}
+
+/// The `generic` arm: identical wrapped-live readiness derivation over `viola list --json`.
+fn generic_derive(code: Option<i32>, list: Option<&Value>, booted: &[String]) -> Derived {
+    claude_derive(code, list, booted)
 }
 
 /// The `claude` arm: `ready` when `list` exited 0 and names every booted instance `wrapped:true,
@@ -279,6 +285,25 @@ mod tests {
         assert_eq!(
             derive(AgentKind::Claude, Some(0), Some(&stale), &pair),
             degraded()
+        );
+    }
+
+    #[test]
+    fn derive_reads_the_generic_arm_for_a_generic_session() {
+        let workers = ["worker".to_owned()];
+        let live = board(&[item("worker", true, "live")]);
+        let stale = board(&[item("worker", true, "stale")]);
+        assert_eq!(
+            derive(AgentKind::Generic, Some(0), Some(&live), &workers),
+            ready()
+        );
+        assert_eq!(
+            derive(AgentKind::Generic, Some(0), Some(&stale), &workers),
+            degraded()
+        );
+        assert_eq!(
+            derive(AgentKind::Generic, Some(1), None, &workers),
+            down("list-exit-1")
         );
     }
 

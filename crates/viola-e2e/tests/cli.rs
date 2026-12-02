@@ -148,7 +148,7 @@ fn boot_with_an_invalid_instance_name_is_usage_before_any_build() {
 #[test]
 fn boot_with_an_agent_word_outside_the_set_is_usage_before_any_build() {
     let ws = Workspace::from_build();
-    for word in ["generic", "agy"] {
+    for word in ["agy", "bogus"] {
         let session = format!("cli-agent-{word}");
         let out = harness(&["boot", "--session", &session, "--agent", word]);
         assert_eq!(out.status.code(), Some(2), "{word}");
