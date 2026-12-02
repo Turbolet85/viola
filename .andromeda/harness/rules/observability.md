@@ -24,7 +24,7 @@ Path-scoped rules for product code that logs, spans, or handles errors. Authorit
 - Emit via `obs_event!` (`viola_core::obs`), attaching `event`, `process`, `instance` (`ProcessCtx`) with static literal `message`; `event` is closed kebab-case `ObsEvent` matching `schemas/diag-line.v1.json` (new values require obs Decisions Log + schema update).
 - `corr` (JSON-RPC `id`, `dialog_id`, send `cursor`) is copied as number or string (never `?corr`/`%corr`/renamed); null `corr` or `instance` is key absence, never literal `null`.
 - Channel lines carry `conn = "<process>-<pid>-<t0>-<n>"`; wrapper `send-*` carry `conn` + `rpc_id`; `from` logs with `from_trust:"self-reported"` (both absent if the call carried no `from`).
-- Default-deny fields per obs-plan §6 (enforced by G4); closed kebab-case `detail` codes (never paths or pids); the session id an operator passes to `viola adopt` never appears in any log line, field, or detail.
+- Default-deny fields per obs-plan §6 (enforced by G4); closed kebab-case `detail` codes (never paths or pids); `viola adopt` session id and wrapped child (`claude-child`/`generic-child`) program path, argv, or `CLAUDE*` values never log.
 
 ## Spans
 - Use `#[instrument(skip_all, name = "<area>.<operation>", fields(..))]` or `info_span!` with explicit field allow-list only — never bare `#[instrument]` (G1), never `err`/`ret` on serde/user data; pass `corr`, `conn`, `instance` explicitly into threads/tasks.
@@ -32,7 +32,7 @@ Path-scoped rules for product code that logs, spans, or handles errors. Authorit
 ## Panics, exemptions & hot loops
 - `panic = "unwind"` in every profile (G3); panic hook writes 1 line to role file (no stderr); `catch_unwind` at main, `hook` dispatch, and `run` PTY threads; `hook` exits 0 empty stdout; `cli` logs `internal-error` and exits 1 (`error: internal error` or `--json` doc).
 - Detail-line `backtrace` keeps raw, un-symbolized frames (`src/panic_frames.rs`: `0x<ip> <module> base=0x<base> +0x<offset>`, `<= 62`). Hidden `hook <ev> --capture` does no obs init/logging; unknown agent word writes neither `hook-invoked` nor `hook-decision`.
-- Special verbs: `viola list` (`cli.list`) runs strict-modes before logging (exit 21 opens no log, exemption 7); `viola adopt` logs as `run` into `run-<name>.ndjson` (adds only detail `not-resumed` on self `process-exit`).
+- Special verbs: `viola list` (`cli.list`) runs strict-modes before logging (exit 21 opens no log, exemption 7); `viola adopt` logs as `run` (`run-<name>.ndjson`, `not-resumed` on self exit); `--agent generic` logs `generic-child` (no `version-probe`/`trust-record`).
 - Span chain: `run.start` > `state.snapshot_recover` > `run.collision_check` > `run.pin_copy` > `run.version_gate` > `channel.bind` > `state.snapshot_write` > `state.heartbeat_start` > `pty.spawn`. No PTY/heartbeat hot-loop logs; Hyprland logs `hyprctl-probe` start/exit.
 
 ## Session Additions

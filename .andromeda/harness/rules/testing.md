@@ -43,3 +43,4 @@ Path-scoped rules for test authoring (assertions, fixtures, coverage). Authorita
 - Run via `scripts/agent-run.sh run`: `--all`, `--unit`, `--integration [--filter 'test(/.../)']`, `--e2e`, `--coverage` (85% lines / 95% functions / 80% regions on `ubuntu-latest`), `--mutants` (0 missed beyond host-excluded).
 
 ## Session Additions
+- When asserting post-event snapshot fields (e.g. wheel flip after human input), poll snapshot.json for the updated state rather than reading immediately after events.ndjson appends, because snapshot flush trails the event write.

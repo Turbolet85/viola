@@ -30,7 +30,7 @@ Path-scoped rules for viola's event log and state: the normalised event kinds, t
 
 ## Snapshots and liveness
 - Envelope `{"v":1,"written_at","writer","data"}`, replaced atomically (tempfile `persist` through the one shared helper `viola_state::fs::replace_private`); only the instance's wrapper writes `instances/<name>/snapshot.json`, and it rew...
-- An unsupported `v` or a parse failure → ignore the snapshot and replay the log; replay recovers only `links`, `agent_session_id`, `wheel`, `lineage`, `launch`, `window` (`dialog_pending` reads false; `window` is the last `window` line...
+- An unsupported `v` or a parse failure → ignore the snapshot and replay the log; replay recovers only `links`, `agent_session_id`, `wheel`, `lineage`, `launch` (`{model?,effort?,agent?}`), `window` (`dialog_pending` reads false; `window` is the last `window` line...
 - Heartbeat touched every 1 s. A snapshot pid that is dead, or alive with another start time, is `gone` whatever the beat; otherwise a beat ≤ 5 s old is `live`, an older or absent one `stale`. Never a bare pid. The snapshot's `pid` and `...
 
 ## Parsing
@@ -40,3 +40,4 @@ Path-scoped rules for viola's event log and state: the normalised event kinds, t
 
 
 ## Session Additions
+- Non-Claude adapters omit model and effort in Launch (Option<String> with skip_serializing_if = Option::is_none under SNAPSHOT_V = 1); callers and replay treat an absent pair as valid for no-launch-flag adapters while rejecting partial pairs.

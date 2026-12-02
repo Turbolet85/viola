@@ -23,7 +23,7 @@ Path-scoped rules for `scripts/agent-run.*`, `viola-harness`, fixture chains, fa
 - Every command except `logs` (streams ndjson) and `supervise` (silent) prints one JSON doc `{"v":1,"cmd":"<command>","ok":<bool>,…}` on stdout; exit 0 ok, 1 failure, 2 usage.
 
 ## boot, status, cleanup & logs
-- `--agent` takes a closed adapter word (default `claude`; only `claude` boots; `generic`/`agy` exit 2 before build/session dir). Readiness polls file state every 100 ms up to 20 s/instance (`process-start` for `self` and `claude-child`, both pids live).
+- `--agent`: closed adapter (`claude` default, `generic` stamp-free; both boot, unknown exits 2 before build/session dir). Readiness polls 100 ms up to 20 s/instance (`process-start` `self`+`claude-child`/`generic-child` live; `generic` skips `session-start`).
 - No nested `cargo run` inside nextest: tests call `viola_e2e::harness::session::harness_session(test, label, opts) -> HarnessSession` (plain function + drop guard, never rstest fixture).
 - `status`: runs `<bin dir>/viola --home <home> list --json` alone (from `supervise.json`, `VIOLA_NAME`/`VIOLA_DIR`/`VIOLA_BIN` removed, stdout via `take(MAX_FRAME+1)`).
 - `cleanup`: `stop.request` -> Ctrl-C every 500 ms into outer PTY until exit -> `child.wait()` 10 s -> `kill()`; `processes_gone` proves supervisor, wrappers, and children exited.
@@ -39,3 +39,4 @@ Path-scoped rules for `scripts/agent-run.*`, `viola-harness`, fixture chains, fa
 - Exemptions: `viola-harness` and fake agent print by design (`viola-e2e` omits `[lints] workspace = true` and drops `print_stdout`/`print_stderr`; fake agent is a root `[[bin]]`).
 
 ## Session Additions
+- Non-Claude harness boots (generic, future agy) must keep a claude stand-in planted beside the adapter stand-in in session_bin so viola-harness status (viola list --json) never reads host claude sessions.
